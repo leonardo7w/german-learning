@@ -118,14 +118,16 @@
   const day=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
   const load=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?f:v;}catch(e){return f;}};
+  // Same, but only accepts a plain object: a damaged entry must not stop a game.
+  const loadMap=(k,f)=>{const v=load(k,f);return v&&typeof v==='object'&&!Array.isArray(v)?v:{};};
   const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const en=s=>'<span lang="en">'+s+'</span>';
   const fill=(s,a)=>s.replace('___','<b>'+a+'</b>');
   const gap=s=>s.replace('___','<span class="gap">&nbsp;</span>');
 
-  // Typed answers: case, umlaut spelling (ae/oe/ue) and ß/ss don't matter.
+  // Typed answers: case, umlaut spelling (ae/oe/ue), ß/ss and accents don't matter.
   const norm=s=>s.normalize('NFC').toLowerCase().trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
-    .replace(/ß/g,'ss').replace(/[.!?,…]+$/,'').replace(/\s+/g,' ');
+    .replace(/ß/g,'ss').replace(/[éèê]/g,'e').replace(/[.!?,…]+$/,'').replace(/\s+/g,' ');
   const bare=s=>s.replace(/^(der|die|das|sich) /,'');
   // First letter + length, so an English prompt with several German translations stays solvable.
   const shape=s=>{const w=bare(s);return w[0]+'… ('+w.length+' Zeichen)';};
@@ -154,11 +156,14 @@
      typeTrack: name of a separate progress track for the typing mode.
      okMs: how long a correct answer stays on screen.
 
+     Any card can also carry (usually from data/answers.js): same = other spellings that are right when typing,
+     alt = other words that fit the gap (right if they match the hint on screen, else a free second try).
+
      Item fields per kind (all need id; group = topic):
        gender   id = noun, a = der/die/das, pl = plural or null, en, hint?
        meaning  q = German, a = English, sub?, ex?
        prep     v = verb, p = preposition, a = Akkusativ/Dativ, en, ex, no? = other valid "prep + Fall"
-       aux      q = infinitive, a = haben/sein, pp, praet, en, note?, noquiz?
+       aux      q = infinitive, a = haben/sein, pp, praet, en, note?, noquiz?, eg? = example that rules the other verb out
        cloze    q = sentence with ___, a = solution, d = [wrong…], en, note?
        konn     q = connector, t = word-order type, en, s = sentence with ___, d = [wrong…], note?
        gen      anything; cfg.make(it) must return the ask() object, cfg.browse(box) the Liste HTML
@@ -183,7 +188,8 @@
         return {front:it.q,
           back:'<div class="big">'+full+'</div><div class="mid">'+pl+'</div><div class="small">'+en(it.en)+'</div>'+
             (it.hint?'<div class="small">'+it.hint+'</div>':''),
-          quiz:{prompt:'<span class="gap">&nbsp;</span> '+it.q,row:true,opts:['der','die','das'].map(x=>({t:x,ok:x===it.a,tint:x}))},
+          // „der See · die See“: without the meaning both would be right
+          quiz:{prompt:'<span class="gap">&nbsp;</span> '+it.q,sub:/· (der|die|das) /.test(it.hint||'')?en(it.en):'',row:true,opts:['der','die','das'].map(x=>({t:x,ok:x===it.a,tint:x}))},
           type:it.pl?{prompt:full+' → die <span class="gap">&nbsp;</span>',sub:en(it.en),accept:[it.pl,'die '+it.pl]}:null,
           explain:full+', '+pl+' — '+en(it.en)+(it.hint?'<br>'+it.hint:''),
           say:it.a+' '+it.q+(it.pl?', die '+it.pl:'')};
@@ -221,7 +227,8 @@
       ask(it,ctx){
         const kurz=c=>c==='Akkusativ'?'Akk':'Dat', right=it.p+' + '+kurz(it.a), wrong=[];
         // For two-way prepositions the wrong case is always on offer — that's the hard part.
-        if(TWO_WAY.includes(it.p)) wrong.push(it.p+' + '+(it.a==='Akkusativ'?'Dat':'Akk'));
+        const other=it.p+' + '+(it.a==='Akkusativ'?'Dat':'Akk');
+        if(TWO_WAY.includes(it.p)&&!(it.no||[]).includes(other)) wrong.push(other);
         shuffle(ctx.items).forEach(x=>{
           const t=x.p+' + '+kurz(x.a);
           if(wrong.length<3&&x.p!==it.p&&!wrong.includes(t)&&!(it.no||[]).includes(t)&&!wrong.some(w=>w.split(' ')[0]===x.p)) wrong.push(t);
@@ -243,7 +250,7 @@
         const back='<div class="big"><span class="art '+it.a+'">'+h+'</span> '+it.pp+'</div><div class="mid">Präteritum: '+it.praet+
           '</div><div class="small">'+en(it.en)+'</div>'+(it.note?'<div class="small">'+it.note+'</div>':'');
         return {front:it.q,back,
-          quiz:{prompt:it.q,sub:en(it.en),row:true,opts:['haben','sein'].map(x=>({t:x,ok:x===it.a,tint:x}))},
+          quiz:{prompt:it.q,sub:en(it.en)+(it.eg?' · '+it.eg:''),row:true,opts:['haben','sein'].map(x=>({t:x,ok:x===it.a,tint:x}))},
           type:{prompt:it.q+' → <span class="gap">&nbsp;</span>',sub:en(it.en),accept:[it.pp,h+' '+it.pp]},
           explain:'<b>'+it.q+'</b> → '+h+' '+it.pp+' · Prät. '+it.praet+' — '+en(it.en)+(it.note?'<br>'+it.note:''),
           say:it.q+', '+it.praet+', '+h+' '+it.pp};
@@ -292,7 +299,8 @@
   // Spaced-repetition state of one deck. cid = card id, or "<card id>#<track>".
   function progress(deckId){
     const KEY='deutschgame:'+deckId;
-    let boxes=load(KEY,{}), due=load(KEY+':due',{});
+    // Read again before every write: the same deck may be open in another tab or game.
+    let boxes={}, due={}; const read=()=>{boxes=loadMap(KEY,boxes);due=loadMap(KEY+':due',due);}; read();
     const save=()=>{store(KEY,boxes);store(KEY+':due',due);};
     const P={
       seen:cid=>cid in boxes,
@@ -300,7 +308,7 @@
       due:cid=>due[cid],
       isDue:cid=>P.seen(cid)&&(due[cid]||'')<=day(),
       weak:cid=>boxes[cid]===1,                 // the last answer was wrong
-      set(cid,b){ boxes[cid]=b; due[cid]=day(STEPS[b]); save(); },
+      set(cid,b){ read(); boxes[cid]=b; due[cid]=day(STEPS[b]); save(); },
       // First answer to a card in a round. Practising ahead of schedule doesn't move a card up.
       grade(cid,ok){
         if(!ok) P.set(cid,1);
@@ -312,7 +320,7 @@
   }
   // Counts one answer for today's total and the streak on games/index.html.
   function logAnswer(){
-    const log=load('deutschgame:_days',{}); log[day()]=(log[day()]||0)+1;
+    const log=loadMap('deutschgame:_days',{}); log[day()]=(log[day()]||0)+1;
     Object.keys(log).sort().slice(0,-90).forEach(k=>delete log[k]); store('deutschgame:_days',log);
   }
 
@@ -366,7 +374,16 @@
       return {root,panel:document.getElementById('panel'),$:id=>document.getElementById(id)};
     }
   };
-  window.DECK=cfg=>{ cfg.items.forEach(it=>{ if(it.q==null) it.q=it.id; }); return DG.decks[cfg.id]=cfg; };
+  window.DECK=cfg=>{
+    const extra=(table,it)=>((DG.answers||{})[table]||{})[cfg.id]&&DG.answers[table][cfg.id][it.id];
+    cfg.items.forEach(it=>{
+      if(it.q==null) it.q=it.id;
+      const same=extra('same',it), alt=extra('alt',it), eg=extra('hint',it), no=cfg.kind==='prep'&&extra('no',it);
+      if(same) it.same=same; if(alt) it.alt=alt; if(eg) it.eg=eg; if(no) it.no=(it.no||[]).concat(no);
+    });
+    store('deutschgame:'+cfg.id+':n',cfg.items.length);
+    return DG.decks[cfg.id]=cfg;
+  };
 
   function addCSS(){ const s=document.createElement('style'); s.textContent=CSS; document.head.prepend(s); }
   const head=cfg=>'<a class="home" href="index.html">← Spiele</a><div class="eyebrow">Spiel · '+(cfg.tag||'Wortschatz')+'</div>'+
@@ -524,8 +541,9 @@
       const done=(ok,html)=>{ input.disabled=true; $('form').lastChild.disabled=true; $('skip').remove(); grade(card,ok); feedback(ok,html,x.say); };
       $('form').onsubmit=e=>{
         e.preventDefault(); const v=norm(input.value); if(!v||input.disabled) return;
-        if(t.accept.some(a=>norm(a)===v)) return done(true,x.explain);
-        if(t.other&&t.other(v)){ const fb=$('fb'); fb.className='fb show hint'; fb.textContent='Passt auch — gesucht ist hier aber ein anderes Wort. Schau auf den Tipp.'; input.select(); return; }
+        const is=a=>norm(a)===v, alt=(card.it.alt||[]).find(is), key=w=>bare(w)[0].toLowerCase()+bare(w).length;
+        if(t.accept.concat(card.it.same||[]).some(is)||(alt&&key(alt)===key(t.accept[0]))) return done(true,x.explain);
+        if(alt||(t.other&&t.other(v))){ const fb=$('fb'); fb.className='fb show hint'; fb.textContent='Passt auch — gesucht ist hier aber ein anderes Wort. Schau auf den Tipp.'; input.select(); return; }
         done(false,'Deine Antwort: <s>'+esc(input.value)+'</s><br>'+x.explain);
       };
       $('skip').onclick=()=>done(false,x.explain);

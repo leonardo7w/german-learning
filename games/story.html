@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Entscheide dich! (Geschichten mit Folgen)</title>
+<style>
+  #app.play>.home,#app.play>.eyebrow,#app.play>h1,#app.play>.lead{display:none}
+  .panel{padding:16px;}
+  .say{min-height:40px;margin-top:0;}
+  .btns{flex-wrap:wrap;} .btns button{min-width:min(100%,190px);}
+  .link{border:0;background:none;color:var(--accent);font-weight:600;font-size:.9rem;cursor:pointer;padding:8px 0;min-height:40px;}
+  .link:hover{text-decoration:underline;}
+  [tabindex="-1"]:focus{outline:none;}
+  /* Startseite */
+  .st{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;}
+  .st:last-of-type{margin-bottom:0;}
+  .st h2{font-size:1.2rem;line-height:1.3;margin:0;} .st h2 span{margin-right:6px;} .st>p{margin:4px 0 0;color:var(--muted);}
+  .st details{margin-top:10px;} summary{cursor:pointer;padding:9px 0;font-size:.92rem;font-weight:600;overflow-wrap:anywhere;}
+  summary i{font-style:normal;letter-spacing:3px;margin-left:6px;white-space:nowrap;}
+  .ends{list-style:none;margin:0;padding:0;font-size:.93rem;} .ends li{padding:8px 0;border-top:1px solid var(--line);}
+  .ends .no{color:var(--muted);} .stars{color:#9a6700;letter-spacing:1px;white-space:nowrap;}
+  /* Kopf einer Geschichte */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .top h2{font-size:1rem;margin:0;text-align:center;line-height:1.25;} .top .link,.top .say{white-space:nowrap;}
+  @media (max-width:540px){.top{flex-wrap:wrap;} .top h2{order:3;width:100%;text-align:left;}}
+  .meters{display:grid;gap:3px;margin:8px 0 0;font-size:.82rem;font-weight:600;}
+  .meters>div{display:grid;grid-template-columns:12.5em 1fr 2.8em;align-items:center;gap:8px;} .meters span:last-child{text-align:right;}
+  .track{height:8px;border-radius:6px;background:#e9ecf5;overflow:hidden;} .track i{display:block;height:100%;border-radius:6px;background:var(--accent);transition:width .6s;}
+  .track i.low{background:var(--warm);} .track i.high{background:var(--good);}
+  .where{border-radius:12px;padding:12px 14px;line-height:1.35;margin:10px 0 14px;}
+  .where div{font-size:1.9rem;letter-spacing:6px;line-height:1.3;margin-bottom:4px;} .where b{display:block;} .where span{font-size:.88rem;}
+  .where.tag{background:linear-gradient(135deg,#cfe6fb,#fdf3d8);} .where.innen{background:linear-gradient(135deg,#fdf0dc,#f3dcc4);}
+  .where.abend{background:linear-gradient(135deg,#3b3f73,#96463b);color:#fff;} .where.nacht{background:linear-gradient(135deg,#141a3a,#39467a);color:#fff;}
+  /* Text, Sprechblasen, Chat, Zettel */
+  .txt{font-size:1.05rem;line-height:1.75;} .txt>*{margin:0 0 12px;overflow-wrap:anywhere;hyphens:auto;}
+  .line{display:flex;gap:9px;align-items:flex-start;}
+  .face{flex:none;width:42px;height:42px;border-radius:50%;background:#eef3fb;border:1px solid var(--line);display:grid;place-items:center;font-size:1.45rem;line-height:1;}
+  .bub{min-width:0;background:#f3f5fb;border-radius:4px 16px 16px 16px;padding:8px 14px 10px;line-height:1.65;} .bub b.who{display:block;font-size:.8rem;color:var(--accent);line-height:1.5;}
+  .chat{background:#e9efe9;border-radius:12px;padding:10px;} .chat h3{margin:0 0 8px;font-size:.8rem;color:#48604f;overflow-wrap:anywhere;}
+  .chat .line+.line{margin-top:8px;} .chat .bub{background:#fff;padding:5px 12px 7px;font-size:.98rem;box-shadow:0 1px 1px rgba(20,24,50,.08);} .chat .face{width:34px;height:34px;font-size:1.15rem;}
+  .card{background:#fffbe6;border:1px solid #ecdca0;border-radius:3px;padding:12px 14px;box-shadow:0 3px 8px rgba(90,70,0,.1);line-height:1.7;} .card b{display:block;font-size:.8rem;color:#7a5b00;}
+  .mine{display:flex;flex-direction:column;align-items:flex-end;margin-left:36px;} .card.mine{display:block;} .mine .bub{background:var(--accent);color:#fff;border-radius:16px 4px 16px 16px;} .mine .bub b.who{color:#dbe8fa;} .mine i{display:block;font-size:.9rem;text-align:right;color:var(--muted);line-height:1.4;margin-bottom:4px;}
+  .nb{white-space:nowrap;}
+  .w{position:relative;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-bottom:2px dotted #7f9ccb;line-height:1.35;white-space:normal;text-align:left;}
+  .w::after{content:"";position:absolute;inset:-8px -3px;} .w:hover,.w.on{background:#dfeafb;} .card .w{border-color:#b08f2c;}
+  .tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;color:var(--muted);margin-bottom:14px;}
+  /* Antworten und Reaktion */
+  .ask{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 8px;}
+  .choice{display:flex;width:100%;line-height:1.5;min-height:48px;} .choice.opt{font-weight:500;} .choice.opt kbd{flex:none;padding-top:2px;}
+  .choice span{min-width:0;overflow-wrap:anywhere;} .choice i{display:block;color:var(--muted);font-size:.9rem;}
+  #react{scroll-margin-top:10px;border-top:1px solid var(--line);padding-top:14px;}
+  .ln{border-left:4px solid #b9c3d9;background:#f7f8fc;border-radius:6px;padding:9px 13px;font-size:.92rem;line-height:1.55;margin-bottom:12px;}
+  .ln p{margin:3px 0 0;} .ln .q{font-weight:700;margin-right:10px;} .ln .d{display:inline-block;font-weight:600;color:var(--muted);margin-right:10px;}
+  .q2{border-color:var(--good);} .q2 .q{color:var(--good);} .q1{border-color:#c98a00;} .q1 .q{color:#805500;} .q0{border-color:var(--bad);} .q0 .q{color:var(--bad);}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-top:8px;} .foot .link{color:var(--muted);font-size:.85rem;}
+  .go{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;padding:12px;}
+  /* Ende */
+  .fin{text-align:center;margin:4px 0 14px;} .fin h2{font-size:1.6rem;line-height:1.25;margin:2px 0;} .fin .stars{font-size:1.2rem;} .fin .new{color:var(--good);font-weight:700;}
+  .sub{margin:20px 0 4px;font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+  /* Worterklärung */
+  #pop{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;padding:10px;pointer-events:none;}
+  #pop.on{display:block;} #pop>div{pointer-events:auto;max-width:620px;margin:0 auto;background:#1a1a2e;color:#fff;border-radius:12px;padding:10px 8px 10px 16px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 24px rgba(20,24,50,.35);}
+  #pop p{flex:1;min-width:0;margin:0;line-height:1.45;overflow-wrap:anywhere;} #pop span{display:block;color:#cdd8f0;}
+  #pop button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:#fff;font-size:1.1rem;cursor:pointer;} #pop button:hover{background:rgba(255,255,255,.14);}
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}}
+    .in>*{animation:rise .45s both;} .in>:nth-child(2){animation-delay:.1s} .in>:nth-child(3){animation-delay:.2s} .in>:nth-child(4){animation-delay:.3s} .in>:nth-child(n+5){animation-delay:.4s}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="pop" role="status"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/story.js?v=6"></script>
+<script>
+(()=>{
+const KEY='deutschgame:story:', {stories,words}=DG.story, esc=DG.esc;
+const {root,panel,$}=DG.page({id:'story',tag:'Geschichten mit Folgen',title:'Entscheide dich!',
+  subtitle:'Drei Geschichten, viele Enden. Es zählt nicht nur, <b>was</b> du sagst, sondern auch, <b>wie</b>: Jede Formulierung hat Folgen, manche erst viel später.',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="redemittel.html">Redemittel fürs Büro →</a></nav>'+
+    '<footer>Ob ein Satz „gut ankommt“, hängt von Person und Situation ab. Die Hinweise gelten für die jeweilige Szene, nicht für immer.</footer>'});
+
+// ---- rules: a state is {at: scene id, f: [flags], m: {meter: 0–10}} ----
+const ok=(cond,s)=>!cond||cond.split('&').every(t=>{
+  const c=t.match(/^(\w+)([<>])=(\d+)$/);
+  if(c) return c[2]==='>'?s.m[c[1]]>=+c[3]:s.m[c[1]]<=+c[3];
+  return t[0]==='!'?!s.f.includes(t.slice(1)):s.f.includes(t);
+});
+const begin=st=>({at:st.start,f:[],m:Object.fromEntries(Object.entries(st.meters).map(([k,v])=>[k,v[2]]))});
+function step(st,s,i){
+  const sc=st.scenes[s.at], c=(sc.ask||[])[i]; if(!c||!ok(c.if,s)) return null;
+  const n={f:[...new Set(s.f.filter(x=>!(c.clr||[]).includes(x)).concat(c.set||[]))],m:{...s.m}};
+  for(const k in c.m) n.m[k]=Math.max(0,Math.min(10,n.m[k]+c.m[k]));
+  const go=c.go||sc.go; n.at=typeof go==='string'?go:go.find(([cond])=>ok(cond,n))[1];
+  return n;
+}
+DG.story.rules={ok,begin,step};
+
+// ---- saved data: a position is the list of chosen answers, the state is recomputed from it ----
+const obj=k=>{const v=DG.load(KEY+k,{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{};};
+const pos=obj('pos'), found=obj('ends');   // pos: {storyId:{p:[…], open: reaction not read yet, w:[words], back}}, ends: {storyId:[ending ids]}
+for(const k in pos) if(!pos[k]||!Array.isArray(pos[k].p)) delete pos[k];
+const save=()=>DG.store(KEY+'pos',pos);
+const endings=st=>Object.keys(st.scenes).filter(id=>st.scenes[id].end);
+const got=st=>endings(st).filter(id=>Array.isArray(found[st.id])&&found[st.id].includes(id));
+function status(){
+  const n=stories.reduce((a,st)=>a+got(st).length,0), all=stories.reduce((a,st)=>a+endings(st).length,0);
+  if(n) DG.status('story',n+' / '+all+' Enden',Math.round(100*n/all));
+}
+function trail(st){   // all states from the start, or just the start if the saved path doesn't fit the story any more
+  const P=pos[st.id], list=[begin(st)];
+  if(P) for(const i of P.p){ const n=step(st,list[list.length-1],i); if(!n){ delete pos[st.id]; return [list[0]]; } list.push(n); }
+  return list;
+}
+
+// ---- text → HTML ----
+const mark=t=>esc(t).replace(/\[([^\]=]+)(?:=([^\]]+))?\]([.,:;!?“…]*)/g,(_,x,k,p)=>'<span class="nb"><button type="button" class="w" data-w="'+(k||x)+'">'+x+'</button>'+p+'</span>');
+const bare=t=>t.replace(/\[([^\]=]+)(?:=[^\]]+)?\]/g,'$1');
+const name=(st,who,s)=>{ const [n,,alt]=st.cast[who]; return alt&&ok(alt[0],s)?alt[1]:n; };
+const lines=(l,s)=>l.map(x=>typeof x==='string'?['',x]:x).filter(x=>ok(x[2],s));
+function tell(st,sc,l,s,chan){
+  let h='', chat=false;
+  for(const [who,t] of lines(l,s)){
+    const talk=who&&who[0]!=='@', inChat=talk&&sc.look==='chat';
+    if(chat&&!inChat) h+='</div>';
+    if(inChat&&!chat){ h+='<div class="chat">'+(chan?'<h3>'+esc(chan)+'</h3>':''); chan=''; }
+    chat=inChat;
+    h+=!who?'<p>'+mark(t)+'</p>':!talk?'<div class="card"><b>'+esc(who.slice(1))+'</b>'+mark(t)+'</div>':
+      '<div class="line"><span class="face" aria-hidden="true">'+st.cast[who][1]+'</span><div class="bub"><b class="who">'+esc(name(st,who,s))+'</b>'+mark(t)+'</div></div>';
+  }
+  return h+(chat?'</div>':'');
+}
+const aloud=(st,l,s)=>lines(l,s).map(([who,t])=>(who?(who[0]==='@'?who.slice(1):name(st,who,s))+': ':'')+bare(t)).join('\n').replace(/\p{Extended_Pictographic}\uFE0F?/gu,'');
+const hush=()=>{ if(DG.canSpeak) try{speechSynthesis.cancel();}catch(e){} };
+const sayBtn=DG.canSpeak?'<button type="button" class="say" id="say">🔊 Vorlesen</button>':'';
+const onSay=text=>{ if($('say')) $('say').onclick=()=>speechSynthesis.speaking?hush():DG.speak(text); };   // second tap stops
+const icon=sc=>sc.art.match(/\p{Extended_Pictographic}\uFE0F?/u)[0];
+const stars=n=>'<span class="stars" role="img" aria-label="'+n+' von 5 Sternen">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>';
+const endList=st=>'<ul class="ends">'+endings(st).map(id=>{ const e=st.scenes[id];
+  return got(st).includes(id)?'<li>'+icon(e)+' <b>'+esc(e.end)+'</b> '+stars(e.stars)+'</li>':'<li class="no">❔ Noch nicht gefunden. Tipp: '+esc(e.hint)+'</li>'; }).join('')+'</ul>';
+
+// ---- screens ----
+let onKey=null, drawn=0, cur='';   // cur = id of the open story
+// A double tap must not hit the button that appears in the same place on the next screen.
+const guard=f=>(...a)=>{ if(performance.now()-drawn>350) f(...a); };
+function show(html,play){
+  hush(); hidePop(); onKey=null; drawn=performance.now();
+  root.classList.toggle('play',!!play); panel.innerHTML=html;
+}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function home(){
+  cur='';
+  show(stories.map((st,i)=>{
+    const P=pos[st.id], list=trail(st), at=st.scenes[list[list.length-1].at], n=got(st).length, all=endings(st);
+    const running=P&&list.length>1, done=running&&at.end&&!P.open;
+    return '<section class="st"><h2><span aria-hidden="true">'+st.icon+'</span>'+esc(st.title)+'</h2><p>'+esc(st.sub)+'</p>'+
+      '<div class="btns">'+(done?'<button class="main" data-new="'+i+'">Noch einmal spielen</button><button data-go="'+i+'">Letztes Ende ansehen</button>':
+        running?'<button class="main" data-go="'+i+'">Weiterlesen (Entscheidung '+(P.open?list.length-1:list.length)+')</button><button data-new="'+i+'">Von vorn beginnen</button>':
+        '<button class="main" data-go="'+i+'">Geschichte starten</button>')+'</div>'+
+      '<details><summary>'+n+' / '+all.length+' Enden gefunden<i aria-hidden="true">'+all.map(id=>got(st).includes(id)?icon(st.scenes[id]):'❔').join('')+'</i></summary>'+endList(st)+'</details></section>';
+  }).join(''));
+  panel.querySelectorAll('[data-go]').forEach(b=>b.onclick=guard(()=>play(stories[b.dataset.go])));
+  panel.querySelectorAll('[data-new]').forEach(b=>b.onclick=guard(()=>restart(stories[b.dataset.new])));
+}
+function restart(st){
+  const P=pos[st.id], list=trail(st), over=P&&!P.open&&st.scenes[list[list.length-1].at].end;
+  if(P&&P.p.length&&!over&&!confirm('Willst du diese Geschichte von vorn beginnen? Deine gefundenen Enden bleiben erhalten.')) return;
+  delete pos[st.id]; save(); play(st);
+}
+function play(st){
+  cur=st.id;
+  const list=trail(st), P=pos[st.id]=pos[st.id]||{p:[],w:[]}, now=list[list.length-1]; if(!Array.isArray(P.w)) P.w=[];
+  save();
+  if(P.open&&list.length>1){ scene(st,list[list.length-2],list.length-1); react(st,list[list.length-2],now,P.p[P.p.length-1]); }
+  else if(st.scenes[now.at].end) ending(st,now);
+  else scene(st,now,list.length);
+}
+const topBar=st=>'<div class="top"><button type="button" class="link" id="stories">← Geschichten</button><h2>'+esc(st.title)+'</h2><span id="mute"></span></div>';
+const whereBox=sc=>'<div class="where '+sc.sky+'"><div aria-hidden="true">'+sc.art+'</div><b>'+esc(sc.at)+'</b><span>'+esc(sc.time)+'</span></div>';
+const meters=(st,s)=>Object.entries(st.meters).filter(([k])=>k!==st.scenes[s.at].off).map(([k,[name,e]])=>{ const v=s.m[k];
+  return '<div data-k="'+k+'"><span>'+e+' '+esc(name)+'</span><div class="track"><i class="'+(v<=3?'low':v>=7?'high':'')+'" style="width:'+v*10+'%"></i></div><span>'+v+'/10</span></div>'; }).join('');
+function wireTop(){ $('stories').onclick=guard(()=>{ home(); scrollTo(0,0); }); const m=DG.muteButton(); m.setAttribute('aria-label','Ton an oder aus'); $('mute').append(m); }
+
+function scene(st,s,nr){
+  const sc=st.scenes[s.at], P=pos[st.id];
+  const task=sc.look==='chat'?'Was schreibst du?':sc.look==='mail'?'Welche E-Mail schickst du ab?':'Wie reagierst du?';
+  const order=DG.shuffle(sc.ask.map((c,i)=>i).filter(i=>ok(sc.ask[i].if,s)));
+  show(topBar(st)+'<div class="meters" id="meters">'+meters(st,s)+'</div>'+
+    '<article id="scene" tabindex="-1" aria-label="Szene">'+whereBox(sc)+'<div class="txt in">'+tell(st,sc,sc.say,s,sc.chan)+'</div></article>'+
+    '<div id="act"><div class="tools">'+sayBtn+'<span>Tippe auf ein Wort mit Punkten, um die Bedeutung zu sehen.</span></div>'+
+    '<p class="ask">Entscheidung '+nr+': '+task+'</p><div class="opts">'+order.map((i,n)=>{ const c=sc.ask[i];
+      return '<button type="button" class="opt choice" data-i="'+i+'"><kbd>'+(n+1)+'</kbd><span>'+(c.act?'<i>'+esc(c.act)+':</i>':'')+esc(c.t)+'</span></button>'; }).join('')+'</div>'+
+    '<div class="foot">'+(P.back&&P.p.length?'<button type="button" class="link" id="back">↩ Noch eine Entscheidung zurück</button>':'<span></span>')+
+      (P.p.length?'<button type="button" class="link" id="again">Von vorn beginnen</button>':'')+'</div></div>',true);
+  wireTop(); onSay(aloud(st,sc.say,s));
+  const choose=guard(i=>{
+    const n=step(st,s,i); if(!n||P.open) return;
+    P.p.push(i); P.open=true; save(); DG.logAnswer();
+    const q=sc.ask[i].q; if(q===2) DG.sound.ok(); else if(q===0) DG.sound.bad();
+    react(st,s,n,i);
+  });
+  const btns=[...panel.querySelectorAll('.choice')];
+  btns.forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+  if($('back')) $('back').onclick=guard(()=>undo(st));
+  if($('again')) $('again').onclick=guard(()=>restart(st));
+  onKey=e=>{ const b=btns[+e.key-1]; if(b){ choose(+b.dataset.i); return true; } };
+  $('scene').focus({preventScroll:true}); scrollTo(0,0);
+}
+
+const VERDICT=['✗ Geht daneben','≈ Hat einen Haken','✓ Trifft den Ton'];
+function react(st,s,n,i){
+  const sc=st.scenes[s.at], c=sc.ask[i], paper=c.paper||sc.look==='mail';
+  hush(); hidePop(); drawn=performance.now();
+  const change=Object.entries(st.meters).map(([k,[name,e]])=>{ const d=n.m[k]-s.m[k];
+    return d?'<span class="d">'+e+' '+esc(name)+' '+(d>0?'▲ +'+d:'▼ −'+-d)+'</span>':''; }).join('');
+  $('meters').innerHTML=meters(st,s); void $('meters').offsetWidth;   // start value first, so the bars slide to the new value
+  $('meters').querySelectorAll('[data-k]').forEach(d=>{ const v=n.m[d.dataset.k], b=d.querySelector('i');
+    b.style.width=v*10+'%'; b.className=v<=3?'low':v>=7?'high':''; d.lastChild.textContent=v+'/10'; });
+  $('act').innerHTML='<div id="react" tabindex="-1"><div class="txt in">'+
+    (paper?'<div class="card mine"><b>'+esc(c.act||'Deine E-Mail')+'</b>'+esc(c.t)+'</div>':
+      '<div class="mine">'+(c.act?'<i>'+esc(c.act)+':</i>':'')+'<div class="bub"><b class="who">Du</b>'+esc(c.t)+'</div></div>')+
+    tell(st,sc,c.re,n)+'</div>'+
+    '<div class="ln q'+c.q+'"><span class="q">'+(c.g?'✎ Kleiner Sprachfehler':VERDICT[c.q])+'</span>'+change+'<p>'+c.n+'</p></div>'+
+    '<button type="button" class="go" id="next">Weiter</button><div class="tools" style="margin:10px 0 0">'+sayBtn+'</div></div>';
+  onSay(aloud(st,c.re,n));
+  const next=guard(()=>{ delete pos[st.id].open; save(); play(st); });
+  $('next').onclick=next;
+  onKey=e=>{ if(e.key==='Enter'){ next(); return true; } };
+  $('react').focus({preventScroll:true}); $('react').scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});
+}
+function undo(st){ const P=pos[st.id]; P.p.pop(); delete P.open; P.back=true; save(); play(st); }
+
+function ending(st,s){
+  const sc=st.scenes[s.at], P=pos[st.id], fresh=!got(st).includes(s.at), all=endings(st);
+  if(fresh){ found[st.id]=got(st).concat(s.at); DG.store(KEY+'ends',found); status(); }
+  const tone=[0,0,0]; trail(st).slice(0,-1).forEach((x,j)=>tone[st.scenes[x.at].ask[P.p[j]].q]++);
+  const n=got(st).length, looked=P.w.filter(w=>words[w]);
+  show(topBar(st)+'<article id="scene" tabindex="-1" aria-label="Ende">'+whereBox(sc)+
+    '<div class="fin"><div class="eyebrow">Ende</div><h2>'+esc(sc.end)+'</h2>'+stars(sc.stars)+(fresh?'<div class="new">Neu in deiner Sammlung!</div>':'')+'</div>'+
+    '<div class="txt in">'+tell(st,sc,sc.say,s)+'</div></article>'+
+    '<div class="tools">'+sayBtn+'</div>'+
+    '<div class="ln"><b>Dein Ton in dieser Runde:</b> '+tone[2]+'× getroffen · '+tone[1]+'× mit Haken · '+tone[0]+'× daneben</div>'+
+    '<div class="btns"><button class="main" id="undo">↩ Zurück zur letzten Entscheidung</button><button id="again">Von vorn beginnen</button></div>'+
+    '<h3 class="sub">'+n+' / '+all.length+' Enden gefunden</h3>'+(n===all.length?'<p>🏆 Du kennst jetzt alle Enden dieser Geschichte!</p>':'')+endList(st)+
+    '<h3 class="sub">Nachgeschlagene Wörter</h3>'+(looked.length?looked.map(w=>'<div class="row-item"><span class="a">'+esc(words[w][0])+'</span><span class="r" lang="en">'+esc(words[w][1])+'</span></div>').join(''):
+      '<p>Du hast in dieser Runde kein Wort nachgeschlagen.</p>'),true);
+  wireTop(); onSay(sc.end+'.\n'+aloud(st,sc.say,s));
+  if(fresh) (sc.stars>2?DG.sound.win:DG.sound.bad)();
+  $('undo').onclick=guard(()=>undo(st)); $('again').onclick=guard(()=>restart(st));
+  $('scene').focus({preventScroll:true}); scrollTo(0,0);
+}
+
+// ---- word explanations ----
+const pop=document.getElementById('pop');
+function hidePop(){ pop.className=''; pop.innerHTML=''; document.querySelectorAll('.w.on').forEach(b=>b.classList.remove('on')); }
+function look(b){
+  const k=b.dataset.w, w=words[k], again=b.classList.contains('on'); hidePop(); if(again||!w) return;
+  b.classList.add('on'); pop.className='on';
+  pop.innerHTML='<div><p><b>'+esc(w[0])+'</b><span lang="en">'+esc(w[1])+'</span></p>'+(DG.canSpeak?'<button type="button" id="hear" aria-label="Wort anhören">🔊</button>':'')+'<button type="button" id="shut" aria-label="Schließen">✕</button></div>';
+  if($('hear')) $('hear').onclick=()=>DG.speak(k);
+  $('shut').onclick=()=>{ hidePop(); b.focus(); };
+  const P=pos[cur]; if(P&&!P.w.includes(k)){ P.w.push(k); save(); }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('.w'); if(b) look(b); else if(!e.target.closest('#pop')) hidePop(); });
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat) return;
+  if(e.key==='Escape'){ const b=document.querySelector('.w.on'); hidePop(); if(b) b.focus(); return; }
+  if(e.key==='Enter'&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;   // the focused element handles it
+  if(onKey&&onKey(e)) e.preventDefault();
+});
+addEventListener('pagehide',hush);
+
+status(); home();
+})();
+</script>
+</body>
+</html>

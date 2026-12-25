@@ -27,11 +27,12 @@ const NOUNS={
   p:[['Verträge','Verträgen','Verträge','neu alt wichtig'],['Termine','Terminen','Termine','neu wichtig kurz'],['Lösungen','Lösungen',null,'neu gut einfach'],
      ['Projekte','Projekten','Projekte','neu groß wichtig'],['Rechnungen','Rechnungen',null,'neu alt offen'],['Anforderungen','Anforderungen',null,'neu wichtig klar']]
 };
-// Without an article the singular only works with uncountable nouns.
+// Without an article the singular only works with uncountable nouns. Not Käse, Essen, Wasser: their plural looks the same,
+// so „Wir brauchen gute Käse“ would be right as well.
 const MASS={
-  m:[['Kaffee','Kaffee',null,'gut stark heiß'],['Tee','Tee',null,'gut heiß grün'],['Wein','Wein','Weins','gut alt rot'],['Käse','Käse','Käses','gut alt frisch']],
+  m:[['Kaffee','Kaffee',null,'gut stark heiß'],['Tee','Tee',null,'gut heiß grün'],['Wein','Wein','Weins','gut alt rot'],['Salat','Salat','Salats','gut frisch grün']],
   f:[['Milch','Milch',null,'frisch kalt warm'],['Software','Software',null,'gut modern einfach'],['Musik','Musik','Musik','gut laut modern'],['Gesellschaft','Gesellschaft','Gesellschaft','gut nett']],
-  n:[['Wasser','Wasser',null,'kalt warm frisch'],['Brot','Brot',null,'frisch gut warm'],['Bier','Bier','Biers','kalt gut frisch'],['Essen','Essen','Essens','gut warm frisch']]
+  n:[['Licht','Licht',null,'gut warm hell'],['Brot','Brot',null,'frisch gut warm'],['Bier','Bier','Biers','kalt gut frisch'],['Obst','Obst','Obstes','gut frisch süß']]
 };
 // Determiners [stem, only for: s = Singular, p = Plural, '' = both, cases it sounds natural in]
 const DET={

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Tages-Challenge</title>
+<style>
+  .playing .lead,.playing .eyebrow,.playing footer{display:none}
+  .playing h1{font-size:1.15rem;margin:0 0 8px;}
+  #prompt:focus{outline:none}
+  .goals{list-style:none;margin:10px 0 14px;padding:0;}
+  .goals li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.4;}
+  .goals li::before{content:'○';color:var(--muted);font-weight:800;} .goals li.ok::before{content:'★';color:#b07c00;}
+  .goals li.ok{font-weight:700;} .goals small{color:var(--muted);font-weight:400;}
+  .hub{text-align:center;} .hub .date{font-size:1.35rem;font-weight:800;line-height:1.3;}
+  .go{display:block;width:100%;font-weight:800;font-size:1.15rem;cursor:pointer;border:0;border-radius:12px;padding:15px;background:var(--accent);color:#fff;}
+  .tiles{display:flex;gap:8px;margin:12px 0;}
+  .tiles div{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.3;}
+  .tiles b{display:block;font-size:1.4rem;color:var(--ink);line-height:1.25;}
+  .box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;}
+  .box h2,.sec{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px;} .sec{margin:20px 0 6px;}
+  .cal{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;text-align:center;}
+  .cal th{font-size:.72rem;color:var(--muted);font-weight:700;}
+  .cal td{height:42px;border-radius:8px;background:#f4f5fa;font-size:.72rem;color:var(--muted);line-height:1.25;padding:0;border:2px solid transparent;}
+  .cal td b{display:block;font-size:.72rem;letter-spacing:-1.5px;min-height:1.25em;}
+  .cal td.done{background:var(--good-bg);color:#155e34;} .cal td.joker{background:#fffaf0;} .cal td.today{border-color:var(--accent);} .cal td.later{background:none;opacity:.55;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .miles{display:flex;gap:6px;margin:4px 0 8px;} .miles span{flex:1;text-align:center;border:1.5px dashed #cfd5e6;border-radius:10px;padding:6px 0;font-weight:800;color:var(--muted);line-height:1.3;font-size:.9rem;}
+  .miles span.ok{border:1.5px solid #e0a72e;background:#fffaf0;color:#7a5600;}
+  .hud{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.92rem;} .hud .re{color:var(--warm);}
+  .clock{display:flex;align-items:center;gap:10px;margin:6px 0 14px;font-size:.8rem;color:var(--muted);} .clock .track{flex:1;height:6px;border-radius:4px;background:#e9ecf5;overflow:hidden;}
+  .clock i{display:block;height:100%;background:#9db4d6;}
+  .task{text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 8px;} .task b{display:block;color:var(--ink);font-size:1rem;}
+  .rev{border-color:var(--warm);box-shadow:0 0 0 2px rgba(184,82,26,.18);}
+  .note2{display:block;margin-top:6px;font-size:.9rem;} .fb .toast{display:block;margin-top:8px;font-weight:700;color:#7a5600;}
+  .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;} .tools .say,.fb .say{min-height:40px;}
+  .links{display:flex;gap:16px;} .links .skip{min-height:40px;}
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;} .pairs button.opt{min-height:52px;padding:8px 10px;overflow-wrap:anywhere;hyphens:auto;line-height:1.3;}
+  .pairs .opt[aria-pressed=true]{border-color:var(--accent);background:#eaf1fb;}
+  .bars{display:grid;grid-template-columns:minmax(0,1fr) 34% auto;gap:7px 10px;align-items:center;font-size:.92rem;}
+  .bars .track{height:9px;border-radius:5px;background:#e9ecf5;overflow:hidden;} .bars i{display:block;height:100%;background:var(--accent);}
+  .weak{background:#fffaf0;border-left:4px solid #e0a72e;border-radius:6px;padding:6px 13px;margin-top:14px;}
+  .weak a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;color:var(--ink);text-decoration:none;font-weight:700;} .weak a span{color:var(--accent);white-space:nowrap;}
+  .miss{padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem;overflow-wrap:anywhere;} .miss small{display:block;color:var(--warm);font-weight:700;} .miss small.ok{color:var(--good);}
+  .btns.wrap{flex-wrap:wrap;} .btns.wrap button{min-width:45%;}
+  @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}} .pop{animation:pop .25s;}
+  @media (prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/answers.js?v=6"></script>
+<script src="data/gender.js?v=6"></script>
+<script src="data/verbs.js?v=6"></script>
+<script src="data/verb-prepositions.js?v=6"></script>
+<script src="data/perfekt.js?v=6"></script>
+<script src="data/adjektive.js?v=6"></script>
+<script src="data/konnektoren.js?v=6"></script>
+<script src="data/redemittel.js?v=6"></script>
+<script src="data/schweiz.js?v=6"></script>
+<script src="data/endungen.js?v=6"></script>
+<script src="data/challenge.js?v=6"></script>
+<script>
+/* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
+   Storage (deutschgame:challenge:…):
+     days  {'YYYY-MM-DD': [points, right, answered, goal bits, best points of the day]}, at most 365 entries
+     base  series state of everything older than "days"
+     run   the challenge in progress {d, t, ms, i, q, rev, h}, see start()
+   One exercise is stored as [format, deck, card id, flag]. Formats:
+     q quiz (flag 1 = English → German) · t typing · r „Richtig oder falsch?“ (flag 1 = true statement) · m four pairs (id = list) */
+const C=DG.challenge, KEY='deutschgame:challenge:', N=20, LIMIT=5*60e3, MILES=[7,14,30,60,100], GAP='<span class="gap">&nbsp;</span>';
+const PAGE={gender:'gender.html',verbs:'verbs.html',verbprep:'verb-prepositions.html',perfekt:'perfekt.html',adjektive:'adjektive.html',
+  konnektoren:'konnektoren.html',redemittel:'redemittel.html',schweiz:'schweiz.html',endungen:'endungen.html'};
+const DECKS=Object.keys(PAGE).filter(d=>DG.decks[d]);
+const EN='Was heißt das auf Englisch?', DE='Was heißt das auf Deutsch?', WORT='Schreib das deutsche Wort', OKAY='Stimmt die Übersetzung?', LUECKE='Was passt in die Lücke?';
+const TASK={   // q, e = quiz English → German, t, r (no r: a „wrong“ sentence could still be correct German)
+  gender:{q:'Der, die oder das?',t:'Schreib den Plural',r:'Stimmt der Artikel?'},
+  verbs:{q:EN,e:DE,t:WORT,r:OKAY}, adjektive:{q:EN,e:DE,t:WORT,r:OKAY},
+  schweiz:{q:EN,e:'Wie heißt das in der Schweiz?',t:'Schreib das Schweizer Wort',r:OKAY},
+  verbprep:{q:'Welche Präposition, welcher Fall?',t:'Schreib die Präposition',r:'Stimmen Präposition und Fall?'},
+  perfekt:{q:'Perfekt mit „haben“ oder „sein“?',t:'Schreib das Partizip II'},
+  konnektoren:{q:LUECKE,t:'Schreib den Konnektor',r:'Ist dieser Satz richtig?'},
+  redemittel:{q:LUECKE,t:'Schreib das fehlende Wort'},
+  endungen:{q:LUECKE,t:'Schreib die richtige Form',r:'Stimmen die Endungen?'}
+};
+const INDEX={}; DECKS.forEach(d=>INDEX[d]=new Map(DG.decks[d].items.map(it=>[it.id,it])));
+const item=(d,id)=>INDEX[d]&&INDEX[d].get(id), any=a=>a[Math.random()*a.length|0], en=s=>'<span lang="en">'+s+'</span>';
+const bare=s=>s.replace(/^(der|die|das|sich) /i,''), shape=s=>bare(s)[0].toLowerCase()+bare(s).length;
+const byText=(deck,t)=>deck.items.find(y=>y.a===t||y.q===t);
+const near=(d,a,b)=>(C.near[d]||[]).some(l=>l.includes(a)&&l.includes(b));
+const listed=(table,d,id)=>(C[table][d]||{})[id]||[];
+
+// ---- one exercise ----
+function reallyWrong(f,d,it,t){
+  if(DG.decks[d].kind==='meaning'){ const y=byText(DG.decks[d],t); return !y||!near(d,it.id,y.id); }
+  return !((d==='verbprep'||f==='r')&&listed('no',d,it.id).includes(t));
+}
+// Card + format → {task, prompt, sub, opts | pairs | type, row, explain, say, why(option)}
+function exercise([f,d,id,flag]){
+  const deck=DG.decks[d];
+  if(f==='m') return {task:'Finde die vier Paare',pairs:id.map(i=>item(d,i))};
+  const it=item(d,id), kind=deck.kind; let x, bad=null;
+  // DG.ask picks new wrong answers each time; take a set without near-synonyms.
+  for(let i=0;i<60&&!(bad&&!bad.length);i++){
+    const y=DG.ask(deck,it,{dir:f==='q'&&flag?'en':''}), b=y.quiz.opts.filter(o=>!o.ok&&!reallyWrong(f,d,it,o.t));
+    if(!bad||b.length<bad.length){ x=y; bad=b; }
+  }
+  const z=x.quiz, opts=z.opts.filter(o=>!bad.includes(o)), T=TASK[d];
+  const sub=kind==='gender'?en(it.en):z.sub||'';
+  const e={task:f==='q'&&flag?T.e:T[f],explain:x.explain,rule:x.explain,say:x.say,why:()=>''};
+  if(f==='t') return Object.assign(e,{prompt:x.type.prompt,sub:x.type.sub||'',type:x.type,judge:v=>judge(d,it,x.type,v)});
+  if(f==='q') return Object.assign(e,{prompt:z.prompt,sub,opts,row:z.row,why:o=>why(d,it,o.t)});
+  let t=flag?opts.find(o=>o.ok).t:any(opts.filter(o=>!o.ok)).t;
+  const trap=(it.sub||'').match(/nicht „([^“]+)“/);
+  if(!flag&&trap&&(it.group==='Falsche Freunde'||/falscher Freund/.test(it.sub))&&!C.notFalse.includes(id)) t=(d==='verbs'?'to ':'')+trap[1];
+  const prompt=kind==='gender'?'<span class="art '+t+'">'+t+'</span> '+it.q:kind==='meaning'?it.q+' = '+en(t):
+    kind==='prep'?it.v+' <b>'+t+'</b>':z.prompt.replace(GAP,'<b>'+t+'</b>');
+  return Object.assign(e,{prompt,sub:kind==='meaning'?'':sub,row:true,opts:[{t:'Richtig',ok:!!flag},{t:'Falsch',ok:!flag}],
+    explain:(flag?'So ist es richtig: ':'Da war ein Fehler drin. Richtig ist: ')+x.explain});
+}
+// Extra line for a wrong choice: what the chosen answer would have been, or the rule behind the card.
+function why(d,it,t){
+  const kind=DG.decks[d].kind;
+  if(kind==='meaning'){ const y=byText(DG.decks[d],t); return y?'„'+(y.q===t?t+'“ heißt '+en(y.a):en(t)+'“ heißt <b>'+y.q+'</b>')+'.':''; }
+  if(kind==='prep') return t.split(' ')[0]===it.p?'Die Präposition stimmt, aber nicht der Fall. Er ist hier fest: '+it.a+'.':'Dieses Verb hat eine feste Präposition.';
+  if(kind==='aux') return it.a==='haben'?'Grundregel: „sein“ nur bei Ortswechsel oder Zustandsänderung ohne Akkusativobjekt, sonst „haben“.':
+    /Bewegung/.test(it.group)?'Bewegung von A nach B, ohne Akkusativobjekt → „sein“.':'Etwas verändert sich oder geschieht → „sein“ (auch: sein, bleiben).';
+  return '';
+}
+const NEAR='Ganz nah dran! Gesucht ist aber ein anderes Wort. Schau auf den Tipp.';
+// → 'ok', 'no', or a sentence: the answer is not what we want, but not a mistake either – free second try.
+function judge(d,it,type,input){
+  const v=DG.norm(input), is=a=>DG.norm(a)===v, deck=DG.decks[d];
+  if(type.accept.concat(listed('same',d,it.id)).some(is)) return 'ok';
+  if(deck.kind==='prep') return (it.no||[]).concat(listed('no',d,it.id)).some(s=>is(s.split(' ')[0])&&s.endsWith(it.a.slice(0,3)))?
+    'Das geht auch. Gesucht ist hier aber eine andere Präposition.':'no';
+  const alt=listed('alt',d,it.id).find(is);
+  if(alt) return shape(alt)===shape(type.accept[0])?'ok':NEAR;   // the hint on screen can't rule it out
+  if(type.other&&type.other(v)) return NEAR;
+  if(deck.kind==='meaning'){
+    if(deck.items.some(y=>y!==it&&[y.q,bare(y.q)].some(is)&&near(d,it.id,y.id))) return NEAR;
+    if(/^(der|die|das) /i.test(input.trim())&&DG.norm(bare(input.trim()))===DG.norm(bare(it.q))) return 'Das Wort stimmt, der Artikel noch nicht. Probier es noch einmal.';
+    const elsewhere=(it.sub||'').match(/^(?:D|heute meist): ([^·]+)/);
+    if(elsewhere&&elsewhere[1].split(',').some(w=>is(w)||is(bare(w.trim())))) return 'So kann man es auch sagen. Gesucht ist hier das Schweizer Wort.';
+  }
+  return 'no';
+}
+const help=a=>bare(a).split(' ').map(w=>[...w].map((c,i)=>i%2?'_':c).join(' ')).join('   ');
+
+// ---- days, series, jokers ----
+const num=d=>Date.UTC(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8))/864e5, dateOf=n=>new Date(n*864e5).toISOString().slice(0,10);
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o), isNum=n=>typeof n==='number'&&isFinite(n)&&n>=0;
+const isDay=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(num(d))&&dateOf(num(d))===d;
+const longDate=(d,wd)=>new Date(num(d)*864e5).toLocaleDateString('de-DE',{timeZone:'UTC',day:'numeric',month:'long',weekday:wd?'long':undefined});
+const BASE={last:'',streak:0,joker:0,total:0,rec:0,best:0};
+let days={}, base=BASE;
+function loadDays(){
+  const raw=DG.load(KEY+'days',days), b=DG.load(KEY+'base',base); days={};   // the defaults keep a session alive without localStorage
+  if(isObj(raw)) Object.keys(raw).forEach(d=>{ if(isDay(d)&&Array.isArray(raw[d])&&raw[d].length===5&&raw[d].every(isNum)) days[d]=raw[d]; });
+  base=isObj(b)&&isDay(b.last)&&['streak','joker','total','rec','best'].every(k=>isNum(b[k]))?b:BASE;
+}
+// One more finished day. A gap is bridged only if there are enough jokers for all of it; otherwise they are kept.
+function step(s,d,day){
+  const gap=s.last?num(d)-num(s.last)-1:0, on=!!s.last&&gap<=s.joker, streak=on?s.streak+1:1, left=s.joker-(on?gap:0), earned=streak%7===0&&left<2;
+  return {last:d,streak,joker:left+(earned?1:0),total:s.total+1,rec:Math.max(s.rec,streak),best:Math.max(s.best,day[4]),gap:on?gap:0,earned};
+}
+function series(now){
+  let s=base; const cover=new Set();
+  Object.keys(days).filter(d=>d>base.last&&d<=now).sort().forEach(d=>{ s=step(s,d,days[d]); for(let g=1;g<=s.gap;g++) cover.add(dateOf(num(d)-g)); });
+  const missed=s.last?Math.max(0,num(now)-num(s.last)-1):0, alive=!!s.last&&missed<=s.joker;
+  return Object.assign({},s,{cover,missed,alive,streak:alive?s.streak:0});
+}
+function saveDays(){
+  const keys=Object.keys(days).sort();
+  while(keys.length>365){ const d=keys.shift(), {gap,earned,...s}=step(base,d,days[d]); base=s; delete days[d]; DG.store(KEY+'base',base); }
+  DG.store(KEY+'days',days); tile();
+}
+// The text must still be true when somebody reads it next week, so it names the date.
+function tile(){
+  const s=series(DG.day()), d=s.last; if(!d||!days[d]) return;
+  const next=MILES.find(m=>m>s.total);
+  DG.status('challenge',+d.slice(8)+'.'+ +d.slice(5,7)+'.: '+days[d][4]+' Punkte · insgesamt '+s.total+(s.total===1?' Tag':' Tage'),next?Math.round(100*s.total/next):100);
+}
+
+// ---- three goals per day, the same for everybody on that date ----
+// ok(s) may only turn true once it can no longer become false (s = summary()).
+const all=(list,q)=>list.length===q.length&&list.every(e=>e.ok);
+function goals(date){
+  const n=num(date), v=Math.floor(n/4)%3, streak=[6,8,10][v], first=[14,15,16][v], pts=[200,230,260][v], d=DECKS[n%DECKS.length];
+  const deck={text:'Fehlerfrei bei „'+DG.decks[d].title+'“',need:d,ok:s=>all(s.main.filter(e=>e.d===d),s.q.filter(e=>e[1]===d))};
+  return [
+    [{text:streak+' richtige Antworten in Folge',ok:s=>s.top>=streak},
+     {text:first+' Aufgaben auf Anhieb richtig',ok:s=>s.right>=first},
+     {text:pts+' Punkte holen',ok:s=>s.pts>=pts},
+     {text:'Die ersten 5 Aufgaben ohne Fehler',ok:s=>s.main.length>=5&&s.main.slice(0,5).every(e=>e.ok)}][n%4],
+    [{text:'Keine Hilfe beim Schreiben, mindestens 2 richtig',ok:s=>s.typed.filter(e=>e.ok).length>=2&&!s.typed.some(e=>e.res>1)&&(s.done||s.typed.length===s.q.filter(e=>e[0]==='t').length)},
+     {text:'3 Schreibaufgaben richtig lösen',ok:s=>s.typed.filter(e=>e.ok).length>=3},
+     {text:'Alle 4 Paare ohne Fehlgriff finden',ok:s=>s.main.some(e=>e.f==='m'&&e.ok)},
+     {text:'Bei „Richtig oder falsch?“ alles richtig',ok:s=>all(s.main.filter(e=>e.f==='r'),s.q.filter(e=>e[0]==='r'))}][(n+Math.floor(n/4))%4],
+    [{text:'Alle '+N+' Aufgaben in der Zeit schaffen',ok:s=>s.main.length>=s.q.length},
+     {text:'Alle Revanchen gewinnen – oder keine brauchen',ok:s=>s.done&&s.missed.every(m=>m.beat)},
+     deck,
+     {text:'Starkes Finale: die letzten 3 Antworten richtig',ok:s=>s.done&&s.log.length>=3&&s.log.slice(-3).every(e=>e.ok)},
+     deck][n%5]
+  ];
+}
+
+// ---- today's mix: weak cards, then due ones, then new ones, then the rest from the lowest box up ----
+function plan(todo){
+  const cards=DECKS.flatMap(d=>{
+    const deck=DG.decks[d], P=DG.progress(d), split=DG.cid(deck,deck.items[0],true)!==deck.items[0].id;   // typing has its own progress track
+    return deck.items.flatMap(it=>(split?[false,true]:[false]).filter(w=>w?DG.canType(deck,it):!it.noquiz).map(w=>{
+      const cid=DG.cid(deck,it,w), box=P.seen(cid)?P.box(cid):0, hard=d==='endungen'&&(it.c===3||it.pat==='stark');
+      return {d,id:it.id,w,box,rank:P.weak(cid)?0:P.isDue(cid)?1:box?2+box:hard?2.5:2,r:Math.random()};
+    }));
+  });
+  const used=new Set(), count={}, out=[], cap=Math.max(4,Math.ceil(N/DECKS.length)+1), key=c=>c.d+'/'+c.id; let typed=0;
+  const add=(c,f)=>{ used.add(key(c)); count[c.d]=(count[c.d]||0)+1; if(c.w) typed++; out.push(Object.assign({f},c)); };
+  const free=c=>!used.has(key(c))&&(count[c.d]||0)<cap&&!(c.w&&typed>=4);
+  const best=list=>list.reduce((a,b)=>!a||(b.rank-a.rank||(count[b.d]||0)-(count[a.d]||0)||b.r-a.r)<0?b:a,null);
+
+  // Four pairs. The quiz options of DG.ask never share a meaning, so they make a safe set.
+  let set=null;
+  DECKS.filter(d=>DG.decks[d].kind==='meaning').forEach(d=>{
+    const deck=DG.decks[d], rank=new Map(cards.filter(c=>c.d===d).map(c=>[c.id,c.rank])), luck=Math.random();
+    cards.filter(c=>c.d===d).sort((a,b)=>a.rank-b.rank||a.r-b.r).slice(0,8).forEach(c=>{
+      for(let k=0;k<5;k++){
+        const ids=[c.id].concat(DG.ask(deck,item(d,c.id)).quiz.opts.filter(o=>!o.ok).map(o=>byText(deck,o.t).id));
+        if(new Set(ids).size<4||ids.some((a,i)=>ids.some((b,j)=>i<j&&near(d,a,b)))) continue;
+        const cost=ids.reduce((s,i)=>s+rank.get(i),luck); if(!set||cost<set.cost) set={cost,d,ids:DG.shuffle(ids)};
+      }
+    });
+  });
+  if(set){ set.ids.forEach(id=>used.add(set.d+'/'+id)); count[set.d]=1; out.push({f:'m',d:set.d,id:set.ids}); }
+
+  todo.forEach(g=>{ while(g.need&&(count[g.need]||0)<2) add(best(cards.filter(c=>c.d===g.need&&free(c)))); });
+  while(out.length<N){ const c=best(cards.filter(free)); if(!c) break; add(c); }
+
+  // Formats: 4 × typing, 3 × true/false, the rest quiz. Typing suits cards you know a little, or new ones with a short answer.
+  const take=(n,f,ok,score)=>{ for(;n>0;n--){
+    const same=c=>out.filter(o=>o.f===f&&o.d===c.d).length;
+    const c=out.filter(c=>!c.f&&ok(c)).sort((a,b)=>score(a)+same(a)-score(b)-same(b)||a.r-b.r)[0]; if(!c) return; c.f=f;
+  }};
+  out.forEach(c=>{ if(c.w) c.f='t'; });
+  take(4-typed,'t',c=>DG.canType(DG.decks[c.d],item(c.d,c.id)),c=>c.box>1?0:!c.box&&/verbprep|konnektoren/.test(c.d)?.5:c.box?3:4);
+  take(3,'r',c=>TASK[c.d].r&&!(c.d==='konnektoren'&&c.id==='sondern'),()=>0);
+  const truth=DG.shuffle([1,0,any([0,1])]);
+  out.forEach(c=>{ if(!c.f) c.f='q'; c.flag=c.f==='r'?truth.pop():c.f==='q'&&TASK[c.d].e&&(c.box>2||(c.box===2&&any([0,1])))?1:0; });
+
+  // Order: never the same deck twice in a row, a quiz to warm up, special formats apart, the pairs in the middle.
+  const cost=a=>a.reduce((s,c,i)=>s+(i&&a[i-1].d===c.d?100:0)+(i&&c.f!=='q'&&a[i-1].f===c.f?5:0)+(c.f==='m'&&(i<6||i>13)?5:0),a[0].f!=='q'?20:a[0].rank===0?3:0);
+  let order=DG.shuffle(out), now=cost(order);
+  for(let k=0;k<6000&&now;k++){
+    const a=order.slice(), i=Math.random()*a.length|0, j=Math.random()*a.length|0; [a[i],a[j]]=[a[j],a[i]];
+    const c=cost(a); if(c<=now){ order=a; now=c; }
+  }
+  return order.map(c=>[c.f,c.d,c.id,c.flag||0]);
+}
+
+// ---- the running challenge ----
+/* run: d = day it belongs to, t = last activity, ms = time used, i = next exercise in q, rev = open rematches [f,deck,id,flag],
+   h = answers so far [f,deck,id,result,isRematch]; result: 0 wrong, 1 right, 2 right with help, 3 wrong with help;
+   for pairs the list of missed ids. Points, combo and goals are always derived from h. */
+let run=null;
+const known=e=>Array.isArray(e)&&DECKS.includes(e[1])&&['q','t','r','m'].includes(e[0])&&(e[0]==='m'?Array.isArray(e[2])&&e[2].length===4&&e[2].every(i=>item(e[1],i)):!!item(e[1],e[2])&&!!TASK[e[1]][e[0]]);
+function loadRun(){
+  const r=DG.load(KEY+'run',run), lists=isObj(r)&&[r.q,r.rev,r.h].every(Array.isArray);
+  run=lists&&isDay(r.d)&&[r.t,r.ms,r.i].every(isNum)&&r.q.length&&(r.h.length||r.ms<LIMIT)&&r.i<=r.q.length&&r.q.concat(r.rev,r.h).every(known)&&
+    r.h.every(e=>e[0]==='m'?Array.isArray(e[3])&&e[3].every(i=>e[2].includes(i)):[0,1,2,3].includes(e[3]))&&fresh(r)?r:null;
+}
+// Started before midnight: may be finished within the hour and still counts for the day it was started.
+const fresh=r=>r.d===DG.day()||(r.d===DG.day(-1)&&Date.now()-r.t<36e5);
+function saveRun(){ DG.store(KEY+'run',run); }
+function start(){ mend(); loadDays(); taught={}; const d=DG.day(); run={d,t:0,ms:0,i:0,q:plan(goals(d)),rev:[],h:[]}; next(); }
+
+function summary(r,done){
+  const s={pts:0,combo:0,top:0,right:0,won:0,gain:0,main:[],typed:[],log:[],missed:[],q:r.q,done:!!done};
+  r.h.forEach(([f,d,id,res,rev])=>{
+    const miss=f==='m'?res:res===1||res===2?[]:[id], ok=!miss.length, e={f,d,id,res,ok};
+    s.combo=ok?s.combo+1:0; s.top=Math.max(s.top,s.combo); s.log.push(e);
+    s.gain=(rev?ok*20:f==='m'?5*(4-miss.length):ok?(f!=='t'?10:res===2?5:15):0)+(ok?2*Math.min(s.combo-1,5):0); s.pts+=s.gain;
+    if(rev){ const m=s.missed.find(m=>m.d===d&&m.id===id); if(m) m.beat=ok; if(ok) s.won++; return; }
+    s.main.push(e); if(ok) s.right++; if(f==='t') s.typed.push(e);
+    miss.forEach(i=>s.missed.push({d,id:i}));
+  });
+  return s;
+}
+// Next exercise, or null at the end. Rematches come last, or a little before the time runs out.
+function upcoming(){
+  const left=LIMIT-run.ms, n=run.rev.length, more=run.i<run.q.length;
+  if(left<=0) return null;
+  if(n&&(!more||left<=Math.min(100,10+18*n)*1000)){
+    const last=run.h[run.h.length-1];
+    return {e:run.rev.find(e=>!last||e[1]!==last[1])||run.rev[0],rev:true};
+  }
+  return more?{e:run.q[run.i]}:null;
+}
+// Books one answer: series, card progress (shared with the card games), daily total.
+function book(cur,res){
+  const [f,d,id,flag]=cur.e, deck=DG.decks[d], P=DG.progress(d);
+  const grade=(i,ok)=>{ if(!cur.rev||!ok) P.grade(DG.cid(deck,item(d,i),f==='t'),ok); };
+  run.h.push([f,d,id,res,cur.rev?1:0]);
+  if(cur.rev) run.rev=run.rev.filter(e=>e!==cur.e); else run.i++;
+  if(f==='m'){ id.forEach(i=>grade(i,!res.includes(i))); res.forEach(i=>run.rev.push(['q',d,i,0])); }
+  else{
+    const ok=res===1||res===2;
+    if(res!==2) grade(id,ok);                        // right with help: no progress, but no mistake either
+    if(!ok&&!cur.rev) run.rev.push(f==='r'?['q',d,id,0]:[f,d,id,flag]);
+  }
+  DG.logAnswer(); saveRun();
+}
+// Damaged entries would make DG.progress/logAnswer throw. Drops only what the engine can't use anyway.
+function mend(){
+  const clean=(k,ok)=>{ const o=DG.load('deutschgame:'+k,{}); if(!isObj(o)) return DG.store('deutschgame:'+k,{});
+    const bad=Object.keys(o).filter(x=>!ok(o[x])); if(bad.length){ bad.forEach(x=>delete o[x]); DG.store('deutschgame:'+k,o); } };
+  DECKS.forEach(d=>{ clean(d,b=>[1,2,3,4,5].includes(b)); clean(d+':due',isDay); }); clean('_days',isNum);
+}
+
+// ---- screens ----
+const {root,panel}=DG.page({id:'challenge',title:'Tages-Challenge',tag:'Jeden Tag · alles gemischt',
+  subtitle:'Fünf Minuten am Tag, gemischt aus allen neun Kartenspielen. Zuerst kommt, was bei dir noch wackelt.',
+  footer:'<div id="more"></div><div class="tools" id="tools"></div><nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="endungen.html">Endungs-Trainer →</a></nav>'+
+    '<footer>Deine Antworten zählen auch in den Kartenspielen.</footer>'});
+const $=id=>document.getElementById(id), more=$('more');
+// spent: time counted for the current exercise · taught: explanations already seen, for the result list
+let view='', shown=0, timer=0, keys=null, ticking=false, last=0, spent=0, taught={}, homeDay='';
+const calm=()=>performance.now()-shown<250;      // the second tap of a double tap must not hit the new screen
+function enter(name){ clearTimeout(timer); keys=null; ticking=false; view=name; shown=performance.now(); if(DG.canSpeak) speechSynthesis.cancel(); }
+function tools(pause){
+  $('tools').replaceChildren(DG.muteButton());
+  if(pause){ const b=document.createElement('button'); b.className='say'; b.type='button'; b.textContent='⏸ Pause'; b.onclick=()=>{ saveRun(); home(); }; $('tools').prepend(b); }
+}
+function button(text,fn,cls){ const b=document.createElement('button'); b.type='button'; b.className=cls||''; b.innerHTML=text; b.onclick=()=>{ if(!calm()) fn(); }; return b; }
+
+setInterval(()=>{
+  const now=performance.now(), d=Math.min(now-last,1500); last=now;   // capped: a sleeping laptop doesn't use up the time,
+  if(ticking&&!document.hidden&&spent<6e4){ spent+=d; run.ms+=d; clock(); }   // and neither does a phone call: one minute per exercise at most
+},500);
+function clock(){
+  const left=LIMIT-run.ms, c=$('clock'); if(!c) return;
+  c.querySelector('i').style.width=Math.max(0,100*left/LIMIT).toFixed(1)+'%';
+  const t=left<=0?'Zeit um – diese Aufgabe zählt noch':left<=6e4?'letzte Minute':'noch '+Math.ceil(left/6e4)+' Min.';
+  if(c.lastChild.textContent!==t) c.lastChild.textContent=t;
+}
+
+const goalList=(list,done)=>'<ul class="goals">'+list.map((g,i)=>'<li class="'+(done(g,i)?'ok':'')+'"><span>'+g.text+(done(g,i)?' <small>geschafft</small>':'')+'</span></li>').join('')+'</ul>';
+const plural=(n,one,many)=>n+' '+(n===1?one:many);
+
+function home(){
+  enter('home'); root.classList.remove('playing'); panel.classList.remove('rev'); mend(); loadDays(); loadRun(); tile();
+  const now=homeDay=DG.day(), d=run?run.d:now, s=series(now), today=days[now], G=goals(d), sum=run&&summary(run);
+  panel.innerHTML='<div class="hub"><div class="date">'+longDate(d,true)+'</div>'+
+    (run?'<p class="q-sub">'+(days[d]?'Extra-Runde':'Challenge')+' läuft: '+run.i+' von '+run.q.length+' Aufgaben, '+sum.pts+' Punkte</p>':
+     today?'<div class="score" style="font-size:2.1rem;font-weight:800">✓ '+plural(today[0],'Punkt','Punkte')+'</div><p class="q-sub">'+today[1]+' von '+today[2]+' auf Anhieb richtig'+
+       (today[4]>today[0]?' · beste Runde heute: '+today[4]:'')+'</p>':
+     '<p class="q-sub">'+N+' Aufgaben · 5 Minuten · 3 Ziele</p>')+'</div>'+
+    goalList(G,(g,i)=>(days[d]&&days[d][3]>>i&1)||(sum&&g.ok(sum)));
+  const go=button(run?'Weiterspielen →':today?'Extra-Runde':'Los geht’s →',run?next:start,'go'); panel.appendChild(go);
+  const p=document.createElement('p'); p.className='counter';
+  p.textContent=run?'Die Uhr steht still, bis du weiterspielst.':today?'Neue Mischung. Dein Tagesergebnis bleibt stehen, offene Ziele kannst du nachholen.':
+    'Was nicht klappt, kommt am Schluss noch einmal: Revanche! Beim Lesen der Erklärungen steht die Uhr still.';
+  panel.appendChild(p); go.focus({preventScroll:true}); more.innerHTML=overview(s,now); tools();
+}
+// Series, jokers, calendar and milestones: shown on the start screen and below the result.
+function overview(s,now){
+  const next=MILES.find(m=>m>s.total), n=num(now), first=n-(n+3)%7-28; let rows='';   // day 0 (1970) was a Thursday → Monday-based weeks
+  for(let w=0;w<5;w++){ rows+='<tr>'; for(let i=0;i<7;i++){
+    const k=first+w*7+i, d=dateOf(k), x=days[d], j=s.cover.has(d), stars=x?[0,1,2].filter(b=>x[3]>>b&1).length:0;
+    rows+='<td class="'+(k>n?'later':x?'done':j?'joker':'')+(k===n?' today':'')+'"><span aria-hidden="true">'+ +d.slice(8)+'<b>'+(x?'★'.repeat(stars)||'✓':j?'🃏':'')+'</b></span><span class="sr">'+longDate(d)+
+      (k>n?'':x?': geschafft, '+x[0]+' Punkte, '+plural(stars,'Ziel','Ziele'):j?': Joker':k===n?': heute':'')+'</span></td>';
+  } rows+='</tr>'; }
+  const news=!s.last||days[now]?'':s.alive?(s.missed?(s.missed===1?'Gestern war Pause. Ein Joker rettet':'Zwei Tage Pause. Zwei Joker retten')+' deine Serie, wenn du heute spielst.':''):
+    'Neuer Anlauf! Deine längste Serie: '+plural(s.rec,'Tag','Tage')+'. '+(s.total===1?'Dein Challenge-Tag bleibt':'Deine '+s.total+' Challenge-Tage bleiben')+' dir.';
+  return '<div class="tiles"><div><b>🔥 '+s.streak+'</b>'+(s.streak===1?'Tag':'Tage')+' in Folge</div><div><b>🃏 '+s.joker+'</b>Joker</div><div><b>📅 '+s.total+'</b>'+(s.total===1?'Tag':'Tage')+' insgesamt</div></div>'+
+    (news?'<div class="note" style="margin:0 0 12px">'+news+'</div>':'')+
+    '<div class="box"><h2>Die letzten fünf Wochen</h2><table class="cal"><tr>'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr>'+rows+'</table>'+
+    '<p class="small" style="margin-bottom:0">✓ gespielt · ★ Ziel erreicht · 🃏 Joker. Nach jeweils 7 Tagen in Folge bekommst du einen Joker (höchstens 2). Er rettet deine Serie, wenn du einen Tag verpasst.</p></div>'+
+    '<div class="box"><h2>Meilensteine</h2><div class="miles">'+MILES.map(m=>'<span class="'+(s.total>=m?'ok':'')+'">'+(s.total>=m?'🏅 ':'')+m+'</span>').join('')+'</div>'+
+    '<div class="small">'+(next?'Noch '+plural(next-s.total,'Tag','Tage')+' bis zum nächsten Meilenstein. Pausen sind erlaubt: Hier zählen alle Tage.':'Alle Meilensteine geschafft. Hut ab!')+'</div></div>';
+}
+
+function next(){
+  const cur=upcoming();
+  if(!cur) return finish();
+  if(cur.rev&&!run.h.some(e=>e[4])&&view!=='duel') return duel();
+  show(cur);
+}
+function duel(){   // a short drum roll before the first rematch
+  enter('duel'); const n=run.rev.length; root.classList.add('playing'); panel.classList.add('rev'); more.innerHTML='';
+  panel.innerHTML='<div class="end pop"><div class="score">⚡ Revanche!</div><p>'+(n===1?'Eine Karte will':n+' Karten wollen')+' es noch einmal wissen.<br>'+
+    'Jede gewonnene Revanche bringt <b>20 Punkte</b>.</p></div>';
+  const b=button('Her damit! →',next,'go'); panel.appendChild(b); b.focus({preventScroll:true}); DG.sound.combo(3); tools(true);
+}
+function show(cur){
+  enter('play'); spent=0; root.classList.add('playing'); panel.classList.toggle('rev',!!cur.rev); more.innerHTML=''; tools(true);
+  if(panel.getBoundingClientRect().top<0) scrollTo(0,0);
+  const [f,d]=cur.e, x=exercise(cur.e), s=summary(run), long=x.prompt&&DG.plain(x.prompt).length>34;
+  panel.innerHTML='<div class="hud"><span class="'+(cur.rev?'re':'')+'">'+(cur.rev?'⚡ Revanche'+(run.rev.length>1?' (noch '+run.rev.length+')':''):'Aufgabe '+(run.i+1)+' von '+run.q.length)+'</span>'+
+    '<span id="pts">'+hud(s)+'</span></div><div class="clock" id="clock"><div class="track"><i></i></div><span></span></div>'+
+    '<div id="prompt" tabindex="-1"><p class="task">'+DG.decks[d].title+(x.prompt?'<b>'+x.task+'</b>':'')+'</p><div class="q-prompt'+(long?' long':'')+'">'+(x.prompt||x.task)+'</div></div><p class="q-sub">'+(x.sub||'')+'</p>'+
+    '<div id="play"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>';
+  ({q:choice,r:choice,t:typing,m:pairs})[f](cur,x);
+  if(f!=='t') $('prompt').focus({preventScroll:true});
+  last=performance.now(); ticking=true; clock(); run.t=Date.now(); saveRun();
+}
+const hud=s=>(s.combo>1?'🔥 '+s.combo+' · ':'')+s.pts+' Punkte';
+
+function choice(cur,x){
+  const box=$('play'); box.className='opts'+(x.row?' row':'');
+  const choose=i=>{
+    const o=x.opts[i]; if(!o||calm()||box.children[i].disabled) return;
+    [...box.children].forEach((b,j)=>{ b.disabled=true; if(x.opts[j].ok) b.classList.add('correct'); });
+    if(!o.ok) box.children[i].classList.add('wrong');
+    done(cur,x,o.ok?1:0,o.ok?'':x.why(o));
+  };
+  x.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<kbd>'+(i+1)+'</kbd>'+o.t;
+    if(o.tint) b.style.borderColor=b.style.color='var(--'+o.tint+')';
+    b.onclick=()=>choose(i); box.appendChild(b);
+  });
+  keys=e=>{ if(/^[1-9]$/.test(e.key)){ choose(+e.key-1); return true; } };
+}
+
+function typing(cur,x){
+  $('play').innerHTML='<form class="typed" id="form"><input id="in" aria-label="'+x.task+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" enterkeyhint="done">'+
+    '<button>Prüfen</button></form><div class="links"><button class="skip" id="help" type="button">Hilfe</button><button class="skip" id="skip" type="button">Weiß ich nicht</button></div>';
+  const input=$('in'); let helped=false; input.focus({preventScroll:true});
+  const say=t=>{ const fb=$('fb'); fb.className='fb show hint'; fb.innerHTML=t; };
+  const end=(res,html)=>{ if(input.disabled||calm()) return; input.disabled=true; $('form').lastChild.disabled=true; $('play').lastChild.remove(); done(cur,x,res,html); };
+  $('form').onsubmit=e=>{
+    e.preventDefault(); if(!DG.norm(input.value)||input.disabled) return;
+    const r=x.judge(input.value);
+    if(r==='ok') return end(helped?2:1,'');
+    if(r!=='no'){ say(r); input.select(); return; }
+    end(helped?3:0,'Deine Antwort: <s>'+DG.esc(input.value)+'</s>');
+  };
+  $('help').onclick=e=>{ helped=true; e.target.disabled=true; say('Jeder zweite Buchstabe: <b style="white-space:pre-wrap">'+help(x.type.accept[0])+'</b>'); input.focus({preventScroll:true}); };
+  $('skip').onclick=()=>end(helped?3:0,'');
+}
+
+function pairs(cur,x){
+  const box=$('play'), missed=[], left=x.pairs, right=DG.shuffle(x.pairs); let open=4, sel=null; box.className='pairs';
+  const cell=(it,side,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('aria-pressed','false');
+    b.innerHTML='<kbd>'+(i+1+(side?4:0))+'</kbd>'+(side?en(it.a):it.q); b.onclick=()=>tap(b,it,side); return b;
+  };
+  const L=left.map((it,i)=>cell(it,0,i)), R=right.map((it,i)=>cell(it,1,i));
+  L.forEach((b,i)=>box.append(b,R[i]));
+  const press=(b,on)=>b.setAttribute('aria-pressed',on), fb=$('fb');
+  function tap(b,it,side){
+    if(calm()||b.disabled) return;
+    if(!sel||sel.side===side){ if(sel) press(sel.b,false); sel=sel&&sel.b===b?null:{b,it,side}; if(sel) press(b,true); return; }
+    const other=sel; sel=null; press(other.b,false);
+    if(other.it===it){
+      [b,other.b].forEach(y=>{ y.disabled=true; y.classList.add('correct','pop'); y.append(' ✓'); }); fb.className='fb'; open--;
+      if(open) DG.sound.ok(); else done(cur,x,missed,'');
+      return;
+    }
+    const de=side?other.it:it, eng=side?it:other.it; if(!missed.includes(de.id)) missed.push(de.id);
+    DG.sound.bad(); fb.className='fb show no'; fb.innerHTML='✗ „'+de.q+'“ heißt nicht '+en('“'+eng.a+'”')+'. Such weiter.';
+  }
+  keys=e=>{ if(/^[1-8]$/.test(e.key)){ const i=+e.key-1; (i<4?L[i]:R[i-4]).click(); return true; } };
+}
+
+// Feedback. A right answer moves on by itself, a wrong one waits for you. The clock stands still meanwhile.
+function done(cur,x,res,extra){
+  const [f,d,id]=cur.e, before=summary(run), G=goals(run.d); enter('feedback');
+  if(f==='m') x.explain=res.map(i=>DG.ask(DG.decks[d],item(d,i)).explain).join('<br>'); else taught[d+'/'+id]=x.rule;
+  book(cur,res);
+  const s=summary(run), ok=s.log[s.log.length-1].ok, hit=G.filter(g=>g.ok(s)&&!g.ok(before)), over=!upcoming(), fb=$('fb');
+  const head=cur.rev?(ok?'Revanche gewonnen!':'Diesmal noch nicht. Die Karte kommt bald wieder.'):ok?(res===2?'Richtig, mit Hilfe.':f==='m'?'Alle vier Paare gefunden!':'Richtig!'):
+    f==='m'?'Alle gefunden, aber nicht auf Anhieb.':f==='t'&&!extra?'Kein Problem. So heißt es:':'Leider nicht.';
+  fb.className='fb show pop '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'✓ ':'✗ ')+'<b>'+head+'</b>'+(s.gain?' +'+s.gain:'')+(extra?'<span class="note2">'+extra+'</span>':'')+(f==='m'&&!ok?'<span class="note2">Das kommt gleich noch einmal:</span>':'')+(x.explain?'<span class="note2">'+x.explain+'</span>':'')+
+    hit.map(g=>'<span class="toast">🎯 Ziel geschafft: '+g.text+'</span>').join('');
+  $('pts').textContent=hud(s); clock();
+  if(ok) cur.rev||s.combo>2?DG.sound.combo(s.combo):DG.sound.ok(); else DG.sound.bad();
+  const w=document.createElement('div'); w.className='btns'; w.appendChild(button(over?'Zum Ergebnis →':'Weiter →',next,'main')); fb.after(w);
+  if(DG.canSpeak&&x.say){ const b=button('🔊 Anhören',()=>{ clearTimeout(timer); DG.speak(x.say); },'say'); fb.append(document.createElement('br'),b); }
+  w.firstChild.focus({preventScroll:true}); w.scrollIntoView({block:'nearest'});
+  if(ok) timer=setTimeout(next,hit.length||DG.plain(x.explain).length>60?2200:1300);
+  keys=e=>{ if(e.key==='Enter'||e.key===' '){ if(!calm()) next(); return true; } };
+}
+
+function finish(){
+  loadDays();
+  const d=run.d, s=summary(run,true), G=goals(d), bits=G.reduce((b,g,i)=>b|(g.ok(s)?1<<i:0),0), old=days[d], record=series(d).best, time=run.ms>=LIMIT;
+  if(old){ old[3]|=bits; old[4]=Math.max(old[4],s.pts); } else days[d]=[s.pts,s.right,s.main.length,bits,s.pts];
+  saveDays(); run=null; DG.store(KEY+'run',null);
+  result({d,s,G,bits,time,extra:!!old,record:record>0&&s.pts>record});
+}
+function result({d,s,G,bits,time,extra,record}){
+  enter('result'); homeDay=DG.day(); root.classList.remove('playing'); panel.classList.remove('rev');
+  const S=series(d), n=s.main.length, share=s.right/n, stars=[0,1,2].filter(i=>bits>>i&1).length, per={};
+  s.main.forEach(e=>{ const p=per[e.d]=per[e.d]||{d:e.d,ok:0,n:0}; p.n++; if(e.ok) p.ok++; });
+  const list=Object.values(per).sort((a,b)=>a.ok/a.n-b.ok/b.n||(b.n-b.ok)-(a.n-a.ok)), weak=list.filter(p=>p.ok<p.n).slice(0,2);
+  const news=[!extra&&MILES.includes(S.total)?'🏅 Meilenstein: '+S.total+' Challenge-Tage!':'',!extra&&S.gap?(S.gap===1?'🃏 Dein Joker hat deine Serie gerettet.':'🃏 Deine Joker haben deine Serie gerettet.'):'',
+    !extra&&S.earned?'🃏 '+S.streak+' Tage in Folge: Du bekommst einen Joker!':'',record?'🎉 Neuer Rekord!':''].filter(Boolean);
+  panel.innerHTML='<div class="end"><div class="small">'+(extra?'Extra-Runde':'Challenge')+' · '+longDate(d)+'</div><div class="score">'+plural(s.pts,'Punkt','Punkte')+'</div>'+
+    (share===1?'🏆 Kein einziger Fehler!':share>=.8?'💪 Stark!':share>=.5?'📈 Guter Fortschritt.':'🌱 Dranbleiben – genau diese Karten kommen bald wieder.')+
+    '<div class="small">'+s.right+' von '+n+' auf Anhieb richtig'+(s.missed.length?' · Revanchen: '+s.won+' von '+s.missed.length+' gewonnen':'')+' · längste Folge: '+s.top+'</div>'+
+    (time&&n<s.q.length?'<div class="small">Die fünf Minuten sind um. Mehr muss heute nicht sein.</div>':'')+news.map(t=>'<div class="mid"><b>'+t+'</b></div>').join('')+'</div>'+
+    '<h2 class="sec">Ziele: '+stars+' von 3</h2>'+goalList(G,(g,i)=>bits>>i&1)+
+    (weak.length?'<div class="weak"><b>Das wackelt:</b>'+weak.map(p=>'<a href="'+PAGE[p.d]+'">'+DG.decks[p.d].title+' <span>üben →</span></a>').join('')+'</div>':'<div class="weak"><p>Heute wackelt nichts. 👏</p></div>');
+  const b=document.createElement('div'); b.className='btns wrap'; b.append(button('Extra-Runde',start,'main'),button('Übersicht',home)); panel.appendChild(b);
+  panel.insertAdjacentHTML('beforeend','<h2 class="sec">Nach Spielen</h2><div class="bars">'+list.map(p=>'<span>'+DG.decks[p.d].title+'</span><span class="track" aria-hidden="true"><i style="width:'+100*p.ok/p.n+'%"></i></span><b>'+p.ok+'/'+p.n+'</b>').join('')+'</div>'+
+    (s.missed.length?'<h2 class="sec">Schau dir diese noch einmal an</h2>'+s.missed.map(m=>'<div class="miss">'+(taught[m.d+'/'+m.id]||DG.ask(DG.decks[m.d],item(m.d,m.id)).explain)+
+      '<small class="'+(m.beat?'ok':'')+'">'+(m.beat?'✓ Revanche gewonnen':m.beat===false?'↻ kommt bald wieder':'↻ Revanche noch offen')+'</small></div>').join(''):''));
+  more.innerHTML=overview(series(DG.day()),DG.day()); tools(); b.firstChild.focus({preventScroll:true}); scrollTo(0,0);
+  if(news.length||stars===3) DG.sound.win();
+}
+
+document.addEventListener('keydown',e=>{
+  if(!keys||e.ctrlKey||e.metaKey||e.altKey||e.repeat) return;
+  const tag=e.target.tagName; if(tag==='INPUT') return;
+  if((tag==='BUTTON'||tag==='A')&&(e.key==='Enter'||e.key===' ')) return;   // the focused button handles it
+  if(keys(e)) e.preventDefault();
+});
+const leave=()=>{ if(run&&view!=='home') saveRun(); };
+addEventListener('pagehide',leave);
+document.addEventListener('visibilitychange',()=>document.hidden?leave():back());
+addEventListener('pageshow',e=>{ if(e.persisted) back(); });
+// Back after midnight: the start screen shows the new day, a forgotten game from yesterday is dropped.
+function back(){
+  last=performance.now();
+  if(view==='home'||view==='result'?homeDay!==DG.day():!fresh(run)) home();
+}
+home();
+</script>
+</body>
+</html>

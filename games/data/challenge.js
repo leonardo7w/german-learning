@@ -1,0 +1,116 @@
+(()=>{
+/* Fairness data for the mixed challenge (challenge.html). The nine decks were written for „pick the best of four“.
+   „Richtig oder falsch?“, matching and free typing are stricter: here a near-synonym would be a second right answer.
+   All keys are card ids of the decks. */
+const lists=s=>s.trim().split('\n').map(l=>l.trim().split(/\s+/));
+
+DG.challenge={
+  // Cards of one line are too close in meaning to stand against each other in a quiz, a pair game or a true/false question.
+  near:{
+    verbs:lists(`
+      legen stellen setzen hängen
+      machen schaffen erledigen abschließen umsetzen ausführen übernehmen
+      machen erstellen2 entwickeln entwerfen programmieren
+      sagen sagen2 sprechen ausdrücken behaupten erwähnen melden2
+      finden denken meinen glauben vermuten behaupten vertrauen hoffen
+      wissen kennen kennenlernen
+      gehen laufen fahren reisen fliegen
+      kommen ankommen2
+      fallen sinken abnehmen abstürzen
+      steigen zunehmen aufstehen
+      ändern sich-verändern anpassen einstellen ersetzen umsteigen
+      passieren2 entstehen auftreten
+      helfen unterstützen fördern nützen beitragen
+      folgen nachvollziehen verstehen
+      gefallen genießen schmecken
+      widersprechen ablehnen sich-streiten verhandeln
+      zustimmen vereinbaren genehmigen bestätigen
+      verzeihen sich-entschuldigen
+      schaden wehtun
+      gelingen schaffen funktionieren2 erreichen
+      arbeiten funktionieren2
+      fragen nachfragen
+      treffen begegnen kennenlernen besuchen
+      begründen beweisen erklären klären
+      loesen2 klären beheben reparieren erledigen
+      vorschlagen empfehlen
+      bringen mitbringen
+      nehmen übernehmen
+      kaufen einkaufen
+      bezahlen ausgeben
+      wohnen leben bleiben
+      schließen abschließen
+      aufräumen putzen waschen
+      wegwerfen löschen entfernen
+      fehlen vermissen verpassen
+      verhindern vermeiden
+      speichern sichern sparen
+      testen pruefen2 überwachen bewerten versuchen
+      schätzen bewerten
+      vorbereiten2 planen organisieren2 einrichten bereitstellen installieren2
+      teilnehmen2 beitragen
+      beantragen sich-bewerben einreichen sich-anmelden
+      weiterleiten übertragen überweisen
+      sich-lohnen nützen
+      hinzufügen beilegen
+      brauchen benutzen
+      leiten schaffen
+      kündigen ablaufen abschließen
+      passen gehören
+      planen vereinbaren
+      leihen mieten
+      umziehen2 ändern umsteigen sich-verändern
+      gehen laufen funktionieren2
+      nehmen abnehmen
+      ankommen2 erreichen
+      aufwachen2 aufstehen
+      werden entstehen
+      einrichten erstellen2
+      aktualisieren ändern verbessern vereinfachen anpassen
+      programmieren umsetzen entwickeln`),
+    adjektive:lists(`
+      zuverlässig seriös ehrlich sorgfältig
+      konsequent streng gründlich einheitlich
+      sorgfältig gründlich
+      brav höflich
+      engagiert fleißig ehrgeizig begeistert
+      genial beeindruckend überzeugend
+      prägnant eindeutig
+      eindeutig offensichtlich nachvollziehbar
+      vernünftig sinnvoll geeignet
+      schüchtern zurückhaltend
+      gelassen geduldig
+      erforderlich notwendig wesentlich erheblich entscheidend dringend
+      verfügbar erreichbar
+      anspruchsvoll aufwendig umständlich
+      vielseitig unterschiedlich
+      verbindlich endgültig gesetzlich gültig
+      gemeinsam gegenseitig
+      überfordert ausgelastet erschöpft irritiert
+      überflüssig vergeblich
+      stabil nachhaltig
+      ausreichend vollständig
+      üblich häufig
+      eventuell wahrscheinlich
+      gering selten günstig
+      ähnlich einheitlich
+      aufgeschlossen neugierig
+      stabil konsequent zuverlässig
+      nachvollziehbar sinnvoll vernünftig
+      aktuell gültig`),
+    schweiz:lists(`
+      aufenthaltsbewilligung niederlassungsbewilligung
+      krankenkasse grundversicherung
+      franchise selbstbehalt
+      lohn dreizehnter lohnausweis
+      traktandum traktandenliste
+      offerte aktion
+      gemeinde personenmeldeamt`)
+  },
+
+  // English loan-word trap named in the card, but too close to a real meaning to call it wrong.
+  notFalse:['seriös','engagiert'],
+
+  ...DG.answers   // no, hint, same, alt: see answers.js
+};
+})();

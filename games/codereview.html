@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Code-Review auf Deutsch</title>
+<style>
+  h2{font-size:1.12rem;margin:0;line-height:1.35;} h2:focus,.cm:focus{outline:none;}
+  .lno,.file,.sev,.checks{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .stars{color:#8a6100;letter-spacing:1px;white-space:nowrap;} .stars i{color:#c3c9da;font-style:normal;}
+  .big-btn{width:100%;min-height:48px;font-weight:700;cursor:pointer;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:12px;}
+  .barwrap{height:9px;background:#e9ecf5;border-radius:6px;overflow:hidden;}
+  .barwrap div{height:100%;background:linear-gradient(90deg,var(--accent),var(--das));}
+
+  /* Übersicht */
+  .rank{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:6px;} .rank+.barwrap{margin-bottom:14px;}
+  .lvl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:22px 0 4px;font-size:.86rem;font-weight:700;color:var(--muted);}
+  .lvl b{color:var(--ink);font-size:.98rem;}
+  .pr{display:flex;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;cursor:pointer;background:#fff;border:1.5px solid var(--line);
+    border-radius:10px;padding:8px 10px;margin-top:6px;line-height:1.35;}
+  .pr:hover{border-color:var(--accent);} .pr .m{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:.95rem;}
+  .pr small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;}
+  .st{flex:none;font-size:.72rem;font-weight:700;border-radius:20px;padding:2px 9px;color:#fff;background:var(--das);} .st.merged{background:#6b45b8;}
+  .cat-row{display:grid;grid-template-columns:7.2em 1fr 4.2em;gap:10px;align-items:center;padding:5px 0;font-size:.9rem;}
+  .cat-row .r{text-align:right;color:var(--muted);}
+  details{margin-top:14px;} summary{cursor:pointer;font-weight:700;padding:9px 0;} details p,details li{font-size:.93rem;margin:.4em 0;} details ul{padding-left:20px;margin:0;}
+
+  /* Pull Request */
+  .playing .lead,.playing .eyebrow{display:none;} .playing h1{font-size:1.05rem;color:var(--muted);margin-bottom:8px;}
+  .playing #panel{padding:12px;}
+  .by{color:var(--muted);font-size:.88rem;margin:4px 0 10px;overflow-wrap:anywhere;}
+  .hud{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f6f8fc;border:1px solid var(--line);
+    border-radius:10px 10px 0 0;padding:7px 10px;font-size:.86rem;font-weight:700;}
+  .diff{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;overflow:hidden;}
+  .file{font-size:.78rem;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;}
+  .ln{display:grid;grid-template-columns:1.9em 1.1em minmax(0,1fr);border-top:1px solid #f1f3f8;}
+  .lno{color:#707789;font-size:.76rem;text-align:right;padding-right:5px;} .sg{font-weight:800;text-align:center;color:var(--muted);}
+  .lno,.sg,.tx{line-height:40px;} .tx{padding-right:6px;overflow-wrap:anywhere;}
+  .ln.del{background:var(--bad-bg);} .ln.add{background:var(--good-bg);} .ln.del .sg,.ln.del .lno{color:#922;} .ln.add .sg,.ln.add .lno{color:#155e34;}
+  .ln.del .tx,.ln.del .lno,.ln.del .sg,.flat .tx,.flat .lno,.flat .sg{line-height:1.6;padding-top:5px;padding-bottom:5px;}
+  .ln.look .lno{background:#fff3d6;color:#6b4a00;font-weight:800;}
+  del{background:#f4c5c5;border-radius:4px;padding:0 3px;} ins{background:#bfe6cd;border-radius:4px;padding:0 3px;text-decoration:none;font-weight:700;}
+  .nb{white-space:nowrap;}
+  .w{border:0;background:none;margin:0 -2px;padding:0 2px;min-height:40px;line-height:inherit;border-radius:6px;cursor:pointer;}
+  @media (hover:hover){.w:hover:not([aria-disabled]){background:#dfe8f6;}}
+  .w.fine{color:var(--muted);text-decoration:underline dotted;text-underline-offset:4px;cursor:default;} .w.hot{background:#ffe3a3;font-weight:700;}
+  .cm{margin:6px 8px 10px;padding:9px 11px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;font-size:.92rem;overflow-wrap:anywhere;}
+  .cm p{margin:.25em 0;} .cm.ok{border-left-color:var(--good);} .cm.no{border-left-color:var(--bad);} .cm.hint{border-left-color:#e0a72e;background:#fffaf0;}
+  .cm .opts{margin-top:8px;} .cm.ask{border-width:2px 2px 2px 5px;border-color:var(--accent);}
+  .cm.new{animation:pop .18s ease-out;} @keyframes pop{from{opacity:0;transform:translateY(-4px);}}
+  .sev{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 7px;border:1px solid;margin-right:4px;}
+  .sev.blocker{background:#a93226;border-color:#a93226;color:#fff;} .sev.major{color:#9a3f0d;border-color:#dba37f;background:#fff5ee;} .sev.minor{color:#4d5468;border-color:#c3c9da;background:#f6f8fc;}
+  .verdict{margin-top:12px;} .verdict p{margin:0 0 4px;font-weight:700;} .verdict .btns button{min-height:56px;line-height:1.25;} .verdict small{display:block;font-weight:400;font-size:.8rem;}
+  .btns .ok{color:var(--good);border-color:#8fcfa8;} .btns .chg{color:var(--warm);border-color:#e3b796;} .btns button:disabled{opacity:.45;cursor:default;}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;} .foot .say{margin:0;min-height:40px;} .foot .skip{min-height:40px;}
+
+  /* Auswertung */
+  .checks{list-style:none;padding:10px 12px;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#f6f8fc;font-size:.82rem;text-align:left;}
+  .checks li{padding:2px 0 2px 1.6em;text-indent:-1.6em;} .checks .y{color:#155e34;} .checks .n{color:#922;}
+  .res{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0;} .res .cm{border:0;margin:0;border-radius:0;}
+  h3{font-size:.95rem;margin:18px 0 4px;}
+  .final{border:1px solid var(--line);border-radius:10px;padding:10px 14px;} .final p{margin:.35em 0;}
+  @media (prefers-reduced-motion:reduce){.cm.new{animation:none;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="live" class="sr" role="status"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/codereview.js?v=6"></script>
+<script>
+(()=>{
+'use strict';
+const {cats:CATS,levels:LEVELS,prs:PRS,parse,split,words}=DG.codereview, {esc,sound}=DG;
+const KEY='deutschgame:codereview:', MAX_FALSE=3, ALL_STARS=PRS.length*3;
+const RANKS=[[0,'Junior Reviewer'],[12,'Reviewer'],[28,'Senior Reviewer'],[44,'Maintainer'],[ALL_STARS,'Duden-Committer']];
+const {root,panel}=DG.page({id:'codereview',tag:'Fehler finden',title:'Code-Review auf Deutsch',
+  subtitle:'Deine Kollegen schicken Texte als Pull Request. Finde die Sprach-Bugs, wähl den richtigen Fix und entscheide: Approve oder nicht?',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="endungen.html">Endungs-Trainer →</a></nav>'});
+const $=s=>panel.querySelector(s), $$=s=>[...panel.querySelectorAll(s)];
+const live=document.getElementById('live'), say=html=>{live.textContent=DG.plain(html);};
+
+// best: {prId:{s: stars, f: found, n: bugs in that round, p: rounds played}}   stats: {category:[bugs seen, found and fixed]}
+let best=DG.load(KEY+'best',{}), stats=DG.load(KEY+'stats',{});
+const starsOf=list=>list.reduce((s,p)=>s+(best[p.id]?best[p.id].s:0),0);
+const rank=n=>RANKS.filter(r=>n>=r[0]).pop()[1];
+const starHTML=n=>'<span class="stars" role="img" aria-label="'+n+' von 3 Sternen">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>';
+const count=(n,one,many)=>n+' '+(n===1?one:many);
+const bugsText=n=>count(n,'Bug','Bugs');
+const saveStatus=()=>{const n=starsOf(PRS); DG.status('codereview',n+' / '+ALL_STARS+' ★ · '+rank(n),100*n/ALL_STARS);};
+if(Object.keys(best).length) saveStatus();
+
+let S=null;                                             // the pull request on screen
+let quiet=0;                                            // ignore the second half of a double tap: the layout has moved by then
+const settle=()=>{quiet=performance.now()+350;}, tooSoon=()=>performance.now()<quiet;
+const hush=()=>{ if(DG.canSpeak) speechSynthesis.cancel(); };
+function screen(html,playing){
+  hush(); settle(); root.classList.toggle('playing',!!playing); panel.innerHTML=html;
+  const h=$('h2'); h.tabIndex=-1; h.focus({preventScroll:true}); scrollTo(0,playing?panel.offsetTop-8:0);
+}
+const on=(sel,fn)=>{ const b=$(sel); if(b) b.onclick=()=>{ if(!tooSoon()) fn(); }; };
+
+// ---- Übersicht ----
+function nextPR(not){
+  return PRS.find(p=>!best[p.id]&&p!==not)||DG.shuffle(PRS.filter(p=>p!==not)).sort((a,b)=>best[a.id].s-best[b.id].s)[0];
+}
+function statsHTML(){
+  const rows=Object.keys(CATS).filter(c=>stats[c]&&stats[c][0]).map(c=>({c,n:stats[c][0],ok:stats[c][1],r:stats[c][1]/stats[c][0]})).sort((a,b)=>a.r-b.r||b.n-a.n);
+  if(!rows.length) return '<p class="legend">Nach deinem ersten PR siehst du hier, welche Bugs du sicher findest und welche dir noch entwischen.</p>';
+  const weak=rows.find(x=>x.n>=3&&x.r<.85);
+  return '<p class="legend">Gefunden und richtig gefixt, über alle PRs:</p>'+
+    rows.map(x=>'<div class="cat-row"><span>'+CATS[x.c].t+'</span><div class="barwrap"><div style="width:'+Math.round(100*x.r)+'%"></div></div><span class="r">'+x.ok+' / '+x.n+'</span></div>').join('')+
+    (weak?'<div class="note"><b>Deine Schwachstelle: '+CATS[weak.c].t+'.</b> Zum Üben passt: <a href="'+CATS[weak.c].game[0]+'">'+CATS[weak.c].game[1]+'</a></div>':
+      '<p class="legend">'+(rows.some(x=>x.n>=3)?'Keine klare Schwachstelle. Stark!':'Für eine Diagnose brauche ich noch ein paar Bugs.')+'</p>');
+}
+function home(){
+  S=null;
+  const n=starsOf(PRS), up=RANKS.find(r=>r[0]>n), next=nextPR(), fresh=!Object.keys(best).length;
+  screen('<h2 class="sr">Übersicht</h2><div class="rank"><span>'+rank(n)+'</span><span>'+n+' / '+ALL_STARS+' ★</span></div>'+
+    '<div class="barwrap"><div style="width:'+100*n/ALL_STARS+'%"></div></div>'+
+    '<button type="button" class="big-btn" id="next">▶ '+(fresh?'Ersten PR öffnen':'Nächster PR')+': '+esc(next.title)+'</button>'+
+    '<p class="counter">'+(up?'Noch '+(up[0]-n)+' ★ bis zum Rang „'+up[1]+'“.':'Höchster Rang. Der Duden ruft dich bald an.')+'</p>'+
+    '<details'+(fresh?' open':'')+'><summary>So funktioniert’s</summary><ul>'+
+      '<li>Lies den Text und <b>tipp auf das Wort, das falsch ist</b>. Dann wählst du den Fix. Er wird sofort übernommen.</li>'+
+      '<li>In einem PR stecken bis zu sechs Bugs, <b>manchmal aber auch gar keiner</b>.</li>'+
+      '<li>Tippst du auf ein richtiges Wort, ist das ein Fehlalarm. Nach '+MAX_FALSE+' Fehlalarmen schließt der Autor den PR. Direkt neben einem Bug kostet nichts.</li>'+
+      '<li>Am Ende entscheidest du. <b>Approve:</b> Jetzt ist alles richtig. <b>Request changes:</b> Da steckt noch etwas drin.</li>'+
+      '<li>★ mindestens die Hälfte der Bugs · ★★ alle Bugs · ★★★ alle Bugs, alle Fixes richtig, ohne Hinweis und höchstens 1 Fehlalarm. Ohne Bugs im Text kostet jeder Fehlalarm einen Stern.</li>'+
+      '<li>Beim zweiten Mal hat derselbe PR andere Bugs. Auswendig lernen hilft also nicht.</li>'+
+      '<li>Labels: <span class="sev blocker">blocker</span> andere Bedeutung, <span class="sev major">major</span> fällt sofort auf, <span class="sev minor">minor</span> klein, aber hörbar.</li>'+
+      '<li>Tastatur: Pfeiltasten wählen das Wort, Enter meldet den Bug, 1–3 wählen den Fix.</li></ul></details>'+
+    LEVELS.map((lv,i)=>{
+      const list=PRS.filter(p=>p.lv===i);
+      return '<div class="lvl"><b>'+lv.t+'</b><span>'+(n<lv.need?'empfohlen ab '+lv.need+' ★ · ':'')+starsOf(list)+' / '+list.length*3+' ★</span></div>'+
+        list.map(p=>{
+          const b=best[p.id];
+          return '<button type="button" class="pr" data-id="'+p.id+'"><span class="st'+(b&&b.s?' merged':'')+'">'+(b&&b.s?'merged':'open')+'</span>'+
+            '<span class="m">'+esc(p.title)+'<small>#'+(101+PRS.indexOf(p))+' von '+p.by+(b?' · '+starHTML(b.s)+' · '+(b.n?b.f+' von '+bugsText(b.n):'ohne Bugs')+' · '+b.p+'× gespielt':'')+'</small></span></button>';
+        }).join('');
+    }).join('')+
+    '<div class="lvl"><b>Bug-Statistik</b></div>'+statsHTML()+
+    '<div class="foot"><span id="mute"></span>'+(fresh?'':'<button type="button" class="skip" id="reset">Fortschritt löschen</button>')+'</div>');
+  $('#mute').append(DG.muteButton());
+  on('#next',()=>open(next));
+  $$('.pr').forEach(b=>b.onclick=()=>{ if(!tooSoon()) open(PRS.find(p=>p.id===b.dataset.id)); });
+  on('#reset',()=>{
+    if(!confirm('Alle Sterne und die Bug-Statistik dieses Spiels löschen?')) return;
+    best={};stats={}; DG.store(KEY+'best',best); DG.store(KEY+'stats',stats); DG.status('codereview','Spielen →'); home();
+  });
+}
+
+// ---- Pull Request ----
+// First round: all bugs (or none, if the PR is clean). Replays: a random selection, sometimes none.
+function pickBugs(pr){
+  const ids=Object.keys(pr.bugs);
+  if(!best[pr.id]) return pr.clean?[]:ids;
+  if(Math.random()<.15) return [];
+  return DG.shuffle(ids).slice(0,Math.max(2,Math.round(ids.length*(.5+Math.random()*.5))));
+}
+function open(pr){
+  const bugs=pickBugs(pr);
+  S={pr,bugs,toks:[],lines:[],res:{},fa:[],asking:null,near:null,hint:false,cur:0,last:'',done:false};
+  pr.text.forEach((src,l)=>{
+    S.lines.push(parse(src).map(p=>{
+      const isOn=bugs.includes(p.bug), seg={bug:p.bug,on:isOn,l,items:[]};
+      seg.text=p.bug&&!isOn?pr.bugs[p.bug].fix:p.text;
+      return seg;
+    }));
+    let glue=null;                                       // punctuation right after a word stays on the same line as the word
+    S.lines[l].forEach(seg=>seg.text.match(/\s+|\S+/g).forEach(c=>{
+      const [pre,w,post]=split(c);
+      if(w){ glue={i:S.toks.length,l,seg,pre,w,post}; S.toks.push(glue); seg.items.push(glue); }
+      else if(glue&&c.trim()) glue.post+=c;
+      else{ glue=null; seg.items.push(c); }
+    }));
+  });
+  pr.ok.forEach(([phrase,note])=>{
+    const W=words(phrase), at=S.toks.findIndex((t,i)=>W.every((w,k)=>{const x=S.toks[i+k]; return x&&x.w===w&&x.l===t.l&&!x.seg.bug;}));
+    if(at>=0) W.forEach((_,k)=>{S.toks[at+k].note=note;});
+  });
+  screen('<div class="by" style="margin-top:0"><span class="st">open</span> #'+(101+PRS.indexOf(pr))+' · '+LEVELS[pr.lv].t+'</div><h2>'+esc(pr.title)+'</h2>'+
+    '<div class="by"><b>'+pr.by+'</b> schreibt dazu: „'+esc(pr.msg)+'“</div>'+
+    '<div class="hud" id="hud"></div><div class="diff"><div class="file">'+esc(pr.file)+'</div><div id="diff" role="group" aria-label="Text zum Prüfen. Pfeiltasten wählen ein Wort, Enter meldet einen Bug."></div></div>'+
+    '<div class="verdict" id="verdict"></div>'+
+    '<div class="foot"><button type="button" class="skip" id="back">← Abbrechen, zur Übersicht</button><span id="mute"></span></div>',true);
+  $('#mute').append(DG.muteButton());
+  on('#back',home);
+  $('#diff').onclick=e=>{ const b=e.target.closest('.w'); if(b&&!tooSoon()) tap(S.toks[+b.dataset.i]); };
+  draw();
+}
+const isLeft=seg=>seg.on&&!S.res[seg.bug];               // an active bug that hasn't been found yet
+const leftIn=l=>S.lines[l].filter(isLeft);
+const left=()=>S.bugs.length-Object.keys(S.res).length;
+function isHit(t){ const b=isLeft(t.seg)&&S.pr.bugs[t.seg.bug]; return b&&(!b.hit||b.hit.includes(t.w)); }
+function isNear(t){
+  return leftIn(t.l).some(seg=>{
+    const own=seg.items.filter(x=>x.w).map(x=>x.i);
+    return (t.i>=own[0]-1&&t.i<=own[own.length-1]+1)||(S.pr.bugs[seg.bug].near||[]).includes(t.w);
+  });
+}
+// Why a tapped word is right: its own note, the note of a (fixed) bug next to it, or a general tip.
+function whyFine(t){
+  if(t.seg.bug) return S.pr.bugs[t.seg.bug].why;
+  if(t.note) return t.note;
+  const by=S.lines[t.l].find(seg=>{ const own=seg.items.filter(x=>x.w); return seg.bug&&!isLeft(seg)&&t.i>=own[0].i-2&&t.i<=own[own.length-1].i+2; });
+  return by?S.pr.bugs[by.bug].why:'Prüf vor allem Artikel, Endungen, Präpositionen und die Position der Verben.';
+}
+function tap(t){
+  if(S.done||S.asking||t.fine) return;
+  S.cur=t.i; S.near=null;
+  if(isHit(t)){ S.asking=t.seg.bug; S.opts=DG.shuffle([S.pr.bugs[S.asking].fix,...S.pr.bugs[S.asking].wrong]); S.last='ask'; say('Treffer! Welcher Fix ist richtig?'); }
+  else if(isNear(t)){ S.near=t; S.last='near'; say('Knapp daneben. Ganz in der Nähe steckt ein Bug.'); }
+  else{
+    t.fine=true; t.why=whyFine(t); S.fa.push(t); S.last='fa'+t.i; sound.bad(); say('Kein Bug. '+t.why);
+    if(S.fa.length>=MAX_FALSE) S.done='closed';
+  }
+  settle(); draw(); reveal();
+}
+function choose(opt){
+  if(!S||!S.asking||tooSoon()) return;
+  const b=S.asking, bug=S.pr.bugs[b], ok=opt===bug.fix;
+  S.res[b]={ok,pick:opt}; S.asking=null; S.last='res'+b;
+  DG.logAnswer(); sound[ok?'ok':'bad']();
+  say((ok?'Richtig. ':'Nicht ganz. Richtig ist: '+bug.fix+'. ')+bug.why);
+  const after=S.toks.findIndex(t=>t.i>S.cur&&!t.fine&&t.seg.bug!==b); S.cur=after<0?0:after;
+  settle(); draw(); reveal();
+}
+// Keeps the keyboard position and shows the newest comment, without jumping if it is already visible.
+function reveal(){
+  const card=$('.cm.new'), w=$('.w[tabindex="0"]');
+  if(S.asking) card.focus({preventScroll:true}); else if(w) w.focus({preventScroll:true}); else $('h2').focus({preventScroll:true});
+  if(S.done){ $('#verdict').scrollIntoView({block:'nearest'}); return; }
+  if(card) card.scrollIntoView({block:'nearest'});
+}
+
+const sevHTML=bug=>{const c=CATS[bug.cat], s=bug.sev||c.sev; return '<span class="sev '+s+'">'+s+'</span> <b>'+c.t+'</b>';};
+const card=(cls,id,html)=>'<div class="cm '+cls+(S.last===id?' new':'')+'">'+html+'</div>';
+function commentHTML(id){
+  const bug=S.pr.bugs[id], r=S.res[id];
+  return '<p>'+sevHTML(bug)+'</p>'+(r?'<p>'+(r.ok?'✓ Dein Fix „'+esc(r.pick)+'“ ist richtig.':'✗ Dein Fix „'+esc(r.pick)+'“ passt nicht. Richtig: <b>„'+esc(bug.fix)+'“</b>')+'</p>':'')+'<p>'+bug.why+'</p>';
+}
+const post=seg=>{const w=seg.items.filter(x=>x.w); return w[w.length-1].post;};
+// One line as plain text; f(seg) decides how a bug is shown (null = leave the text as it is).
+const flat=(l,f)=>S.lines[l].map(seg=>(seg.on&&f(seg))||seg.items.map(x=>x.w?esc(x.pre+x.w+x.post):x).join('')).join('');
+const mark=(tag,seg,text)=>'<'+tag+'>'+esc(text)+'</'+tag+'>'+post(seg);
+const row=(cls,no,sign,label,html)=>'<div class="ln '+cls+'"><span class="lno" aria-hidden="true">'+no+'</span><span class="sg" aria-hidden="true">'+sign+'</span>'+
+  '<div class="tx"><span class="sr">Zeile '+no+label+': </span>'+html+'</div></div>';
+
+function lineHTML(segs,l){
+  const fixed=segs.filter(s=>s.on&&S.res[s.bug]), look=S.hint&&leftIn(l).length;
+  let h='';
+  if(fixed.length) h+=row('del',l+1,'−',', alt',flat(l,s=>S.res[s.bug]&&mark('del',s,s.text)));
+  h+=row((fixed.length?'add':'')+(look?' look':''),look?'👀'+(l+1):l+1,fixed.length?'+':'',fixed.length?', neu':look?', hier ist noch ein Bug':'',
+    segs.map(s=>s.on&&S.res[s.bug]?mark('ins',s,S.pr.bugs[s.bug].fix):s.items.map(x=>x.w?
+      '<span class="nb">'+esc(x.pre)+'<button type="button" class="w'+(x.fine?' fine':'')+(S.asking===s.bug&&s.on?' hot':'')+'" data-i="'+x.i+'" tabindex="'+(x.i===S.cur?0:-1)+'"'+(x.fine||S.done?' aria-disabled="true"':'')+'>'+esc(x.w)+'</button>'+esc(x.post)+'</span>':x).join('')).join(''));
+  fixed.forEach(s=>{h+=card(S.res[s.bug].ok?'ok':'no','res'+s.bug,commentHTML(s.bug));});
+  S.fa.filter(t=>t.l===l).forEach(t=>{h+=card('no','fa'+t.i,'<p><b>Kein Bug:</b> „'+esc(t.w)+'“ ist hier richtig.</p><p>'+t.why+'</p>');});
+  if(S.near&&S.near.l===l) h+=card('hint','near','<p><b>Knapp daneben.</b> „'+esc(S.near.w)+'“ ist nicht das Problem, aber ganz in der Nähe steckt ein Bug. Das kostet nichts.</p>');
+  const ask=segs.find(s=>s.on&&s.bug===S.asking);
+  if(ask) h+='<div class="cm ask new" tabindex="-1" role="group" aria-label="Fix wählen"><p><b>🐞 Treffer!</b> „'+esc(ask.text)+'“ ist ein Bug. Welcher Fix ist richtig?</p><div class="opts">'+
+    S.opts.map((o,i)=>'<button type="button" class="opt" data-o="'+i+'"><kbd>'+(i+1)+'</kbd>'+esc(o)+'</button>').join('')+'</div></div>';
+  return h;
+}
+function draw(){
+  const found=Object.keys(S.res).length, rest=left();
+  $('#hud').innerHTML='<span>🐞 '+bugsText(found)+' gefunden</span><span aria-label="'+S.fa.length+' von '+MAX_FALSE+' Fehlalarmen">Fehlalarme: '+'✗'.repeat(S.fa.length)+'○'.repeat(MAX_FALSE-S.fa.length)+'</span>';
+  $('#diff').innerHTML=S.lines.map(lineHTML).join('');
+  if(!$('.w[tabindex="0"]')){ const w=$('.w'); if(w) w.tabIndex=0; }
+  $$('.opt').forEach(b=>b.onclick=()=>choose(S.opts[+b.dataset.o]));
+  const off=S.asking?' disabled':'';
+  if(S.done){
+    $('#verdict').innerHTML='<div class="fb no show">'+MAX_FALSE+' Fehlalarme: '+S.pr.by+' hat den PR geschlossen.</div><div class="btns"><button type="button" class="main" id="sum">Zur Auswertung</button></div>';
+    on('#sum',()=>finish('closed')); return;
+  }
+  const lines=S.lines.map((_,l)=>l).filter(l=>leftIn(l).length).map(l=>l+1);
+  const q=S.hint?(rest?'Gutes Gespür! Da '+(rest===1?'ist':'sind')+' noch '+bugsText(rest)+': '+(lines.length>1?'Zeile '+lines.slice(0,-1).join(', ')+' und '+lines[lines.length-1]:'Zeile '+lines[0])+'.':'Das war der letzte Bug.')
+    :(found?(found===1?'Dein Fix ist übernommen.':'Deine '+found+' Fixes sind übernommen.')+' Ist der Text jetzt fehlerfrei?':'Ist der Text fehlerfrei?');
+  $('#verdict').innerHTML='<p>'+q+'</p><div class="btns">'+
+    (S.hint&&rest?'<button type="button" class="chg" id="show"'+off+'>Auflösen<small>Zeig mir den Rest</small></button>':
+      '<button type="button" class="ok" id="approve"'+off+'>✓ Approve<small>Ja, alles ist richtig</small></button>')+
+    (S.hint?'':'<button type="button" class="chg" id="changes"'+off+'>↻ Request changes<small>Nein, da ist noch ein Bug</small></button>')+'</div>';
+  on('#approve',()=>finish('approve')); on('#show',()=>finish('show'));
+  on('#changes',()=>{
+    if(!left()) return finish('changes');
+    S.hint=true; S.near=null; S.last=''; settle(); draw(); say($('#verdict p').textContent); $('.look').scrollIntoView({block:'center'});
+    const w=$('.look .w'); S.cur=+w.dataset.i; $$('.w[tabindex="0"]').forEach(x=>x.tabIndex=-1); w.tabIndex=0; w.focus({preventScroll:true});
+  });
+}
+
+// ---- Tastatur: Pfeiltasten im Text, 1–3 für den Fix ----
+document.addEventListener('keydown',e=>{
+  if(!S||S.over||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(S.asking&&/^[1-3]$/.test(e.key)){ e.preventDefault(); if(!e.repeat) choose(S.opts[e.key-1]); return; }
+  const at=document.activeElement; if(!at||!at.classList.contains('w')) return;
+  if(e.key==='Enter'&&e.repeat) return e.preventDefault();
+  const all=$$('.w'), i=all.indexOf(at); let to;
+  if(e.key==='ArrowRight') to=all[i+1];
+  else if(e.key==='ArrowLeft') to=all[i-1];
+  else if(e.key==='Home') to=all[0];
+  else if(e.key==='End') to=all[all.length-1];
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    const down=e.key==='ArrowDown', a=at.getBoundingClientRect(), mid=r=>r.left+r.width/2;
+    const rest=(down?all.slice(i+1):all.slice(0,i).reverse()).map(w=>({w,r:w.getBoundingClientRect()})).filter(x=>Math.abs(x.r.top-a.top)>5);
+    to=rest.filter(x=>Math.abs(x.r.top-rest[0].r.top)<5).sort((x,y)=>Math.abs(mid(x.r)-mid(a))-Math.abs(mid(y.r)-mid(a))).map(x=>x.w)[0];
+  }else return;
+  e.preventDefault(); if(!to) return;
+  at.tabIndex=-1; to.tabIndex=0; S.cur=+to.dataset.i; to.focus();
+});
+
+// ---- Auswertung ----
+function finish(how){
+  if(S.over) return;
+  S.over=true;
+  const {pr,bugs}=S, n=bugs.length, found=bugs.filter(b=>S.res[b]), right=found.filter(b=>S.res[b].ok), missed=bugs.filter(b=>!S.res[b]);
+  const closed=how==='closed', wrongCall=how==='changes'||(how==='approve'&&missed.length>0), fa=S.fa.length+(how==='changes'?1:0);
+  if(!closed) DG.logAnswer();                            // the verdict is an answer, too
+  let s=0;
+  if(!closed){
+    if(!n) s=Math.max(0,3-fa);
+    else if(found.length===n) s=right.length===n&&fa<=1&&!S.hint&&!wrongCall?3:2;
+    else if(found.length*2>=n) s=1;
+  }
+  const old=best[pr.id], better=!old||s>old.s||(s===old.s&&n>0&&found.length/n>(old.n?old.f/old.n:1));
+  best[pr.id]=Object.assign(better?{s,f:found.length,n}:{s:old.s,f:old.f,n:old.n},{p:(old?old.p:0)+1});
+  // A closed PR says nothing about the bugs you hadn't reached yet.
+  (closed?found:bugs).forEach(b=>{ const c=pr.bugs[b].cat, x=stats[c]||[0,0]; stats[c]=[x[0]+1,x[1]+(S.res[b]&&S.res[b].ok?1:0)]; });
+  DG.store(KEY+'best',best); DG.store(KEY+'stats',stats); saveStatus();
+  if(s>=2) sound.win();
+
+  const title=closed?'PR geschlossen':s===3?'LGTM! 🎉':missed.length?'Merged mit '+(missed.length===1?'einem Bug':missed.length+' Bugs'):'Merged';
+  const text=closed?'Drei Fehlalarme. '+pr.by+' möchte jetzt lieber kurz telefonieren.':
+    s===3?(n?'Sauber gelesen, sauber gefixt.':'Kein einziger Bug im Text, und du hast es gemerkt.'):
+    missed.length?(how==='show'?'Den Rest siehst du unten.':'Der Text ist schon verschickt. Das hier ist dir entwischt:'):
+    how==='changes'?'Der Text war schon fehlerfrei. '+pr.by+' sucht jetzt einen Bug, den es nicht gibt.':
+    !n?'Der Text war von Anfang an fehlerfrei.':'Alle Bugs gefunden. Bis zu drei Sternen fehlt nur noch ein bisschen.';
+  const check=(ok,t)=>'<li class="'+(ok?'y':'n')+'">'+(ok?'✓':'✗')+' '+t+'</li>';
+  const diffOf=b=>{
+    const l=S.lines.findIndex(x=>x.some(seg=>seg.bug===b)), full=seg=>mark(seg.bug===b?'ins':'span',seg,pr.bugs[seg.bug].fix);
+    return '<div class="res flat">'+row('del',l+1,'−',', alt',flat(l,seg=>seg.bug===b?mark('del',seg,seg.text):mark('span',seg,pr.bugs[seg.bug].fix)))+
+      row('add',l+1,'+',', neu',flat(l,full))+'<div class="cm">'+commentHTML(b)+'</div></div>';
+  };
+  const finalText=S.lines.map((_,l)=>flat(l,seg=>mark('ins',seg,pr.bugs[seg.bug].fix)));
+  const next=nextPR(pr), redo=found.filter(b=>!S.res[b].ok);
+  screen('<div class="end"><h2>'+title+'</h2><div class="score">'+starHTML(s)+'</div><p class="counter" style="margin:6px 0">'+text+(old&&s>old.s?' <b>Neuer Bestwert!</b>':'')+'</p></div>'+
+    '<ul class="checks">'+check(!missed.length,n?'bugs: '+found.length+' von '+n+' gefunden':'bugs: Es gab keine')+
+      (found.length?check(right.length===found.length,'fixes: '+right.length+' von '+found.length+' richtig'):'')+
+      check(fa<=(n?1:0),'fehlalarme: '+fa)+
+      (S.hint?check(false,'hinweis: benutzt'):'')+
+      (closed||how==='show'?'':check(!wrongCall,'entscheidung: '+(how==='approve'?'Approve':'Request changes')+(wrongCall?' war zu '+(how==='approve'?'früh':'streng'):' war richtig')))+'</ul>'+
+    '<div class="btns"><button type="button" id="again">Nochmal<small class="sr"> mit anderen Bugs</small></button><button type="button" class="main" id="next">Nächster PR</button></div>'+
+    (missed.length?'<h3>'+(closed?'Diese Bugs waren noch drin':'Übersehen')+'</h3>'+missed.map(diffOf).join(''):'')+
+    (redo.length?'<h3>Gefunden, aber falsch gefixt</h3>'+redo.map(diffOf).join(''):'')+
+    (S.fa.length?'<h3>Fehlalarme</h3>'+S.fa.map(t=>'<div class="cm no" style="margin:6px 0"><p>„'+esc(t.w)+'“ ist richtig. '+t.why+'</p></div>').join(''):'')+
+    (right.length?'<details><summary>Deine Treffer ('+right.length+')</summary>'+right.map(diffOf).join('')+'</details>':'')+
+    '<h3>So ist der Text richtig</h3><div class="final">'+finalText.map(t=>'<p>'+t+'</p>').join('')+'</div>'+
+    (DG.canSpeak?'<button type="button" class="say" id="speak" style="min-height:40px">🔊 Text anhören</button>':'')+
+    '<h3>Bug-Statistik</h3>'+statsHTML()+
+    '<div class="btns"><button type="button" id="home">← Übersicht</button></div>');
+  say(title+'. '+s+' von 3 Sternen.');
+  on('#again',()=>open(pr)); on('#next',()=>open(next)); on('#home',home);
+  on('#speak',()=>DG.speak(finalText.map(DG.plain).join(' ')));
+}
+addEventListener('pagehide',hush);
+home();
+})();
+</script>
+</body>
+</html>

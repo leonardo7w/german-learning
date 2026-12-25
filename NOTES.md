@@ -58,8 +58,8 @@
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=5`); boxes 1–5 come back after 0/1/3/7/21 days.
-- Games (arcade landing: `games/index.html`):
+- Shared Leitner engine (`games/engine.js`, currently `v=6`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
   | --- | --- | --- |
@@ -73,14 +73,29 @@
   | `schweiz.html` | `meaning` | 86 Swiss Standard German words |
   | `endungen.html` | `gen` | 48 adjective-ending cells, sentences are generated |
 
-- Modes: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
+- Other games (built on the `DG` toolkit in `engine.js`; each file explains its data format at the top):
+
+  | File | Content | Good to know |
+  | --- | --- | --- |
+  | `challenge.html` | 20 mixed exercises a day from the nine decks, weak and due cards first | progress counts for the decks too; `data/challenge.js` lists cards too similar to appear together |
+  | `woertle.html` | 280 words, word of the day + free play | new words only as a **new dated batch** at the end of the plan, otherwise past days change |
+  | `story.html` | 3 stories, 53 scenes, 16 endings | saved games are lists of answer positions: append answers, never insert |
+  | `codereview.html` | 20 texts with 109 language bugs | |
+  | `diktat.html` | numbers, 72 sentences, 16 announcements | needs a German voice in the browser; falls back to „Blitzlesen“ |
+  | `blitz.html` | der/die/das against the clock | uses the `gender` deck; skips nouns with two genders |
+  | `satzbau.html` | 129 sentences, 11 word-order topics | list every acceptable order |
+
+- Modes of the card games: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
 - `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
-  `deutschgame:_days` for the streak. **Never rename a card id**: it loses that card's progress.
-- **Bump the `engine.js?v=N` query in every game file whenever engine.js changes**
+  `deutschgame:_days` for the streak. The other games use `deutschgame:<name>:…`; `:status` is
+  the line shown on their arcade tile. **Never rename a card id**: it loses that card's progress.
+- **Bump `?v=N` in every game file whenever engine.js or a file in `data/` changes**
   (browsers cache it aggressively — this already caused a stale-"undefined" bug once).
 - Every quiz question must have exactly one right answer. Check new distractors for near-synonyms;
   in `prep`, list other valid prepositions in the `no` field, and in `aux` use `noquiz` for
   sitzen/stehen/liegen (haben in Germany, sein in Switzerland).
+- Other right answers go into `data/answers.js` (`same` = simply right, `alt` = a synonym, gives a free
+  second try). It is loaded before the decks, so the card games and the challenge both use it.
 - **Enrich as we progress**: new lesson vocabulary goes into the games; a new game = a new data file.
 
 ## Teaching sequence (working plan, revise freely)

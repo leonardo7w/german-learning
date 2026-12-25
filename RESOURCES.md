@@ -20,9 +20,11 @@ lessons is drawn from here, not from memory.
   on the case system between lessons.
 
 ### Vocabulary & games (spaced repetition)
-- In-workspace **mini-games** (`games/`): nine games covering gender, verbs, verbs + prepositions,
-  Perfekt, adjectives, connectors, phrases for work, Swiss Standard German and adjective endings —
-  Leitner spaced repetition, progress saved in-browser. Use for: building vocabulary between lessons.
+- In-workspace **mini-games** (`games/`): nine card decks (gender, verbs, verbs + prepositions, Perfekt,
+  adjectives, connectors, phrases for work, Swiss Standard German, adjective endings) with Leitner
+  spaced repetition, plus a daily mixed challenge, a daily word, branching stories, proofreading,
+  dictation, a gender speed game and sentence building. Progress saved in-browser.
+  Use for: building vocabulary, listening and word order between lessons.
 - [Anki](https://apps.ankiweb.net/) — free, powerful spaced-repetition flashcards.
   Use for: long-term vocabulary retention; import or build German decks.
 - [Quizlet](https://quizlet.com/) — flashcards with game-like study modes (match, test).

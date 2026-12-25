@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Satzbau (Wortstellung)</title>
+<style>
+  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:1.12rem;padding:14px;cursor:pointer;}
+  .go small{display:block;font-weight:600;font-size:.86rem;opacity:.92;}
+  .path{list-style:none;margin:18px 0 0;padding:0;}
+  .path h2,h2.sub{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 8px;}
+  .topic{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;cursor:pointer;}
+  .topic:hover{border-color:var(--accent);} .topic.next{border-color:var(--warm);}
+  .topic .nr{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e9ecf5;font-weight:800;font-size:.92rem;}
+  .topic .in{flex:1;min-width:0;} .topic b{display:block;line-height:1.3;}
+  .topic .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.82rem;}
+  .topic .meta em{font-style:normal;font-weight:700;color:var(--warm);}
+  .topic .track{display:block;height:6px;background:#e9ecf5;border-radius:4px;margin-top:4px;overflow:hidden;} .topic .track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--das));}
+  .stars{flex:none;letter-spacing:1px;font-size:.95rem;color:#8a5a00;}
+  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;}
+  .bar2 .skip{min-height:40px;}
+  .dots{display:flex;gap:4px;margin:2px 0 14px;} .dots i{flex:1;max-width:44px;height:20px;border-radius:5px;background:#e9ecf5;font-style:normal;font-size:.76rem;font-weight:800;line-height:20px;text-align:center;color:#fff;}
+  .dots .ok{background:var(--good)} .dots .no{background:var(--bad)} .dots .odd{background:#8a5a00} .dots .now{box-shadow:inset 0 0 0 2px var(--accent);}
+  .line,.pool{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;align-items:center;}
+  .line{border:1.5px dashed #cfd5e6;border-radius:12px;padding:10px;}
+  .pool{margin-top:14px;justify-content:center;}
+  .w{min-height:44px;max-width:100%;padding:8px 13px;border-radius:10px;border:1.5px solid #c3cbe0;background:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #d9deec;overflow-wrap:anywhere;touch-action:manipulation;}
+  .w:hover:enabled{border-color:var(--accent);} .w:active:enabled{transform:translateY(1px);}
+  .w kbd{font:inherit;font-size:.72rem;color:#6d748a;margin-right:7px;} @media (hover:none){.w kbd{display:none}}
+  .w.fix{border-color:transparent;background:#eef0f7;box-shadow:none;cursor:default;padding-inline:10px;}
+  .w.gone{visibility:hidden;}
+  .w:disabled{cursor:default;box-shadow:none;}
+  .w.hit{background:var(--good-bg);border-color:var(--good);color:#155e34;} .w.miss{background:var(--bad-bg);border-color:var(--bad);color:#922;} .w.rest{color:var(--muted);}
+  .slot{display:grid;place-items:center;width:46px;height:44px;border-bottom:2.5px dashed #9aa6c4;color:#6d748a;font-size:.8rem;}
+  .slot.at{border-bottom:2.5px solid var(--accent);color:var(--accent);font-weight:800;}
+  .endmark{font-size:1.3rem;font-weight:800;color:var(--muted);}
+  .sol{font-size:1.12rem;font-weight:600;line-height:2.15;color:var(--ink);} .line .sol{font-size:1.25rem;}
+  .sol b{color:var(--warm);font-weight:800;}
+  .kl{border:solid var(--warm);border-width:0 3px 3px;border-radius:0 0 8px 8px;padding:0 5px 4px;}
+  .fb.odd{background:#fffaf0;color:#6b4a00;} .fb{line-height:1.5;} .fb .cap{font-size:.88rem;} .fb .cap b{color:var(--warm);}
+  .fb .sol{margin:4px 0;} .fb p{margin:.45em 0;}
+  .rule{margin-top:14px;font-size:.92rem;color:var(--muted);} .rule summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;}
+  .rule summary::before{content:"▸";margin-right:7px;} .rule[open] summary::before{content:"▾";}
+  .rule p{margin:0 0 6px;}
+  .rules dt{font-weight:700;color:var(--ink);margin-top:12px;} .rules dd{margin:0;} .rules .sol{font-size:1rem;}
+  .missed .sol{padding:4px 0;border-bottom:1px solid var(--line);font-size:1.02rem;}
+  @media (prefers-reduced-motion:no-preference){ .line .kl{animation:grow .45s ease-out;} @keyframes grow{from{border-color:transparent;}} .line.bad{animation:shake .3s;} @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/satzbau.js?v=6"></script>
+<script>
+(()=>{
+'use strict';
+const {esc,shuffle,load,store}=DG, {topics,sentence,clauses,judge}=DG.satzbau;
+const KEY='deutschgame:satzbau', SIZE=10, HINT=20, MASTERED=4;
+const ALL=topics.flatMap(t=>t.items), P=DG.progress('satzbau');
+const {panel,$}=DG.page({title:'Satzbau 🧱',tag:'Wortstellung',
+  subtitle:'Bring die Teile in die richtige Reihenfolge. Achte auf die <b>Satzklammer</b>: Sie zeigt dir, wo die Verben stehen.',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="konnektoren.html">Konnektoren →</a></nav>'+
+    '<footer>Bereitet die Lektion zu Nebensätzen und Wortstellung vor. Regeln zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
+store(KEY+':n',ALL.length);
+
+let best=load(KEY+':best',{}); if(!best||typeof best!=='object') best={}; best.stars=best.stars||{};
+let round=null, cur=null, timer=0, keys=null, shown=0;
+// The second tap of a double tap must not hit a button of the screen that just appeared.
+panel.addEventListener('click',e=>{ if(Date.now()-shown<300){ e.preventDefault(); e.stopPropagation(); } },true);
+function stop(){ clearTimeout(timer); shown=round?Date.now():0; keys=panel.onclick=null; if(DG.canSpeak) speechSynthesis.cancel(); }
+
+// ---- texts ----
+const q=t=>'„'+esc(t)+'“';
+const text=(it,order)=>sentence(it,order).map(p=>p.t+p.c).join(' ')+it.end;
+// The finished sentence with its Satzklammern drawn around it.
+function solution(it,order){
+  const ps=sentence(it,order), ks=clauses(ps).filter(k=>k.from>=0&&k.to>k.from);
+  return '<div class="sol">'+ps.map((p,i)=>(ks.some(k=>k.from===i)?'<span class="kl">':'')+(p.b?'<b>'+esc(p.t)+'</b>':esc(p.t))+
+    (ks.some(k=>k.to===i)?'</span>':'')+p.c).join(' ')+it.end+'</div>';
+}
+const caption=(it,order)=>{
+  const ks=clauses(sentence(it,order)).filter(k=>k.l&&k.r.length);
+  return ks.length?'<div class="cap">Klammer: '+ks.map(k=>'<b>'+esc(k.l)+'</b> … <b>'+esc(k.r.join(' '))+'</b>').join(' &nbsp;·&nbsp; ')+'</div>':'';
+};
+const PRONOUNS='ich du er es wir man mich dich sich uns mir dir ihm ihn ihr Sie Ihnen'.split(' ');
+function why(it,order,j){
+  const tile=i=>it.tiles[i], want=tile(j.best[j.at]), got=tile(order[j.at]), before=j.at?tile(order[j.at-1]):it.given[it.given.length-1];
+  let end=j.at; while(j.best[end+1]!=null&&!tile(j.best[end+1]).b) end++;
+  const between=j.best.slice(j.at,j.best.indexOf(order[j.at])).map(tile).filter(p=>p.b).pop();
+  const note=!j.verbs?it.rule
+    :between?'Die Verben stehen richtig. Aber '+q(got.t)+' gehört in den anderen Teil des Satzes, hinter '+q(between.t)+'.'
+    :/^(deren|dessen)$/.test(before.t)?q(before.t)+' und '+q(want.t)+' gehören zusammen: Nach '+q(before.t)+' kommt sofort das Nomen, ohne Artikel.'
+    :PRONOUNS.includes(want.t)?'Die Verben stehen richtig. Aber kurze Pronomen wie '+q(want.t)+' stehen weit links, gleich nach dem Verb, dem Konnektor oder dem Subjekt.'
+    :end>j.at&&got===tile(j.best[end])?'Die Verben stehen richtig. Aber '+q(got.t)+' gehört eng zum Verb und steht deshalb weiter rechts.'
+    :'Die Verben stehen richtig, aber in der Mitte passt die Reihenfolge noch nicht.';
+  return '<p><b>Stelle '+(j.at+1)+':</b> Nach '+q(before.t)+' kommt '+q(want.t)+', nicht '+q(got.t)+'.</p><p>'+note+'</p>';
+}
+
+// ---- progress ----
+const box=it=>P.seen(it.id)?P.box(it.id):0;
+const pct=items=>100*items.reduce((s,it)=>s+Math.min(Math.max(box(it)-1,0),MASTERED-1),0)/((MASTERED-1)*items.length);
+function status(){
+  const seen=ALL.filter(it=>P.seen(it.id)).length, safe=ALL.filter(it=>box(it)>=MASTERED).length;
+  DG.status('satzbau',!seen?'':(safe?safe+' von '+ALL.length+' Sätzen sicher':seen+' von '+ALL.length+' Sätzen geübt')+(best.points?' · Rekord '+best.points:''),seen?Math.round(pct(ALL)):null);
+}
+// Due sentences first (weakest on top), then new ones along the path, then the weakest of the rest.
+function pick(items){
+  const low=(a,b)=>box(a)-box(b), due=shuffle(items.filter(it=>P.isDue(it.id))).sort(low);
+  return due.concat(items.filter(it=>!P.seen(it.id)),shuffle(items.filter(it=>P.seen(it.id)&&!P.isDue(it.id))).sort(low)).slice(0,SIZE);
+}
+
+// ---- start screen ----
+function home(){
+  stop(); round=cur=null;
+  const next=pick(ALL), due=next.filter(it=>P.isDue(it.id)).length, fresh=next.filter(it=>!P.seen(it.id)).length;
+  const now=topics.find(t=>t.items.some(it=>!P.seen(it.id)));
+  const plan=[due&&due+(due===1?' Wiederholung':' Wiederholungen'),fresh&&fresh+(fresh===1?' neuer Satz':' neue Sätze')].filter(Boolean).join(' + ');
+  panel.innerHTML='<button class="go" id="go">▶ '+(plan?'Runde starten':'Trotzdem weiterüben')+'<small>'+(plan||'Für heute ist alles wiederholt 🎉')+'</small></button>'+
+    '<h2 class="sub">Dein Weg: von leicht zu schwer</h2><ol class="path" style="margin-top:0">'+topics.map((t,i)=>{
+      const n=t.items.length, seen=t.items.filter(it=>P.seen(it.id)).length, d=t.items.filter(it=>P.isDue(it.id)).length, s=best.stars[t.id]||0;
+      return '<li><button class="topic'+(t===now?' next':'')+'" data-i="'+i+'"><span class="nr">'+(i+1)+'</span><span class="in"><b>'+esc(t.title)+'</b>'+
+        '<span class="meta"><span>'+(seen?seen+' / '+n+' geübt'+(d?' · '+d+' fällig':''):n+' Sätze')+'</span>'+(t===now?'<em>als Nächstes</em>':'')+'</span>'+
+        '<span class="track"><i style="width:'+pct(t.items).toFixed(1)+'%"></i></span></span>'+
+        '<span class="stars" role="img" aria-label="'+s+' von 3 Sternen">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</span></button></li>'; }).join('')+'</ol>'+
+    '<details class="rule"><summary>Alle Regeln auf einen Blick</summary><dl class="rules">'+topics.map(t=>'<dt>'+esc(t.title)+'</dt><dd>'+esc(t.tip)+solution(t.items[0],t.items[0].good[0])+'</dd>').join('')+'</dl></details>'+
+    '<div class="note"><b>So geht’s:</b> Tippe die Teile der Reihe nach an. Nochmal tippen legt ein Teil zurück. Kommas setzt das Spiel für dich. '+
+    'Pro Teil gibt es 10 Punkte, ab 3 richtigen Sätzen in Folge das 1,5-Fache, ab 6 das Doppelte. Ein Tipp kostet '+HINT+' Punkte, und der Satz steigt nicht auf.<br>'+
+    '<b>Tastatur:</b> Zifferntasten oder Pfeile + Enter, Rücktaste nimmt das letzte Teil zurück.</div><div id="tools"></div>';
+  $('tools').appendChild(DG.muteButton());
+  if(ALL.some(it=>P.seen(it.id))||best.points){
+    const r=document.createElement('button'); r.className='skip'; r.style.marginLeft='12px'; r.textContent='Fortschritt zurücksetzen';
+    r.onclick=()=>{ if(confirm('Fortschritt für dieses Spiel wirklich zurücksetzen?')){ P.reset(); best={stars:{}}; store(KEY+':best',best); status(); home(); } };
+    $('tools').appendChild(r);
+  }
+  $('go').onclick=()=>start(pick(ALL),null);
+  panel.querySelectorAll('.topic').forEach(b=>b.onclick=()=>start(pick(topics[b.dataset.i].items),topics[b.dataset.i]));
+}
+
+// ---- one round ----
+function start(items,topic){
+  round={items,topic,queue:items.map(it=>({it})),i:0,right:0,points:0,streak:0,marks:[],missed:[]};
+  show();
+}
+function show(){
+  stop();
+  if(round.i>=round.queue.length) return finish();
+  const card=round.queue[round.i], it=card.it, t=topics.find(x=>x.id===it.topic), n=it.tiles.length;
+  let pool; do pool=shuffle(it.good[0]); while(judge(it,pool).v!=='no');
+  cur={card,it,pool,slots:it.good[0],hints:0,done:false};
+  panel.innerHTML='<div class="bar2"><button class="skip" id="quit">✕ Beenden</button><span id="score"></span></div>'+
+    '<div class="dots" id="dots" aria-hidden="true"></div>'+
+    '<div class="counter" style="margin:0 0 8px">'+(card.retry?'<span class="re">↻ nochmal</span>':'Satz '+(round.marks.length+1)+' / '+round.items.length)+' · '+esc(t.title)+'</div>'+
+    '<div class="line" id="line" role="group" aria-label="Dein Satz"></div><div id="below"><div class="pool" id="pool" role="group" aria-label="Diese Teile fehlen noch"></div>'+
+    '<div class="btns"><button id="hint">💡 Tipp (−'+HINT+' Punkte)</button></div>'+
+    '<details class="rule"><summary>Regel ansehen</summary><p>'+esc(t.tip)+'</p></details></div>';
+  score();
+  // Reserve the height of the full sentence, so that the tiles below don't move while you tap.
+  draw(); $('line').style.minHeight=$('line').offsetHeight+'px';
+  cur.slots=Array(n).fill(-1); draw(0);
+  $('quit').onclick=home; $('hint').onclick=hint;
+  panel.onclick=e=>{
+    const b=e.target.closest('.w'); if(!b||cur.done) return;
+    if(b.dataset.n) place(+b.dataset.n); else if(b.dataset.k) take(+b.dataset.k);
+  };
+  keys=e=>{
+    const free=[...panel.querySelectorAll('#pool .w:enabled')], dir={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(/^[1-9]$/.test(e.key)){ place(e.key-1); return true; }
+    if(e.key==='Backspace'){ const k=cur.slots.findLastIndex(x=>x>=0); if(k>=0) take(k); return true; }
+    if(dir&&free.length){ const i=free.indexOf(document.activeElement); free[i<0?0:(i+dir+free.length)%free.length].focus(); return true; }
+  };
+}
+function score(){
+  $('score').textContent='⭐ '+round.points+(round.streak>1?' · 🔥 '+round.streak:'');
+  $('dots').innerHTML=round.items.map((_,i)=>{ const m=round.marks[i]; return '<i class="'+(m||(i===round.marks.length&&!cur.card.retry&&!cur.done?'now':''))+'">'+({ok:'✓',no:'✗',odd:'≈'}[m]||'')+'</i>'; }).join('');
+}
+const factor=()=>round.streak>=6?2:round.streak>=3?1.5:1;
+
+// n = position in the pool. The next free place always is the first gap.
+function draw(focus){
+  const it=cur.it, gap=cur.slots.indexOf(-1);
+  $('line').innerHTML=it.given.map(p=>'<span class="w fix">'+esc(p.t+p.c)+'</span>').join('')+cur.slots.map((t,k)=>t<0?
+    '<span class="slot'+(k===gap?' at':'')+'">'+(k+1)+'</span>':'<button type="button" class="w" data-k="'+k+'" title="zurücklegen">'+esc(it.tiles[t].t)+'</button>').join('')+'<span class="endmark">'+it.end+'</span>';
+  $('pool').innerHTML=cur.pool.map((t,n)=>{ const used=cur.slots.includes(t);
+    return '<button type="button" class="w'+(used?' gone" disabled':'"')+' data-n="'+n+'"><kbd>'+(n+1)+'</kbd>'+esc(it.tiles[t].t)+'</button>'; }).join('');
+  if(focus!=null){
+    const free=[...$('pool').children].filter(b=>!b.disabled), b=free.find(b=>+b.dataset.n>=focus)||free[0];
+    if(b) b.focus({preventScroll:true});
+  }
+}
+function place(n){
+  const t=cur.pool[n], k=cur.slots.indexOf(-1);
+  if(cur.done||t==null||k<0||cur.slots.includes(t)) return;
+  cur.slots[k]=t; draw(n+1);
+  if(!cur.slots.includes(-1)) check();
+}
+function take(k){ const t=cur.slots[k]; cur.slots[k]=-1; draw(cur.pool.indexOf(t)); }
+// Keeps everything that is right so far and adds the next tile.
+function hint(){
+  if(cur.done) return;
+  const {it,slots}=cur, word=i=>i<0?'':it.tiles[i].t;
+  let k=-1, way; it.good.forEach(g=>{ let i=0; while(i<g.length&&word(g[i])===word(slots[i])) i++; if(i>k){ k=i; way=g; } });
+  cur.hints++; cur.slots=way.map((t,i)=>i<=k?t:-1); draw(0);
+  if(!cur.slots.includes(-1)) check();
+}
+
+function check(){
+  const {it,card,slots,hints}=cur, j=judge(it,slots), good=j.v==='ok'||j.v==='alt';
+  cur.done=true; keys=null; DG.logAnswer();
+  if(j.v==='no'){
+    P.grade(it.id,false); round.streak=0;
+    if(!card.retry) round.missed.push(it);
+    round.queue.splice(Math.min(round.i+4,round.queue.length),0,{it,retry:true});
+  }else if(!card.retry){
+    round.right++;
+    if(good&&!hints){ P.grade(it.id,true); round.streak++; }
+    else if(good&&(!P.seen(it.id)||P.isDue(it.id))) P.set(it.id,P.box(it.id));   // solved with a hint: same box
+  }
+  const gain=j.v==='no'?0:Math.max(0,Math.round(10*slots.length*(card.retry?.5:hints?1:factor()))-HINT*hints);
+  round.points+=gain; if(!card.retry) round.marks.push(good?'ok':j.v);
+  status(); score();
+  j.v==='no'?DG.sound.bad():round.streak>1?DG.sound.combo(round.streak):DG.sound.ok();
+  feedback(j,gain);
+}
+function feedback(j,gain){
+  const {it,slots}=cur, main=it.good[0], line=$('line'), plus=gain?' <b>+'+gain+'</b>':'';
+  let html;
+  if(j.v==='no'){
+    line.classList.add('bad');
+    line.querySelectorAll('button').forEach((b,k)=>{ b.disabled=true; b.classList.add(k<j.at?'hit':k===j.at?'miss':'rest');
+      if(k<=j.at) b.insertAdjacentText('afterbegin',k<j.at?'✓ ':'✗ '); });
+    html=why(it,slots,j)+'<p>So ist es richtig:</p>'+solution(it,j.best)+caption(it,j.best);
+  }else{
+    line.innerHTML=solution(it,slots);
+    html=j.v==='odd'?'≈ <b>Das ist möglich</b>, klingt aber stark betont oder umgangssprachlich.'+plus+'<p>Neutral ist:</p>'+solution(it,main)+caption(it,main)
+      :'✓ <b>'+(j.v==='alt'?'Auch richtig!':'Richtig!')+'</b>'+plus+caption(it,slots)+
+        (j.v==='alt'?'<p>Genauso gut: '+esc(text(it,main))+'</p>':it.good[1]?'<p>Auch möglich: '+esc(text(it,it.good[1]))+'</p>':'');
+  }
+  $('below').innerHTML='<div class="fb show '+({no:'no',odd:'odd'}[j.v]||'ok')+'" role="status">'+html+'</div><div class="btns"><button class="main" id="next">Weiter →</button></div>';
+  if(DG.canSpeak){
+    const b=document.createElement('button'); b.type='button'; b.className='say'; b.textContent='🔊 Anhören';
+    b.onclick=()=>{ clearTimeout(timer); DG.speak(text(it,j.v==='no'?j.best:j.v==='odd'?main:slots)); }; $('below').firstChild.appendChild(b);
+  }
+  const next=()=>{ round.i++; show(); };
+  shown=Date.now(); $('next').onclick=next;
+  $('next').focus({preventScroll:true});
+  $('next').scrollIntoView({block:'nearest'});
+  keys=e=>{ if(e.key==='Enter'||e.key===' '){ $('next').click(); return true; } };
+  if(j.v==='ok') timer=setTimeout(next,3200);
+}
+
+function finish(){
+  const r=round, n=r.items.length, part=r.right/n, s=part>=.9?3:part>=.7?2:part>=.5?1:0, record=r.points>(best.points||0);
+  if(record) best.points=r.points;
+  if(r.topic) best.stars[r.topic.id]=Math.max(best.stars[r.topic.id]||0,s);
+  store(KEY+':best',best); status(); if(part>=.7) DG.sound.win();
+  const after=r.topic&&s>1?topics[topics.indexOf(r.topic)+1]:null, again=()=>start(pick(r.topic?r.topic.items:ALL),r.topic);
+  panel.innerHTML='<div class="end"><div class="score">⭐ '+r.points+'</div><div class="stars" style="font-size:1.7rem" role="img" aria-label="'+s+' von 3 Sternen">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</div>'+
+    '<b>'+r.right+' von '+n+' beim ersten Versuch</b><br>'+(record?'🏆 Neuer Rekord!':'Rekord: '+best.points)+'<br>'+
+    (part===1?'Fehlerfrei! Die Klammer sitzt.':part>=.7?'Stark! Die meisten Verben stehen schon von selbst richtig.':'Dranbleiben: Genau diese Sätze kommen als Erste wieder.')+'</div>'+
+    (r.missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+r.missed.map(it=>solution(it,it.good[0])).join('')+'</div>':'')+
+    '<div class="btns" style="flex-wrap:wrap" id="ends"></div>';
+  [['Themen',home]].concat(after?[['Nochmal',again],['Weiter: '+after.title+' →',()=>start(pick(after.items),after),1]]:[['Nächste Runde →',again,1]]).forEach(([label,fn,main])=>{
+    const b=document.createElement('button'); b.textContent=label; if(main) b.className='main'; b.onclick=fn; $('ends').appendChild(b); if(main) b.focus({preventScroll:true}); });
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.repeat){ if(e.key==='Enter'||/^[1-9]$/.test(e.key)) e.preventDefault(); return; }
+  if(!keys||e.ctrlKey||e.metaKey||e.altKey) return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest('button,a,summary')) return;   // the focused element handles it
+  if(keys(e)) e.preventDefault();
+});
+home(); if(ALL.some(it=>P.seen(it.id))) status();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Artikel-Blitz (der, die, das gegen die Zeit)</title>
+<style>
+  /* ---- menu, result, practice ---- */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px;}
+  .levels button{cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;line-height:1.35;text-align:center;}
+  .levels b,.levels small{display:block;} .levels small{color:var(--muted);font-size:.76rem;} .levels .rec{font-weight:700;color:var(--warm);}
+  .levels button[aria-pressed=true]{border-color:var(--accent);background:#eef4fc;box-shadow:inset 0 0 0 1.5px var(--accent);}
+  .levels button[aria-pressed=true] b::before{content:'✓ ';color:var(--accent);}
+  .label{font-size:.78rem;font-weight:700;color:var(--muted);}
+  .how{margin:16px 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem;} .how li{margin:.35em 0;} .how span{white-space:nowrap;}
+  kbd{font:inherit;font-size:.82em;font-weight:700;border:1px solid #cfd5e6;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff;color:var(--ink);}
+  .btns{flex-wrap:wrap;} .btns button{flex:1 1 150px;min-height:46px;}
+  .end{position:relative;} .record{font-weight:700;margin-top:2px;} .record.new{color:var(--warm);font-size:1.1rem;}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+  .facts div{border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.78rem;color:var(--muted);line-height:1.35;}
+  .facts b{display:block;white-space:nowrap;font-size:1.15rem;color:var(--ink);}
+  .miss{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
+  .miss>div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.45;} .miss .w{font-weight:700;} .miss small{display:block;color:var(--muted);font-size:.86rem;}
+  .miss .rule{color:#6b5a2a;} .miss .you{color:var(--bad);}
+  .miss button{flex:none;width:42px;height:42px;border:1.5px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;}
+  .say{min-height:40px;}
+
+  /* ---- the arcade screen covers the page while a round is running ---- */
+  html:has(body.playing),body.playing{overflow:hidden;overscroll-behavior:none;}
+  body.playing #app>*:not(#panel){visibility:hidden;}
+  .stage{position:fixed;inset:0 0 auto;height:100vh;height:100dvh;z-index:9;display:flex;flex-direction:column;
+    padding:0 max(0px,calc(50vw - 270px));background:#15152b;color:#fff;transition:background .5s;outline:0;
+    touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}
+  .stage *{-webkit-tap-highlight-color:transparent;} .stage button{touch-action:none;}
+  .stage[data-m="2"]{background:#1b1838} .stage[data-m="3"]{background:#241a47} .stage[data-m="4"]{background:#2f1b55} .stage[data-m="5"]{background:#3c1a5f}
+  .stage :focus-visible{outline:3px solid #ffd166;outline-offset:-3px;}
+  .hud{display:grid;grid-template-columns:44px 58px 1fr auto;align-items:center;gap:6px;padding:6px 10px 4px 6px;line-height:1.1;}
+  .pause{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.1);cursor:pointer;display:grid;place-items:center;}
+  .pause i{width:14px;height:16px;border:solid #fff;border-width:0 5px;}
+  .time{font-size:1.9rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;} .time.low{color:#ff8f7d;}
+  .mult{display:flex;align-items:center;justify-content:center;gap:8px;} .mult b{font-size:1.5rem;color:#ffd166;}
+  .pips{display:flex;gap:3px;} .pips i{width:8px;height:14px;border-radius:3px;background:rgba(255,255,255,.18);} .pips i.on{background:#ffd166;}
+  .points{text-align:right;min-width:84px;} .points b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;} .points small{color:#b9bcd6;font-size:.74rem;}
+  .clock{height:5px;margin:0 8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;}
+  .clock i{display:block;height:100%;background:#ffd166;transform-origin:0 50%;} .clock.low i{background:#ff8f7d;}
+  .soon{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;font-size:.84rem;color:#b9bcd6;white-space:nowrap;} .soon b{color:#fff;}
+  .field{position:relative;flex:1;min-height:0;overflow:hidden;}
+  .lane{position:absolute;top:0;bottom:0;width:33.334%;border:0;padding:0;background:none;color:#fff;cursor:pointer;--c:var(--der);}
+  .lane.die{left:33.333%;--c:var(--die);} .lane.das{left:66.666%;--c:var(--das);}
+  .lane::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 10%,var(--c));opacity:.4;border:solid rgba(255,255,255,.07);border-width:0 1px;}
+  @media (hover:hover){.lane:hover::before{opacity:.6;}}
+  .plate{position:absolute;left:4px;right:4px;bottom:6px;height:76px;display:grid;place-content:center;border-radius:14px;background:var(--c);
+    border:2px solid rgba(255,255,255,.35);font-size:1.6rem;font-weight:800;line-height:1.2;}
+  .plate small{font-size:.7rem;font-weight:600;opacity:.85;} @media (hover:none){.plate small{display:none;}}
+  .lane.yes .plate{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55);}
+  .lane.no .plate{background:#4a4c63;text-decoration:line-through;} .lane.no .plate::after{content:'✗';position:absolute;top:0;right:8px;text-decoration:none;}
+  .word{position:absolute;left:50%;top:0;padding:9px 16px;border-radius:12px;background:#fff;color:var(--ink);font-size:1.75rem;font-weight:800;line-height:1.25;
+    white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;will-change:transform;transform-origin:50% 50%;}
+  .word.der{background:var(--der);color:#fff} .word.die{background:var(--die);color:#fff} .word.das{background:var(--das);color:#fff}
+  .fuse{display:none;height:7px;margin-top:6px;border-radius:4px;background:#e6e9f2;overflow:hidden;} .fuse i{display:block;height:100%;background:var(--warm);transform-origin:0 50%;}
+  .calm .fuse{display:block;}
+  .ribbon{position:absolute;left:8px;right:8px;bottom:92px;padding:7px 10px;border-radius:12px;background:#fff;color:var(--ink);text-align:center;font-size:1.15rem;font-weight:700;
+    line-height:1.4;pointer-events:none;overflow-wrap:anywhere;z-index:2;} .ribbon:empty{display:none;}
+  .ribbon .x{color:var(--bad);} .ribbon small{display:block;color:var(--muted);font-weight:600;font-size:.84rem;}
+  .spark{position:absolute;left:0;top:0;pointer-events:none;font-weight:800;white-space:nowrap;} .float{font-size:1.3rem;color:#ffd166;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+  .pop{font-size:2.6rem;color:#ffd166;text-shadow:0 3px 12px rgba(0,0,0,.7);} .bit{width:9px;height:9px;border-radius:3px;}
+  .flash{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 60px 8px #ff6b5a;}
+  .cover{position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:10px;text-align:center;padding:16px;background:rgba(15,15,34,.8);} .cover[hidden]{display:none;}
+  .cover.solid{background:#15152b;} .cover .n{font-size:4.6rem;font-weight:800;line-height:1.1;color:#ffd166;} .cover p{margin:0;color:#dfe1f2;}
+  .cover .btns{width:min(260px,80vw);flex-direction:column;margin:0;} .cover .btns button{flex:none;color:var(--ink);} .cover .btns .main{color:#fff;} .cover .say{color:var(--ink);justify-self:center;}
+  @media (hover:none){.cover .keys{display:none;}} @media (hover:hover){.cover .taps{display:none;}}
+  @media (max-height:440px){.plate{height:52px;} .ribbon{bottom:66px;} .cover .n{font-size:3rem;} .cover .btns{flex-direction:row;width:min(480px,90vw);} .cover .btns button{flex:1 1 120px;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/answers.js?v=6"></script>
+<script src="data/gender.js?v=6"></script>
+<script>
+(()=>{
+'use strict';
+// Nouns that also exist with another article are left out: here the word appears without its meaning,
+// so the "wrong" article could be right. Checked for all 395 nouns against Wiktionary data.
+const SKIP=new Set([
+  // two words with different meanings
+  'Mensch',   // das Mensch (abwertend, regional)
+  'Kunde',    // die Kunde = Nachricht
+  'Tag',      // das Tag (HTML)
+  'Moment',   // das Moment = Umstand, Drehmoment
+  'Bus',      // seltenes zweites Wort, auch die
+  'Reis',     // das Reis = Zweig
+  'Messer',   // der Messer = Messgerät
+  'Mund',     // die Mund = Vormundschaft (alt)
+  'Husten',   // das Husten (substantiviertes Verb)
+  'Wetter',   // der Wetter = jemand, der wettet
+  'See',      // die See = Meer
+  'Mangel',   // die Mangel = Bügelmaschine
+  'Gehalt',   // der Gehalt = Inhalt
+  'Steuer',   // das Steuer = Lenkrad
+  'Kredit',   // das Kredit = Habenseite eines Kontos
+  'Modul',    // der Modul = Verhältniszahl in der Technik
+  'Kaffee',   // das Kaffee = Café (alt)
+  // same meaning, but the article varies by region or usage
+  'Monat','Butter','Teller','Luft','Kompromiss','Bereich'
+]);
+const deck=DG.decks.gender, NOUNS=deck.items.filter(it=>!SKIP.has(it.id)), GROUPS=[...new Set(NOUNS.map(it=>it.group))];
+const ARTS=['der','die','das'], KEY='deutschgame:blitz:', ROUND=60000, BEAT=600;
+// from/to: ms a word takes to fall at tempo 1 and tempo 10. pts: base points, plus the same again as speed bonus.
+const LEVELS={
+  ruhig:{name:'Gemütlich',info:'6 s pro Wort',from:6000,to:3500,pts:10},
+  flott:{name:'Flott',info:'4 s pro Wort',from:4000,to:2000,pts:15},
+  turbo:{name:'Turbo',info:'2,6 s pro Wort',from:2600,to:1200,pts:20}
+};
+const TEMPI=10, MOVE=150, HOLD=650, LOCK=300;   // LOCK: a double tap must not sort the next word as well
+const LANE={1:0,2:1,3:2,ArrowLeft:0,ArrowDown:1,ArrowRight:2};
+
+const {panel,root,$}=DG.page({id:'blitz',title:'Artikel-Blitz ⚡',tag:'Arcade · Genus',
+  subtitle:'60 Sekunden, drei Spuren: der, die, das. Schick jedes Wort in die richtige Spur, bevor es unten ankommt.',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="gender.html">Der · Die · Das →</a></nav>'});
+const lead=root.querySelector('.lead');
+
+const obj=k=>{ const v=DG.load(KEY+k,{}); return v&&typeof v==='object'?v:{}; };
+const opts=Object.assign({topic:'',level:'flott'},obj('opts'));
+if(!LEVELS[opts.level]) opts.level='flott';
+if(!GROUPS.includes(opts.topic)) opts.topic='';
+// Records: {"<level>|<topic>": points}. Every level and topic has its own, because they are not equally hard.
+const recordOf=(level=opts.level)=>+obj('best')[level+'|'+opts.topic]||0;
+const label=()=>LEVELS[opts.level].name+' · '+(opts.topic||'Alle Themen');
+const points=n=>n===1?'1 Punkt':n+' Punkte';
+function status(){
+  const top=Object.entries(obj('best')).filter(([k])=>LEVELS[k.split('|')[0]]).sort((a,b)=>b[1]-a[1])[0];
+  if(top) DG.status('blitz','Rekord: '+points(top[1])+' ('+LEVELS[top[0].split('|')[0]].name+')');
+}
+
+let G=null, P=null, raf=0, last=0, keys=null, recent=new Set();
+// Progress is shared with the gender game, which may have written to it in another tab: always start from the stored state.
+const reload=()=>{ P=DG.progress('gender'); };
+// Every answer counts for the streak, but only the first one per word and round (including the practice after it) moves the word.
+function grade(it,ok){
+  DG.logAnswer();
+  if(!G.graded.has(it.id)){ G.graded.add(it.id); reload(); P.grade(it.id,ok); }
+}
+const pool=()=>NOUNS.filter(it=>!opts.topic||it.group===opts.topic);
+const urgent=it=>P.weak(it.id)||P.isDue(it.id);
+function stop(){ cancelAnimationFrame(raf); raf=0; keys=null; if(DG.canSpeak) speechSynthesis.cancel(); }
+function leaveStage(){ stop(); document.body.classList.remove('playing'); }
+function buttons(list){
+  const b=document.createElement('div'); b.className='btns';
+  list.forEach(([text,fn,main])=>{ const x=document.createElement('button'); x.type='button'; x.textContent=text; if(main) x.className='main'; x.onclick=fn; b.appendChild(x); });
+  return b;
+}
+
+// ---- menu ----
+function menu(){
+  leaveStage(); reload(); lead.hidden=false;
+  const p=pool(), due=p.filter(urgent).length;
+  panel.innerHTML='<div class="label" id="lv">Schwierigkeit</div><div class="levels" role="group" aria-labelledby="lv">'+Object.entries(LEVELS).map(([k,l])=>
+      '<button type="button" data-l="'+k+'" aria-pressed="'+(k===opts.level)+'"><b>'+l.name+'</b><small>'+l.info+'</small><small class="rec">'+(recordOf(k)?'🏆 '+recordOf(k):'kein Rekord')+'</small></button>').join('')+'</div>'+
+    '<div class="controls"><label>Thema<select id="topic"><option value="">Alle Themen ('+NOUNS.length+')</option>'+GROUPS.map(g=>
+      '<option value="'+DG.esc(g)+'">'+DG.esc(g)+' ('+NOUNS.filter(it=>it.group===g).length+')</option>').join('')+'</select></label></div>'+
+    '<div id="go"></div>'+
+    '<div class="counter">'+(due?(due===1?'1 Wort ist':due+' Wörter sind')+' heute fällig oder noch unsicher. Damit fängst du an.':p.length+' Wörter in dieser Auswahl')+'</div>'+
+    '<ul class="how"><li>Tipp auf eine Spur oder drück <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span> oder <span><kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd></span>.</li>'+
+    '<li>Je früher du dich entscheidest, desto mehr Punkte bekommst du. Nach je fünf richtigen Wörtern in Folge steigt der Multiplikator, höchstens bis ×5.</li>'+
+    '<li>Für jede Schwierigkeitsstufe und jedes Thema gibt es einen eigenen Rekord.</li>'+
+    '<li>Deine Antworten zählen auch für den Fortschritt in „Der · Die · Das“.</li></ul>';
+  $('topic').value=opts.topic;
+  $('topic').onchange=e=>{ opts.topic=e.target.value; DG.store(KEY+'opts',opts); menu(); $('topic').focus({preventScroll:true}); };
+  panel.querySelectorAll('.levels button').forEach(b=>b.onclick=()=>{
+    opts.level=b.dataset.l; DG.store(KEY+'opts',opts); menu(); panel.querySelector('[data-l='+opts.level+']').focus({preventScroll:true});
+  });
+  const go=buttons([['Los geht’s ⚡',play,true]]); $('go').appendChild(go);
+  const m=document.createElement('div'); m.style.textAlign='center'; m.appendChild(DG.muteButton()); panel.appendChild(m);
+  keys=e=>{ if(e.key==='Enter'){ play(); return true; } };
+}
+
+// ---- which words, in which order ----
+// Two weak or due words, then one other; words of the previous round come last.
+function makeQueue(){
+  const mix=DG.shuffle(pool()), first=mix.filter(urgent).sort((a,b)=>P.weak(b.id)-P.weak(a.id));
+  const rest=mix.filter(it=>!urgent(it)).sort((a,b)=>recent.has(a.id)-recent.has(b.id)), q=[];
+  while(first.length||rest.length) q.push(...DG.shuffle([...first.splice(0,2),...rest.splice(0,1)]));
+  return q;
+}
+// Small topics run out of words within a round: then start over, but never with the word just shown.
+function refill(){
+  if(G.queue.length) return;
+  G.queue=makeQueue();
+  if(G.cur&&G.queue.length>1&&G.queue[0]===G.cur.it) G.queue.push(G.queue.shift());
+}
+
+// ---- a round ----
+let stage, field, word, calm, W, H, BASE;
+function play(){
+  stop(); reload(); calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  G={phase:'count',wait:3*BEAT,left:ROUND,score:0,combo:0,longest:0,right:0,total:0,tempo:1,lock:0,note:0,
+    cur:null,queue:[],graded:new Set(),played:new Set(),missed:new Map(),record:recordOf(),beaten:false};
+  refill();
+  document.body.classList.add('playing');
+  panel.innerHTML='<div class="stage'+(calm?' calm':'')+'" id="stage" data-m="1">'+
+    '<div class="hud"><button type="button" class="pause" id="pause" aria-label="Pause"><i></i></button><div class="time" id="time" role="timer" aria-label="Sekunden übrig">60</div>'+
+    '<div class="mult"><b id="mult">×1</b><span class="pips" id="pips" aria-hidden="true">'+'<i></i>'.repeat(5)+'</span></div>'+
+    '<div class="points"><b id="score">0</b><small id="goal">'+(G.record?'Rekord '+G.record:'Punkte')+'</small></div></div>'+
+    '<div class="clock" id="clock"><i></i></div><div class="soon"><span>Gleich: <b id="soon">…</b></span><span id="tempo">Tempo 1</span></div>'+
+    '<div class="field" id="field">'+ARTS.map((a,i)=>'<button type="button" class="lane '+a+'" data-i="'+i+'"><span class="plate">'+a+'<small>'+(i+1)+' oder '+'←↓→'[i]+'</small></span></button>').join('')+
+    '<div class="word" id="word" hidden><span></span><div class="fuse"><i></i></div></div><div class="ribbon" id="ribbon" role="status"></div><div class="flash" id="flash"></div><div class="cover" id="cover"></div></div></div>';
+  stage=$('stage'); field=$('field'); word=$('word');
+  // pointerdown answers without delay; click remains for keyboard and assistive technology.
+  let touched=-1e9;
+  field.querySelectorAll('.lane').forEach(b=>{
+    b.onpointerdown=e=>{ if(e.button) return; touched=performance.now(); decide(+b.dataset.i); };
+    b.onclick=()=>{ if(performance.now()-touched>700) decide(+b.dataset.i); };
+  });
+  stage.onpointerup=()=>{ touched=performance.now(); };   // the click after a long press isn't a second answer
+  stage.oncontextmenu=e=>e.preventDefault();
+  $('pause').onclick=pause;
+  document.activeElement.blur();
+  keys=playKeys; measure(); countdown(); run();
+}
+function playKeys(e){
+  if(e.key in LANE){ if(!e.repeat) decide(LANE[e.key]); return true; }
+  if(e.key==='ArrowUp') return true;
+  if(/^(p|Escape)$/i.test(e.key)){ if(!e.repeat) pause(); return true; }
+}
+function measure(){
+  W=field.clientWidth; H=field.clientHeight; BASE=field.querySelector('.plate').offsetHeight+12;
+  if(G.cur) fit();
+}
+function fit(){   // long nouns: smaller type instead of a cut-off tile
+  word.style.fontSize=''; const w=word.offsetWidth, room=W-20;
+  if(w>room) word.style.fontSize=(28*room/w).toFixed(1)+'px';
+  G.cur.w=word.offsetWidth; G.cur.h=word.offsetHeight;
+}
+function run(){ cancelAnimationFrame(raf); last=performance.now(); raf=requestAnimationFrame(frame); }
+function frame(now){
+  raf=requestAnimationFrame(frame);
+  const dt=Math.max(0,Math.min(100,now-last)); last=now; step(dt);
+}
+function step(dt){
+  if(G.phase==='count'){
+    const before=Math.ceil(G.wait/BEAT); G.wait-=dt; const n=Math.ceil(G.wait/BEAT);
+    if(n<=0) begin(); else if(n!==before) countdown();
+    return;
+  }
+  if(G.phase==='over'){ if((G.wait-=dt)<=0) finish(); return; }
+  G.left-=dt; G.lock-=dt;
+  if(G.note>0&&(G.note-=dt)<=0) $('ribbon').textContent='';
+  drawTime();
+  if(G.left<=0) return timeUp();
+  const c=G.cur; c.t+=dt;
+  if(c.falling&&c.t>=c.ms) settle(-1);
+  else if(!c.falling&&c.t>=(!c.ok?HOLD:calm?2*MOVE:MOVE)){ if(c.ok) landed(c); return spawn(); }
+  draw();
+}
+function drawTime(){
+  const s=Math.max(0,Math.ceil(G.left/1000)), low=s<=10;
+  if($('time').textContent!==String(s)) $('time').textContent=s;
+  $('time').classList.toggle('low',low); $('clock').classList.toggle('low',low);
+  $('clock').firstChild.style.transform='scaleX('+Math.max(0,G.left/ROUND)+')';
+}
+function countdown(){
+  const n=Math.ceil(G.wait/BEAT), c=$('cover'); c.hidden=false; c.className='cover'+(G.cur?' solid':'');
+  c.innerHTML='<div class="n">'+n+'</div><p class="keys">← der &nbsp; ↓ die &nbsp; → das</p><p class="taps">Tipp auf die richtige Spur!</p>';
+  fx(c.firstChild,[{transform:'scale(1.5)',opacity:.2},{transform:'scale(1)',opacity:1}],220);
+  DG.sound.combo(1);
+}
+function begin(){
+  G.phase='run'; $('cover').hidden=true; DG.sound.combo(12);
+  if(!G.cur){ pop('Los!'); spawn(); }
+}
+function spawn(){
+  const L=LEVELS[opts.level]; refill();
+  const it=G.queue.shift();
+  G.cur={it,falling:true,t:0,ms:L.from*Math.pow(L.to/L.from,(G.tempo-1)/(TEMPI-1))}; refill();
+  field.querySelectorAll('.lane').forEach(l=>l.classList.remove('yes','no'));
+  word.className='word'; word.hidden=false; word.firstChild.textContent=it.q; $('soon').textContent=G.queue[0].q;
+  G.played.add(it.id); fit(); draw();
+}
+function draw(){
+  const c=G.cur, p=Math.min(1,c.t/c.ms);
+  if(calm) c.y=(H-BASE-c.h)*.3;
+  else if(c.falling) c.y=(H-BASE-c.h)*p;
+  if(c.falling||calm){
+    word.style.transform='translate(-50%,'+c.y+'px)'; word.style.opacity=1;
+    if(calm&&c.falling) word.querySelector('.fuse i').style.transform='scaleX('+(1-p)+')';
+    return;
+  }
+  // sorted: fly into the plate of the right lane and shrink to its width
+  const e=Math.min(1,c.t/MOVE), k=e*e, x=(c.lane-1)*W/3*e, y=c.y+(H-BASE/2-c.h/2-c.y)*k;
+  word.style.transform='translate(calc(-50% + '+x+'px),'+y+'px) scale('+(1+(Math.min(1,(W/3-14)/c.w)-1)*e)+')';
+  word.style.opacity=e<1||c.ok?1:0;
+}
+function decide(i){ if(G&&G.phase==='run'&&G.cur.falling&&G.lock<=0) settle(i); }
+
+// i = chosen lane, or -1 when the word landed without a decision
+function settle(i){
+  const c=G.cur, it=c.it, ok=ARTS[i]===it.a, p=Math.min(1,c.t/c.ms);
+  G.total++; G.lock=LOCK;
+  if(i>=0) grade(it,ok);
+  c.falling=false; c.ok=ok; c.t=0; c.lane=ARTS.indexOf(it.a);
+  word.classList.add(it.a); word.firstChild.textContent=it.a+' '+it.q; fit();
+  const lanes=field.querySelectorAll('.lane'); lanes[c.lane].classList.add('yes');
+  if(ok){
+    const old=mult(); G.right++; G.combo++; G.longest=Math.max(G.longest,G.combo);
+    if(G.right%3===0) G.tempo=Math.min(TEMPI,G.tempo+1);
+    const base=LEVELS[opts.level].pts, plus=(base+Math.round(base*(1-p)))*mult(); G.score+=plus;
+    DG.sound.combo(G.combo); $('ribbon').textContent=''; G.note=0;
+    spark('float','+'+plus,(c.lane+.5)*W/3,H-BASE-26,[{opacity:1},{opacity:1,offset:.5},{opacity:0,dy:-70}],750);
+    if(mult()>old) pop('×'+mult());
+    else if(G.record&&!G.beaten&&G.score>G.record) pop('🏆 Rekord!');
+    if(G.record&&G.score>G.record) G.beaten=true;
+  }else{
+    G.combo=0; G.tempo=Math.max(1,G.tempo-1);
+    if(!G.missed.has(it.id)) G.missed.set(it.id,{it,said:ARTS[i]});
+    if(i>=0) lanes[i].classList.add('no');
+    $('ribbon').innerHTML=(i<0?'Zu spät: ':'<span class="x">✗</span> ')+'<span class="art '+it.a+'">'+it.a+'</span> '+it.q+(rule(it)?'<small>'+rule(it)+'</small>':''); G.note=2200;
+    DG.sound.bad();
+    fx(field,[0,-9,8,-6,4,0].map(x=>({transform:'translateX('+x+'px)'})),260);
+    fx($('flash'),[{opacity:.75},{opacity:0}],350);
+  }
+  hud();
+}
+const mult=()=>Math.min(5,1+Math.floor(G.combo/5));
+// Only the part of the hint that explains the gender; notes about Switzerland or the plural would distract here.
+const rule=it=>{ const r=(it.hint||'').split(' · ')[0]; return /→|aber/.test(r)&&r.length<34?r:''; };
+function hud(){
+  const m=mult(); $('mult').textContent='×'+m; stage.dataset.m=m; $('score').textContent=G.score; $('tempo').textContent='Tempo '+G.tempo;
+  [...$('pips').children].forEach((x,i)=>x.classList.toggle('on',m===5||i<G.combo%5));
+  if(G.beaten) $('goal').textContent='🏆 neuer Rekord';
+}
+
+// ---- effects (all optional: with prefers-reduced-motion nothing moves) ----
+const fx=(el,frames,ms)=>{ if(!calm&&el.animate) el.animate(frames,{duration:ms,easing:'ease-out'}); };
+function spark(cls,text,x,y,frames,ms,color,box=field){
+  if(!box.animate) return;
+  const s=document.createElement('span'); s.className='spark '+cls; s.textContent=text; if(color) s.style.background=color; s.setAttribute('aria-hidden','true');
+  box.appendChild(s);
+  s.animate(frames.map(({dx=0,dy=0,scale=1,...f})=>({...f,transform:'translate(-50%,-50%) translate('+(x+(calm?0:dx))+'px,'+(y+(calm?0:dy))+'px) scale('+(calm?1:scale)+')'})),
+    {duration:ms,easing:'ease-out'}).onfinish=()=>s.remove();
+}
+const pop=text=>spark('pop',text,W/2,H*.6,[{opacity:0,scale:.4},{opacity:1,scale:1.15,offset:.25},{opacity:1,offset:.6},{opacity:0,scale:1.3}],800);
+function burst(x,y,colors,n,reach,box){
+  if(calm) return;
+  for(let i=0;i<n;i++){
+    const a=Math.PI*(1+Math.random()), r=reach*(.4+.6*Math.random());
+    spark('bit','',x,y,[{opacity:1},{opacity:0,dx:Math.cos(a)*r,dy:Math.sin(a)*r,scale:.4}],450+Math.random()*300,colors[i%colors.length],box);
+  }
+}
+function landed(c){
+  burst((c.lane+.5)*W/3,H-BASE,['#fff','#ffd166','var(--'+c.it.a+')'],6+2*mult(),70);
+  fx(field.querySelectorAll('.plate')[c.lane],[{transform:'scale(1.09)'},{transform:'scale(1)'}],220);
+}
+
+// ---- pause ----
+function pause(){
+  if(!G||(G.phase!=='run'&&G.phase!=='count')) return;
+  cancelAnimationFrame(raf); G.phase='pause';
+  const c=$('cover'); c.hidden=false; c.className='cover solid'; c.innerHTML='<div class="n" style="font-size:2.4rem">Pause</div>';   // solid: no thinking time for free
+  c.append(buttons([['Weiter',resume,true],['Neu starten',play],['Beenden',()=>{ G=null; menu(); scrollTo(0,0); }]]),DG.muteButton());
+  c.querySelector('.main').focus({preventScroll:true});
+  keys=e=>{ if(/^(p|Escape)$/i.test(e.key)&&!e.repeat){ resume(); return true; } };
+}
+function resume(){ G.phase='count'; G.wait=3*BEAT; keys=playKeys; document.activeElement.blur(); measure(); countdown(); run(); }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); });
+addEventListener('resize',()=>{ if(G&&document.body.classList.contains('playing')) measure(); });
+
+// ---- end of a round ----
+function timeUp(){   // a short stop, so that a last hectic tap doesn't press a button on the result page
+  G.phase='over'; G.wait=1000; keys=()=>false; $('ribbon').textContent=''; word.hidden=true;
+  const c=$('cover'); c.hidden=false; c.className='cover'; c.innerHTML='<div class="n" style="font-size:2.2rem">Die Zeit ist um!</div>';
+}
+function finish(){
+  leaveStage(); recent=G.played;
+  const old=recordOf(), isNew=G.score>old;
+  if(isNew){ const all=obj('best'); all[opts.level+'|'+opts.topic]=G.score; DG.store(KEY+'best',all); status(); }
+  G.result={old,isNew}; result(true); scrollTo(0,0);
+  if(isNew) DG.sound.win();
+}
+function result(first){
+  leaveStage(); lead.hidden=true;
+  const {old,isNew}=G.result, list=[...G.missed.values()], gap=old-G.score;
+  panel.innerHTML='<div class="end" id="end"><div class="score">'+points(G.score)+'</div><div class="record'+(isNew?' new':'')+'">'+
+      (isNew?(old?'🏆 Neuer Rekord! '+points(G.score-old)+' mehr als bisher.':'🏁 Dein erster Rekord steht!')
+        :!G.score?'Diesmal keine Punkte.'+(opts.level==='ruhig'?'':' Probier es mal mit „Gemütlich“.')
+        :gap?'Noch '+points(gap)+' bis zu deinem Rekord ('+old+').':'Genauso viele Punkte wie bei deinem Rekord!')+'</div><div class="small">'+DG.esc(label())+'</div>'+
+    '<div class="facts"><div><b>'+G.right+'/'+G.total+'</b>richtig</div><div><b>'+(G.total?Math.round(100*G.right/G.total):0)+' %</b>Genauigkeit</div><div><b>'+G.longest+'</b>längste Serie</div></div></div>'+
+    '<div id="next"></div>'+
+    (list.length?'<div class="missed"><h3>Schau dir diese Wörter noch einmal an ('+list.length+')</h3>'+list.map(({it,said},i)=>
+      '<div class="miss"><div><span class="w" style="color:var(--'+it.a+')">'+it.a+' '+it.q+'</span>, '+(it.pl?'die '+it.pl:'kein Plural üblich')+
+        '<small><span lang="en">'+it.en+'</span> · <span class="you">'+(said?'dein Tipp: '+said:'zu spät')+'</span></small>'+(it.hint?'<small class="rule">'+it.hint+'</small>':'')+'</div>'+
+        (DG.canSpeak?'<button type="button" data-n="'+i+'" aria-label="'+DG.esc(it.q)+' anhören">🔊</button>':'')+'</div>').join('')+'</div>'
+      :G.total?'<div class="note">Kein einziger Fehler! Versuch es mit einem anderen Thema oder einer höheren Schwierigkeitsstufe.</div>':'');
+  panel.querySelectorAll('.miss button').forEach(b=>b.onclick=()=>{ const it=list[b.dataset.n].it; DG.speak(it.a+' '+it.q+(it.pl?', die '+it.pl:'')); });
+  const since=performance.now(), late=fn=>()=>{ if(!first||performance.now()-since>400) fn(); };
+  $('next').appendChild(buttons([['Noch eine Runde ⚡',late(play),true]].concat(list.length?[['Nur die Fehler üben',late(()=>drill(list.map(x=>x.it)))]]:[]).concat([['Thema & Schwierigkeit',late(menu)]])));
+  panel.querySelector('.main').focus({preventScroll:true});
+  keys=e=>{ if(e.key==='Enter'||/^r$/i.test(e.key)){ late(play)(); return true; } };
+  if(first&&isNew){ const w=$('end').clientWidth; [.2,.5,.8].forEach(x=>burst(w*x,40,['var(--der)','var(--die)','var(--das)','#e0a72e'],14,130,$('end'))); }
+}
+
+// ---- practice without a clock: only the missed words, each until it is right ----
+function drill(items){
+  stop(); lead.hidden=true; scrollTo(0,0);
+  const queue=DG.shuffle(items).map(it=>({it})), all=items.length; let first=0;
+  const show=()=>{
+    if(DG.canSpeak) speechSynthesis.cancel();
+    if(!queue.length) return done();
+    const card=queue.shift(), it=card.it, x=DG.ask(deck,it); let open=true;
+    panel.innerHTML='<div class="q-prompt">'+x.quiz.prompt+'</div><p class="q-sub"><span lang="en">'+it.en+'</span></p><div class="opts row">'+
+      ARTS.map((a,i)=>'<button type="button" class="opt" style="color:var(--'+a+');border-color:var(--'+a+')"><kbd>'+(i+1)+'</kbd>'+a+'</button>').join('')+
+      '</div><div class="fb" id="fb" role="status"></div><div id="next"></div><div class="counter">'+(card.retry?'<span class="re">↻ nochmal</span> · ':'')+
+      (queue.length?'danach noch '+(queue.length===1?'1 Wort':queue.length+' Wörter'):'letztes Wort')+'</div><div style="text-align:center"><button type="button" class="skip" id="back">Zurück zum Ergebnis</button></div>';
+    const opt=[...panel.querySelectorAll('.opt')];
+    const choose=i=>{
+      if(!open) return; open=false;
+      const ok=ARTS[i]===it.a; grade(it,ok); DG.sound[ok?'ok':'bad']();
+      if(ok&&!card.retry) first++;
+      if(!ok) queue.splice(Math.min(3,queue.length),0,{it,retry:true});
+      opt.forEach((b,j)=>{ b.disabled=true; if(ARTS[j]===it.a){ b.classList.add('correct'); b.append(' ✓'); } else if(j===i){ b.classList.add('wrong'); b.append(' ✗'); } });
+      const fb=$('fb'); fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML=(ok?'✓ ':'✗ ')+x.explain+(ok||it.hint?'':'<br>Merk dir das Wort am besten zusammen mit dem Artikel.');
+      if(DG.canSpeak){ const s=document.createElement('button'); s.type='button'; s.className='say'; s.textContent='🔊 Anhören'; s.onclick=()=>DG.speak(x.say); fb.append(document.createElement('br'),s); }
+      $('next').appendChild(buttons([['Weiter →',show,true]])); panel.querySelector('.main').focus({preventScroll:true});
+      keys=e=>{ if((e.key==='Enter'||e.key===' ')&&!e.repeat){ show(); return true; } };
+    };
+    opt.forEach((b,i)=>b.onclick=()=>choose(i));
+    $('back').onclick=()=>result();
+    keys=e=>{ if(e.key in LANE&&!e.repeat){ choose(LANE[e.key]); return true; } };
+  };
+  const done=()=>{
+    panel.innerHTML='<div class="end"><div class="score">👍</div><b>Alle Fehler geübt.</b><br>'+first+' von '+all+' beim ersten Versuch richtig.</div>';
+    panel.append(buttons([['Noch eine Runde ⚡',play,true],['Fehler nochmal üben',()=>drill(items)],['Zurück zum Ergebnis',()=>result()]]));
+    panel.querySelector('.main').focus({preventScroll:true});
+    keys=e=>{ if(e.key==='Enter'||/^r$/i.test(e.key)){ play(); return true; } };
+  };
+  show();
+}
+
+document.addEventListener('keydown',e=>{
+  if(!keys||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT') return;
+  if((e.target.tagName==='BUTTON'||e.target.tagName==='A')&&(e.key==='Enter'||e.key===' ')) return;   // the focused button handles it
+  if(keys(e)) e.preventDefault();
+});
+status(); menu();
+})();
+</script>
+</body>
+</html>

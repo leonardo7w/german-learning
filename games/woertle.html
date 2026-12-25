@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Wörtle (Wort des Tages)</title>
+<style>
+  [hidden]{display:none!important;}
+  .tabs.two{grid-template-columns:1fr 1fr;} .tabs.two button{min-height:44px;} .tabs.two small{font-weight:600;opacity:.85;}
+  .board{--t:clamp(38px,min(13vw,5.6vh),54px);display:grid;gap:5px;justify-content:center;outline:none;}
+  .line{display:grid;grid-auto-flow:column;grid-auto-columns:var(--t);gap:5px;}
+  .t{position:relative;display:grid;place-items:center;width:var(--t);height:var(--t);border:2px solid #d4d9e6;border-radius:9px;
+    background:#fff;color:var(--ink);font-size:calc(var(--t)*.5);font-weight:800;line-height:1;}
+  .t.on{border-color:#8d98b5;}
+  /* Three states, each with its own colour, border and corner mark. */
+  .t.ok,.key.ok span{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .t.near,.key.near span{background:#fdeee2;border:2px dashed var(--warm);color:#8a3c10;}
+  .t.out,.key.out span{background:#e3e6ee;border-color:#e3e6ee;color:#596074;}
+  .t::after{position:absolute;top:2px;right:4px;font-size:max(9px,calc(var(--t)*.23));font-weight:800;line-height:1;}
+  .t.ok::after{content:'✓';} .t.near::after{content:'↔';} .t.out::after{content:'×';}
+  .t.flip{animation:flip .36s calc(var(--i)*.16s) backwards;} .t.flip::after{animation:mark .36s calc(var(--i)*.16s) backwards;}
+  @keyframes flip{0%{transform:none;background:#fff;color:var(--ink);border:2px solid #8d98b5}
+    49%{transform:rotateX(90deg);background:#fff;color:var(--ink);border:2px solid #8d98b5}50%{transform:rotateX(90deg)}}
+  @keyframes mark{0%,49%{opacity:0}50%{opacity:1}}
+  .line.shake{animation:shake .3s;} @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .msg{min-height:1.5em;margin:8px 6px 4px;text-align:center;font-size:.92rem;font-weight:600;line-height:1.5;}
+  .tips{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;min-height:42px;margin:0 6px 6px;font-size:.88rem;color:var(--muted);}
+  .tips button{min-height:40px;cursor:pointer;border:1.5px solid #e0a72e;background:#fffaf0;border-radius:20px;padding:4px 14px;font-weight:700;color:#6b5a2a;}
+  .tips span{background:#fffaf0;color:#6b5a2a;border-radius:8px;padding:5px 9px;} .tips .skip{border:0;background:none;color:var(--muted);font-weight:400;}
+  .kb>div{display:flex;}
+  .key{flex:1 1 0;min-width:0;height:56px;padding:2.5px 1.5px;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+  .key.wide{flex-grow:2;}
+  .key span{display:grid;place-items:center;height:100%;border:2px solid #cfd5e6;border-radius:7px;background:#f4f6fb;font-weight:700;font-size:1.02rem;line-height:1;}
+  .key.wide span{font-size:.86rem;} .key:active span{filter:brightness(.92);} .key.out span{text-decoration:line-through;}
+  .endbox{text-align:center;padding:4px 8px 0;} .endbox h2{font-size:1.25rem;margin:2px 0 4px;line-height:1.35;outline:none;}
+  .endbox .fb{margin:10px 0;} .word{border:1.5px solid var(--line);border-radius:12px;padding:14px 12px;margin-top:10px;overflow-wrap:anywhere;}
+  .word .say{min-height:40px;padding:4px 16px;} .bonus{margin-top:10px;} .bonus .q-sub{margin-bottom:8px;}
+  .endbox .btns{flex-wrap:wrap;} .endbox .btns button{flex:1 1 auto;min-height:46px;padding:8px 6px;font-size:.92rem;white-space:nowrap;}
+  .copy{width:100%;height:150px;margin-top:10px;padding:8px;border:1.5px solid var(--line);border-radius:10px;font:inherit;}
+  details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:0 14px;font-size:.93rem;}
+  summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;} details>div{padding-bottom:12px;}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:.76rem;color:var(--muted);line-height:1.3;}
+  .nums b{display:block;white-space:nowrap;font-size:1.45rem;color:var(--ink);}
+  .dist{margin:14px 0 8px;} .dist h3{font-size:.86rem;color:var(--muted);margin:0 0 6px;}
+  .dist div{display:grid;grid-template-columns:1.2em 1fr;gap:8px;align-items:center;font-size:.86rem;height:24px;font-variant-numeric:tabular-nums;}
+  .dist p{margin:0;display:flex;align-items:center;gap:7px;} .dist i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--accent);}
+  .dist.today i{background:#a9bfdf;} .dist.today .now i{background:var(--accent);} .dist .now{font-weight:800;}
+  .rule{display:flex;gap:10px;align-items:center;margin:6px 0;} .rule .t{--t:38px;flex:none;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  @media (max-width:480px){
+    #app{padding-top:10px;} .lead{display:none;}
+    #panel{margin:0 -16px;padding:12px 2px;border-left:0;border-right:0;border-radius:0;} .endbox{padding:4px 14px 0;}
+  }
+  @media (max-height:800px){.lead{display:none;}}
+  @media (max-height:700px){.key{height:48px;}}
+  @media (max-width:480px) and (max-height:700px){.eyebrow{display:none;} h1{font-size:1.45rem;} #panel{padding-top:9px;} .tabs{margin-bottom:8px;} .msg{margin:5px 6px 0;}}
+  @media (prefers-reduced-motion:reduce){.t.flip,.t.flip::after,.line.shake{animation:none;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/gender.js?v=6"></script>
+<script src="data/verbs.js?v=6"></script>
+<script src="data/perfekt.js?v=6"></script>
+<script src="data/adjektive.js?v=6"></script>
+<script src="data/woertle.js?v=6"></script>
+<script>
+const {esc,day,load,store}=DG, KEY='deutschgame:woertle:', TRIES=6;
+
+/* ---- words: the rows of data/woertle.js, completed from the decks ---- */
+const WORDS={};
+DG.woertle.words.forEach(own=>{
+  const card=id=>DG.decks[id].items.find(it=>it.q===own.w), g=card('gender'), p=card('perfekt'), v=card('verbs'), a=card('adjektive');
+  const base=g?{a:g.a,pl:g.pl,en:g.en,hint:g.hint,topic:g.group}
+    :p||v?{en:v?v.a:p.en,topic:(v||p).group,...(p&&{aux:p.a,pp:p.pp,praet:p.praet,note:p.note,move:p.group.includes('Bewegung')})}
+    :a?{en:a.a,sub:a.sub,ex:a.ex,topic:a.group}:{};
+  const x=WORDS[own.w]={...base,...own,up:own.w.toUpperCase()};
+  // „Bewegung (sein)“ or „haben · Alltag“ would give the bonus answer away.
+  x.topic=(own.group||x.topic||'').replace(/^(haben|sein) · | \([^)]*\)$/g,'');
+  x.kind=x.a?'Substantiv':x.aux?'Verb':'Adjektiv';
+  x.cards=[g&&['gender',g.id],p&&['perfekt',p.id],v&&['verbs',v.id],a&&['adjektive',a.id],own.card&&['schweiz',own.card]].filter(Boolean);
+});
+
+/* ---- word of the day ----
+   The plan is played round after round. A batch joins the round that is running on its date (at the end),
+   so adding words never moves a day that already has its word. */
+const num=d=>{ const [y,m,t]=d.split('-'); return Date.UTC(y,m-1,t)/864e5; };
+function wordOn(date,plan=DG.woertle.plan){
+  const zero=num(plan[0].from), first=plan[0].list.length;
+  let n=num(date)-zero, start=0;
+  if(n<0) n=(n%first+first)%first;                       // clock set to a date before the plan
+  for(;;){
+    let round=[];
+    for(const b of plan){ const at=num(b.from)-zero; if(at<=start||at<start+round.length) round=round.concat(b.list); }
+    if(n<start+round.length) return round[n-start];
+    start+=round.length;
+  }
+}
+
+/* ---- score of a guess: exact hits first, then each remaining letter only as often as it is left ---- */
+function score(guess,word){
+  const res=Array(word.length).fill('out'), left={};
+  [...word].forEach((c,i)=>{ if(guess[i]===c) res[i]='ok'; else left[c]=(left[c]||0)+1; });
+  [...guess].forEach((c,i)=>{ if(res[i]!=='ok'&&left[c]){ res[i]='near'; left[c]--; } });
+  return res;
+}
+
+/* ---- page ---- */
+const KEYS=['QWERTZUIOPÜ','ASDFGHJKLÖÄ','>YXCVBNM<'];
+const {root,panel,$}=DG.page({title:'Wörtle',tag:'Wort des Tages',
+  subtitle:'Errate ein deutsches Wort in sechs Versuchen. Jeden Tag ein neues, dazu freies Spiel ohne Ende.',
+  footer:'<details id="stat"><summary>📊 Statistik</summary><div id="nums"></div></details>'+
+    '<details id="how"><summary>❓ So geht’s</summary><div>'+
+    '<div class="rule"><div class="t ok">R</div>richtig und an der richtigen Stelle</div>'+
+    '<div class="rule"><div class="t near">E</div>kommt vor, aber an einer anderen Stelle</div>'+
+    '<div class="rule"><div class="t out">N</div>kommt nicht vor (oder nicht noch einmal)</div>'+
+    '<p>Rätst du zwei E und das Wort hat nur eins, wird auch nur eins markiert.</p>'+
+    '<p>Meist hat das Wort fünf Buchstaben, am Wochenende sechs. <b>Ä, Ö und Ü</b> sind eigene Buchstaben (nicht AE, OE, UE). '+
+    'Substantive stehen im Singular, Verben im Infinitiv. Wörter mit ß gibt es hier nicht.</p>'+
+    '<p>Nach dem 3. und dem 5. falschen Versuch kannst du einen <b>Tipp</b> öffnen. Er steht dann im Ergebnis.</p>'+
+    '<p>Das Wort des Tages wechselt um Mitternacht. Im <b>freien Spiel</b> kommen Wörter öfter, die du noch nicht sicher kannst.</p></div></details>'+
+    '<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="gender.html">Der · Die · Das →</a></nav>'});
+panel.insertAdjacentHTML('beforebegin','<div class="tabs two" id="tabs"><button data-m="day">Wort des Tages <small id="date"></small></button><button data-m="free">Freies Spiel</button></div>');
+panel.innerHTML='<div class="board" id="board" tabindex="-1" role="group" aria-label="Deine Versuche"></div><p class="msg" id="msg" role="status"></p>'+
+  '<div class="sr" id="sr" aria-live="polite"></div><div class="tips" id="tips"></div>'+
+  '<div class="kb" id="kb" role="group" aria-label="Tastatur">'+KEYS.map(r=>'<div>'+[...r].map(k=>
+    k==='>'?'<button class="key wide" data-k=">"><span>Enter</span></button>':
+    k==='<'?'<button class="key wide" data-k="<" aria-label="Löschen"><span>⌫</span></button>':
+    '<button class="key" data-k="'+k+'"><span>'+k+'</span></button>').join('')+'</div>').join('')+'</div><div class="endbox" id="end"></div>';
+root.querySelector('.gamenav').before(DG.muteButton());
+
+/* ---- game state ---- */
+let G=null, X=null, input='', nudged='', lock=0, timer=0;
+let log=load(KEY+'log',{});       // {'YYYY-MM-DD': [attempts (0 = not solved), hints used]}
+let free=load(KEY+'count',[0,0]); // free games [played, solved]
+const dm=d=>+d.slice(8)+'.'+ +d.slice(5,7)+'.', calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const save=()=>store(KEY+G.mode,G), won=()=>G.g[G.g.length-1]===X.up, tipsUsed=()=>G.h[0]+G.h[1];
+const say=t=>{ $('msg').textContent=t; };
+
+function start(mode,{fresh,text}={}){
+  clearTimeout(timer); if(DG.canSpeak) speechSynthesis.cancel();
+  const today=day(), old=load(KEY+mode,null), x=old&&WORDS[old.w];
+  const good=!fresh&&x&&Array.isArray(old.g)&&old.g.length<=TRIES&&old.g.every(s=>/^[A-ZÄÖÜ]+$/.test(s)&&s.length===x.up.length)&&Array.isArray(old.h)&&
+    (mode==='free'||old.date===today&&old.w===wordOn(today));
+  G=good?{...old,mode}:{mode,date:today,w:mode==='day'?wordOn(today):pickFree(),g:[],h:[0,0],done:false,bonus:null};
+  X=WORDS[G.w]; input=nudged='';
+  if(!good&&mode==='free') save();
+  try{ history.replaceState(null,'',mode==='free'?'#frei':location.pathname+location.search); }catch(e){}
+  tabs(); draw(); $('sr').textContent='';
+  say(text||(G.g.length||G.done?'':(mode==='day'?'Das Wort von heute':'Dein Wort')+' hat '+X.up.length+' Buchstaben.'));
+  if(G.done) showEnd(); else stats();
+}
+function tabs(){
+  root.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===G.mode)); $('date').textContent=dm(day());
+}
+$('tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.m===G.mode) return; go(b.dataset.m); };
+// A finished free game makes room for a new word; an open one goes on.
+function go(mode){ start(mode,{fresh:mode==='free'&&(load(KEY+'free',null)||{}).done}); $('board').focus({preventScroll:true}); toTop(); }
+const show=id=>$(id).scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});
+function toTop(){ if($('tabs').getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight) $('tabs').scrollIntoView(); }
+
+// Midnight, also when the page stayed open or the laptop was asleep.
+function rollover(){
+  if(G.mode!=='day'){ tabs(); return false; }
+  if(G.date===day()) return false;
+  start('day',{text:'Ein neuer Tag, ein neues Wort: '+wordOn(day()).length+' Buchstaben.'}); toTop(); return true;
+}
+setInterval(rollover,5000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) rollover(); });
+addEventListener('pageshow',e=>{ if(e.persisted) start(G.mode); });
+addEventListener('storage',e=>{ if(e.key===KEY+G.mode) start(G.mode); });   // the same game in a second tab
+
+// Half of the free words are ones you got wrong, a third are new to you, and none is about to be the word of the day.
+function pickFree(){
+  const mine=load(KEY+'words',{}), last=Object.keys(mine).slice(-40), P={}, prog=id=>P[id]=P[id]||DG.progress(id);
+  const no=new Set(last.filter((w,i)=>mine[w]||i>=last.length-8)); for(let i=0;i<14;i++) no.add(wordOn(day(i)));
+  const all=Object.values(WORDS).filter(x=>!no.has(x.w));
+  const weak=all.filter(x=>mine[x.w]===0||x.cards.some(([d,id])=>prog(d).weak(id)));
+  const unseen=all.filter(x=>!(x.w in mine)&&!x.cards.some(([d,id])=>prog(d).seen(id)));
+  const r=Math.random(), pool=r<.5&&weak.length?weak:r<.85&&unseen.length?unseen:all;
+  return pool[Math.random()*pool.length|0].w;
+}
+
+/* ---- board and keyboard ---- */
+const LABEL={ok:'richtig',near:'andere Stelle',out:'nicht im Wort'};
+const label=(c,s)=>c+', '+(s==='out'&&X.up.includes(c)?'kein weiteres '+c:LABEL[s]);
+function line(r,flip){
+  const guess=G.g[r], text=guess||(r===G.g.length&&!G.done?input:''), res=guess&&score(guess,X.up);
+  $('board').children[r].innerHTML=[...X.up].map((_,i)=>{ const c=text[i]||'';
+    return '<div class="t'+(res?' '+res[i]+(flip?' flip':''):c?' on':'')+'" style="--i:'+i+'" role="img" aria-label="'+(res?label(c,res[i]):c||'leer')+'">'+c+'</div>'; }).join('');
+}
+function draw(){
+  $('board').innerHTML=Array.from({length:TRIES},(_,r)=>'<div class="line" role="group" aria-label="Versuch '+(r+1)+'"></div>').join('');
+  for(let r=0;r<TRIES;r++) line(r);
+  $('end').innerHTML=''; $('kb').hidden=$('tips').hidden=G.done; keys(); tips();
+}
+function keys(){
+  const best={}, rank={out:1,near:2,ok:3};
+  G.g.forEach(g=>score(g,X.up).forEach((s,i)=>{ if(rank[s]>(rank[best[g[i]]]||0)) best[g[i]]=s; }));
+  $('kb').querySelectorAll('[data-k]').forEach(b=>{ const k=b.dataset.k; if(k==='<'||k==='>') return;
+    b.className='key '+(best[k]||''); b.setAttribute('aria-label',k+(best[k]?', '+LABEL[best[k]]:'')); });
+}
+function tips(){
+  const n=G.g.length, name=['Wortart und Thema','Bedeutung auf Englisch'];
+  $('tips').innerHTML=(n<3?'Tipps gibt es nach dem 3. und dem 5. Versuch.':[0,1].map(i=>
+      G.h[i]?'<span>💡 '+(i?'<b lang="en">'+esc(X.en)+'</b>':esc(X.kind+' · '+X.topic))+'</span>':
+      n>=[3,5][i]?'<button data-tip="'+i+'">💡 '+name[i]+'</button>':'').join(''))+
+    (G.mode==='free'&&n?'<button class="skip" id="giveup">Auflösen</button>':'');
+}
+$('tips').onclick=e=>{
+  const b=e.target.closest('button'); if(!b||G.done||rollover()) return;
+  if(b.id==='giveup') return finish(0);
+  G.h[+b.dataset.tip]=1; save(); tips(); $('board').focus({preventScroll:true});
+};
+
+/* ---- input ---- */
+function press(k){
+  if(G.done||rollover()) return;
+  if(k==='>') return submit();
+  say(''); nudged='';
+  if(k==='<') input=input.slice(0,-1); else if(input.length<X.up.length) input+=k;
+  line(G.g.length);
+}
+function submit(){
+  const r=G.g.length, len=X.up.length;
+  if(!input||input===nudged&&Date.now()-lock<450) return;  // second tap of a double tap
+  if(input.length<len){
+    say(len-input.length===1?'Es fehlt noch ein Buchstabe.':'Es fehlen noch '+(len-input.length)+' Buchstaben.');
+    const l=$('board').children[r]; l.classList.remove('shake'); void l.offsetWidth; l.classList.add('shake'); return;
+  }
+  // There is no dictionary, so everything counts – but an obvious slip should not cost an attempt.
+  if(nudged!==input){
+    const why=G.g.includes(input)?input+' hast du schon probiert.':/[AEIOUYÄÖÜ]/.test(input)?'':'Ganz ohne Vokal? So sieht fast kein deutsches Wort aus.';
+    if(why){ nudged=input; lock=Date.now(); say(why+' Mit Enter zählt der Versuch trotzdem.'); return; }
+  }
+  G.g.push(input); input=nudged=''; say('');
+  const over=won()||G.g.length===TRIES; line(r,true);
+  $('sr').textContent='Versuch '+(r+1)+': '+score(G.g[r],X.up).map((s,i)=>label(G.g[r][i],s)).join('; ');
+  if(over) return finish(calm()?0:len*160+450);
+  save(); clearTimeout(timer); timer=setTimeout(()=>{ keys(); tips(); },calm()?0:len*160+200);
+}
+$('kb').onmousedown=e=>e.preventDefault();                // keep the focus where it is, or Enter would repeat the clicked key
+$('kb').onclick=e=>{ const b=e.target.closest('[data-k]'); if(b) press(b.dataset.k); };
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(G.done){ const b=$('end').querySelectorAll('.bonus .opt')[+e.key-1]; if(b&&!e.repeat) b.click(); return; }
+  if(e.key==='Enter'){                                    // a focused button or link handles Enter itself
+    if(!/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)){ e.preventDefault(); if(!e.repeat) press('>'); }
+    return;
+  }
+  const k=e.key==='Backspace'?'<':e.key.normalize('NFC').toUpperCase();
+  if(e.key==='ß') return say('Wörter mit ß gibt es hier nicht.');
+  if(!/^[A-ZÄÖÜ<]$/.test(k)||e.key==='<'||(e.repeat&&k!=='<')) return;
+  e.preventDefault(); $('board').focus({preventScroll:true}); press(k);
+});
+
+/* ---- end of a game ---- */
+function finish(wait){
+  const ok=won(); G.done=true; save(); DG.logAnswer(); clearTimeout(timer);
+  if(G.mode==='day'){ log=load(KEY+'log',log); if(!log[G.date]) log[G.date]=[ok?G.g.length:0,tipsUsed()]; store(KEY+'log',log); }
+  else{ free=load(KEY+'count',free); free=[free[0]+1,free[1]+(ok?1:0)]; store(KEY+'count',free); }
+  const mine=load(KEY+'words',{}); delete mine[G.w]; mine[G.w]=ok?1:0; store(KEY+'words',mine);   // last played = last key
+  status();
+  timer=setTimeout(()=>{ (ok?DG.sound.win:DG.sound.bad)(); showEnd(true); },wait);
+}
+function showEnd(now){
+  const n=G.g.length, t=tipsUsed(), ok=won();
+  $('kb').hidden=$('tips').hidden=true; say(''); [...$('board').children].forEach((l,i)=>l.hidden=i>=n);
+  $('end').innerHTML='<h2 id="head" tabindex="-1">'+(ok?['Volltreffer!','Überragend!','Stark!','Gut gemacht!','Geschafft!','Im letzten Moment!'][n-1]+' 🎉':
+      'Diesmal nicht. Das Wort war <b>„'+esc(X.w)+'“</b>.')+'</h2>'+'<div class="small">'+(ok?'Gelöst '+
+      (n===1?'im ersten Versuch':'in '+n+' Versuchen')+(t?t>1?' mit zwei Tipps':' mit einem Tipp':''):'Im freien Spiel triffst du es wieder.')+'</div>'+
+    '<div id="card"></div><div class="btns"><button id="share">📋 Ergebnis kopieren</button><button class="main" id="next">'+
+    (G.mode==='day'?'Freies Spiel →':'Neues Wort →')+'</button></div>'+(G.mode==='day'?'<div class="small">Das nächste Wort des Tages kommt um Mitternacht.</div>':'');
+  $('share').onclick=copy; $('next').onclick=()=>go('free');
+  card(); stats(); if(G.mode==='day') $('stat').open=true;
+  if(now){ $('head').focus({preventScroll:true}); show('card'); }
+}
+
+// The verb question uses the example sentence with its {auxiliary} blanked out: „fahren“ alone can take both.
+const ask=()=>X.a?{q:'der, die oder das?',opts:['der','die','das'],right:X.a,deck:'gender',text:'<span class="gap">&nbsp;</span> '+esc(X.w)}
+  :X.aux&&/\{/.test(X.ex)?{q:'haben oder sein?',opts:['haben','sein'],right:X.aux,deck:'perfekt',text:esc(X.ex).replace(/\{.*\}/,'<span class="gap">&nbsp;</span>')}:null;
+function why(){
+  if(X.a) return X.hint&&/→|aber/.test(X.hint)?esc(X.hint):'Für „'+esc(X.w)+'“ gibt es keine sichere Endungsregel. Lern das Wort am besten immer mit Artikel.';
+  return X.aux==='haben'?'Die meisten Verben bilden das Perfekt mit haben, besonders mit einem Akkusativobjekt.':
+    X.move?'Bewegung von A nach B → sein':'Der Zustand ändert sich → sein';
+}
+function card(){
+  const b=ask();
+  if(b&&!b.opts.includes(G.bonus)){
+    $('card').innerHTML='<div class="bonus"><div class="q-sub" style="margin:0"><b>Bonusfrage:</b> '+b.q+'</div><div class="q-prompt'+(X.a?'':' long')+'">'+b.text+'</div><p class="q-sub"><span lang="en">'+esc(X.en)+'</span></p>'+
+      '<div class="opts row">'+b.opts.map((o,i)=>'<button class="opt" style="border-color:var(--'+o+');color:var(--'+o+')"><kbd>'+(i+1)+'</kbd>'+o+'</button>').join('')+'</div></div>';
+    $('card').querySelectorAll('.opt').forEach((x,i)=>x.onclick=()=>{
+      if(G.bonus||!x.isConnected) return;
+      G.bonus=b.opts[i]; save(); DG.logAnswer(); const ok=G.bonus===b.right, c=X.cards.find(c=>c[0]===b.deck);
+      if(c) DG.progress(c[0]).grade(c[1],ok);
+      (ok?DG.sound.ok:DG.sound.bad)(); card(); $('next').focus({preventScroll:true}); show('card');
+    });
+    return;
+  }
+  const h=X.aux==='sein'?'ist':'hat', ex=esc(X.ex||'').replace(/\{(.*)\}/,'<b>$1</b>'), full=X.a?X.a+' '+X.w:h+' '+X.pp;
+  const forms=X.a?(X.pl?'die '+X.pl:'kein Plural (üblich)'):X.aux?X.praet+' · '+h+' '+X.pp:'', info=X.hint||X.note||X.sub;
+  $('card').innerHTML=(b?'<div class="fb show '+(G.bonus===b.right?'ok">✓ Richtig: <b>':'no">✗ Nicht „'+G.bonus+'“, sondern: <b>')+esc(full)+'</b>.'+(G.bonus===b.right?'':'<br>'+why())+'</div>':'')+
+    '<div class="word"><div class="big">'+(X.a?'<span class="art '+X.a+'">'+X.a+'</span> ':'')+esc(X.w)+'</div>'+(forms?'<div class="mid">'+esc(forms)+'</div>':'')+
+    '<div class="small"><span lang="en">'+esc(X.en)+'</span></div>'+(info?'<div class="small">'+esc(info)+'</div>':'')+(ex?'<div class="ex">'+ex+'</div>':'')+
+    (DG.canSpeak?'<button class="say" id="say">🔊 Anhören</button>':'')+'</div>';
+  if($('say')) $('say').onclick=()=>DG.speak((X.a?full+(X.pl?', die '+X.pl:''):X.aux?X.w+', '+X.praet+', '+full:X.w)+'. '+DG.plain(ex));
+}
+
+function result(){
+  const t=tipsUsed();
+  return 'Wörtle '+(G.mode==='day'?G.date.split('-').reverse().join('.'):'(freies Spiel)')+' · '+(won()?G.g.length:'–')+'/'+TRIES+(t?' · 💡 '+t+(t>1?' Tipps':' Tipp'):'')+'\n'+
+    G.g.map(g=>score(g,X.up).map(s=>({ok:'🟦',near:'🟧',out:'⬜'}[s])).join('')).join('\n');
+}
+async function copy(){
+  const b=$('share'), text=result(); let ok=true; const old=$('end').querySelector('.copy'); if(old) old.remove();
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){                                               // no permission, no https or an old browser
+    const a=document.createElement('textarea'); a.className='copy'; a.readOnly=true; a.value=text; a.setAttribute('aria-label','Dein Ergebnis');
+    if(!b.isConnected) return;
+    $('end').appendChild(a); a.select(); try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    if(ok) a.remove();
+  }
+  b.textContent=ok?'✓ Kopiert':'Bitte unten von Hand kopieren';
+}
+
+/* ---- statistics (derived from the log, so nothing can be counted twice) ---- */
+function sums(){
+  const dist=Array(TRIES+1).fill(0); let run=0, best=0, prev=null, last='', noTip=0;
+  Object.keys(log).filter(k=>Array.isArray(log[k])).sort().forEach(k=>{
+    const [t,h]=log[k], n=num(k); dist[t]++; run=t?(prev===n-1?run+1:1):0; best=Math.max(best,run); prev=n; if(t){ last=k; if(!h) noTip++; }
+  });
+  const n=dist.reduce((a,b)=>a+b), ok=n-dist[0];
+  return {n,ok,dist,best,last,noTip,run:prev!==null&&prev>=num(day())-1?run:0};
+}
+function stats(){
+  const s=sums(), max=Math.max(1,...s.dist), now=G.mode==='day'&&G.done&&log[G.date]?log[G.date][0]:-1;
+  const row=i=>{ const c=s.dist[i], what=i?i+(i>1?' Versuche':' Versuch'):'nicht gelöst';
+    return '<div class="'+(i===now?'now':'')+'" title="'+what+': '+c+'"><span aria-label="'+what+'">'+(i||'✗')+'</span><p>'+(c?'<i style="width:'+Math.round(85*c/max)+'%"></i>':'')+c+(i?'':' nicht gelöst')+'</p></div>'; };
+  $('nums').innerHTML=(s.n?'<div class="nums"><div><b>'+s.n+'</b>gespielt</div><div><b>'+Math.round(100*s.ok/s.n)+' %</b>gelöst</div><div><b>'+s.run+'</b>Serie</div><div><b>'+s.best+'</b>beste Serie</div></div>'+
+    '<div class="dist'+(now>=0?' today':'')+'"><h3>So viele Versuche hast du gebraucht</h3>'+[1,2,3,4,5,6,0].map(row).join('')+'</div>'+
+    '<div class="small">Ohne Tipp gelöst: '+s.noTip+'</div>':'<div class="small">Noch kein Wort des Tages gespielt.</div>')+
+    (free[0]?'<div class="small">Freies Spiel: '+free[1]+' von '+free[0]+' gelöst</div>':'');
+}
+// The tile may be read days later, so the text must not say „heute“ or claim a running streak.
+function status(){
+  const s=sums();
+  if(s.last) DG.status('woertle','Zuletzt gelöst am '+dm(s.last)+' · beste Serie: '+s.best);
+  else if(free[0]) DG.status('woertle','Freies Spiel: '+free[1]+' von '+free[0]+' gelöst');
+  else if(s.n) DG.status('woertle','Noch kein Wort gelöst – '+s.n+'-mal probiert');
+}
+
+status();
+$('how').open=!Object.keys(log).length&&!free[0];
+start(location.hash==='#frei'?'free':'day');
+</script>
+</body>
+</html>
