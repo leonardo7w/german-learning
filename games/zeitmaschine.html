@@ -5,65 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeitmaschine — ein Satz, sechs Zeitformen</title>
 <style>
-  .tabs.three{grid-template-columns:repeat(3,1fr);}
   .choose{display:flex;gap:8px;align-items:flex-end;} .choose label{flex:1;min-width:0;font-size:.78rem;font-weight:700;color:var(--muted);}
   .choose select{display:block;width:100%;margin-top:2px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:1rem;font-weight:700;}
   .choose button{flex:none;width:44px;height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:800;cursor:pointer;}
   .choose button:hover{border-color:var(--accent);}
-  .tipbox{background:#fffaf0;border-left:4px solid #e0a72e;padding:9px 13px;border-radius:6px;font-size:.93rem;margin:12px 0;}
-  .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;} .tools .say{margin:0;min-height:40px;} .tools .say[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700;}
-  .hint{margin:0 0 8px;font-size:.9rem;color:var(--muted);}
   .cell{border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;margin-bottom:9px;background:#fff;overflow:hidden;}
   .cell>button{display:block;width:100%;border:0;background:none;text-align:left;padding:10px 36px 11px 12px;cursor:pointer;position:relative;}
   .cell>button::after{content:"▸";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);} .cell>button[aria-expanded=true]::after{content:"▾";}
   .cell>button:hover{background:#fafbff;}
   .name{display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline;font-size:.8rem;color:var(--muted);} .name b{color:var(--c);font-size:.84rem;letter-spacing:.02em;}
-  .form{display:block;font-size:1.14rem;font-weight:600;line-height:1.55;overflow-wrap:anywhere;}
-  mark{background:none;color:var(--c);font-weight:800;box-shadow:inset 0 -2.5px 0 var(--c);border-radius:2px;}
   .more{padding:2px 14px 12px;border-top:1px dashed var(--line);} .more p{margin:.5em 0;} .more .real{font-size:1.05rem;}
   .more .real::before{content:"💬 ";} .more .meta{font-size:.88rem;color:var(--muted);} .more .meta b{color:var(--ink);}
   .more .say{margin-top:4px;min-height:40px;}
   .tl{display:block;width:100%;max-width:420px;height:auto;margin:8px auto 2px;color:var(--c);}
   .tl text{font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#5b6172;text-anchor:middle;} .tl .in{fill:var(--c);font-weight:800;}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px;}
-  .grid button{border:1.5px solid var(--line);border-top:5px solid var(--c);background:#fff;border-radius:10px;padding:8px 3px;font-weight:700;font-size:.84rem;cursor:pointer;min-height:46px;overflow-wrap:anywhere;hyphens:auto;}
-  .grid button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;}
   .tense h2{margin:0;color:var(--c);font-size:1.4rem;line-height:1.25;} .tense .kern{font-weight:700;margin:0 0 4px;}
-  h3.sub{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 8px;}
-  .job{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:9px;} .job p{margin:.35em 0;} .job .t{font-weight:800;} .job .form{font-size:1.06rem;} .job .meta{font-size:.88rem;color:var(--muted);}
-  .plain{padding:7px 0;border-bottom:1px solid var(--line);} .plain small{display:block;color:var(--muted);}
-  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:1.08rem;padding:13px;cursor:pointer;margin-top:14px;} .go small{display:block;font-weight:600;font-size:.86rem;}
-  .kinds{display:grid;gap:8px;} .kinds button{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 13px;cursor:pointer;}
-  .kinds button:hover{border-color:var(--accent);} .kinds .ic{font-size:1.5rem;} .kinds .in{flex:1;min-width:0;} .kinds b{display:block;} .kinds small{color:var(--muted);}
-  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;} .bar2 .skip{min-height:40px;}
-  .task{color:var(--muted);font-size:.86rem;font-weight:700;text-align:center;margin:0 0 6px;} .task b{color:var(--c);}
-  .build{font-size:1.2rem;font-weight:600;line-height:2.5;text-align:center;margin:10px 0;overflow-wrap:anywhere;}
-  .build input{width:var(--w);max-width:100%;padding:7px 8px;margin:4px 0;line-height:1.4;vertical-align:middle;border:1.5px solid #cfd5e6;border-radius:9px;font-weight:700;text-align:center;font-size:1.08rem;}
-  .build input.ok{border-color:var(--good);background:var(--good-bg);} .build input.no{border-color:var(--bad);background:var(--bad-bg);}
-  .fb{text-align:left;} .fb p{margin:.4em 0;} .fb .form{color:var(--ink);} .fb .meta{font-size:.9rem;}
-  .missed .plain{font-size:.98rem;}
-  @media (max-width:400px){.panel{padding:14px 12px;} .grid button{font-size:.76rem;}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=7"></script>
-<script src="data/zeitmaschine.js?v=7"></script>
+<script src="engine.js?v=8"></script>
+<script src="vergleich.js?v=8"></script>
+<script src="data/zeitmaschine.js?v=8"></script>
 <script>
 (()=>{
 'use strict';
-const {esc,shuffle,load,store,norm}=DG, {tenses,uses,sentences,cases,meanings}=DG.zeit;
-const ID='zeitmaschine', KEY='deutschgame:'+ID, SIZE=10, MASTERED=4;
-const T=Object.fromEntries(tenses.map(t=>[t.id,t])), S=Object.fromEntries(sentences.map(s=>[s.id,s])), P=DG.progress(ID);
-const {root,panel,$}=DG.page({title:'Zeitmaschine 🕰️',tag:'Zeitformen',
-  subtitle:'Ein Satz, sechs Zeitformen: Sieh dir an, was sich verändert und <b>wann man was sagt</b>.',
-  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="tresor.html">Verb-Tresor →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0007-zeitformen-im-vergleich.html">Lektion 07</a> · zum Ausdrucken: <a href="../reference/0006-zeitformen-cheatsheet.html">Spickzettel Zeitformen</a></footer>'});
-
-// ---- texts ----
-const marks=s=>esc(s).replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), clean=s=>s.replace(/[{}]/g,'');
-const css=t=>'style="--c:'+T[t].c+'"';
-const en=s=>'<span lang="en">'+esc(s)+'</span>';
+const {esc,norm}=DG, {marks,clean,color}=DG.compare, {tenses,uses,sentences,cases,meanings}=DG.zeit;
+const T=Object.fromEntries(tenses.map(t=>[t.id,t])), S=Object.fromEntries(sentences.map(s=>[s.id,s]));
+const css=t=>color(T[t].c), en=s=>'<span lang="en">'+esc(s)+'</span>';
 
 /* ---- timelines ----
    Axis from 8 to 312, "jetzt" at 160. Each entry: drawing, and the same in words for screen readers. */
@@ -89,27 +58,30 @@ const timeline=u=>{ const [draw,alt]=TL[uses[u].tl];
   return '<svg class="tl" viewBox="0 0 320 62" role="img" aria-label="Zeitstrahl: '+alt+'"><path d="M8 36H306" stroke="#c3cbe0" stroke-width="2.5"/><path d="M304 30l10 6-10 6z" fill="#c3cbe0"/>'+
     '<path d="M160 26v20" stroke="#1a1a2e" stroke-width="2"/><text x="160" y="58">jetzt</text><text x="30" y="58">früher</text><text x="290" y="58">später</text>'+draw+'</svg>'; };
 
-// ---- view state ----
-const saved=load(KEY+':opts',{})||{}, o={view:'satz',s:'schreiben',t:'pr',en:false};
-if(S[saved.s]) o.s=saved.s; if(T[saved.t]) o.t=saved.t; if(['satz','zeit','ueben'].includes(saved.view)) o.view=saved.view; o.en=saved.en===true;
-let open=new Set(), round=null, keys=null, shown=0;
-const keep=()=>store(KEY+':opts',{view:o.view,s:o.s,t:o.t,en:o.en});
-
-const tabs=document.createElement('div'); tabs.className='tabs three';
-tabs.innerHTML=[['satz','🔀','Ein Satz'],['zeit','🔎','Eine Zeitform'],['ueben','🎯','Üben']].map(([v,i,n])=>'<button type="button" data-v="'+v+'"><span aria-hidden="true">'+i+'</span>'+n+'</button>').join('');
-panel.before(tabs);
-tabs.onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.v); };
-// The second tap of a double tap must not hit a button of the screen that just appeared.
-panel.addEventListener('click',e=>{ if(Date.now()-shown<300){ e.preventDefault(); e.stopPropagation(); } },true);
-function hush(){ if(DG.canSpeak) speechSynthesis.cancel(); }
-function go(v){ hush(); round=null; keys=null; o.view=v; keep(); draw(); }
-function draw(){
-  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o.view));
-  ({satz:viewSentence,zeit:viewTense,ueben:viewPractice})[o.view]();
-}
-function sayButton(text){
-  const b=document.createElement('button'); b.type='button'; b.className='say'; b.textContent='🔊 Anhören'; b.onclick=()=>DG.speak(text); return b;
-}
+// ---- exercises ----
+const forms=s=>tenses.filter(t=>t.id!=='pr'&&!(s.skip||[]).includes(t.id)).map(({id,n,c,bau})=>({id:'f:'+s.id+':'+id,t:id,c,to:'ins <b>'+n+'</b>',from:s.t.pr[1],full:s.t[id][1],
+  more:'<p>Zum Beispiel so: '+marks(s.t[id][2])+'</p>',help:'<p>'+n+' = '+marks(bau)+'</p><p>'+esc(s.tip)+'</p>',
+  other:v=>{ const y=tenses.find(y=>norm(DG.compare.parts(s.t[y.id][1]).join(' '))===v); return y?'Das war das '+y.n+'.':''; }}));
+const FORMS=Object.fromEntries(sentences.map(s=>[s.id,forms(s)]));
+const C=DG.compare({
+  id:'zeitmaschine',opts:{view:'satz',s:'schreiben',t:'pr',en:false},
+  page:{title:'Zeitmaschine 🕰️',tag:'Zeitformen',
+    subtitle:'Ein Satz, sechs Zeitformen: Sieh dir an, was sich verändert und <b>wann man was sagt</b>.',
+    footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="modalverben.html">Modal-Mischpult →</a></nav>'+
+      '<footer>Zu <a href="../lessons/0007-zeitformen-im-vergleich.html">Lektion 07</a> · zum Ausdrucken: <a href="../reference/0006-zeitformen-cheatsheet.html">Spickzettel Zeitformen</a></footer>'},
+  views:[['satz','🔀','Ein Satz',viewSentence],['zeit','🔎','Eine Zeitform',viewTense]],
+  valid(o){ if(!S[o.s]) o.s='schreiben'; if(!T[o.t]) o.t='pr'; },
+  // #krank opens a sentence, #f1 a tense
+  hash(h,o){ if(S[h]){ o.view='satz'; o.s=h; } else if(T[h]){ o.view='zeit'; o.t=h; } else return false; return true; },
+  kinds:{
+    s:{ic:'💬',n:'Was sagst du?',d:'Eine Situation, drei Sätze. Welche Zeitform passt?',items:DG.compare.cases(cases)},
+    m:{ic:'🤔',n:'Was bedeutet das?',d:'Ein Satz, drei Bedeutungen. Was meint die Person?',items:DG.compare.meanings(meanings)},
+    // tense by tense, so that a new round compares one tense across several sentences
+    f:{ic:'🔧',n:'Formen bauen',d:'Setz den Satz in eine andere Zeitform.',items:tenses.flatMap(t=>sentences.flatMap(s=>FORMS[s.id].filter(f=>f.t===t.id)))}
+  }
+});
+const {o,keep,hush,panel,$,sayButton}=C;
+let open=new Set();
 
 // ---- one sentence, six tenses ----
 function details(s,t){
@@ -125,7 +97,7 @@ function viewSentence(){
     '<div class="tools"><button type="button" class="say" id="all"></button><button type="button" class="say" id="en" aria-pressed="'+o.en+'">🇬🇧 Englisch</button></div>'+
     '<p class="hint">Vergleiche zuerst die Verben. Dann tippe auf eine Zeitform: Wann sagt man das wirklich?</p><div id="cells">'+tenses.map(t=>'<div class="cell" '+css(t.id)+'><button type="button" data-t="'+t.id+'" aria-expanded="false" aria-controls="m-'+t.id+'">'+
       '<span class="name"><b>'+t.n+'</b>'+esc(uses[s.t[t.id][0]].n)+'</span><span class="form">'+marks(s.t[t.id][1])+'</span></button><div class="more" id="m-'+t.id+'" hidden></div></div>').join('')+'</div>'+
-    '<button type="button" class="go" id="train">Diese Formen selbst bauen →<small>'+forms(s).length+' Aufgaben zu „'+esc(s.title)+'“</small></button>';
+    '<button type="button" class="go" id="train">Diese Formen selbst bauen →<small>'+FORMS[s.id].length+' Aufgaben zu „'+esc(s.title)+'“</small></button>';
   const move=d=>{ o.s=sentences[(sentences.indexOf(s)+d+sentences.length)%sentences.length].id; keep(); hush(); viewSentence(); };
   $('prev').onclick=()=>{ move(-1); $('prev').focus({preventScroll:true}); }; $('next').onclick=()=>{ move(1); $('next').focus({preventScroll:true}); };
   $('which').onchange=e=>{ o.s=e.target.value; keep(); hush(); viewSentence(); $('which').focus({preventScroll:true}); };
@@ -139,7 +111,7 @@ function viewSentence(){
   $('cells').onclick=e=>{ const b=e.target.closest('[data-t]'); if(!b) return; const t=b.dataset.t; open.has(t)?open.delete(t):open.add(t); show(); };
   $('all').onclick=()=>{ open=new Set(open.size===tenses.length?[]:tenses.map(t=>t.id)); show(); };
   $('en').onclick=()=>{ o.en=!o.en; keep(); $('en').setAttribute('aria-pressed',o.en); show(); };
-  $('train').onclick=()=>{ o.view='ueben'; keep(); tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='ueben')); start(pick(forms(s)),()=>pick(forms(s))); };
+  $('train').onclick=()=>C.start(FORMS[s.id]);
   show();
 }
 
@@ -156,120 +128,7 @@ function viewTense(){
   $('grid').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; o.t=b.dataset.t; keep(); viewTense(); panel.querySelector('[data-t='+o.t+']').focus({preventScroll:true}); };
 }
 
-/* ---- practice ----
-   Three kinds of tasks: s = which sentence fits the situation, m = what does the sentence mean,
-   f = build the form of a sentence (typed). They share one spaced-repetition deck. */
-const forms=s=>tenses.filter(t=>t.id!=='pr'&&!(s.skip||[]).includes(t.id)).map(t=>({id:'f:'+s.id+':'+t.id,k:'f',s,t:t.id}));
-const KINDS={
-  s:{ic:'💬',n:'Was sagst du?',d:'Eine Situation, drei Sätze. Welche Zeitform passt?',items:cases.map(x=>({id:'s:'+x.id,k:'s',x}))},
-  m:{ic:'🤔',n:'Was bedeutet das?',d:'Ein Satz, drei Bedeutungen. Was meint die Person?',items:meanings.map(x=>({id:'m:'+x.id,k:'m',x}))},
-  // tense by tense, so that a new round compares one tense across several sentences
-  f:{ic:'🔧',n:'Formen bauen',d:'Setz den Satz in eine andere Zeitform.',items:tenses.flatMap(t=>sentences.flatMap(s=>forms(s).filter(f=>f.t===t.id)))}
-};
-// New material alternates between the three kinds.
-const ALL=[]; for(let i=0;i<KINDS.f.items.length;i++) ['s','m','f'].forEach(k=>{ if(KINDS[k].items[i]) ALL.push(KINDS[k].items[i]); });
-store(KEY+':n',ALL.length);
-const box=it=>P.seen(it.id)?P.box(it.id):0;
-function pick(items){
-  const low=(a,b)=>box(a)-box(b), due=shuffle(items.filter(it=>P.isDue(it.id))).sort(low);
-  return due.concat(items.filter(it=>!P.seen(it.id)),shuffle(items.filter(it=>P.seen(it.id)&&!P.isDue(it.id))).sort(low)).slice(0,SIZE);
-}
-const count=items=>{ const d=items.filter(it=>P.isDue(it.id)).length, safe=items.filter(it=>box(it)>=MASTERED).length, seen=items.filter(it=>P.seen(it.id)).length;
-  return seen?seen+' / '+items.length+' geübt'+(safe?' · '+safe+' sicher':'')+(d?' · '+d+' fällig':''):items.length+' Aufgaben'; };
-function viewPractice(){
-  const next=pick(ALL), due=next.filter(it=>P.isDue(it.id)).length, fresh=next.filter(it=>!P.seen(it.id)).length;
-  const plan=[due&&due+(due===1?' Wiederholung':' Wiederholungen'),fresh&&fresh+' neue'].filter(Boolean).join(' + ');
-  shown=Date.now();
-  panel.innerHTML='<button type="button" class="go" id="mix" style="margin-top:0">▶ Gemischte Runde<small>'+(plan||'Für heute ist alles wiederholt 🎉')+'</small></button>'+
-    '<h3 class="sub">Oder nur eins davon</h3><div class="kinds">'+Object.entries(KINDS).map(([k,x])=>'<button type="button" data-k="'+k+'"><span class="ic" aria-hidden="true">'+x.ic+'</span><span class="in"><b>'+x.n+'</b><small>'+x.d+'<br>'+count(x.items)+'</small></span></button>').join('')+'</div>'+
-    '<div class="note">Zehn Aufgaben pro Runde. Was du verfehlst, kommt gleich noch einmal, was du kannst, nach 1, 3, 7 und 21 Tagen.<br><b>Am Computer:</b> Tasten 1–3 für Antworten, Enter für „Weiter“.</div><div id="foot"></div>';
-  $('mix').onclick=()=>start(pick(ALL),()=>pick(ALL));
-  panel.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const items=KINDS[b.dataset.k].items; start(pick(items),()=>pick(items)); });
-  $('foot').appendChild(DG.muteButton());
-  if(ALL.some(it=>P.seen(it.id))){
-    const r=document.createElement('button'); r.type='button'; r.className='skip'; r.style.marginLeft='12px'; r.textContent='Fortschritt zurücksetzen';
-    r.onclick=()=>{ if(confirm('Fortschritt für dieses Spiel wirklich zurücksetzen?')){ P.reset(); viewPractice(); } }; $('foot').appendChild(r);
-  }
-}
-function start(items,again){
-  round={items,again,queue:items.map(it=>({it})),i:0,right:0,missed:[],done:0}; ask();
-}
-function ask(){
-  hush(); keys=null; shown=Date.now();
-  if(round.i>=round.queue.length) return finish();
-  const card=round.queue[round.i], {it}=card;
-  panel.innerHTML='<div class="bar2"><button type="button" class="skip" id="quit">✕ Beenden</button><span>'+(card.retry?'<span class="re" style="color:var(--warm)">↻ nochmal</span>':(round.done+1)+' / '+round.items.length)+'</span></div><div id="q"></div><div id="after"></div>';
-  $('quit').onclick=()=>go('ueben');
-  it.k==='f'?askForm(card):askChoice(card);
-  if(root.getBoundingClientRect().top<-120) tabs.scrollIntoView({block:'start'});
-}
-function askChoice(card){
-  const {it}=card, x=it.x, sit=it.k==='s', opts=shuffle([x.ok,...x.no]);
-  $('q').innerHTML='<p class="task">'+(sit?'Was sagst du?':'Was bedeutet das?')+'</p><div class="q-prompt long">'+(sit?esc(x.sit):'„'+esc(x.q)+'“')+'</div>'+(x.ctx?'<p class="q-sub">'+esc(x.ctx)+'</p>':'<p class="q-sub"></p>')+
-    '<div class="opts">'+opts.map((t,i)=>'<button type="button" class="opt" data-i="'+i+'"><kbd>'+(i+1)+'</kbd>'+esc(t)+'</button>').join('')+'</div>';
-  const btns=[...$('q').querySelectorAll('.opt')], answer=i=>{
-    if(btns[0].disabled) return; const ok=opts[i]===x.ok;
-    btns.forEach((b,j)=>{ b.disabled=true; if(opts[j]===x.ok){ b.classList.add('correct'); b.append(' ✓'); } else if(j===i){ b.classList.add('wrong'); b.append(' ✗'); } });
-    result(card,ok,'<p>'+esc(x.why)+'</p>',sit?x.ok:x.q);
-  };
-  btns.forEach((b,i)=>b.onclick=()=>answer(i));
-  keys=e=>{ if(/^[1-3]$/.test(e.key)){ answer(e.key-1); return true; } };
-}
-function askForm(card){
-  const {s,t}=card.it, tense=T[t], full=s.t[t][1].replace(/\} \{/g,' ');   // neighbouring verb parts share one gap
-  const parts=[...full.matchAll(/\{([^}]+)\}/g)].map(m=>m[1]);
-  let n=0; const line=esc(full).replace(/\{[^}]+\}/g,()=>{ const i=n++;
-    return '<input data-i="'+i+'" style="--w:'+Math.max(5,parts[i].length+3)+'ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="'+(i<parts.length-1?'next':'done')+'" aria-label="Verb, Teil '+(i+1)+'">'; });
-  $('q').innerHTML='<p class="task" '+css(t)+'>Setz den Satz ins <b>'+tense.n+'</b></p><div class="q-prompt long" '+css('pr')+'>'+marks(s.t.pr[1])+'</div>'+
-    '<form id="f" class="build" '+css(t)+'>'+line+'<div class="btns"><button type="button" id="dunno">Weiß ich nicht</button><button class="main" id="check">Prüfen</button></div></form>';
-  const ins=[...$('f').querySelectorAll('input')]; ins[0].focus({preventScroll:true});
-  const solve=giveUp=>{
-    if(ins[0].disabled) return;
-    const hits=ins.map((x,i)=>!giveUp&&norm(x.value)===norm(parts[i])), ok=hits.every(Boolean), typed=norm(ins.map(x=>x.value).join(' '));
-    ins.forEach((x,i)=>{ x.disabled=true; x.classList.add(hits[i]?'ok':'no'); }); $('f').querySelector('.btns').remove();
-    const other=!ok&&tenses.find(y=>norm((s.t[y.id][1].match(/\{[^}]+\}/g)||[]).join(' ').replace(/[{}]/g,''))===typed);
-    result(card,ok,(ok?'':'<p '+css(t)+'><span class="form">'+marks(full)+'</span></p>'+(other?'<p>Das war das '+other.n+'.</p>':!giveUp&&hits.some(Boolean)?'<p>Ein Teil stimmt schon!</p>':'')+
-      '<p '+css(t)+'>'+tense.n+' = '+marks(tense.bau)+'</p><p>'+esc(s.tip)+'</p>')+(ok?'<p '+css(t)+'>Zum Beispiel so: '+marks(s.t[t][2])+'</p>':''),clean(s.t[t][ok?2:1]));
-  };
-  $('dunno').onclick=()=>solve(true);
-  $('f').onsubmit=e=>{ e.preventDefault(); const empty=ins.find(x=>!x.value.trim()); empty?empty.focus():solve(false); };
-}
-function result(card,ok,html,say){
-  const {it}=card; DG.logAnswer(); ok?DG.sound.ok():DG.sound.bad();
-  if(!ok){
-    P.grade(it.id,false); if(!card.retry) round.missed.push(it);
-    round.queue.splice(Math.min(round.i+4,round.queue.length),0,{it,retry:true});
-  }else if(!card.retry){ round.right++; P.grade(it.id,true); }
-  if(!card.retry) round.done++;
-  shown=Date.now();
-  $('after').innerHTML='<div class="fb show '+(ok?'ok':'no')+'" role="status"><b>'+(ok?'✓ Richtig!':'✗ Noch nicht.')+'</b>'+html+'</div><div class="btns"><button type="button" class="main" id="next">Weiter →</button></div>';
-  if(DG.canSpeak) $('after').firstChild.appendChild(sayButton(say));
-  $('next').onclick=()=>{ round.i++; ask(); }; $('next').focus({preventScroll:true}); $('next').scrollIntoView({block:'nearest'});
-  keys=e=>{ if(e.key==='Enter'){ $('next').click(); return true; } };
-}
-const solved=it=>it.k==='f'?'<div class="plain" '+css(it.t)+'>'+marks(it.s.t[it.t][1])+'<small>'+T[it.t].n+'</small></div>'
-  :'<div class="plain">'+(it.k==='s'?'„'+esc(it.x.ok)+'“':'„'+esc(it.x.q)+'“ → '+esc(it.x.ok))+'<small>'+esc(it.x.why)+'</small></div>';
-function finish(){
-  const n=round.items.length, part=round.right/n, {again,missed}=round; if(part>=.7) DG.sound.win();
-  panel.innerHTML='<div class="end"><div class="score">'+round.right+' / '+n+'</div>'+(part===1?'Alles richtig! Du hast die Zeit im Griff.':part>=.7?'Stark! Die meisten Zeitformen sitzen.':'Gut geübt. Was heute schwer war, kommt bald wieder.')+'</div>'+
-    (missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+missed.map(solved).join('')+'</div>':'')+
-    '<div class="btns"><button type="button" id="back">Übersicht</button><button type="button" class="main" id="again">Nächste Runde →</button></div>';
-  round=null; $('back').onclick=()=>go('ueben'); $('again').onclick=()=>start(again(),again); $('again').focus({preventScroll:true});
-}
-document.addEventListener('keydown',e=>{
-  if(!keys||e.ctrlKey||e.metaKey||e.altKey||e.repeat) return;
-  if(e.key==='Enter'&&e.target.closest('button,a,select')) return;   // the focused element handles it
-  if(keys(e)) e.preventDefault();
-});
-
-// Links from the lesson: #krank opens a sentence, #f1 a tense, #ueben the practice.
-function fromHash(){
-  const h=decodeURIComponent(location.hash.slice(1)); if(!h) return false;
-  if(S[h]){ o.view='satz'; o.s=h; } else if(T[h]){ o.view='zeit'; o.t=h; } else if(h==='ueben') o.view='ueben'; else return false;
-  hush(); round=null; keys=null; keep(); draw(); return true;
-}
-addEventListener('hashchange',fromHash);
-if(!fromHash()) draw();
+C.run();
 })();
 </script>
 </body>

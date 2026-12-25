@@ -24,7 +24,7 @@ DG.challenge={
       folgen nachvollziehen verstehen
       gefallen genießen schmecken
       widersprechen ablehnen sich-streiten verhandeln
-      zustimmen vereinbaren genehmigen bestätigen
+      zustimmen vereinbaren genehmigen bestätigen erlauben
       verzeihen sich-entschuldigen
       schaden wehtun
       gelingen schaffen funktionieren2 erreichen
@@ -33,7 +33,11 @@ DG.challenge={
       treffen begegnen kennenlernen besuchen
       begründen beweisen erklären klären
       loesen2 klären beheben reparieren erledigen
-      vorschlagen empfehlen
+      vorschlagen empfehlen raten vermuten
+      verbieten ablehnen verhindern
+      verlangen zwingen fragen
+      zugeben bestätigen behaupten sagen sagen2
+      zurückrufen telefonieren2 antworten melden2
       bringen mitbringen
       nehmen übernehmen
       kaufen einkaufen

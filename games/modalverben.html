@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal-Mischpult — ein Satz, alle Modalverben</title>
+<style>
+  .dial{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 4px;} .grid.tight{margin-bottom:10px;} .grid.tight button{min-height:44px;padding:6px 3px;}
+  .grid .wide{grid-column:1/-1;}
+  .stage{border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;background:#fafbff;padding:12px 14px;margin-bottom:6px;scroll-margin-top:8px;} .stage p{margin:.45em 0;}
+  .stage .name{color:var(--c);font-weight:800;font-size:.84rem;margin:0;} .stage .form{font-size:1.28rem;font-weight:700;} .stage .say{margin-top:4px;min-height:40px;}
+  .mean{font-weight:700;} .real::before{content:"💬 ";}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:18px 0 10px;} .pair button{border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:.88rem;padding:8px 6px;min-height:46px;cursor:pointer;color:var(--muted);line-height:1.3;}
+  .pair button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#f5f9ff;}
+  .cell{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;background:#fff;padding:8px 12px;margin-bottom:8px;cursor:pointer;}
+  .cell:hover{background:#fafbff;} .cell[aria-pressed=true]{border-color:var(--c);background:#fafbff;} .cell small{display:block;color:var(--muted);line-height:1.45;} .cell .name{font-size:.82rem;font-weight:800;color:var(--c);}
+  .cell .form{font-size:1.06rem;} .cell.off .form{color:var(--muted);font-weight:500;}
+  .verb h2{margin:0;font-size:1.4rem;line-height:1.25;} .verb .kern{font-weight:700;margin:0 0 4px;}
+  .sure{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted);} .sure i{flex:1;height:9px;border-radius:6px;background:#e9ecf5;overflow:hidden;} .sure i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c);border-radius:6px;}
+  @media (max-width:400px){.tabs button{font-size:.78rem;padding:9px 2px;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=8"></script>
+<script src="vergleich.js?v=8"></script>
+<script src="data/modalverben.js?v=8"></script>
+<script>
+(()=>{
+'use strict';
+const {esc,norm}=DG, {marks,clean,color,parts}=DG.compare, {forms,verbs,extra,guesses,drills,cases,meanings,sentence}=DG.modal;
+const F=Object.fromEntries(forms.map(f=>[f.id,f])), V=Object.fromEntries(verbs.map(v=>[v.id,v])), ONE=Object.assign({[extra.id]:extra},V);
+const INK='#33415c', BLUE='#1f5fb0', en=s=>'<span lang="en">'+esc(s)+'</span>';
+// „ins Präteritum“, but „in den Konjunktiv II“
+const isK=f=>f==='k2'||f==='kv', to=f=>(isK(f)?'in den <b>':'ins <b>')+(f==='kv'?'Konjunktiv II der Vergangenheit':F[f].n)+'</b>';
+
+// ---- exercises ----
+const FORMS=forms.flatMap(f=>drills.filter(d=>d.to[f.id]).map(d=>({id:'f:'+d.id+':'+f.id,c:f.c,to:to(f.id),from:d.from,full:d.to[f.id],
+  more:'<p><b>'+f.n+':</b> '+esc(f.kern)+'</p>',help:'<p>'+marks(f.bau)+'</p><p>'+esc(d.tip)+'</p>',
+  other:v=>{ const g=forms.find(g=>norm(parts(d.to[g.id]||(g.id==='pr'?d.from:'')).join(' '))===v); return g?'Das war '+(isK(g.id)?'der ':'das ')+g.n+'.':''; }})));
+const C=DG.compare({
+  id:'modalverben',opts:{view:'misch',v:'koennen',f:'pr',neg:false,en:false,by:'f',old:false,one:'koennen'},
+  page:{title:'Modal-Mischpult 🎛️',tag:'Modalverben',
+    subtitle:'Ein Satz, alle Modalverben, alle Zeitformen: Dreh an den Reglern und sieh, wie sich <b>die Bedeutung</b> verändert.',
+    footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="zeitmaschine.html">Zeitmaschine →</a></nav>'+
+      '<footer>Zu <a href="../lessons/0008-modalverben-im-vergleich.html">Lektion 08</a> · zum Ausdrucken: <a href="../reference/0007-modalverben-cheatsheet.html">Spickzettel Modalverben</a></footer>'},
+  views:[['misch','🎛️','Mischpult',viewMix],['verb','🔎','Ein Verb',viewVerb],['vermuten','🕵️','Vermuten',viewGuess]],
+  valid(o){ if(!V[o.v]) o.v='koennen'; if(!F[o.f]) o.f='pr'; if(!ONE[o.one]) o.one='koennen'; if(o.by!=='v') o.by='f'; },
+  // #muessen-kv sets both dials, #muessen opens one verb, #vermuten the assumptions
+  hash(h,o){ const [v,f]=h.split('-'); if(V[v]&&F[f]){ o.view='misch'; o.v=v; o.f=f; } else if(ONE[h]){ o.view='verb'; o.one=h; } else if(h==='vermuten') o.view=h; else return false; return true; },
+  kinds:{
+    s:{ic:'💬',n:'Was sagst du?',d:'Eine Situation, drei Sätze. Welches Modalverb passt?',items:DG.compare.cases(cases)},
+    m:{ic:'🤔',n:'Was bedeutet das?',d:'Ein Satz, drei Bedeutungen. Was meint die Person?',items:DG.compare.meanings(meanings)},
+    f:{ic:'🔧',n:'Formen bauen',d:'Setz den Satz in eine andere Form, bis zu „hätte gehen müssen“.',items:FORMS}
+  }
+});
+const {o,keep,hush,panel,$,sayButton}=C;
+
+// ---- mixing desk: modal verb × form × „nicht“ ----
+const cell=(v,f)=>V[v].cells[f][o.neg?1:0];
+const full=(v,f)=>{ const c=cell(v,f); return c.none?c.alt:sentence(V[v],f,o.neg).slice(0,-1)+c[1]; };
+function viewMix(){
+  panel.innerHTML='<p class="dial" id="d1">Regler 1: Modalverb</p><div class="grid tight" id="gv" role="group" aria-labelledby="d1">'+verbs.map(v=>'<button type="button" data-v="'+v.id+'" '+color(INK)+'>'+v.inf+'</button>').join('')+'</div>'+
+    '<p class="dial" id="d2">Regler 2: Zeitform oder Konjunktiv II</p><div class="grid tight" id="gf" role="group" aria-labelledby="d2">'+forms.map(f=>'<button type="button" data-f="'+f.id+'" '+color(f.c)+' aria-label="'+f.n+'">'+(f.short||f.n)+'</button>').join('')+'</div>'+
+    '<div class="tools"><button type="button" class="say" id="neg">mit „nicht“</button><button type="button" class="say" id="en">🇬🇧 Englisch</button></div>'+
+    '<div id="stage" aria-live="polite"></div><div class="pair" id="by"><button type="button" data-by="f"></button><button type="button" data-by="v"></button></div><div id="list"></div>'+
+    '<p class="meta"><b>Im Nebensatz:</b> „…, weil ich früher gehen <b>muss</b>“, aber „…, weil ich früher <b>habe</b> gehen müssen“.<br>'+
+    '<b>Und die anderen Zeitformen?</b> Das Plusquamperfekt („Ich hatte früher gehen müssen“) braucht man selten, das Futur II mit Modalverb fast nie.</p>';
+  const set=(k,v)=>{ o[k]=v; keep(); hush(); show(); };
+  $('gv').onclick=e=>{ const b=e.target.closest('button'); if(b) set('v',b.dataset.v); };
+  $('gf').onclick=e=>{ const b=e.target.closest('button'); if(b) set('f',b.dataset.f); };
+  $('neg').onclick=()=>set('neg',!o.neg); $('en').onclick=()=>set('en',!o.en);
+  $('by').onclick=e=>{ const b=e.target.closest('button'); if(b) set('by',b.dataset.by); };
+  $('list').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const {v,f}=b.dataset; o.v=v; set('f',f);
+    $('stage').firstChild.scrollIntoView({block:'nearest'}); $('list').querySelector('[data-v="'+v+'"][data-f="'+f+'"]').focus({preventScroll:true}); };
+  show();
+}
+function show(){
+  const v=V[o.v], f=F[o.f], c=cell(o.v,o.f), press=(id,k)=>panel.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===o[k]));
+  press('gv','v'); press('gf','f'); press('by','by'); $('neg').setAttribute('aria-pressed',o.neg); $('en').setAttribute('aria-pressed',o.en);
+  $('stage').innerHTML='<div class="stage" '+color(f.c)+'><p class="name">'+v.inf+(o.neg?' + nicht':'')+' · '+f.n+'</p>'+
+    (c.none?'<p>'+esc(c.none)+'</p><span class="form">'+marks(c.alt)+'</span>'
+      :'<span class="form">'+marks(sentence(v,o.f,o.neg))+'</span><p class="mean">'+esc(c[0])+'</p><p class="real">'+marks(full(o.v,o.f))+'</p>'+
+        (o.en?'<p class="meta">🇬🇧 '+en(c[2])+'</p>':'')+(c[3]?'<p class="meta"><b>Gut zu wissen:</b> '+esc(c[3])+'</p>':''))+
+    '<p class="meta"><b>'+f.n+':</b> '+esc(f.kern)+'</p></div>';
+  if(DG.canSpeak) $('stage').firstChild.appendChild(sayButton(clean(full(o.v,o.f))));
+  $('by').children[0].textContent='„'+v.inf+'“ in allen Formen'; $('by').children[1].textContent='Alle Verben: '+(f.short||f.n);
+  const row=(v,f,name)=>{ const c=cell(v,f); return '<button type="button" class="cell'+(c.none?' off':'')+'" '+color(F[f].c)+' data-v="'+v+'" data-f="'+f+'" aria-pressed="'+(v===o.v&&f===o.f)+'"><span class="name">'+name+'</span>'+
+    '<span class="form">'+(c.none?'Stattdessen: ':'')+marks(c.none?c.alt:sentence(V[v],f,o.neg))+'</span>'+(c.none?'':'<small>'+esc(c[0])+(o.en?' · '+en(c[2]):'')+'</small>')+'</button>'; };
+  $('list').innerHTML=o.by==='f'?forms.map(x=>row(o.v,x.id,x.n)).join(''):verbs.map(x=>row(x.id,o.f,x.inf)).join('');
+}
+
+// ---- one verb: what it is used for ----
+function viewVerb(){
+  const v=ONE[o.one];
+  panel.innerHTML='<div class="grid" id="grid" role="group" aria-label="Modalverb wählen">'+Object.keys(V).concat(extra.id).map(id=>'<button type="button" data-v="'+id+'" '+color(INK)+(id===extra.id?' class="wide"':'')+' aria-pressed="'+(id===o.one)+'">'+(id==='moechten'?'mögen, möchten':ONE[id].inf)+'</button>').join('')+'</div>'+
+    '<div class="verb" '+color(BLUE)+'><h2>'+(v.id==='moechten'?'mögen, möchten':v.inf)+'</h2><p class="kern">'+esc(v.kern)+'</p><p class="meta" style="margin:0">'+esc(v.reihe)+'</p>'+
+    '<h3 class="sub">Wofür man es braucht</h3>'+v.jobs.map(([n,d,ex,same])=>'<div class="job"><p class="t">'+esc(n)+'</p><p class="form">'+marks(ex)+'</p><p class="meta"><b>Das heißt:</b> '+esc(same)+'</p><p>'+esc(d)+'</p></div>').join('')+
+    '<div class="tipbox"><b>'+v.mehr[0]+'</b><br>'+v.mehr[1]+'</div>'+
+    (v.cells?'<button type="button" class="go" id="mixit">„'+v.inf+'“ im Mischpult →<small>alle Formen, jede mit einer Situation</small></button>':'')+'</div>';
+  $('grid').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; o.one=b.dataset.v; keep(); viewVerb(); $('grid').querySelector('[data-v='+o.one+']').focus({preventScroll:true}); };
+  if(v.cells) $('mixit').onclick=()=>{ o.v=v.id; o.by='f'; C.go('misch'); };
+}
+
+// ---- assumptions and hearsay ----
+function viewGuess(){
+  const t=o.old?'frueher':'jetzt', card=g=>'<div class="job" '+color(g.p===null?'#a8480f':'#0b6b74')+'><p class="form">'+marks(g[t][0])+'</p><p>'+esc(g[t][1])+'</p>'+
+    (g.p===null?'':'<div class="sure" role="img" aria-label="Sicherheit ungefähr '+g.p+' Prozent"><i style="--p:'+g.p+'%"></i>≈ '+g.p+' %</div>')+'<p class="meta"><b>'+g.v+':</b> '+esc(g.n)+'</p></div>';
+  panel.innerHTML='<p style="margin-top:0">Modalverben haben eine zweite Aufgabe: Sie zeigen, <b>wie sicher du bist</b> oder <b>woher du etwas weißt</b>. In Zeitungen und Meetings hörst du das oft.</p>'+
+    '<div class="pair" id="when" style="margin-top:0"><button type="button" aria-pressed="'+!o.old+'">Es geht um jetzt</button><button type="button" aria-pressed="'+o.old+'">Es geht um früher</button></div>'+
+    '<p class="hint">'+(o.old?'Das Modalverb bleibt im Präsens (oder Konjunktiv II). Die Vergangenheit steckt am Ende: gewesen sein, gemacht haben.':'Modalverb + Infinitiv. Ob es eine Vermutung ist, zeigt nur die Situation.')+'</p>'+
+    '<h3 class="sub">So sicher bin ich</h3>'+guesses.filter(g=>g.p!==null).map(card).join('')+'<h3 class="sub">Das sagen andere</h3>'+guesses.filter(g=>g.p===null).map(card).join('')+
+    '<div class="tipbox"><b>Vermutung oder Pflicht?</b><br>„Nina <b>muss</b> im Büro <b>gewesen sein</b>.“ → Ich bin fast sicher, dass sie dort war.<br>„Nina <b>musste</b> im Büro <b>sein</b>.“ → Es war ihre Pflicht.</div>'+
+    '<p class="meta">Die Prozentzahlen sind nur eine grobe Hilfe. Andere Bücher nennen etwas andere Werte.</p>';
+  $('when').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=[...$('when').children].indexOf(b); o.old=i===1; keep(); viewGuess(); $('when').children[i].focus({preventScroll:true}); };
+}
+
+C.run();
+})();
+</script>
+</body>
+</html>

@@ -27,8 +27,8 @@
   names + English definitions). The rendered mission/glossary/resources.html keep English content.
 - Standard German instruction register: Ergänze…, Wähle…, Markiere…, Bestimme den Kasus…,
   Richtig oder falsch?, Lies…, Stell deinem Lehrer Fragen…
-- Retrofit status: done, all lessons (01–07) are in German. Cheat sheets 0001–0004 are still English,
-  0005 and 0006 are German. (See LR-0006.)
+- Retrofit status: done, all lessons (01–08) are in German. Cheat sheets 0001–0004 are still English,
+  0005 to 0007 are German. (See LR-0006.)
 - German quotation marks are „…“ (not „…"). Standard spelling with ß; Swiss ss only in
   `games/schweiz.html` and in hints that say so.
 
@@ -58,13 +58,13 @@
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=7`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=8`); boxes 1–5 come back after 0/1/3/7/21 days.
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
   | --- | --- | --- |
-  | `gender.html` | `gender` | 404 nouns with plural, 11 topics |
-  | `verbs.html` | `meaning` | 237 verbs with past forms |
+  | `gender.html` | `gender` | 413 nouns with plural, 11 topics |
+  | `verbs.html` | `meaning` | 244 verbs with past forms |
   | `verb-prepositions.html` | `prep` | 91 verb + preposition + case pairs |
   | `perfekt.html` | `aux` | 130 verbs: haben/sein, Partizip II, Präteritum |
   | `adjektive.html` | `meaning` | 97 adjectives |
@@ -86,6 +86,10 @@
   | `satzbau.html` | 129 sentences, 11 word-order topics | list every acceptable order |
   | `tresor.html` | 135 irregular verbs in 14 vowel families, 273 sentences, 36 Konjunktiv II verbs | wrong dial forms must not be valid in that slot; typed participles also count in `perfekt` |
   | `zeitmaschine.html` | 12 sentences in all six tenses, 17 functions with timelines, 98 exercises | the wrong options are good German with another meaning, so the situation must rule them out; deep links `#<sentence id>`, `#<tense id>`, `#ueben` |
+  | `modalverben.html` | one sentence × 6 modal verbs × 6 forms × „nicht“, 24 functions, 7 assumptions/hearsay, 82 exercises | same rule for wrong options; deep links `#<verb>-<form>` (`#muessen-kv`), `#<verb>`, `#vermuten`, `#ueben` |
+
+  `zeitmaschine.html` and `modalverben.html` share `games/vergleich.js` (tabs, practice rounds, deep links). A further
+  comparison game needs a data file, its own views and `DG.compare({…})`.
 
 - Modes of the card games: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
 - `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
@@ -117,7 +121,10 @@
    Page fetches are blocked in the cloud session, so facts were confirmed through search results. Two points rest on
    general knowledge: Futur II of modal verbs ("wird nicht haben kommen können") and "state verbs + Futur = usually
    an assumption" (worded as a tendency).
-7. ← NEXT candidates (in recommended order):
+7. ✅ Modal verbs compared, also across the tenses (user request) — Lektion 0008, Ref 0007, `games/modalverben.html`.
+   Four contrast pairs: nicht dürfen/nicht müssen, soll/sollte, konnte/hätte können, musste sein/muss gewesen sein.
+   The percentages in „Vermuten“ come from one university handout and are marked as rough.
+8. ← NEXT candidates (in recommended order for the sentence as a whole; verb topics in detail below):
    a. **Nebensätze & Wortstellung** (weil/dass/wenn/obwohl → Verb ans Ende; TeKaMoLo). Highest
       leverage: word order was a flagged weak spot and it's the gateway to complex B2 sentences.
    b. **Konjunktiv II** (wäre, hätte, könnte, würde) — politeness + hypotheticals; very high value
@@ -129,6 +136,21 @@
       `games/konnektoren.html` already previews these and the verb position from (a).
    f. **Fachwortschatz**: Softwarearchitektur-Deutsch, Meetings, Schweizer Behörden.
       `games/redemittel.html` and `games/schweiz.html` already cover a first set.
+
+### Verb topics still missing (the user asked, December 2026)
+| Topic | What exists | What is missing |
+| --- | --- | --- |
+| Konjunktiv II & conditionals | forms of 36 verbs (`tresor`), modal verbs (Lektion 08) | wenn-Sätze (real, unreal now, unreal past), würde or short form, wishes, „als ob“ |
+| Passiv | one sentence in all tenses (`zeitmaschine`, Ref 0006), single sentences in `satzbau` | a lesson: werden/sein + Partizip, with modal verbs, alternatives (man, sich lassen, sein … zu) |
+| Infinitiv mit „zu“ | single sentences in `satzbau`, `konnektoren` | when „zu“, um/ohne/statt … zu, or a dass-Satz |
+| Konjunktiv I, reported speech | nothing | er sagt, er habe …; news and minutes (C1) |
+| Prefix verbs | participle rules (Lektion 06) | separable or not, and what um-, über-, ver-, be- … change |
+| Reflexive verbs | hints on single cards | mich or mir, and the fixed pairs with a preposition |
+| Verb + preposition | deck with 91 pairs | darauf/worauf, „darauf, dass …“ |
+| Imperativ | examples in two games | du/ihr/Sie forms and polite alternatives |
+| Partizip as adjective, Nomen-Verb-Verbindungen | 21 phrases with noun + verb in `redemittel`, no participles | die steigenden Kosten; eine Entscheidung treffen (C1) |
+
+Suggested order: conditionals → Passiv → Infinitiv mit „zu“ → the smaller ones → Konjunktiv I and participles for C1.
 
 ## Lesson UX conventions (added per user request)
 - Every lesson has **prev/next navigation** + "All lessons" (hub) link at the bottom, and a top Hub link.

@@ -299,7 +299,14 @@ DECK({
       ['Bedarf','der',null,'need, demand'],
       ['Vermutung','die','Vermutungen','assumption, guess','-ung → die'],
       ['Vorhersage','die','Vorhersagen','prediction, forecast','-e → die'],
-      ['Versprechen','das','Versprechen','promise','Verb als Nomen → das']
+      ['Versprechen','das','Versprechen','promise','Verb als Nomen → das'],
+      ['Pflicht','die','Pflichten','duty, obligation'],
+      ['Verbot','das','Verbote','ban, prohibition'],
+      ['Gerücht','das','Gerüchte','rumour','Ge- → oft das'],
+      ['Behauptung','die','Behauptungen','claim, assertion','-ung → die'],
+      ['Vorwurf','der','Vorwürfe','reproach, accusation'],
+      ['Fähigkeit','die','Fähigkeiten','ability, skill','-keit → die'],
+      ['Regel','die','Regeln','rule']
     ]),
     ...N('Arbeit & Büro',[
       ['Stelle','die','Stellen','job, position','-e → die'],
@@ -340,7 +347,9 @@ DECK({
       ['Maßnahme','die','Maßnahmen','measure, step','-e → die · CH: Massnahme'],
       ['Projekt','das','Projekte','project'],
       ['Bericht','der','Berichte','report'],
-      ['Kantine','die','Kantinen','canteen, staff restaurant','-ine → die']
+      ['Kantine','die','Kantinen','canteen, staff restaurant','-ine → die'],
+      ['Zusammenfassung','die','Zusammenfassungen','summary','-ung → die'],
+      ['Notfall','der','Notfälle','emergency']
     ]),
     ...N('Behörden & Geld',[
       ['Geld','das','Gelder','money'],

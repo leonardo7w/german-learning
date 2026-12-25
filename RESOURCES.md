@@ -23,13 +23,19 @@ lessons is drawn from here, not from memory.
   Use for: the function of a tense, not just its form (Lektion 07).
 - [QuillBot — Zeitformen](https://quillbot.com/de/blog/category/zeitformen/)
   Overview tables, examples and exercises for all six tenses, in German. Use for: extra tense practice.
+- [Duden — Modalverben](https://duden.de/sprachwissen/sprachratgeber/modalverben)
+  Short German overview from the standard dictionary. Use for: checking meaning and usage of a modal verb (Lektion 08).
+- [Masaryk University — Subjektive Bedeutung der Modalverben (PDF)](https://is.muni.cz/el/phil/podzim2012/NJI_01/Subjektive_Bedeutung_der_Modalverben.pdf)
+  University handout, in German: modal verbs for assumptions, hearsay and claims, with rough percentages.
+  Use for: „muss gewesen sein“, „soll“, „will“ (B2/C1).
 
 ### Vocabulary & games (spaced repetition)
 - In-workspace **mini-games** (`games/`): nine card decks (gender, verbs, verbs + prepositions, Perfekt,
   adjectives, connectors, phrases for work, Swiss Standard German, adjective endings) with Leitner
   spaced repetition, plus a daily mixed challenge, a daily word, branching stories, proofreading,
   dictation, a gender speed game, sentence building, irregular verbs by vowel pattern and a comparison of the
-  same sentences in all six tenses (`games/zeitmaschine.html`). Progress saved in-browser.
+  same sentences in all six tenses (`games/zeitmaschine.html`) and with all modal verbs (`games/modalverben.html`).
+  Progress saved in-browser.
   Use for: building vocabulary, listening and word order between lessons.
 - [Anki](https://apps.ankiweb.net/) — free, powerful spaced-repetition flashcards.
   Use for: long-term vocabulary retention; import or build German decks.
