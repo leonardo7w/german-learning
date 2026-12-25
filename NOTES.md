@@ -27,8 +27,8 @@
   names + English definitions). The rendered mission/glossary/resources.html keep English content.
 - Standard German instruction register: Ergänze…, Wähle…, Markiere…, Bestimme den Kasus…,
   Richtig oder falsch?, Lies…, Stell deinem Lehrer Fragen…
-- Retrofit status: done, all lessons (01–06) are in German. Cheat sheets 0001–0004 are still English,
-  0005 is German. (See LR-0006.)
+- Retrofit status: done, all lessons (01–07) are in German. Cheat sheets 0001–0004 are still English,
+  0005 and 0006 are German. (See LR-0006.)
 - German quotation marks are „…“ (not „…"). Standard spelling with ß; Swiss ss only in
   `games/schweiz.html` and in hints that say so.
 
@@ -58,13 +58,13 @@
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=6`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=7`); boxes 1–5 come back after 0/1/3/7/21 days.
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
   | --- | --- | --- |
-  | `gender.html` | `gender` | 395 nouns with plural, 11 topics |
-  | `verbs.html` | `meaning` | 229 verbs with past forms |
+  | `gender.html` | `gender` | 404 nouns with plural, 11 topics |
+  | `verbs.html` | `meaning` | 237 verbs with past forms |
   | `verb-prepositions.html` | `prep` | 91 verb + preposition + case pairs |
   | `perfekt.html` | `aux` | 130 verbs: haben/sein, Partizip II, Präteritum |
   | `adjektive.html` | `meaning` | 97 adjectives |
@@ -85,6 +85,7 @@
   | `blitz.html` | der/die/das against the clock | uses the `gender` deck; skips nouns with two genders |
   | `satzbau.html` | 129 sentences, 11 word-order topics | list every acceptable order |
   | `tresor.html` | 135 irregular verbs in 14 vowel families, 273 sentences, 36 Konjunktiv II verbs | wrong dial forms must not be valid in that slot; typed participles also count in `perfekt` |
+  | `zeitmaschine.html` | 12 sentences in all six tenses, 17 functions with timelines, 98 exercises | the wrong options are good German with another meaning, so the situation must rule them out; deep links `#<sentence id>`, `#<tense id>`, `#ueben` |
 
 - Modes of the card games: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
 - `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
@@ -109,7 +110,14 @@
    Lesson 0005. First lesson to **open with a case warm-up** (convention now established).
 5. ✅ Perfekt vs. Präteritum — Lektion 0006 (auf Deutsch, mit Kasus-Aufwärmen). Ref 0005 + neues
    Spiel `games/perfekt.html`.
-6. ← NEXT candidates (in recommended order):
+6. ✅ All six tenses compared, by function (user request: "see the same sentences across tenses and their
+   function/usages") — Lektion 0007, Ref 0006, `games/zeitmaschine.html`. Core idea: Zeitform ≠ Zeit. The lesson
+   works with four contrast pairs (seit/vorbei, gleichzeitig/vorher, Plan/Vorhersage, jetzt/früher vermutet).
+   The game also shows Nebensatz, Modalverb and Passiv in every tense, as a preview of 7a and 7d.
+   Page fetches are blocked in the cloud session, so facts were confirmed through search results. Two points rest on
+   general knowledge: Futur II of modal verbs ("wird nicht haben kommen können") and "state verbs + Futur = usually
+   an assumption" (worded as a tendency).
+7. ← NEXT candidates (in recommended order):
    a. **Nebensätze & Wortstellung** (weil/dass/wenn/obwohl → Verb ans Ende; TeKaMoLo). Highest
       leverage: word order was a flagged weak spot and it's the gateway to complex B2 sentences.
    b. **Konjunktiv II** (wäre, hätte, könnte, würde) — politeness + hypotheticals; very high value

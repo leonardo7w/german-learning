@@ -18,12 +18,18 @@ lessons is drawn from here, not from memory.
 - [German.net — Cases exercises](https://german.net/exercises/cases/)
   Targeted case drills (nominative/accusative/dative/genitive). Use for: extra repetition
   on the case system between lessons.
+- [Deutsche Grammatik 2.0 — Gebrauch der Tempora](https://deutschegrammatik20.de/verbformen/der-gebrauch-der-tempora-zeiten/gebrauch-futur/)
+  Explains, in German, what each tense is used for, e.g. Futur I for assumptions about the present.
+  Use for: the function of a tense, not just its form (Lektion 07).
+- [QuillBot — Zeitformen](https://quillbot.com/de/blog/category/zeitformen/)
+  Overview tables, examples and exercises for all six tenses, in German. Use for: extra tense practice.
 
 ### Vocabulary & games (spaced repetition)
 - In-workspace **mini-games** (`games/`): nine card decks (gender, verbs, verbs + prepositions, Perfekt,
   adjectives, connectors, phrases for work, Swiss Standard German, adjective endings) with Leitner
   spaced repetition, plus a daily mixed challenge, a daily word, branching stories, proofreading,
-  dictation, a gender speed game, sentence building and irregular verbs by vowel pattern. Progress saved in-browser.
+  dictation, a gender speed game, sentence building, irregular verbs by vowel pattern and a comparison of the
+  same sentences in all six tenses (`games/zeitmaschine.html`). Progress saved in-browser.
   Use for: building vocabulary, listening and word order between lessons.
 - [Anki](https://apps.ankiweb.net/) — free, powerful spaced-repetition flashcards.
   Use for: long-term vocabulary retention; import or build German decks.

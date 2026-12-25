@@ -24,7 +24,7 @@ thing at a time — and track your progress across sessions.
 | `GLOSSARY.md` | Canonical German terms you've mastered |
 | `lessons/` | Self-contained HTML lessons (`0001-…html`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
-| `games/` | Games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, plus nine spaced-repetition card decks |
+| `games/` | Games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, a side-by-side comparison of all six tenses, plus nine spaced-repetition card decks |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 

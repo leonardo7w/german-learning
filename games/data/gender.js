@@ -106,7 +106,11 @@ DECK({
       ['Brücke','die','Brücken','bridge','-e → die'],
       ['Gemeinde','die','Gemeinden','municipality','-e → die'],
       ['Umgebung','die','Umgebungen','surroundings','-ung → die'],
-      ['Stadtteil','der','Stadtteile','district (of a city)','CH: das Quartier']
+      ['Stadtteil','der','Stadtteile','district (of a city)','CH: das Quartier'],
+      ['Treppenhaus','das','Treppenhäuser','stairwell','wie das Haus'],
+      ['Einzug','der','Einzüge','moving in','Gegenteil: der Auszug'],
+      ['Lärm','der',null,'noise'],
+      ['Handwerker','der','Handwerker','tradesman, workman','-er (Person) → der']
     ]),
     ...N('Reisen & Verkehr',[
       ['Auto','das','Autos','car'],
@@ -292,7 +296,10 @@ DECK({
       ['Umstand','der','Umstände','circumstance'],
       ['Wert','der','Werte','value'],
       ['Mangel','der','Mängel','lack, defect'],
-      ['Bedarf','der',null,'need, demand']
+      ['Bedarf','der',null,'need, demand'],
+      ['Vermutung','die','Vermutungen','assumption, guess','-ung → die'],
+      ['Vorhersage','die','Vorhersagen','prediction, forecast','-e → die'],
+      ['Versprechen','das','Versprechen','promise','Verb als Nomen → das']
     ]),
     ...N('Arbeit & Büro',[
       ['Stelle','die','Stellen','job, position','-e → die'],
@@ -331,7 +338,9 @@ DECK({
       ['Vereinbarung','die','Vereinbarungen','agreement','-ung → die'],
       ['Fortschritt','der','Fortschritte','progress'],
       ['Maßnahme','die','Maßnahmen','measure, step','-e → die · CH: Massnahme'],
-      ['Projekt','das','Projekte','project']
+      ['Projekt','das','Projekte','project'],
+      ['Bericht','der','Berichte','report'],
+      ['Kantine','die','Kantinen','canteen, staff restaurant','-ine → die']
     ]),
     ...N('Behörden & Geld',[
       ['Geld','das','Gelder','money'],

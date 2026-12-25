@@ -52,7 +52,10 @@ DG.challenge={
       beantragen sich-bewerben einreichen sich-anmelden
       weiterleiten übertragen überweisen
       sich-lohnen nützen
-      hinzufügen beilegen
+      hinzufügen beilegen ergänzen
+      abstürzen ausfallen
+      reparieren renovieren
+      vermuten befürchten vorhersagen
       brauchen benutzen
       leiten schaffen
       kündigen ablaufen abschließen
