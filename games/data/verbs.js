@@ -56,7 +56,10 @@ DECK({
       ['entstehen','entstehen','to arise, come into being','ist entstanden · Prät. entstand','Dadurch entstehen hohe Kosten.'],
       ['steigen','steigen','to rise, climb','ist gestiegen · Prät. stieg','Die Mieten steigen jedes Jahr.'],
       ['sinken','sinken','to fall, drop','ist gesunken · Prät. sank','Die Antwortzeiten sind deutlich gesunken.'],
-      ['scheitern','scheitern','to fail','ist gescheitert · Prät. scheiterte · +an (Dat)','Das Projekt ist am Budget gescheitert.']
+      ['scheitern','scheitern','to fail','ist gescheitert · Prät. scheiterte · +an (Dat)','Das Projekt ist am Budget gescheitert.'],
+      ['abbiegen','abbiegen','to turn (left or right)','ist abgebogen · Prät. bog ab','Biegen Sie an der Kreuzung nach links ab.'],
+      ['dazwischenkommen','dazwischenkommen','to come up (unexpectedly)','ist dazwischengekommen · Prät. kam dazwischen','Mir ist leider etwas dazwischengekommen.'],
+      ['aufwachsen','aufwachsen','to grow up','ist aufgewachsen · Prät. wuchs auf','Ich bin in Porto aufgewachsen.']
     ]),
     ...V('Dativ-Verben',[
       ['helfen','helfen','to help','hat geholfen · +Dat'],
@@ -126,7 +129,8 @@ DECK({
       ['nachfragen','nachfragen','to enquire, ask again','hat nachgefragt','Ich frage beim Support nach.'],
       ['unterbrechen','unterbrechen','to interrupt','hat unterbrochen · Prät. unterbrach','Darf ich kurz unterbrechen?'],
       ['klären','klären','to clarify, sort out','hat geklärt','Das klären wir nach der Sitzung.'],
-      ['ausdrücken','ausdrücken','to express','hat ausgedrückt','Wie drückt man das auf Deutsch aus?']
+      ['ausdrücken','ausdrücken','to express','hat ausgedrückt','Wie drückt man das auf Deutsch aus?'],
+      ['hinweisen','hinweisen','to point out','hat hingewiesen · Prät. wies hin · auf + Akk','Ich möchte noch auf einen Fehler hinweisen.']
     ]),
     ...V('Positions-Paare',[
       ['legen','legen','to lay, put down','hat gelegt · Wohin?→Akk'],
@@ -166,7 +170,12 @@ DECK({
       ['sich-ueberlegen','sich überlegen','to think over, consider','hat sich überlegt · sich (Dativ) etwas überlegen','Das muss ich mir noch überlegen.'],
       ['sich-verlaufen','sich verlaufen','to get lost (on foot)','hat sich verlaufen · Prät. verlief sich','Ich habe mich im Gebäude verlaufen.'],
       ['stattfinden','stattfinden','to take place','hat stattgefunden · Prät. fand statt','Das Straßenfest findet am 12. Juni statt.'],
-      ['besichtigen','besichtigen','to view, visit','hat besichtigt · Prät. besichtigte','Am Samstag besichtigen wir eine Wohnung in Wiedikon.']
+      ['besichtigen','besichtigen','to view, visit','hat besichtigt · Prät. besichtigte','Am Samstag besichtigen wir eine Wohnung in Wiedikon.'],
+      ['klopfen','klopfen','to knock','hat geklopft','Jemand klopft an die Tür.'],
+      ['nicken','nicken','to nod','hat genickt','Die Frau am Schalter nickt.'],
+      ['klatschen','klatschen','to clap','hat geklatscht','Am Ende klatschen alle.'],
+      ['zittern','zittern','to tremble, shiver','hat gezittert','Er zittert vor Kälte.'],
+      ['übernachten','übernachten','to stay overnight','hat übernachtet','Ich habe bei Selmas Eltern übernachtet.']
     ]),
     ...V('Haushalt & Alltag',[
       ['aufräumen','aufräumen','to tidy up','hat aufgeräumt','Am Samstag räume ich die Wohnung auf.'],
@@ -186,7 +195,8 @@ DECK({
       ['sich-ausruhen','sich ausruhen','to rest, relax','hat sich ausgeruht','Am Sonntag ruhe ich mich aus.'],
       ['streichen','streichen','to paint; to cross out, cancel','hat gestrichen · Prät. strich','Wir lassen die Wände neu streichen.'],
       ['klemmen','klemmen','to be stuck, jam','hat geklemmt','Die Schublade klemmt schon wieder.'],
-      ['platzen','platzen','to burst','ist geplatzt · Prät. platzte','In der Nacht ist ein Rohr geplatzt.']
+      ['platzen','platzen','to burst','ist geplatzt · Prät. platzte','In der Nacht ist ein Rohr geplatzt.'],
+      ['abstellen','abstellen','to turn off (water); to park, put down','hat abgestellt','Am Montag wird das Wasser abgestellt.']
     ]),
     ...V('Gefühle & Beziehungen',[
       ['überraschen','überraschen','to surprise','hat überrascht','Ihre Absage hat uns überrascht.'],
@@ -236,7 +246,8 @@ DECK({
       ['installieren2','installieren','to install','hat installiert · kein ge-!'],
       ['funktionieren2','funktionieren','to work, function','hat funktioniert · kein ge-!'],
       ['einfuehren2','einführen','to introduce','hat eingeführt · Prät. führte ein'],
-      ['melden2','melden','to report','hat gemeldet · Prät. meldete']
+      ['melden2','melden','to report','hat gemeldet · Prät. meldete'],
+      ['herausfinden','herausfinden','to find out','hat herausgefunden · Prät. fand heraus','Ich habe herausgefunden, woran es liegt.']
     ]),
     ...V('Arbeit & Organisation',[
       ['erledigen','erledigen','to get done, take care of','hat erledigt','Das erledige ich heute noch.'],

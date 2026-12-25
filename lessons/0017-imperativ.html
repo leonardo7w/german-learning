@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 17 — Imperativ: auffordern und bitten</title>
+<link rel="stylesheet" href="../schrift.css">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:#fff; vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:#f0f2f8; font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
+    border-radius:12px; border:1px solid #dbe6fb; margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#fafbff;}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:#fff3c4; padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:#fff;
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:#155e34;} .fb.no{background:var(--bad-bg); color:#922;}
+  .score{position:sticky; top:0; z-index:5; background:rgba(238,240,247,.93); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:#eef4ff; border:1px solid #cfe0ff; border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:#6d748a;}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:#fff;
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:#fff;}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:#fafbff; min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:#fafbff;}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid #cfd5e6; border-radius:9px; background:#fff; color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 17 · Verben</div>
+  <h1>Komm rein! Auffordern und bitten</h1>
+  <p class="lead">Der Imperativ hat nur drei Formen: für <span class="de">du</span>, <span class="de">ihr</span> und <span class="de">Sie</span>.
+  Schwieriger ist der Ton: Wann klingt ein Satz nach Befehl und wann nach einer netten Bitte?</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Du erklärst jemandem den Weg, bittest eine Kollegin um eine Datei oder hörst am Schalter „Nehmen Sie bitte Platz“.
+    Für alles das brauchst du dieselben drei Formen und ein paar kleine Wörter, die sie freundlich machen. Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <!-- WISSEN -->
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: eine Bitte, sechs Töne</h2>
+    <p>Du willst jedes Mal dasselbe: Die Tür soll zu sein. Tippe die Knöpfe der Reihe nach an und achte auf den Ton.</p>
+    <div class="trip" id="trip" role="group" aria-label="Ton wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>du</b> und <b>ihr</b> fallen weg: Komm! Kommt!<br><b>Sie</b> bleibt stehen: Kommen Sie!</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Eine Person oder mehrere?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">DU</span><p class="s"><mark>Komm</mark> rein!</p><p class="en">Eine Person. Nimm die du-Form und streich <b>-st</b>: du kommst → komm.</p></div>
+      <div class="c1"><span class="pill">IHR</span><p class="s"><mark>Kommt</mark> rein!</p><p class="en">Mehrere Personen. Die Form ist wie im Präsens: ihr kommt → kommt.</p></div>
+    </div>
+
+    <h3>2. Neuer Vokal oder nicht?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">E WIRD I</span><p class="s"><mark>Nimm</mark> den Bus!</p><p class="en">Du n<b>i</b>mmst → nimm. So auch: gib, lies, sieh, iss, hilf, sprich.</p></div>
+      <div class="c2"><span class="pill">A BLEIBT A</span><p class="s"><mark>Fahr</mark> mit dem Bus!</p><p class="en">Du f<b>ä</b>hrst, aber: fahr. Der Umlaut verschwindet. So auch: schlaf, lauf, lass.</p></div>
+    </div>
+
+    <h3>3. Befehl oder guter Tipp?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">DIREKT</span><p class="s"><mark>Frag</mark> Lena!</p><p class="en">Kurz und klar. Unter Freunden kein Problem, sonst schnell hart.</p></div>
+      <div class="c4"><span class="pill">MIT DOCH MAL</span><p class="s"><mark>Frag</mark> doch mal Lena!</p><p class="en">Ein freundlicher Vorschlag. „Mal“ macht die Bitte kleiner, „doch“ macht Mut.</p></div>
+    </div>
+
+    <h3>4. Nur Sie oder wir alle?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">SIE</span><p class="s"><mark>Machen</mark> Sie eine Pause!</p><p class="en">Die anderen machen eine Pause. Ich nicht.</p></div>
+      <div class="c3"><span class="pill">WIR</span><p class="s"><mark>Machen</mark> wir eine Pause!</p><p class="en">Ein Vorschlag für alle, auch für mich.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Alle Formen auf einen Blick</h2>
+    <table>
+      <tr><th>Verb</th><th>du</th><th>ihr</th><th>Sie</th></tr>
+      <tr><td>fragen</td><td><b>frag</b></td><td><b>fragt</b></td><td><b>fragen</b> Sie</td></tr>
+      <tr><td>warten</td><td><b>warte</b></td><td><b>wartet</b></td><td><b>warten</b> Sie</td></tr>
+      <tr><td>lesen</td><td><b>lies</b></td><td><b>lest</b></td><td><b>lesen</b> Sie</td></tr>
+      <tr><td>anrufen</td><td><b>ruf</b> … <b>an</b></td><td><b>ruft</b> … <b>an</b></td><td><b>rufen</b> Sie … <b>an</b></td></tr>
+      <tr><td>sich setzen</td><td><b>setz dich</b></td><td><b>setzt euch</b></td><td><b>setzen</b> Sie <b>sich</b></td></tr>
+      <tr><td>sein</td><td><b>sei</b></td><td><b>seid</b></td><td><b>seien</b> Sie</td></tr>
+    </table>
+    <div class="tip"><b>Mit oder ohne -e?</b> Nach <b>-t</b> und <b>-d</b> und bei Verben wie „öffnen“ und „rechnen“ brauchst du ein -e: warte, rede, öffne.
+      Bei vielen anderen geht beides: frag oder frage. Nur bei e → i steht nie ein -e: gib, nimm, lies.</div>
+    <div class="tip" style="margin-top:10px"><b>Auf Schildern</b> steht oft nur der Infinitiv: „Bitte nicht stören“, „Tür schließen“. Er spricht alle an, ohne du und ohne Sie.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Achte darauf, wer mit wem spricht.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>In der Klammer steht, mit wem du sprichst.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Kochabend bei dir</h2>
+    <p>Mia und Tom sind da, die Küche ist klein, und du sagst, was zu tun ist.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Ich erkläre dir den Weg vom Hauptbahnhof zu mir. Korrigiere meine Imperative.“</li>
+      <li>„Gib mir fünf direkte Sätze, und ich mache höfliche Bitten daraus.“</li>
+      <li>„Wann klingt <i>doch</i> freundlich und wann ungeduldig?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:#fdf6f0;border:1px solid #f0dccb;border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:#5b6172;">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=imperativ" style="display:block;background:#b8501a;color:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Auffordern und bitten →</a>
+    <p style="margin:6px 0 0;font-size:.9rem;">🏁 Teil 3 ist geschafft: <a href="../games/training.html?z=3" style="color:#a4470f;font-weight:700;">Zwischenstopp mit zwölf gemischten Aufgaben</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0016-reflexive-verben.html">← Reflexive Verben</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0018-zeitformen-im-vergleich.html">Zeitformen →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0017-imperativ-cheatsheet.html">Spickzettel: Imperativ</a> ·
+    <a href="0015-trennbare-verben.html">Lektion 15: Trennbare Verben</a> ·
+    <a href="0016-reflexive-verben.html">Lektion 16: Reflexive Verben</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://studyflix.de/deutsch/imperativ-3682">Studyflix — Imperativ</a> ·
+    <a href="https://quillbot.com/de/blog/verben/imperativ/">QuillBot — Imperativ im Deutschen</a> ·
+    <a href="https://www.lingoda.com/blog/de/deutscher-imperativ/">Lingoda — Deutscher Imperativ</a> ·
+    <a href="https://sites.lsa.umich.edu/german-resources/grammatik/imperativ/">University of Michigan — Imperativ</a> ·
+    <a href="https://www.lingoda.com/blog/de/deutsche-modalpartikel/">Lingoda — Modalpartikeln</a>.
+    <br>Lektion 0017 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=2"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+// Eine Bitte, sechs Töne
+steps('trip','stage',[
+ ['c4','Schild','<p class="s">Tür {schließen}!</p><p class="job">Kein du, kein Sie: Es gilt für alle.</p><p>So steht es an der Tür zum Treppenhaus.</p>'],
+ ['c6','Befehl','<p class="s">{Mach} die Tür {zu}!</p><p class="job">Direkt. Ohne „bitte“ klingt es schnell streng.</p><p>Es ist eilig, oder du ärgerst dich.</p>'],
+ ['c1','locker','<p class="s">{Mach} bitte mal die Tür {zu}.</p><p class="job">Normal unter Freunden und in der Familie.</p><p>„Bitte“ und „mal“ nehmen die Härte weg.</p>'],
+ ['c2','Frage','<p class="s">{Kannst} du bitte die Tür {zumachen}?</p><p class="job">Eine Frage lässt der anderen Person mehr Raum.</p><p>Passt fast immer, auch im Büro.</p>'],
+ ['c5','höflich','<p class="s">{Könnten} Sie bitte die Tür {zumachen}?</p><p class="job">Konjunktiv II: noch ein Schritt mehr Abstand.</p><p>Gut für Kunden, Nachbarn und Menschen, die du nicht kennst.</p>'],
+ ['c3','sehr höflich','<p class="s">{Wären} Sie so nett, die Tür {zuzumachen}?</p><p class="job">Sehr vorsichtig, eher für größere Bitten.</p><p>Bei einer Tür kann das schon ironisch klingen.</p>']
+]);
+
+Aufwaermen('bild','ausreisser');
+
+// A — Welcher Satz passt?
+const A=$('partA');
+[
+ ['Zwei Kinder aus dem Haus klingeln bei dir. Du lässt sie herein.',['Kommen Sie rein!','Komm rein!','Kommt rein!'],2,'Zwei Kinder → <b>ihr</b>-Form. „Komm“ spricht nur ein Kind an, und Kinder siezt man nicht.'],
+ ['Eine Ärztin spricht im Wartezimmer mit einem älteren Patienten.',['Setz dich bitte noch einen Moment.','Setzen Sie sich bitte noch einen Moment.'],1,'Ärztin und Patient siezen sich → <b>Setzen Sie sich</b>. „Setz dich“ sagst du zu Freunden und Kindern.'],
+ ['Das Meeting ist vorbei, und auch du hast Hunger. Du schlägst dem Team vor:',['Gehen wir etwas essen!','Geht etwas essen!'],0,'Du willst mitkommen → <b>wir</b>-Form. „Geht!“ schickt die anderen allein los.'],
+ ['Du schreibst einer neuen Kundin. Du brauchst Unterlagen, willst aber nicht drängen.',['Schicken Sie mir die Unterlagen!','Könnten Sie mir bitte die Unterlagen schicken?'],1,'Eine höfliche Bitte ist oft eine <b>Frage im Konjunktiv II</b>. Der Imperativ ohne „bitte“ klingt hier wie ein Befehl.']
+].forEach(([p,ch,c,e])=>makeMC(A,{prompt:p,options:pick(ch,ch[c]),explain:e}));
+
+// B — Schreiben
+const B=$('partB');
+[
+ ['___ einen Schirm mit, es regnet gleich! <span class="ctx">(mitnehmen · du)</span>',['Nimm'],'Du nimmst mit → <b>Nimm</b> … mit. Das „mit“ steht am Ende, und ein -e gibt es hier nicht.'],
+ ['___ bitte langsamer, hier spielen Kinder! <span class="ctx">(fahren · du)</span>',['Fahr','Fahre'],'Du fährst, aber im Imperativ ohne Umlaut: <b>Fahr</b>.'],
+ ['___ bitte kurz, ich bin gleich so weit. <span class="ctx">(warten · du)</span>',['Warte'],'Nach -t brauchst du ein -e: wart<b>e</b>.'],
+ ['___ bitte leise, das Baby schläft. <span class="ctx">(sein · ihr)</span>',['Seid'],'„sein“ ist unregelmäßig: sei (du), <b>seid</b> (ihr), seien Sie.'],
+ ['Beeil ___, der Zug fährt in fünf Minuten! <span class="ctx">(sich beeilen · du)</span>',['dich'],'Das „du“ fällt weg, aber das Reflexivpronomen bleibt: Beeil <b>dich</b>!']
+].forEach(([p,a,e])=>makeGap(B,{prompt:p,answers:a,explain:e}));
+
+// C — Finde den Fehler
+const C=$('partC');
+[
+ ['Lese bitte zuerst die Anleitung!',false,'<b>Falsch.</b> Du liest → <b>Lies</b> bitte zuerst die Anleitung! Bei e → i(e) bleibt der neue Vokal, und es gibt kein -e.'],
+ ['Schlaf gut und ruf mich morgen an!',true,'<b>Richtig.</b> Du schläfst, aber: Schlaf! Und bei „anrufen“ steht „an“ am Ende.'],
+ ['Zumach bitte das Fenster!',false,'<b>Falsch.</b> Trennbare Verben trennen sich auch hier: <b>Mach</b> bitte das Fenster <b>zu</b>!'],
+ ['Seien Sie bitte vorsichtig, die Treppe ist nass.',true,'<b>Richtig.</b> „Sein“ hat bei „Sie“ eine eigene Form: <b>seien</b> Sie. Nicht: „Sind Sie bitte vorsichtig.“']
+].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// D — Szene: Kochabend
+const D=$('partD');
+[
+ ['„Mia, ___ bitte die Zwiebeln!“',['schneidet','schneide','schneidest'],'schneide','Nur Mia → du-Form, nach -d mit -e: <b>schneide</b>.'],
+ ['„Mia, Tom, ___ euch bitte zuerst die Hände!“',['wascht','wasch','wäscht'],'wascht','Zwei Personen → ihr-Form: <b>wascht</b> euch. „Wäscht“ ist er oder sie im Präsens.'],
+ ['An der Balkontür klebt ein Zettel: „Bitte nicht rauchen!“ <span class="ctx">Wen meint der Zettel?</span>',['nur Tom','nur Leute, die man siezt','alle'],'alle','Der Infinitiv hat keine Person. Deshalb passt er auf Schilder: Er gilt für <b>alle</b>.'],
+ ['<span class="ctx">Herr Frei von nebenan steht vor der Tür, ihr siezt euch. Es riecht so gut! Du lädst ihn ein:</span>',['Komm doch rein und iss mit uns!','Kommen Sie doch rein und essen Sie mit uns!','Kommt doch rein und esst mit uns!'],'Kommen Sie doch rein und essen Sie mit uns!','Eine Person, und ihr siezt euch → <b>Sie</b>-Form bei beiden Verben. „Doch“ macht die Einladung herzlich.']
+].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+tally();
+</script>
+</body>
+</html>

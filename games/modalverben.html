@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modal-Mischpult — ein Satz, alle Modalverben</title>
+<link rel="stylesheet" href="../schrift.css">
 <style>
-  .dial{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 4px;} .grid.tight{margin-bottom:10px;} .grid.tight button{min-height:44px;padding:6px 3px;}
+  .dial{font-size:.8rem;font-weight:700;color:var(--muted);margin:0 0 4px;} .grid.tight{margin-bottom:10px;} .grid.tight button{min-height:44px;padding:6px 3px;}
   .grid .wide{grid-column:1/-1;}
   .stage{border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;background:#fafbff;padding:12px 14px;margin-bottom:6px;scroll-margin-top:8px;} .stage p{margin:.45em 0;}
   .stage .name{color:var(--c);font-weight:800;font-size:.84rem;margin:0;} .stage .form{font-size:1.28rem;font-weight:700;} .stage .say{margin-top:4px;min-height:40px;}
@@ -17,14 +18,14 @@
   .cell .form{font-size:1.06rem;} .cell.off .form{color:var(--muted);font-weight:500;}
   .verb h2{margin:0;font-size:1.4rem;line-height:1.25;} .verb .kern{font-weight:700;margin:0 0 4px;}
   .sure{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted);} .sure i{flex:1;height:9px;border-radius:6px;background:#e9ecf5;overflow:hidden;} .sure i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c);border-radius:6px;}
-  @media (max-width:400px){.tabs button{font-size:.78rem;padding:9px 2px;}}
+  @media (max-width:400px){.tabs button{font-size:.8rem;padding:9px 2px;}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=9"></script>
-<script src="vergleich.js?v=9"></script>
-<script src="data/modalverben.js?v=9"></script>
+<script src="engine.js?v=10"></script>
+<script src="vergleich.js?v=10"></script>
+<script src="data/modalverben.js?v=10"></script>
 <script>
 (()=>{
 'use strict';
@@ -43,7 +44,7 @@ const C=DG.compare({
   page:{title:'Modal-Mischpult 🎛️',tag:'Modalverben',
     subtitle:'Ein Satz, alle Modalverben, alle Zeitformen: Dreh an den Reglern und sieh, wie sich <b>die Bedeutung</b> verändert.',
     footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="zeitmaschine.html">Zeitmaschine →</a></nav>'+
-      '<footer>Zu <a href="../lessons/0011-modalverben-im-vergleich.html">Lektion 11</a> · zum Ausdrucken: <a href="../reference/0011-modalverben-cheatsheet.html">Spickzettel Modalverben</a></footer>'},
+      '<footer>Zu <a href="../lessons/0019-modalverben-im-vergleich.html">Lektion 19</a> · zum Ausdrucken: <a href="../reference/0019-modalverben-cheatsheet.html">Spickzettel Modalverben</a></footer>'},
   views:[['misch','🎛️','Mischpult',viewMix],['verb','🔎','Ein Verb',viewVerb],['vermuten','🕵️','Vermuten',viewGuess]],
   valid(o){ if(!V[o.v]) o.v='koennen'; if(!F[o.f]) o.f='pr'; if(!ONE[o.one]) o.one='koennen'; if(o.by!=='v') o.by='f'; },
   // #muessen-kv sets both dials, #muessen opens one verb, #vermuten the assumptions

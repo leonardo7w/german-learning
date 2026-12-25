@@ -42,7 +42,7 @@ const CSS=`
   .build input.ok{border-color:var(--good);background:var(--good-bg);} .build input.no{border-color:var(--bad);background:var(--bad-bg);}
   .fb{text-align:left;} .fb p{margin:.4em 0;} .fb .form{color:var(--ink);}
   .missed .plain{font-size:.98rem;}
-  @media (max-width:400px){.panel{padding:14px 12px;} .grid button{font-size:.76rem;}}
+  @media (max-width:400px){.panel{padding:14px 12px;} .grid button{font-size:.8rem;}}
 `;
 const {esc,shuffle,load,store,norm}=DG, SIZE=10, MASTERED=4;
 const marks=s=>esc(s).replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), clean=s=>s.replace(/[{}]/g,'');

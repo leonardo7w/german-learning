@@ -37,7 +37,7 @@
   button,select,input{font:inherit;color:inherit;}
   :focus-visible{outline:3px solid rgba(31,95,176,.45);outline-offset:2px;}
   .home{display:inline-block;margin-bottom:6px;font-size:.85rem;color:var(--accent);text-decoration:none;}
-  .eyebrow{color:var(--warm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;}
+  .eyebrow{color:var(--warm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;}
   h1{font-size:1.7rem;margin:.1em 0 .1em;line-height:1.2;}
   .lead{color:var(--muted);margin:.2em 0 14px;}
   .stats{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.9rem;}
@@ -53,7 +53,7 @@
   .tabs button span{display:block;font-size:1.05rem;}
   .tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent);}
   .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-  .controls label{flex:1 1 200px;font-size:.78rem;font-weight:700;color:var(--muted);}
+  .controls label{flex:1 1 200px;font-size:.8rem;font-weight:700;color:var(--muted);}
   .controls select{display:block;width:100%;margin-top:2px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;
     background:#fff;color:var(--ink);font-size:1rem;font-weight:600;}
   .panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 14px rgba(20,24,50,.04);}
@@ -83,7 +83,7 @@
   .opts.row{flex-direction:row;} .opts.row button{flex:1;text-align:center;}
   button.opt{cursor:pointer;border:1.5px solid var(--line);background:#fff;padding:12px;border-radius:10px;font-weight:700;text-align:left;}
   button.opt:hover:enabled{border-color:var(--accent);} button.opt:disabled{cursor:default;opacity:1;}
-  button.opt kbd{font:inherit;font-size:.74rem;font-weight:700;color:#9aa1b5;margin-right:8px;}
+  button.opt kbd{font:inherit;font-size:.8rem;font-weight:700;color:#9aa1b5;margin-right:8px;}
   @media (hover:none){button.opt kbd{display:none}}
   button.opt.correct{background:var(--good-bg);border-color:var(--good)!important;color:var(--good)!important;}
   button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)!important;color:var(--bad)!important;}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiel — Satzbau (Wortstellung)</title>
+<link rel="stylesheet" href="../schrift.css">
 <style>
   .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:1.12rem;padding:14px;cursor:pointer;}
   .go small{display:block;font-weight:600;font-size:.86rem;opacity:.92;}
@@ -19,14 +20,14 @@
   .stars{flex:none;letter-spacing:1px;font-size:.95rem;color:#8a5a00;}
   .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;}
   .bar2 .skip{min-height:40px;}
-  .dots{display:flex;gap:4px;margin:2px 0 14px;} .dots i{flex:1;max-width:44px;height:20px;border-radius:5px;background:#e9ecf5;font-style:normal;font-size:.76rem;font-weight:800;line-height:20px;text-align:center;color:#fff;}
+  .dots{display:flex;gap:4px;margin:2px 0 14px;} .dots i{flex:1;max-width:44px;height:20px;border-radius:5px;background:#e9ecf5;font-style:normal;font-size:.8rem;font-weight:800;line-height:20px;text-align:center;color:#fff;}
   .dots .ok{background:var(--good)} .dots .no{background:var(--bad)} .dots .odd{background:#8a5a00} .dots .now{box-shadow:inset 0 0 0 2px var(--accent);}
   .line,.pool{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;align-items:center;}
   .line{border:1.5px dashed #cfd5e6;border-radius:12px;padding:10px;}
   .pool{margin-top:14px;justify-content:center;}
   .w{min-height:44px;max-width:100%;padding:8px 13px;border-radius:10px;border:1.5px solid #c3cbe0;background:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #d9deec;overflow-wrap:anywhere;touch-action:manipulation;}
   .w:hover:enabled{border-color:var(--accent);} .w:active:enabled{transform:translateY(1px);}
-  .w kbd{font:inherit;font-size:.72rem;color:#6d748a;margin-right:7px;} @media (hover:none){.w kbd{display:none}}
+  .w kbd{font:inherit;font-size:.8rem;color:#6d748a;margin-right:7px;} @media (hover:none){.w kbd{display:none}}
   .w.fix{border-color:transparent;background:#eef0f7;box-shadow:none;cursor:default;padding-inline:10px;}
   .w.gone{visibility:hidden;}
   .w:disabled{cursor:default;box-shadow:none;}
@@ -49,8 +50,8 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=9"></script>
-<script src="data/satzbau.js?v=9"></script>
+<script src="engine.js?v=10"></script>
+<script src="data/satzbau.js?v=10"></script>
 <script>
 (()=>{
 'use strict';

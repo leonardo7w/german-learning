@@ -10,7 +10,7 @@ DECK({
     'Wichtige Ausnahmen mit Dativ: <b>basieren auf</b> und <b>bestehen auf</b>.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="konnektoren.html">Konnektoren →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0012-verben-mit-praeposition.html">Lektion 12</a>. Quelle: '+
+    '<footer>Zu <a href="../lessons/0020-verben-mit-praeposition.html">Lektion 20</a>. Quelle: '+
     '<a href="https://www.lingoda.com/blog/en/german-verbs-with-prepositions-list/">Lingoda — verbs with prepositions</a>.</footer>',
   items:[
     ...P('+ Akkusativ',[

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeitmaschine — ein Satz, sechs Zeitformen</title>
+<link rel="stylesheet" href="../schrift.css">
 <style>
-  .choose{display:flex;gap:8px;align-items:flex-end;} .choose label{flex:1;min-width:0;font-size:.78rem;font-weight:700;color:var(--muted);}
+  .choose{display:flex;gap:8px;align-items:flex-end;} .choose label{flex:1;min-width:0;font-size:.8rem;font-weight:700;color:var(--muted);}
   .choose select{display:block;width:100%;margin-top:2px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:1rem;font-weight:700;}
   .choose button{flex:none;width:44px;height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:800;cursor:pointer;}
   .choose button:hover{border-color:var(--accent);}
@@ -24,9 +25,9 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=9"></script>
-<script src="vergleich.js?v=9"></script>
-<script src="data/zeitmaschine.js?v=9"></script>
+<script src="engine.js?v=10"></script>
+<script src="vergleich.js?v=10"></script>
+<script src="data/zeitmaschine.js?v=10"></script>
 <script>
 (()=>{
 'use strict';
@@ -68,7 +69,7 @@ const C=DG.compare({
   page:{title:'Zeitmaschine 🕰️',tag:'Zeitformen',
     subtitle:'Ein Satz, sechs Zeitformen: Sieh dir an, was sich verändert und <b>wann man was sagt</b>.',
     footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="modalverben.html">Modal-Mischpult →</a></nav>'+
-      '<footer>Zu <a href="../lessons/0010-zeitformen-im-vergleich.html">Lektion 10</a> · zum Ausdrucken: <a href="../reference/0010-zeitformen-cheatsheet.html">Spickzettel Zeitformen</a></footer>'},
+      '<footer>Zu <a href="../lessons/0018-zeitformen-im-vergleich.html">Lektion 18</a> · zum Ausdrucken: <a href="../reference/0018-zeitformen-cheatsheet.html">Spickzettel Zeitformen</a></footer>'},
   views:[['satz','🔀','Ein Satz',viewSentence],['zeit','🔎','Eine Zeitform',viewTense]],
   valid(o){ if(!S[o.s]) o.s='schreiben'; if(!T[o.t]) o.t='pr'; },
   // #krank opens a sentence, #f1 a tense

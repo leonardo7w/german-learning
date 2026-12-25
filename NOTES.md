@@ -40,8 +40,8 @@
   - Two small rounds, about 3 minutes. Eight formats: `detektiv` (who does what to whom), `fehler` (mistakes in a short text), `kette` (one noun through
     five steps), `ausreisser` (odd one out), `tempo` (45 seconds, or without a clock), `rueckwaerts` (find the question), `kiste` (gap story with
     a box of words), `bild` (picture: Wohin or Wo).
-  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=1"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
-    **different pair**, not the one of its neighbours; every format is used four times so far.
+  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=2"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
+    **different pair**, not the one of its neighbours; the pairs are listed in the table of the teaching sequence.
   - Unseen tasks come first (`localStorage` key `deutsch:aufwaermen`), so a second visit shows other content. "Noch eine Runde" plays a new format.
   - It has its own result and does **not** count for the points of the lesson. A weak result links to Lektion 05.
   - Keep it fresh: add tasks to the lists at the top of the file (same one-right-answer rule as in the games) and raise `?v=` in all lessons.
@@ -49,7 +49,7 @@
 - **Tool:** `lessons/0005-mixed-review-cases-endings.html` is a short, **randomized, repeatable**
   drill (cases-heavy + some endings) — point the user back to it between lessons.
 
-## Score log (old lesson numbers, see "Teaching sequence")
+## Score log (numbers of the time before December 2026, see "Teaching sequence")
 - Lesson 0001 (cases): not reported.
 - Lesson 0002 (adjective endings): **38/40** — near mastery of declension; residual errors are
   case-selection, not endings.
@@ -67,13 +67,13 @@
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=9`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=10`); boxes 1–5 come back after 0/1/3/7/21 days.
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
   | --- | --- | --- |
-  | `gender.html` | `gender` | 447 nouns with plural, 11 topics |
-  | `verbs.html` | `meaning` | 272 verbs with past forms |
+  | `gender.html` | `gender` | 479 nouns with plural, 11 topics |
+  | `verbs.html` | `meaning` | 283 verbs with past forms |
   | `verb-prepositions.html` | `prep` | 91 verb + preposition + case pairs |
   | `perfekt.html` | `aux` | 130 verbs: haben/sein, Partizip II, Präteritum |
   | `adjektive.html` | `meaning` | 97 adjectives |
@@ -97,8 +97,22 @@
   | `zeitmaschine.html` | 12 sentences in all six tenses, 17 functions with timelines, 98 exercises | the wrong options are good German with another meaning, so the situation must rule them out; deep links `#<sentence id>`, `#<tense id>`, `#ueben` |
   | `modalverben.html` | one sentence × 6 modal verbs × 6 forms × „nicht“, 24 functions, 7 assumptions/hearsay, 82 exercises | same rule for wrong options; deep links `#<verb>-<form>` (`#muessen-kv`), `#<verb>`, `#vermuten`, `#ueben` |
 
-  `zeitmaschine.html` and `modalverben.html` share `games/vergleich.js` (tabs, practice rounds, deep links). A further
-  comparison game needs a data file, its own views and `DG.compare({…})`.
+### Practice stops (`games/training.html`)
+- The user asked (December 2026) for practice **interleaved with the lessons**, to go deeper into each area. Every lesson is followed by a stop: the row
+  under its tile on the hub, the box „Jetzt vertiefen“ at the end of the lesson, and the overview `training.html`. 23 lessons have an own pack; the
+  others (03, 05, 14, 18, 19) lead to the game made for them. Each part of the course ends with a „Zwischenstopp“ (12 mixed exercises).
+- Three levels per pack: **Erkennen** (choose, sort, match), **Anwenden** (type, build sentences, find a mistake), **Profi** (whole texts, fine
+  differences). Rounds of 8, star from 6 right. Preposition packs hold 33–34 exercises, the others 24; 626 in total.
+- **The user will ask to adjust the difficulty after trying the lessons.** Where to turn: add or move exercises in `games/data/training/<topic>.js`
+  (levels are three plain lists); round length, star threshold and level names are constants at the top of `games/training.js`.
+- Files: `training.js` (engine; the comment at the top explains the seven exercise types `w l s b f p t`), `training-bilder.js` (drawings, the place
+  atlas and the house for hin/her), `data/training/index.js` (order of the stops, names, counts), `data/training/<topic>.js`.
+- The number of an exercise is **permanent** (progress is stored as `<topic>.<number>` in `deutschgame:training`): new ones get a new number, and the
+  counts `c:[…]` in `index.js` must be changed too. Stars are in `deutschgame:training:best`.
+- Addresses: `?t=<topic>`, `?z=<part>`, `?t=heute` (everything due), nothing = overview.
+
+`zeitmaschine.html` and `modalverben.html` share `games/vergleich.js` (tabs, practice rounds, deep links). A further
+comparison game needs a data file, its own views and `DG.compare({…})`.
 
 - Modes of the card games: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
 - `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
@@ -114,51 +128,77 @@
 - **Enrich as we progress**: new lesson vocabulary goes into the games; a new game = a new data file.
 
 ## Teaching sequence
-The user asked (December 2026) for lessons in increasing complexity with everything about verbs in one row. File number = position =
-label on the page = number of the cheat sheet. Rebuilt then; **old numbers** appear in the learning records and in the score log above:
-old 0002 → 0003 (adjective endings), 0003 → 0005 (review), 0004 → 0002 (prepositions), 0005 → 0004 (determiners),
-0007 → 0010 (tenses), 0008 → 0011 (modal verbs); 0001 and 0006 stayed. `404.html` sends old links to the new pages.
+The user asked (December 2026) for lessons in increasing complexity with everything about verbs in one row, and later for a whole part on prepositions
+**before** the verbs („always confusing in/aus/hin-her-aus“). File number = position = label on the page = number of the cheat sheet.
 
-| No. | Lesson | Core idea | Status |
+The learning records and the score log above use the **first** numbers. How they moved:
+
+| Lesson | first | after the verbs were added | now |
 | --- | --- | --- | --- |
-| | **Teil 1: Fälle & Endungen** | | |
-| 01 | Die vier Fälle | wer / wen / wem / wessen | score not reported |
-| 02 | Präpositionen | three groups, Wohin/Wo | done, 27/28 |
-| 03 | Adjektivendungen | the signal appears exactly once | done, 38/40 |
-| 04 | Artikelwörter | der-words, ein-words | done, 19/26 |
-| 05 | Gemischte Wiederholung | repeatable drill, 8 random questions | repeat often |
-| | **Teil 2: Verben, Grundlagen (about B1)** | | |
-| 06 | Perfekt & Präteritum | spoken vs. written | |
-| 07 | Trennbare Verben | the stress decides | new |
-| 08 | Reflexive Verben | mich or mir | new |
-| 09 | Imperativ | three forms, six tones | new |
-| | **Teil 3: Verben, Aufbau (about B1–B2)** | | |
-| 10 | Zeitformen | tense ≠ time; game `zeitmaschine` | |
-| 11 | Modalverben | four contrast pairs; game `modalverben` | |
-| 12 | Verben mit Präposition | thing: darauf, person: auf ihn; game `verb-prepositions` | new |
-| 13 | Infinitiv mit „zu“ | same person: zu, other person: dass | new |
-| 14 | Bedingungen | haben / hätten / gehabt hätten | new |
-| 15 | Wünsche & „als ob“ | Konjunktiv II = distance from reality | new |
-| 16 | Passiv | what happens, not who does it | new |
-| | **Teil 4: Verben, Richtung C1 (about B2–C1)** | | |
-| 17 | Passiv-Alternativen | one meaning, five ways | new |
-| 18 | Nomen-Verb-Verbindungen | the noun carries the meaning; deck `redemittel` | new |
-| 19 | Partizipien als Adjektive | steigend = now, gestiegen = done | new |
-| 20 | Indirekte Rede | „I only pass it on“: Konjunktiv I | new |
+| adjective endings | 0002 | 0003 | 0003 |
+| review | 0003 | 0005 | 0005 |
+| prepositions | 0004 | 0002 | 0002 |
+| determiners | 0005 | 0004 | 0004 |
+| Perfekt & Präteritum | 0006 | 0006 | 0014 |
+| tenses | 0007 | 0010 | 0018 |
+| modal verbs | 0008 | 0011 | 0019 |
+| all other verb lessons | – | 0007–0020 | + 8 |
+
+`404.html` sends every old address to the page with the same name after the number.
+
+| No. | Lesson | Core idea | Warm-up | Practice | Status |
+| --- | --- | --- | --- | --- | --- |
+| | **Teil 1: Fälle & Endungen** | | | | |
+| 01 | Die vier Fälle | wer / wen / wem / wessen | – | `faelle`, gender, blitz | score not reported |
+| 02 | Präpositionen & Fälle | three groups, Wohin/Wo | – | `wechsel` | done, 27/28 |
+| 03 | Adjektivendungen | the signal appears exactly once | – | endungen | done, 38/40 |
+| 04 | Artikelwörter | der-words, ein-words | kette + ausreisser | `artikel` | done, 19/26 |
+| 05 | Gemischte Wiederholung | repeatable drill, 8 random questions | – | challenge | repeat often |
+| | **Teil 2: Präpositionen (about A2–B2)** | | | | |
+| 06 | Wo & wohin | the kind of place decides: in, nach, zu, an, auf | detektiv + kette | `wohin` | new |
+| 07 | Woher: aus & von | in → aus, an/bei/auf → von | fehler + bild | `woher` | new |
+| 08 | hin & her | where do you stand? hinaus, heraus, raus, draußen | tempo + kiste | `hinher` | new |
+| 09 | Weg & Lage | the preposition draws the way: durch, um, an … vorbei | ausreisser + rueckwaerts | `weg` | new |
+| 10 | Zeit-Präpositionen | point or stretch: vor, seit, ab, bis | detektiv + tempo | `zeit` | new |
+| 11 | Grund & Zweck | aus Angst (I decide) or vor Angst (it happens) | kette + kiste | `grund`, konnektoren | new |
+| 12 | Feste Ausdrücke | six families: im Internet, auf Deutsch | rueckwaerts + bild | `fest` | new |
+| 13 | Formelle Präpositionen | aufgrund, laut, gemäß: letters from offices (B2–C1) | fehler + ausreisser | `formell` | new |
+| | **Teil 3: Verben, Grundlagen (about B1)** | | | | |
+| 14 | Perfekt & Präteritum | spoken vs. written | tempo + bild | perfekt, tresor |  |
+| 15 | Trennbare Verben | the stress decides | fehler + detektiv | `trennbar` | new |
+| 16 | Reflexive Verben | mich or mir | rueckwaerts + kiste | `reflexiv` | new |
+| 17 | Imperativ | three forms, six tones | bild + ausreisser | `imperativ` | new |
+| | **Teil 4: Verben, Aufbau (about B1–B2)** | | | | |
+| 18 | Zeitformen | tense ≠ time | kette + fehler | zeitmaschine |  |
+| 19 | Modalverben | four contrast pairs | detektiv + kiste | modalverben |  |
+| 20 | Verben mit Präposition | thing: darauf, person: auf ihn | tempo + rueckwaerts | `darauf`, verb-prepositions | new |
+| 21 | Infinitiv mit „zu“ | same person: zu, other person: dass | bild + kette | `zu`, satzbau | new |
+| 22 | Bedingungen | haben / hätten / gehabt hätten | fehler + kiste | `wenn`, tresor | new |
+| 23 | Wünsche & „als ob“ | Konjunktiv II = distance from reality | ausreisser + tempo | `wunsch` | new |
+| 24 | Passiv | what happens, not who does it | detektiv + ausreisser | `passiv` | new |
+| | **Teil 5: Verben, Richtung C1 (about B2–C1)** | | | | |
+| 25 | Passiv-Alternativen | one meaning, five ways | kiste + bild | `passiv2` | new |
+| 26 | Nomen-Verb-Verbindungen | the noun carries the meaning | rueckwaerts + fehler | `nomenverb`, redemittel | new |
+| 27 | Partizipien als Adjektive | steigend = now, gestiegen = done | kette + tempo | `partizip` | new |
+| 28 | Indirekte Rede | „I only pass it on“: Konjunktiv I | detektiv + rueckwaerts | `indirekt`, story | new |
 
 - "new" = written in one go in December 2026, not yet tried by the user. Ask for scores and adjust: maybe too much at once, so
-  suggest one lesson per session plus the review drill (05) and a game in between.
-- **Model for new lessons:** `lessons/0014-bedingungen.html`: goal, shared warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one
+  suggest one lesson per session, then its practice stop (first star), and the review drill (05) or „Heute wiederholen“ in between.
+- **Model for new lessons:** `lessons/0022-bedingungen.html`: goal, shared warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one
   table, then A choose, B write (`makeGap`, accepts ae/oe/ue/ss), C find the mistake, D scene; about 17 questions besides the warm-up, 5+ to write.
 - To insert a lesson later, renumber the files behind it, or add it as a new part at the end. Also change: the navigation of both neighbours, the
-  label, the cheat sheet number, the hub, links in `games/`, and `404.html`.
-- **Next part, not started: Teil 5, Satzbau.** a) Nebensätze & Wortstellung (weil/dass/obwohl, TeKaMoLo), b) Relativsätze (recycles the cases), c) Konnektoren
+  label, the cheat sheet number, the hub, links in `games/`, `games/data/training/index.js`, and `404.html`.
+- **Next part, not started: Teil 6, Satzbau.** a) Nebensätze & Wortstellung (weil/dass/obwohl, TeKaMoLo), b) Relativsätze (recycles the cases), c) Konnektoren
   (deshalb, trotzdem, allerdings), d) Fachwortschatz: Architektur, Meetings, Schweizer Behörden. Games that prepare it: `satzbau`, `konnektoren`, `redemittel`, `schweiz`.
 - Points that rest on general knowledge rather than a found source: Futur II of modal verbs; "state verbs + Futur = usually an assumption"; infinitives on
-  signs (Lektion 09). The percentages in the game „Vermuten“ come from one university handout and are marked as rough there.
-- Page fetches are blocked in the cloud session, so facts in Lektion 07–20 were confirmed through search results, not by opening the cited pages.
+  signs (Lektion 17). Prepositions: „am Computer“ next to „auf dem Computer“, „auf der Website“ (common usage, no rule found), „nach Mallorca“ but
+  „auf Mallorca“ (therefore not asked in the exercises), and the modal sense of durch and ohne. The percentages in the game „Vermuten“ come from one university handout and are marked as rough there.
+- Page fetches are blocked in the cloud session, so facts in Lektion 06–28 (without 14) were confirmed through search results, not by opening the cited pages.
 
 ## Lesson UX conventions (added per user request)
+- **Text size:** the user found 16px too big on the phone and asked for a size "a bit larger than the one on WhatsApp messages" (about 11px there,
+  measured from the screenshots). `schrift.css` sets it for the whole site: 13px on phones, 14.5px on larger screens, print unchanged. Every new page
+  links it in the head **before** its own styles, uses only `rem` for text, and nothing below `.8rem`.
 - Every lesson has **prev/next navigation** + "All lessons" (hub) link at the bottom, and a top Hub link.
 - File mentions are **real hyperlinks**, including to the **.md files** (Glossary.md, Mission.md) and
   the HTML cheat sheets — no more plain-text/`<code>` references.

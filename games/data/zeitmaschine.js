@@ -19,7 +19,7 @@ const tenses=[
   {id:'pr',n:'Präsens',c:'#1d7a46',kern:'Jetzt, immer oder bald',bau:'Verb auf Position 2: Sie {schreibt}.',
     mehr:['Anders als im Englischen','Für einen Plan brauchst du kein „will“ und kein „going to“: „Ich fahre morgen nach Bern.“ Und mit „seit“ bleibst du im Präsens: „Ich lerne seit fünf Jahren Deutsch.“']},
   {id:'pf',n:'Perfekt',c:'#1f5fb0',kern:'Vergangen, im Gespräch',bau:'{haben/sein} im Präsens + {Partizip II}: Sie {hat} … {geschrieben}.',
-    mehr:['Perfekt oder Präteritum?','Beide erzählen dasselbe, nur der Ort ist anders: Perfekt im Gespräch, Präteritum im Text. Das englische „I have written“ und „I wrote“ ist ein anderer Unterschied, den es im Deutschen so nicht gibt. Mehr dazu in <a href="../lessons/0006-perfekt-praeteritum.html">Lektion 06</a>.']},
+    mehr:['Perfekt oder Präteritum?','Beide erzählen dasselbe, nur der Ort ist anders: Perfekt im Gespräch, Präteritum im Text. Das englische „I have written“ und „I wrote“ ist ein anderer Unterschied, den es im Deutschen so nicht gibt. Mehr dazu in <a href="../lessons/0014-perfekt-praeteritum.html">Lektion 14</a>.']},
   {id:'pt',n:'Präteritum',c:'#7a3aa6',kern:'Vergangen, im Text',bau:'ein Wort, eigene Form: Sie {schrieb}.',
     mehr:['🇨🇭 In Zürich','Der Schweizer Dialekt kennt kein Präteritum. Deshalb sagen viele auch auf Hochdeutsch „Ich bin müde gewesen“. Schreiben solltest du „Ich war müde“. Die Formen übst du im <a href="tresor.html">Verb-Tresor</a>.']},
   {id:'pq',n:'Plusquamperfekt',c:'#44506b',kern:'Noch früher als früher',bau:'{hatte/war} + {Partizip II}: Sie {hatte} … {geschrieben}.',

@@ -1,5 +1,5 @@
 /* The warm-up at the start of a lesson: two short rounds on cases and endings, in eight different formats.
-   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=1"></script>, then Aufwaermen('kette','detektiv');
+   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=2"></script>, then Aufwaermen('kette','detektiv');
    New content goes into POOL. Items that were not shown yet come first (localStorage 'deutsch:aufwaermen').
    The rounds do not count for the points of the lesson. */
 (()=>{
@@ -21,7 +21,15 @@ const POOL={
     ['Der Tiger beobachtet den Clown.','Wer beobachtet wen?','🐅 Tiger','🤡 Clown','„Der Tiger“ ist Nominativ und „den Clown“ Akkusativ. Der Clown sollte vorsichtig sein.'],
     ['Dem Roboter erklärt die Ingenieurin das Problem.','Wer erklärt?','👩‍🔧 Ingenieurin','🤖 Roboter','„Dem Roboter“ ist Dativ: Er bekommt die Erklärung.'],
     ['Der Lehrerin dankt die ganze Klasse.','Wer dankt wem?','🧑‍🤝‍🧑 Klasse','👩‍🏫 Lehrerin','„Danken“ + Dativ: „der Lehrerin“ (feminin) bekommt den Dank.'],
-    ['Den Opa begleitet der Enkel zum Arzt.','Wer begleitet wen?','🧑 Enkel','👴 Opa','„Der Enkel“ ist Nominativ. Der Opa muss zum Arzt, und der Enkel kommt mit.']
+    ['Den Opa begleitet der Enkel zum Arzt.','Wer begleitet wen?','🧑 Enkel','👴 Opa','„Der Enkel“ ist Nominativ. Der Opa muss zum Arzt, und der Enkel kommt mit.'],
+    ['Den Busfahrer grüßt die Schülerin jeden Morgen.','Wer grüßt wen?','👧 Schülerin','🧑‍✈️ Busfahrer','„Den Busfahrer“ ist Akkusativ. Die Schülerin sagt zuerst Hallo.'],
+    ['Der Schauspielerin gibt der Fan einen Brief.','Wer gibt wem einen Brief?','🤩 Fan','🎭 Schauspielerin','„Der Schauspielerin“ ist Dativ feminin: Sie bekommt den Brief. „Der Fan“ ist Nominativ.'],
+    ['Den Koch lobt der Gast.','Wer lobt wen?','🍽️ Gast','👨‍🍳 Koch','„Den Koch“ ist Akkusativ. Dem Gast hat es geschmeckt.'],
+    ['Das Pferd trägt der Riese.','Wer trägt wen?','🦸 Riese','🐴 Pferd','„Der Riese“ kann nur Nominativ sein. Also sitzt nicht er auf dem Pferd, sondern er trägt es!'],
+    ['Den Torwart tröstet der Schiedsrichter.','Wer tröstet wen?','🧑‍⚖️ Schiedsrichter','🧤 Torwart','„Den Torwart“ ist Akkusativ. Er ist traurig, und der Schiedsrichter ist nett.'],
+    ['Ihren Chef überrascht die Praktikantin mit einem Kuchen.','Wer überrascht wen?','👩‍🎓 Praktikantin','🧑‍💼 Chef','„Ihren Chef“ ist Akkusativ. Die Überraschung kommt von der Praktikantin.'],
+    ['Dem Zauberer glaubt das Publikum kein Wort.','Wer glaubt wem nicht?','👏 Publikum','🎩 Zauberer','Glauben + Dativ: „Dem Zauberer“ glaubt niemand.'],
+    ['Die Schafe zählt der Wolf.','Wer zählt wen?','🐺 Wolf','🐑 Schafe','„Zählt“ steht im Singular, und „der Wolf“ ist Nominativ. Die Schafe sollten schnell gehen.']
   ],
   /* Find the wrong cases. [kind of text, text] with [right phrase] and [wrong > right > why]; always three mistakes */
   fehler:[
@@ -104,7 +112,15 @@ const POOL={
     ['ohne <b>warmes Wasser</b>','Akkusativ','mit <b>gutem Wein</b>','bei <b>schlechtem Wetter</b>','aus <b>altem Holz</b>','Dativ','Ohne Artikel zeigt das Adjektiv den Fall: -em ist Dativ.'],
     ['gegen <b>die Regeln</b>','Akkusativ','mit <b>vielen Freunden</b>','seit <b>drei Wochen</b>','zwischen <b>den Häusern</b>','Dativ','Im Dativ Plural endet das Nomen fast immer auf -n.'],
     ['Ich gebe es <b>der Frau</b>.','Dativ','das Auto <b>meines Vaters</b>','die Farbe <b>der Wand</b>','am Ende <b>des Tages</b>','Genitiv','Wem gebe ich es? Bei den anderen fragst du: Wessen?'],
-    ['Wir treffen uns an <b>dem Abend</b>.','Dativ','Wir warten <b>den ganzen Tag</b>.','Sie kommt <b>nächsten Montag</b>.','Er schläft <b>jeden Nachmittag</b>.','Akkusativ','Zeitangaben ohne Präposition stehen meistens im Akkusativ.']
+    ['Wir treffen uns an <b>dem Abend</b>.','Dativ','Wir warten <b>den ganzen Tag</b>.','Sie kommt <b>nächsten Montag</b>.','Er schläft <b>jeden Nachmittag</b>.','Akkusativ','Zeitangaben ohne Präposition stehen meistens im Akkusativ.'],
+    ['gegenüber <b>dem Bahnhof</b>','Dativ','durch <b>die Stadt</b>','um <b>das Haus</b>','über <b>die Brücke</b> gehen','Akkusativ','„Gegenüber“ steht mit Dativ. Bei „über“ fragst du hier: Wohin?'],
+    ['Ich höre <b>ihm</b> zu.','Dativ','Ich höre <b>ihn</b>.','Ich verstehe <b>sie</b> nicht.','Ich vermisse <b>dich</b>.','Akkusativ','Zuhören ist ein Dativ-Verb, hören nicht.'],
+    ['Das ist <b>ein guter Plan</b>.','Nominativ','Ich habe <b>einen Termin</b>.','Er sucht <b>den Fehler</b>.','Sie liest <b>einen Roman</b>.','Akkusativ','Nach „sein“ steht der Nominativ.'],
+    ['aufgrund <b>des Wetters</b>','Genitiv','bei <b>dem Regen</b>','nach <b>dem Sturm</b>','seit <b>dem Winter</b>','Dativ','Formelle Präpositionen wie „aufgrund“ stehen meistens mit Genitiv.'],
+    ['auf <b>der Straße</b> spielen','Dativ','auf <b>die Straße</b> laufen','in <b>den Keller</b> gehen','an <b>die Tafel</b> schreiben','Akkusativ','Nur hier fragst du: Wo?'],
+    ['Sie setzt sich auf <b>den Stuhl</b>.','Akkusativ','Er sitzt auf <b>dem Stuhl</b>.','Das Bild hängt über <b>dem Bett</b>.','Der Hund schläft unter <b>dem Tisch</b>.','Dativ','Sich setzen ist eine Bewegung, sitzen nicht.'],
+    ['der Name <b>des Hotels</b>','Genitiv','Ich vertraue <b>dem Arzt</b>.','Das passt <b>dem Chef</b> nicht.','Er folgt <b>dem Hund</b>.','Dativ','Wessen Name? Vertrauen, passen und folgen sind Dativ-Verben.'],
+    ['Ich rufe <b>dich</b> an.','Akkusativ','Ich schreibe <b>dir</b>.','Ich gratuliere <b>ihr</b>.','Das tut <b>ihm</b> weh.','Dativ','Anrufen klingt nach „wem“, steht aber mit Akkusativ.']
   ],
   /* Speed round: [phrase, noun with article (shown as a hint), right article] */
   tempo:[
@@ -135,7 +151,15 @@ const POOL={
     ['guten Freunden',['Ich koche gern mit …','Das erzähle ich nur …'],['Ich treffe heute …','Das sind …'],'„Guten Freunden“ ist Dativ Plural, das zeigt das -n am Nomen. Bei treffen und sein heißt es „gute Freunde“.'],
     ['der Chef',['Morgen kommt …','Das entscheidet …'],['Ich frage …','Der Brief ist für …'],'„Der Chef“ ist Nominativ, also Subjekt. Nach „fragen“ und „für“ steht „den Chef“.'],
     ['die Tür',['Ich öffne …','Dort ist …'],['Ich stehe hinter …','Das Schild hängt an …'],'„Die Tür“ ist Nominativ oder Akkusativ. Wo stehst du, wo hängt es? → Dativ: der Tür.'],
-    ['diesem Moment',['Es passierte in …','Alles ist anders seit …'],['Ich genieße …','Sie wartet auf …'],'„Diesem“ ist Dativ. Genießen und warten auf brauchen den Akkusativ: diesen Moment.']
+    ['diesem Moment',['Es passierte in …','Alles ist anders seit …'],['Ich genieße …','Sie wartet auf …'],'„Diesem“ ist Dativ. Genießen und warten auf brauchen den Akkusativ: diesen Moment.'],
+    ['aus dem Haus',['Er kommt gerade …','Sie holt die Jacke …'],['Er ist noch …','Sie wartet …'],'„Aus“ antwortet auf „Woher?“. „Sein“ und „warten“ fragen nach dem Ort: im Haus.'],
+    ['nach Hause',['Ich fahre jetzt …','Kommst du bald …?'],['Ich bin schon …','Heute arbeite ich …'],'„Nach Hause“ antwortet auf „Wohin?“. Bei „sein“ und „arbeiten“ heißt es „zu Hause“.'],
+    ['unseren Nachbarn',['Ich frage …','Wir helfen …'],['Dort kommen …','Das sind …'],'„Unseren Nachbarn“ ist Akkusativ Singular oder Dativ Plural. Als Subjekt und nach „sind“ heißt es „unsere Nachbarn“.'],
+    ['am Fenster',['Sie sitzt …','Der Tisch steht …'],['Setz dich …','Stell den Stuhl bitte …'],'„Am“ ist „an dem“, also Dativ: Wo? Bei „sich setzen“ und „stellen“ fragst du „Wohin?“: ans Fenster.'],
+    ['eurem Lehrer',['Dankt …!','Redet doch mit …!'],['Fragt …!','Wartet auf …!'],'„Eurem“ ist Dativ: danken, mit. Fragen und warten auf brauchen den Akkusativ: euren Lehrer.'],
+    ['ein neuer Kollege',['Morgen kommt …','Das ist …'],['Wir suchen …','Ich arbeite mit …'],'„Ein neuer“ ist Nominativ. Sonst heißt es „einen neuen Kollegen“ und „mit einem neuen Kollegen“.'],
+    ['mir',['Ruf bei … an!','Kannst du … helfen?'],['Ruf … an!','Hast du … gesehen?'],'„Mir“ ist Dativ: bei, helfen. Anrufen und sehen brauchen „mich“.'],
+    ['des Berges',['Das ist der Name …','Er wohnt auf der anderen Seite …'],['Wir sehen die Spitze von …','Das Haus steht auf …'],'„Des“ ist Genitiv: Wessen Name? Welche Seite? Nach „von“ und „auf“ (Wo?) steht der Dativ: dem Berg.']
   ],
   /* A small story with a box of words. [title, text with {word|why}, [words that fit nowhere]]. At every gap only one of the remaining words fits. */
   kiste:[
@@ -163,7 +187,15 @@ const POOL={
     ['Die Ente','🦆','🛁','springt','in','die Badewanne','der Badewanne',['noch draußen','schon drin']],
     ['Der Hund','🐕','🌳','läuft','in','den Garten','dem Garten',['noch draußen','schon drin']],
     ['Die Skifahrerin','⛷️','🏔️','fährt','auf','den Berg','dem Berg',['noch unten','schon oben']],
-    ['Die Kuh','🐄','🌾','läuft','auf','die Wiese','der Wiese',['noch daneben','schon dort']]
+    ['Die Kuh','🐄','🌾','läuft','auf','die Wiese','der Wiese',['noch daneben','schon dort']],
+    ['Der Affe','🐒','🌴','klettert','auf','die Palme','der Palme',['noch unten','schon oben']],
+    ['Das Huhn','🐔','🛋️','springt','auf','das Sofa','dem Sofa',['noch daneben','schon oben']],
+    ['Der Pinguin','🐧','🌊','springt','in','das Wasser','dem Wasser',['noch draußen','schon drin']],
+    ['Die Schülerin','🏃‍♀️','🏫','rennt','in','die Schule','der Schule',['noch draußen','schon drin']],
+    ['Der Igel','🦔','🌿','läuft','unter','den Busch','dem Busch',['noch daneben','schon darunter']],
+    ['Das Eichhörnchen','🐿️','🌳','klettert','auf','den Baum','dem Baum',['noch unten','schon oben']],
+    ['Die Schlange','🐍','⛺','kriecht','in','das Zelt','dem Zelt',['noch draußen','schon drin']],
+    ['Der Ballon','🎈','🏰','fliegt','über','das Schloss','dem Schloss',['noch daneben','schon darüber']]
   ]
 };
 const NAMES={

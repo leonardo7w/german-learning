@@ -97,6 +97,14 @@ DG.challenge={
       sperren schließen verhindern verbieten
       verschicken weiterleiten beilegen übertragen
       abschalten schließen löschen
+      abstellen abschalten legen stellen setzen löschen
+      übernachten bleiben wohnen
+      herausfinden klären loesen2 erreichen
+      hinweisen erwähnen ansprechen warnen sagen sagen2 mitteilen
+      dazwischenkommen passieren2 auftreten
+      nicken zustimmen
+      aufwachsen wohnen leben
+      zittern befürchten
       erstatten bezahlen überweisen`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 20 — Verben mit Präposition: darauf oder auf ihn?</title>
+<link rel="stylesheet" href="../schrift.css">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:#fff; vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:#f0f2f8; font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
+    border-radius:12px; border:1px solid #dbe6fb; margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#fafbff;}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:#fff3c4; padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:#fff;
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:#155e34;} .fb.no{background:var(--bad-bg); color:#922;}
+  .score{position:sticky; top:0; z-index:5; background:rgba(238,240,247,.93); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:#eef4ff; border:1px solid #cfe0ff; border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:#6d748a;}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:#fff;
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:#fff;}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:#fafbff; min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:#fafbff;}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid #cfd5e6; border-radius:9px; background:#fff; color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 20 · Verben</div>
+  <h1>Darauf oder auf ihn?</h1>
+  <p class="lead">Warten auf, denken an, sprechen mit: Die Präposition gehört fest zum Verb. Aber was sagst du, wenn du das Nomen nicht
+  wiederholen willst? Es kommt darauf an, ob du über <span class="de">eine Sache</span> oder über <span class="de">eine Person</span> redest.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Im Mitarbeitergespräch hörst du Fragen wie: Worauf sind Sie stolz? Womit waren Sie nicht zufrieden? Auf wen können Sie
+    sich verlassen? Danach kannst du solche Fragen beantworten und selbst stellen, ohne jedes Nomen zu wiederholen. Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <!-- WISSEN -->
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Sache oder Person?</h2>
+    <p>Tippe die sechs Knöpfe der Reihe nach an. Das Verb ist immer „warten auf“. Oben geht es um eine Sache, unten um eine Person.</p>
+    <div class="trip" id="trip" role="group" aria-label="Sache oder Person wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Sache</b> → darauf · Worauf?<br><b>Person</b> → auf ihn, auf sie · Auf wen?<br>„Darauf“ bleibt immer gleich, egal ob der, die oder das.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Thema oder Person?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">SACHE</span><p class="s"><mark>Worum</mark> geht es?</p><p class="en">Du fragst nach dem Thema: um den Vertrag, um Geld, um einen Fehler.</p></div>
+      <div class="c6"><span class="pill">PERSON</span><p class="s"><mark>Um wen</mark> geht es?</p><p class="en">Du fragst nach einem Menschen: um Ben, um die neue Kollegin.</p></div>
+    </div>
+    <p class="en">Mit „stolz auf“ und „zufrieden mit“ geht es genauso: <b>Womit</b> bist du zufrieden? <b>Auf wen</b> bist du stolz?</p>
+
+    <h3>2. Kommt es noch, oder ist es schon da?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">SICH FREUEN AUF</span><p class="s">Ich <mark>freue mich auf</mark> den Bonus.</p><p class="en">Er kommt erst im März. Ich warte schon.</p></div>
+      <div class="c4"><span class="pill">SICH FREUEN ÜBER</span><p class="s">Ich <mark>freue mich über</mark> den Bonus.</p><p class="en">Er ist schon auf meinem Konto.</p></div>
+    </div>
+
+    <h3>3. Teile nennen oder nicht nachgeben?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">BESTEHEN AUS</span><p class="s">Das Gespräch <mark>besteht aus</mark> zwei Teilen.</p><p class="en">Das sind die Teile: zuerst der Rückblick, dann die Ziele.</p></div>
+      <div class="c5"><span class="pill">BESTEHEN AUF</span><p class="s">Ich <mark>bestehe auf</mark> einem zweiten Termin.</p><p class="en">Ich will ihn unbedingt und gebe nicht nach.</p></div>
+    </div>
+    <p class="en">Mit einer anderen Präposition bedeutet ein Verb oft etwas ganz anderes. Lern deshalb immer das Paket: Verb, Präposition und Fall.</p>
+
+    <h3>4. Ein Nomen oder ein ganzer Satz?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">NOMEN</span><p class="s">Ich achte <mark>auf</mark> die Kosten.</p><p class="en">Nach der Präposition steht ein Nomen.</p></div>
+      <div class="c2"><span class="pill">GANZER SATZ</span><p class="s">Ich achte <mark>darauf</mark>, dass die Kosten nicht steigen.</p><p class="en">„Darauf“ zeigt nach vorn: Gleich kommt ein Satz.</p></div>
+    </div>
+    <p class="en">Nach dem Komma kann auch „zu“ + Infinitiv stehen: „Ich freue mich <b>darauf</b>, dich zu sehen.“ Mehr dazu in Lektion 21.
+      Bei „sich freuen“ darf das da-Wort auch fehlen. Bei manchen anderen Verben ist es Pflicht: „Es kommt <b>darauf</b> an, wie viel Zeit wir haben.“</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>So baust du die Formen</h2>
+    <table>
+      <tr><th>Verb</th><th>Sache</th><th>Person</th></tr>
+      <tr class="c2"><td><mark>denken an</mark> + Akkusativ</td><td>Ich denke daran.</td><td>Ich denke an ihn.</td></tr>
+      <tr class="c2"><td>Frage</td><td>Woran denkst du?</td><td>An wen denkst du?</td></tr>
+      <tr class="c6"><td><mark>träumen von</mark> + Dativ</td><td>Ich träume davon.</td><td>Ich träume von ihm.</td></tr>
+      <tr class="c6"><td>Frage</td><td>Wovon träumst du?</td><td>Von wem träumst du?</td></tr>
+    </table>
+    <p class="en">Beim da-Wort siehst du den Fall nicht, beim Pronomen schon: <b>an ihn</b>, aber <b>von ihm</b>. Bei Dingen wie „der Bus“ hörst du manchmal auch „Ich warte
+      auf ihn“. Das da-Wort passt aber fast immer.</p>
+    <div class="tip"><b>Ein r zwischen zwei Vokalen:</b> da + auf → da<b>r</b>auf, wo + an → wo<b>r</b>an, da + über → da<b>r</b>über.
+      Vor einem Konsonanten brauchst du kein r: damit, davon, wofür.</div>
+    <div class="tip" style="margin-top:10px"><b>Gesprochen und geschrieben:</b> Im Gespräch hörst du oft „Auf was wartest du?“ und „Ich warte drauf“.
+      In E-Mails und Texten schreibst du „worauf“ und „darauf“.</div>
+    <p>Rund 90 feste Paare übst du im Spiel <a href="../games/verb-prepositions.html">Verben + Präpositionen</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das fehlende Stück</h2>
+    <p>Das Verb und die Präposition stehen in Klammern. Bei Sachen reicht ein Wort, bei Personen brauchst du zwei.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Das Mitarbeitergespräch</h2>
+    <p>Einmal im Jahr sprichst du mit deiner Chefin, Frau Baumann, über das letzte und das nächste Jahr. Sie hat ein paar Fragen vorbereitet.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Stell mir fünf Fragen aus einem Mitarbeitergespräch, jede mit einem wo-Wort oder mit <i>auf wen</i>, <i>mit wem</i> …“</li>
+      <li>„Gib mir zehn Verben mit Präposition, und ich schreibe je einen Satz mit <i>darauf, dass …</i> oder <i>davon, dass …</i>“</li>
+      <li>„Wann muss <i>darauf</i> stehen, und wann kann ich es weglassen?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:#fdf6f0;border:1px solid #f0dccb;border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:#5b6172;">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=darauf" style="display:block;background:#b8501a;color:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 darauf, worauf, auf ihn →</a>
+    <p style="margin:6px 0 0;font-size:.9rem;">Passt auch: <a href="../games/verb-prepositions.html" style="color:#a4470f;font-weight:700;">Verben + Präpositionen</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0019-modalverben-im-vergleich.html">← Modalverben</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0021-infinitiv-mit-zu.html">Infinitiv mit „zu“ →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0020-verben-mit-praeposition-cheatsheet.html">Spickzettel: Verben mit Präposition</a> ·
+    <a href="../games/verb-prepositions.html">Spiel: Verben + Präpositionen</a> ·
+    <a href="0002-prepositions-and-cases.html">Lektion 02: Präpositionen und Fälle</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Pronominaladverbien">Duden — Pronominaladverbien</a> ·
+    <a href="https://quillbot.com/de/blog/adverbien/pronominaladverbien/">QuillBot — Pronominaladverbien</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/verben-mit-praeposition/verb-mit-praeposition-pronominaladverb/">Deutsche Grammatik 2.0 — Verb mit Präposition</a> ·
+    <a href="https://sites.lsa.umich.edu/german-resources/grammatik/da/">University of Michigan — da-Wörter</a>.
+    <br>Lektion 0020 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=2"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+// warten auf: oben die Sache, unten die Person
+steps('trip','stage',[
+ ['c2','die Antwort','<p class="s">Ich warte {auf die Antwort}.</p><p class="job">Eine Sache, beim ersten Mal mit Nomen.</p><p>„Der Kunde wollte heute schreiben.“</p>'],
+ ['c2','darauf','<p class="s">Ich warte {darauf}.</p><p class="job">Dieselbe Sache, aber ohne das Nomen: da + r + auf.</p><p>„Hast du die Antwort schon?“ – „Nein, ich warte noch darauf.“</p>'],
+ ['c2','worauf?','<p class="s">{Worauf} wartest du?</p><p class="job">Du fragst nach einer Sache: wo + r + auf.</p><p>„Auf die Antwort vom Kunden.“</p>'],
+ ['c6','die Chefin','<p class="s">Ich warte {auf die Chefin}.</p><p class="job">Eine Person, beim ersten Mal mit Nomen.</p><p>„Sie sitzt noch in einem anderen Meeting.“</p>'],
+ ['c6','auf sie','<p class="s">Ich warte {auf sie}.</p><p class="job">Dieselbe Person: Präposition + Pronomen.</p><p>„Ist die Chefin schon da?“ – „Nein, ich warte noch auf sie.“</p>'],
+ ['c6','auf wen?','<p class="s">{Auf wen} wartest du?</p><p class="job">Du fragst nach einer Person: Präposition + wen oder wem.</p><p>„Auf die Chefin.“</p>']
+]);
+
+Aufwaermen('tempo','rueckwaerts');
+
+// A — Welcher Satz passt?
+const A=$('partA');
+[
+ ['Dein neuer Laptop kommt erst nächste Woche. Du bist schon ganz ungeduldig.',['Ich freue mich auf den neuen Laptop.','Ich freue mich über den neuen Laptop.'],0,'Er kommt noch → sich freuen <b>auf</b>. „Über“ passt erst, wenn er auf deinem Tisch steht.'],
+ ['Deine Kollegin steht mit zwei Kaffeebechern am Eingang. Du möchtest wissen, welche Person gleich kommt.',['Worauf wartest du?','Auf wen wartest du?'],1,'Du fragst nach einer Person → <b>auf wen</b>. „Worauf“ fragt nach einer Sache, zum Beispiel nach dem Bus.'],
+ ['Ein Kollege fragt, wie der neue Vertrag aufgebaut ist.',['Er besteht auf drei Teilen.','Er besteht aus drei Teilen.'],1,'Das sind die Teile des Vertrags → bestehen <b>aus</b>. „Er besteht auf drei Teilen“ heißt: Ein Mann will unbedingt drei Teile haben.'],
+ ['Nora hat einen guten Vorschlag gemacht. Jemand fragt dich, wie du den Vorschlag findest.',['Ich halte viel davon.','Ich halte viel von ihr.'],0,'Der Vorschlag ist eine Sache → <b>davon</b>. „Von ihr“ wäre ein Lob für Nora. (viel halten von = gut finden)']
+].forEach(([p,ch,c,e])=>makeMC(A,{prompt:p,options:pick(ch,ch[c]),explain:e}));
+
+// B — Schreiben
+const B=$('partB');
+[
+ ['Das Gespräch ist morgen, und ich habe mich gut ___ vorbereitet. <span class="ctx">(sich vorbereiten auf · das Gespräch)</span>',['darauf','drauf'],'Das Gespräch ist eine Sache → da + r + auf = <b>darauf</b>.'],
+ ['„___ ärgerst du dich so?“ – „Über den Lärm im Büro.“ <span class="ctx">(sich ärgern über · ein Wort)</span>',['Worüber'],'Der Lärm ist eine Sache → wo + r + über = <b>worüber</b>. „Über was“ hörst du auch, aber vor allem im Gespräch.'],
+ ['„Kennst du Ben aus dem Support?“ – „Ja, ich habe gestern lange ___ gesprochen.“ <span class="ctx">(sprechen mit + Personalpronomen)</span>',['mit ihm'],'Ben ist eine Person → Präposition + Pronomen. „Mit“ verlangt den Dativ, also mit <b>ihm</b>. „Damit“ geht nur bei Sachen.'],
+ ['Es hängt ___ ab, wie viel Zeit wir haben. <span class="ctx">(abhängen von)</span>',['davon'],'Nach dem Komma kommt ein ganzer Satz. „<b>Davon</b>“ kündigt ihn an. „Von“ beginnt mit einem Konsonanten, also kein r.']
+].forEach(([p,a,e])=>makeGap(B,{prompt:p,answers:a,explain:e}));
+
+// C — Finde den Fehler
+const C=$('partC');
+[
+ ['Wir warten darauf, dass sich der Kunde meldet.',true,'<b>Richtig.</b> „Darauf“ zeigt nach vorn auf den dass-Satz.'],
+ ['Kennst du Frau Sutter? Ich arbeite sehr gern damit.',false,'<b>Falsch.</b> Frau Sutter ist eine Person: Ich arbeite sehr gern <b>mit ihr</b>. „Damit“ passt zu einem Programm oder einem Werkzeug.'],
+ ['Es kommt an, wie viel das kostet.',false,'<b>Falsch.</b> Zum Verb gehört „auf“, und vor dem Satz wird daraus „darauf“: Es kommt <b>darauf</b> an, wie viel das kostet.'],
+ ['Woran erinnerst du dich noch aus deiner Schulzeit?',true,'<b>Richtig.</b> Sich erinnern an + Sache: wo + r + an. Bei einer Person fragst du: <b>An wen</b> erinnerst du dich?']
+].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// D — Szene: Mitarbeitergespräch
+const D=$('partD');
+[
+ ['„___ sind Sie in diesem Jahr besonders stolz?“ – „Auf die neue Schnittstelle.“',['Auf wen','Worüber','Worauf'],'Worauf','Die Schnittstelle ist eine Sache, und es heißt „stolz auf“ → <b>worauf</b>. „Auf wen“ würde nach einer Person fragen.'],
+ ['„Wer im Team ist besonders zuverlässig?“ – „Nora. Ich kann mich immer ___ verlassen.“',['auf sie','darauf','auf ihr'],'auf sie','Nora ist eine Person → auf + Pronomen. „Sich verlassen auf“ steht mit Akkusativ, also auf <b>sie</b>, nicht auf „ihr“.']
+].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+makeGap(D,{prompt:'„Und ___ waren Sie nicht zufrieden?“ – „Mit den vielen Sitzungen.“ <span class="ctx">(zufrieden mit · ein Wort)</span>',answers:['womit'],explain:'Sitzungen sind eine Sache → wo + mit = <b>womit</b>. „Mit wem“ würde nach einer Person fragen.'});
+[
+ ['„In Präsentationen sprechen Sie oft sehr schnell. Achten Sie bitte ___, Pausen zu machen.“',['auf','darauf','daran'],'darauf','Nach dem Komma geht es mit „zu“ + Infinitiv weiter → <b>darauf</b> kündigt das an. „Auf“ allein braucht ein Nomen: Achten Sie auf Pausen.'],
+ ['<span class="ctx">Auch dein Gehalt war ein Thema, aber es gibt noch kein Ergebnis. Was schreibst du danach in deine Notizen?</span>',['Wir haben uns darauf geeinigt.','Wir haben darüber gesprochen.','Wir haben darauf verzichtet.'],'Wir haben darüber gesprochen.','Sprechen <b>über</b> + Sache → <b>darüber</b>. „Darauf geeinigt“ hieße, dass es schon ein Ergebnis gibt. „Darauf verzichtet“ hieße, dass ihr das Thema weggelassen habt.']
+].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+tally();
+</script>
+</body>
+</html>

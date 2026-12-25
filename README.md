@@ -22,9 +22,10 @@ thing at a time — and track your progress across sessions.
 | `MISSION.md` | Why you're learning German + what success looks like |
 | `RESOURCES.md` | Curated, high-trust learning sources |
 | `GLOSSARY.md` | Canonical German terms you've mastered |
-| `lessons/` | 20 HTML lessons in four parts, from the cases to C1 verb topics (`0001-…html`), with a shared warm-up (`warmup.js`) |
+| `lessons/` | 28 HTML lessons in five parts, from the cases and prepositions to C1 verb topics (`0001-…html`), with a shared warm-up (`warmup.js`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
-| `games/` | Games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus nine spaced-repetition card decks |
+| `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus nine spaced-repetition card decks |
+| `schrift.css` | The text size of all pages, in one place |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 

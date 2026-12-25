@@ -16,7 +16,8 @@ root as the workspace and reads/writes the following state:
 - `GLOSSARY.md` — canonical terminology (built up only as concepts are genuinely understood).
 - `NOTES.md` — my teaching preferences and working notes.
 - `lessons/*.html` — beautiful HTML lessons (`0001-<slug>.html`; the number is the position in the course, see
-  "Teaching sequence" in `NOTES.md`). They share only the warm-up, `lessons/warmup.js`.
+  "Teaching sequence" in `NOTES.md`). They share only the warm-up, `lessons/warmup.js`, and the
+  text size, `schrift.css` (used by all pages).
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 
@@ -36,5 +37,6 @@ See `.claude/skills/teach/` for the formats.
   meanings in the games) stay English. Workspace docs (MISSION/NOTES/RESOURCES/learning-records,
   GLOSSARY definitions) stay English. See `learning-records/0006` and the language policy in NOTES.md.
 - Every new lesson opens with the shared case warm-up (`lessons/warmup.js`, two formats per lesson, see `NOTES.md`),
-  and new vocabulary introduced in a lesson gets added to the games in `games/`.
+  new vocabulary introduced in a lesson gets added to the games in `games/`,
+  and every lesson is followed by a practice stop with three levels (`games/training.html`, see "Practice stops" in `NOTES.md`).
 - Keep lessons openable with a single command (e.g. `open lessons/0001-*.html`).

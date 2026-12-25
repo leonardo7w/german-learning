@@ -1,0 +1,5 @@
+/* Text size of the whole site. All pages measure in rem, so this one value scales everything.
+   13px on phones: a bit more than a WhatsApp message on the user's phone (about 11px there, measured from a screenshot, December 2026).
+   Written in % so that a text size set in the browser still counts: 81.25% of 16px = 13px, 90.6% = 14.5px. Printing keeps its own sizes. */
+@media screen{html{font-size:81.25%; -webkit-text-size-adjust:100%; text-size-adjust:100%;}}
+@media screen and (min-width:700px){html{font-size:90.6%;}}

@@ -20,7 +20,7 @@ DG.answers={
 
   // Typing: other spellings and forms that are simply right.
   same:{
-    gender:words({Wort:'Worte',Thema:'Themata',Konto:'Kontos|Konti',Risiko:'Risikos',Stau:'Staue',Zins:'Zinse'}),
+    gender:words({Wort:'Worte',Thema:'Themata',Konto:'Kontos|Konti',Risiko:'Risikos',Stau:'Staue',Zins:'Zinse',Balkon:'Balkons',Lift:'Lifts'}),
     perfekt:words({liegen:'ist gelegen',sitzen:'ist gesessen',stehen:'ist gestanden'}),
     verbs:words({benutzen:'benützen','nützen':'nutzen'}),
     adjektive:words({'selbstständig':'selbständig',aufwendig:'aufwändig'}),

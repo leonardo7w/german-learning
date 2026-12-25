@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiel — Ganz Ohr (Diktat)</title>
+<link rel="stylesheet" href="../schrift.css">
 <style>
   body.run #app{padding-top:10px;} body.run .eyebrow,body.run h1,body.run .lead,body.run #app>footer{display:none;}
   h2{font-size:1.1rem;margin:20px 0 2px;} h2:first-of-type{margin-top:16px;} .panel p{margin:4px 0 10px;}
   .kats{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;}
   .kats button{display:flex;align-items:center;gap:8px;min-height:54px;padding:6px 10px;text-align:left;cursor:pointer;border:1.5px solid var(--line);
     background:#fff;border-radius:10px;font-weight:700;font-size:.9rem;line-height:1.25;}
-  .kats button:hover{border-color:var(--accent);} .kats small{display:block;font-weight:600;color:var(--muted);font-size:.78rem;}
+  .kats button:hover{border-color:var(--accent);} .kats small{display:block;font-weight:600;color:var(--muted);font-size:.8rem;}
   .kats .mix{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:#fff;} .kats .mix small{color:#dce8f8;}
   .stats .today button{min-height:40px;padding:0 4px;} .wide{width:100%;min-height:46px;cursor:pointer;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;padding:10px;}
   .panel .controls{margin-bottom:8px;} .panel .controls label{flex-basis:120px;}
@@ -41,8 +42,8 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=9"></script>
-<script src="data/diktat.js?v=9"></script>
+<script src="engine.js?v=10"></script>
+<script src="data/diktat.js?v=10"></script>
 <script>
 (()=>{
 const D=DG.diktat, P=DG.progress('diktat'), KEY='deutschgame:diktat:', {esc,load,store,shuffle}=DG;

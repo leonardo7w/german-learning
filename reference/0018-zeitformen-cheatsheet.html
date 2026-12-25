@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Zeitformen im Vergleich</title>
+<link rel="stylesheet" href="../schrift.css">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --pr:#1d7a46; --pf:#1f5fb0; --pt:#7a3aa6; --pq:#44506b; --f1:#a8480f; --f2:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#f5f6fa; margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
+    border-radius:10px; border:1px solid #dbe6fb; margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:#f0f2f8; font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:#fffaf0; border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .pr{--c:var(--pr)} .pf{--c:var(--pf)} .pt{--c:var(--pt)} .pq{--c:var(--pq)} .f1{--c:var(--f1)} .f2{--c:var(--f2)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Zeitformen im Vergleich</h1>
+  <p class="sub">Dieselben Sätze in allen sechs Zeitformen, und wofür man sie braucht. Referenz 0018 (zu Lektion 18).</p>
+
+  <div class="rule">Frag nicht nur „<b>Wann?</b>“, sondern auch „<b>Was will ich damit sagen?</b>“</div>
+
+  <h2>Die Aufgaben</h2>
+  <table>
+    <tr><th>Zeitform</th><th>Aufgabe</th><th>Beispiel</th><th>Signalwörter</th></tr>
+    <tr class="pr"><td class="z">Präsens</td><td>jetzt · immer · geplante Zukunft mit Zeitwort · mit „seit“</td><td>Sie <b>arbeitet</b> seit 2021 hier.</td><td>gerade, immer, morgen, seit</td></tr>
+    <tr class="pf"><td class="z">Perfekt</td><td>vergangen, im Gespräch · Ergebnis ist jetzt da · bis dann fertig</td><td>Er <b>hat</b> den Schlüssel <b>vergessen</b>.</td><td>gestern, schon, endlich, bis Freitag</td></tr>
+    <tr class="pt"><td class="z">Präteritum</td><td>vergangen, im Text · war, hatte, gab und Modalverben überall</td><td>Das Team <b>fand</b> den Fehler.</td><td>damals, dann, danach</td></tr>
+    <tr class="pq"><td class="z">Plusquamperfekt</td><td>noch früher als ein anderer Moment in der Vergangenheit</td><td>Als ich kam, <b>war</b> der Zug schon <b>abgefahren</b>.</td><td>nachdem, bevor, als … schon</td></tr>
+    <tr class="f1"><td class="z">Futur I</td><td>Vorhersage, Versprechen · Vermutung über jetzt · strenge Aufforderung</td><td>Sie <b>wird</b> wohl im Büro <b>sein</b>.</td><td>bestimmt, wohl, wahrscheinlich</td></tr>
+    <tr class="f2"><td class="z">Futur II</td><td>Vermutung über früher · selten: in der Zukunft fertig</td><td>Sie <b>wird</b> den Zug <b>verpasst haben</b>.</td><td>wohl, wahrscheinlich, bis dahin</td></tr>
+  </table>
+
+  <h2>Drei Sätze auf Zeitreise</h2>
+  <table>
+    <tr><th>Zeitform</th><th>mit haben</th><th>mit sein (Bewegung)</th><th>Zustand</th></tr>
+    <tr class="pr"><td class="z">Präsens</td><td>Anna <b>schreibt</b> den Bericht.</td><td>Wir <b>fahren</b> nach Bern.</td><td>Tim <b>ist</b> krank.</td></tr>
+    <tr class="pf"><td class="z">Perfekt</td><td>Anna <b>hat</b> den Bericht <b>geschrieben</b>.</td><td>Wir <b>sind</b> nach Bern <b>gefahren</b>.</td><td>Tim <b>ist</b> krank <b>gewesen</b>.</td></tr>
+    <tr class="pt"><td class="z">Präteritum</td><td>Anna <b>schrieb</b> den Bericht.</td><td>Wir <b>fuhren</b> nach Bern.</td><td>Tim <b>war</b> krank.</td></tr>
+    <tr class="pq"><td class="z">Plusquamperfekt</td><td>Anna <b>hatte</b> den Bericht <b>geschrieben</b>.</td><td>Wir <b>waren</b> nach Bern <b>gefahren</b>.</td><td>Tim <b>war</b> krank <b>gewesen</b>.</td></tr>
+    <tr class="f1"><td class="z">Futur I</td><td>Anna <b>wird</b> den Bericht <b>schreiben</b>.</td><td>Wir <b>werden</b> nach Bern <b>fahren</b>.</td><td>Tim <b>wird</b> krank <b>sein</b>.</td></tr>
+    <tr class="f2"><td class="z">Futur II</td><td>Anna <b>wird</b> den Bericht <b>geschrieben haben</b>.</td><td>Wir <b>werden</b> nach Bern <b>gefahren sein</b>.</td><td>Tim <b>wird</b> krank <b>gewesen sein</b>.</td></tr>
+  </table>
+  <p class="ex">Bei Zuständen (sein, haben, wohnen) ist das Futur meistens eine Vermutung: „Tim wird krank sein“ = Ich glaube, er ist jetzt krank.</p>
+
+  <h2>Modalverb, Nebensatz, Passiv</h2>
+  <table>
+    <tr><th>Zeitform</th><th>Modalverb</th><th>Nebensatz: Verb ans Ende</th><th>Passiv</th></tr>
+    <tr class="pr"><td class="z">Präsens</td><td>Tom <b>kann</b> nicht <b>kommen</b>.</td><td>…, dass der Server <b>ausfällt</b>.</td><td>Die Wohnung <b>wird renoviert</b>.</td></tr>
+    <tr class="pf"><td class="z">Perfekt</td><td>Tom <b>hat</b> nicht <b>kommen können</b>.</td><td>…, dass der Server <b>ausgefallen ist</b>.</td><td>Die Wohnung <b>ist renoviert worden</b>.</td></tr>
+    <tr class="pt"><td class="z">Präteritum</td><td>Tom <b>konnte</b> nicht <b>kommen</b>.</td><td>…, dass der Server <b>ausfiel</b>.</td><td>Die Wohnung <b>wurde renoviert</b>.</td></tr>
+    <tr class="pq"><td class="z">Plusquamperfekt</td><td>Tom <b>hatte</b> nicht <b>kommen können</b>.</td><td>…, dass der Server <b>ausgefallen war</b>.</td><td>Die Wohnung <b>war renoviert worden</b>.</td></tr>
+    <tr class="f1"><td class="z">Futur I</td><td>Tom <b>wird</b> nicht <b>kommen können</b>.</td><td>…, dass der Server <b>ausfallen wird</b>.</td><td>Die Wohnung <b>wird renoviert werden</b>.</td></tr>
+    <tr class="f2"><td class="z">Futur II</td><td>fast nie: Er konnte wohl nicht kommen.</td><td>…, dass der Server <b>ausgefallen sein wird</b>.</td><td>Die Wohnung <b>wird renoviert worden sein</b>.</td></tr>
+  </table>
+
+  <h2>Paare, die man leicht verwechselt</h2>
+  <table>
+    <tr><th>Satz</th><th>Bedeutung</th></tr>
+    <tr><td>Ich <b>wohne seit</b> drei Jahren hier.</td><td>Ich bin noch da.</td></tr>
+    <tr><td>Ich <b>habe</b> drei Jahre hier <b>gewohnt</b>.</td><td>Ich bin nicht mehr da.</td></tr>
+    <tr><td>Als ich kam, <b>begann</b> das Meeting.</td><td>im selben Moment</td></tr>
+    <tr><td>Als ich kam, <b>hatte</b> das Meeting schon <b>begonnen</b>.</td><td>Das Meeting war zuerst, ich war zu spät.</td></tr>
+    <tr><td>Er <b>wird</b> Arzt.</td><td>„werden“ als Vollverb, Präsens: Er ist auf dem Weg dorthin.</td></tr>
+    <tr><td>Er <b>wird</b> Arzt <b>sein</b>.</td><td>+ Infinitiv = Futur I: Ich vermute es.</td></tr>
+    <tr><td>Er <b>wird gefragt</b>.</td><td>+ Partizip II = Passiv: Jemand fragt ihn.</td></tr>
+  </table>
+
+  <div class="warn"><b>Im Alltag einfacher:</b> Plan → Präsens („Morgen <b>fahre</b> ich nach Bern“). In der Zukunft fertig → Perfekt
+    („Bis Freitag <b>habe</b> ich das <b>erledigt</b>“). Vermutung → „wohl“ („Sie <b>ist wohl</b> im Büro“, „Sie <b>hat wohl</b> den Zug <b>verpasst</b>“).</div>
+  <div class="warn"><b>nachdem:</b> immer einen Schritt früher. „Nachdem ich gegessen <b>hatte</b>, ging ich.“ · „Nachdem ich gegessen <b>habe</b>, gehe ich.“</div>
+  <div class="warn" style="border-left-color:#c0392b"><b>🇨🇭 Schweiz:</b> Der Dialekt kennt kein Präteritum. Statt „Ich hatte es gemacht“ hörst du oft
+    „Ich habe es gemacht gehabt“: verstehen ja, schreiben lieber nicht.</div>
+
+  <footer>
+    Üben: <a href="../games/zeitmaschine.html">Zeitmaschine</a> · <a href="../lessons/0018-zeitformen-im-vergleich.html">Lektion 18</a> ·
+    <a href="0014-perfekt-praeteritum-cheatsheet.html">Spickzettel Perfekt &amp; Präteritum</a><br>
+    Quellen: <a href="https://quillbot.com/de/blog/verben/tempus/">QuillBot — Tempus</a> ·
+    <a href="https://deutschegrammatik20.de/verbformen/der-gebrauch-der-tempora-zeiten/gebrauch-futur/">Deutsche Grammatik 2.0 — Futur</a> ·
+    <a href="https://www.lingoda.com/blog/de/plusquamperfekt-bildung-verwendung/">Lingoda — Plusquamperfekt</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

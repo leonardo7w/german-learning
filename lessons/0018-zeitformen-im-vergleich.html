@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 18 — Zeitformen im Vergleich</title>
+<link rel="stylesheet" href="../schrift.css">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --pr:#1d7a46; --pf:#1f5fb0; --pt:#7a3aa6; --pq:#44506b; --f1:#a8480f; --f2:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:#fff; vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:#f0f2f8; font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
+    border-radius:12px; border:1px solid #dbe6fb; margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#fafbff;}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:#fff3c4; padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:#fff;
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:#155e34;} .fb.no{background:var(--bad-bg); color:#922;}
+  .score{position:sticky; top:0; z-index:5; background:rgba(238,240,247,.93); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:#eef4ff; border:1px solid #cfe0ff; border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:#6d748a;}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .pr{--c:var(--pr)} .pf{--c:var(--pf)} .pt{--c:var(--pt)} .pq{--c:var(--pq)} .f1{--c:var(--f1)} .f2{--c:var(--f2)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:#fff;
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:#fff;}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:#fafbff; min-height:178px;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:#fafbff;}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 18 · Zeitformen</div>
+  <h1>Ein Satz, sechs Zeitformen</h1>
+  <p class="lead">Du kennst Perfekt und Präteritum. Jetzt siehst du alle sechs Zeitformen nebeneinander und lernst,
+  <span class="de">welche Aufgabe</span> jede hat.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Im Standup, im Projektbericht und beim Small Talk springst du ständig zwischen gestern, jetzt und
+    morgen. Die Formen sind dabei nur die halbe Arbeit. Entscheidend ist: Was willst du sagen? Dass etwas noch andauert?
+    Dass es vorher war? Dass du es nur vermutest? Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <!-- WISSEN -->
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Zeitform ist nicht gleich Zeit</h2>
+    <p>Tippe die Zeitformen der Reihe nach an. Der Satz bleibt gleich, nur das Verb reist. Achte auf die Situation darunter.</p>
+    <div class="trip" id="trip" role="group" aria-label="Zeitform wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Frag nicht nur: „<b>Wann</b> ist es passiert?“<br>Frag auch: „<b>Was</b> will ich damit sagen?“</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Noch da oder vorbei?</h3>
+    <div class="duo">
+      <div class="pr"><span class="pill">PRÄSENS</span><p class="s">Ich <mark>arbeite</mark> seit vier Jahren hier.</p><p class="en">Ich bin noch da. Mit „seit“ steht Präsens.</p></div>
+      <div class="pf"><span class="pill">PERFEKT</span><p class="s">Ich <mark>habe</mark> vier Jahre hier <mark>gearbeitet</mark>.</p><p class="en">Das ist vorbei. Heute bin ich in einer anderen Firma.</p></div>
+    </div>
+    <p class="en">Das Englische nimmt für den ersten Satz „have been working“. Deshalb ist das eine häufige Falle.</p>
+
+    <h3>2. Gleichzeitig oder vorher?</h3>
+    <div class="duo">
+      <div class="pt"><span class="pill">PRÄTERITUM</span><p class="s">Als ich kam, <mark>begann</mark> das Meeting.</p><p class="en">Beides im selben Moment. Ich war pünktlich.</p></div>
+      <div class="pq"><span class="pill">PLUSQUAMPERFEKT</span><p class="s">Als ich kam, <mark>hatte</mark> das Meeting schon <mark>begonnen</mark>.</p><p class="en">Zuerst das Meeting, dann ich. Ich war zu spät.</p></div>
+    </div>
+    <p class="en">Das Plusquamperfekt braucht fast immer einen zweiten Moment in der Vergangenheit. Typisch nach „nachdem“:
+      „Nachdem wir das Update <b>installiert hatten</b>, fiel der Server aus.“</p>
+
+    <h3>3. Plan oder Vorhersage?</h3>
+    <div class="duo">
+      <div class="pr"><span class="pill">PRÄSENS</span><p class="s">Morgen <mark>fahre</mark> ich nach Bern.</p><p class="en">Ein normaler Plan. „Morgen“ zeigt schon die Zukunft.</p></div>
+      <div class="f1"><span class="pill">FUTUR I</span><p class="s">Du <mark>wirst</mark> Bern <mark>lieben</mark>!</p><p class="en">Eine Vorhersage. Auch gut für Versprechen: „Ich werde dir helfen.“</p></div>
+    </div>
+
+    <h3>4. Vermutung: jetzt oder früher?</h3>
+    <div class="duo">
+      <div class="f1"><span class="pill">FUTUR I</span><p class="s">Sie <mark>wird</mark> (wohl) im Büro <mark>sein</mark>.</p><p class="en">Ich glaube, sie ist <b>jetzt</b> im Büro.</p></div>
+      <div class="f2"><span class="pill">FUTUR II</span><p class="s">Sie <mark>wird</mark> (wohl) im Büro <mark>gewesen sein</mark>.</p><p class="en">Ich glaube, sie war <b>gestern</b> im Büro.</p></div>
+    </div>
+    <p class="en">Bei Zuständen (sein, haben, wohnen …) ist das Futur meistens eine Vermutung. Im Alltag sagst du auch einfach:
+      „Sie ist wohl im Büro.“ und „Sie war wohl im Büro.“</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Alle sechs auf einen Blick</h2>
+    <table>
+      <tr><th>Zeitform</th><th>Bau</th><th>Aufgabe</th></tr>
+      <tr class="pr"><td><mark>Präsens</mark></td><td>sie löst</td><td>jetzt · immer · mit „seit“ · Plan mit Zeitwort</td></tr>
+      <tr class="pf"><td><mark>Perfekt</mark></td><td>sie hat gelöst</td><td>vergangen, im Gespräch · Ergebnis ist jetzt da</td></tr>
+      <tr class="pt"><td><mark>Präteritum</mark></td><td>sie löste</td><td>vergangen, im Text · war, hatte, konnte auch im Gespräch</td></tr>
+      <tr class="pq"><td><mark>Plusquam&shy;perfekt</mark></td><td>sie hatte gelöst</td><td>noch früher als ein anderer Moment</td></tr>
+      <tr class="f1"><td><mark>Futur I</mark></td><td>sie wird lösen</td><td>Vorhersage, Versprechen · Vermutung über jetzt</td></tr>
+      <tr class="f2"><td><mark>Futur II</mark></td><td>sie wird gelöst haben</td><td>Vermutung über früher · selten: in der Zukunft fertig</td></tr>
+    </table>
+    <div class="tip"><b>Gut für den Alltag:</b> Das Futur II musst du verstehen, aber kaum benutzen. Für „in der Zukunft fertig“
+      reicht das Perfekt: „Bis Freitag <b>habe</b> ich das <b>erledigt</b>.“</div>
+    <div class="tip" style="border-left-color:#c0392b; margin-top:10px"><b>🇨🇭 In Zürich:</b> Der Dialekt kennt für die Vergangenheit nur das Perfekt. Deshalb hörst du
+      statt „Ich hatte es schon gemacht“ oft „Ich habe es schon gemacht gehabt“. Das musst du verstehen, aber nicht schreiben.</div>
+    <p>Zwölf weitere Sätze in allen Zeitformen findest du in der <a href="../games/zeitmaschine.html">Zeitmaschine</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Welche Aufgabe hat die Zeitform?</h2>
+    <p>Lies den Satz. Was will die Person damit sagen?</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Bericht über einen Ausfall</h2>
+    <p>Am Montagabend war euer Online-Shop nicht erreichbar. Du schreibst den Bericht und sprichst danach im Team darüber.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Gib mir einen Satz, und ich setze ihn in alle sechs Zeitformen.“</li>
+      <li>„Ich erzähle von einem Ausfall in meinem Projekt. Korrigiere meine Zeitformen.“</li>
+      <li>„Warum heißt es <i>seit drei Jahren wohne ich</i> und nicht <i>habe ich gewohnt</i>?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:#fdf6f0;border:1px solid #f0dccb;border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:#5b6172;">Mach gleich weiter, solange alles noch frisch ist.</p>
+    <a href="../games/zeitmaschine.html" style="display:block;background:#b8501a;color:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Zeitmaschine →</a>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0017-imperativ.html">← Imperativ</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0019-modalverben-im-vergleich.html">Modalverben →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0018-zeitformen-cheatsheet.html">Spickzettel: Zeitformen</a> ·
+    <a href="../games/zeitmaschine.html">Spiel: Zeitmaschine</a> ·
+    <a href="../games/tresor.html">Spiel: Verb-Tresor</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/verben/tempus/">QuillBot — Tempus im Deutschen</a> ·
+    <a href="https://deutschegrammatik20.de/verbformen/der-gebrauch-der-tempora-zeiten/gebrauch-futur/">Deutsche Grammatik 2.0 — Gebrauch des Futurs</a> ·
+    <a href="https://www.lingoda.com/blog/de/plusquamperfekt-bildung-verwendung/">Lingoda — Plusquamperfekt</a> ·
+    <a href="https://www.lingoda.com/blog/de/futur-2-deutsch/">Lingoda — Futur II</a> ·
+    <a href="https://www.srf.ch/kultur/gesellschaft-religion/mundart-im-wandel-steht-das-schweizerdeutsch-vor-einer-neuen-vergangenheit">SRF — Vergangenheit im Schweizerdeutschen</a>.
+    <br>Lektion 0018 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=2"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 C1-reif':p>=.75?'💪 sicheres B2':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function makeMC(container,q){
+  total++;totEl.textContent=total;
+  const block=document.createElement('div');block.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const opts=document.createElement('div');opts.className='opts';
+  const fb=document.createElement('div');fb.className='fb';
+  let done=false;
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      if(done)return;done=true;[...opts.children].forEach(c=>c.disabled=true);
+      if(opt.correct){b.classList.add('correct');score++;tally();fb.className='fb show ok';fb.innerHTML='✓ '+q.explain;}
+      else{b.classList.add('wrong');[...opts.children].forEach(c=>{if(c.dataset.c)c.classList.add('correct');});
+        fb.className='fb show no';fb.innerHTML='✗ '+q.explain;}
+    };
+    opts.appendChild(b);
+  });
+  block.append(prompt,opts,fb);container.appendChild(block);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+
+// Ein Satz auf Zeitreise
+const TRIP=[
+ ['pr','Präsens','Das Team {löst} das Problem.','Es passiert jetzt.','„Keine Panik, das Team {löst} gerade das Problem.“'],
+ ['pf','Perfekt','Das Team {hat} das Problem {gelöst}.','Es ist vorbei, und du erzählst davon.','Im Chat: „Gute Nachrichten! Das Team {hat} das Problem {gelöst}.“'],
+ ['pt','Präteritum','Das Team {löste} das Problem.','Es ist vorbei, und du schreibst einen Text.','Im Bericht: „Nach zwei Stunden {löste} das Team das Problem.“'],
+ ['pq','Plusquamperfekt','Das Team {hatte} das Problem {gelöst}.','Es war schon vor einem anderen Moment vorbei.','„Als der Kunde anrief, {hatte} das Team das Problem schon {gelöst}.“'],
+ ['f1','Futur I','Das Team {wird} das Problem {lösen}.','Eine Vorhersage oder ein Versprechen.','„Machen Sie sich keine Sorgen, das Team {wird} das Problem {lösen}.“'],
+ ['f2','Futur II','Das Team {wird} das Problem {gelöst haben}.','Eine Vermutung: Es ist wohl schon passiert.','„Seit gestern beschwert sich niemand mehr. Das Team {wird} das Problem {gelöst haben}.“']
+];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), trip=document.getElementById('trip'), stage=document.getElementById('stage');
+TRIP.forEach(([k,n,s,job,real])=>{
+  const b=document.createElement('button'); b.type='button'; b.className=k; b.textContent=n;
+  b.onclick=()=>{ [...trip.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    stage.className='stage '+k; stage.innerHTML='<p class="s">'+mark(s)+'</p><p class="job">'+job+'</p><p>'+mark(real)+'</p>'; };
+  trip.appendChild(b);
+});
+trip.firstChild.onclick();
+
+Aufwaermen('kette','fehler');
+
+// A — Welcher Satz passt?
+const A=document.getElementById('partA');
+[
+ ['Du hast vor vier Jahren bei der Bank angefangen und bist immer noch dort.',['Ich habe vier Jahre bei der Bank gearbeitet.','Ich arbeite seit vier Jahren bei der Bank.'],1,'Es dauert noch an → <b>Präsens</b> mit „seit“. Das Perfekt würde heißen: Du bist nicht mehr dort.'],
+ ['Du bist zu spät ins Kino gekommen und hast den Anfang verpasst.',['Als ich kam, hatte der Film schon begonnen.','Als ich kam, begann der Film.'],0,'Zuerst der Film, dann du → <b>Plusquamperfekt</b>. „Begann“ heißt: im selben Moment.'],
+ ['Deine Chefin ist gerade nicht am Platz. Du vermutest, wo sie jetzt ist.',['Sie wird in der Kantine gewesen sein.','Sie wird in der Kantine sein.'],1,'Vermutung über jetzt → <b>Futur I</b>. Futur II meint früher.'],
+ ['Ein Kollege fragt nach deinen Plänen für Samstag.',['Am Samstag gehe ich wandern.','Am Samstag bin ich wandern gegangen.'],0,'Plan mit Zeitwort → <b>Präsens</b>. Das Perfekt erzählt vom letzten Samstag.']
+].forEach(([p,ch,c,e])=>makeMC(A,{prompt:p,options:pick(ch,ch[c]),explain:e}));
+
+// B — Welche Aufgabe?
+const B=document.getElementById('partB'), JOBS=['Es dauert noch an','Das Ergebnis ist jetzt da','Vorhersage','Vermutung über früher'];
+[
+ ['Wir wohnen seit Mai in Oerlikon.',0,'„seit“ + <b>Präsens</b>: Es hat im Mai angefangen und ist nicht vorbei.'],
+ ['Das Paket wird morgen ankommen.',2,'<b>Futur I</b> mit „morgen“: Du sagst voraus, was kommt.'],
+ ['Das Paket wird schon angekommen sein.',3,'<b>Futur II</b>: Du glaubst, dass es schon passiert ist. Einfacher: „Es ist wohl schon angekommen.“'],
+ ['Schau mal, jemand hat Kuchen mitgebracht!',1,'<b>Perfekt</b>: Das Mitbringen ist vorbei, aber der Kuchen steht jetzt da.']
+].forEach(([p,c,e])=>makeMC(B,{prompt:'„'+p+'“',options:pick(JOBS,JOBS[c]),explain:e}));
+
+// C — Finde den Fehler
+const C=document.getElementById('partC');
+[
+ ['Ich habe seit zwei Jahren in Zürich gelebt und möchte hier bleiben.',false,'<b>Falsch.</b> Du lebst noch hier, also Präsens: Ich <b>lebe</b> seit zwei Jahren in Zürich.'],
+ ['Nachdem ich gefrühstückt hatte, ging ich ins Büro.',true,'<b>Richtig.</b> Zuerst das Frühstück (Plusquamperfekt), dann der Weg ins Büro (Präteritum).'],
+ ['Der Zug wird schon abfahren sein.',false,'<b>Falsch.</b> Futur II braucht das Partizip II: Der Zug wird schon <b>abgefahren sein</b>.'],
+ ['Jonas ist nicht am Platz. Er wird wohl in der Pause sein.',true,'<b>Richtig.</b> Futur I als Vermutung über jetzt, mit dem typischen „wohl“.']
+].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// D — Szene: Bericht
+const D=document.getElementById('partD');
+[
+ ['<span class="ctx">Im Bericht:</span> „Um 20.15 Uhr ___ der Shop aus, und die ersten Kunden beschwerten sich.“',['fiel','fällt','ist'],'fiel','Bericht → <b>Präteritum</b>, wie bei „beschwerten sich“: Der Shop <b>fiel</b> aus.'],
+ ['<span class="ctx">Im Bericht:</span> „Kurz vorher ___ wir ein Update installiert.“',['hätten','hatten','werden'],'hatten','Das Update war vor dem Ausfall → <b>Plusquamperfekt</b>: Wir <b>hatten</b> ein Update installiert.'],
+ ['<span class="ctx">Im Bericht:</span> Seit Montagabend funktioniert alles wieder, auch heute noch.',['Der Shop läuft seit Montagabend wieder.','Der Shop war bis Montagabend gelaufen.','Der Shop wird ab Montagabend wieder laufen.'],'Der Shop läuft seit Montagabend wieder.','Es dauert noch an → <b>Präsens</b> mit „seit“.'],
+ ['<span class="ctx">Im Meeting:</span> „Und die Tests?“ – „Keine Sorge, bis Freitag ___ wir sie ergänzt.“',['haben','hatten','sind'],'haben','„bis“ + <b>Perfekt</b>: Am Freitag ist es fertig. Formeller wäre Futur II: „werden wir sie ergänzt haben“.'],
+ ['<span class="ctx">Im Meeting:</span> „Der Kunde hat noch nicht geantwortet. Er ___ die E-Mail noch nicht gelesen haben.“',['hat','wird','ist'],'wird','<b>Futur II</b> als Vermutung über früher: wird … gelesen haben.']
+].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+
+// Ganze Sätze stehen untereinander
+document.querySelectorAll('.opts').forEach(o=>{ if([...o.children].some(b=>b.textContent.length>24)) o.classList.add('long'); });
+tally();
+</script>
+</body>
+</html>

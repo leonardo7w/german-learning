@@ -1,0 +1,269 @@
+/* Practice stops: after every lesson one topic with three levels (★ Erkennen, ★★ Anwenden, ★★★ Profi).
+     training.html            overview of all topics by part of the course
+     training.html?t=hinher   one topic (ids in data/training/index.js)
+     training.html?z=2        "Zwischenstopp": a mixed round over all topics of part 2
+     training.html?t=heute    repeats what is due today, across all topics
+
+   Content: data/training/<topic>.js calls TRAINING('<topic>', {levels:[[…],[…],[…]], explore?:['label',fn(element)]}).
+   Every exercise is an array [number, type, …]. The number is permanent (progress is stored as "<topic>.<number>"),
+   so an exercise may move to another level, but never gets a new number, and new ones get unused numbers.
+     w  choose       [n,'w', prompt, [right, wrong, …], why, picture?]
+     l  write        [n,'l', prompt with ___, 'answer|also right' (or one per gap in an array), why, picture?]
+     s  sort         [n,'s', question, {basket:[…], …}, why]
+     b  build        [n,'b', situation, 'first part / part / part.', why, [other right orders]?]   the first part is given
+     f  find errors  [n,'f', title, 'text with [wrong>right>why]']
+     p  pairs        [n,'p', question, [[left, right], …], why?]
+     t  text         [n,'t', title, 'text with {right/wrong/wrong|why}']
+   Prompts may start with a situation: 'Du stehst draußen. ¦ Komm ___!'. Pictures are drawn by training-bilder.js.
+   After changing content adjust the counts c in index.js.
+
+   Storage: progress deck "training" (see engine.js) and deutschgame:training:best = {'hinher:0': best % of level ★, 'z2': …}.
+   The hub reads the same entry for its stars. */
+(()=>{
+'use strict';
+const CSS=`
+  .hint{margin:0 0 10px;font-size:.9rem;color:var(--muted);}
+  h2.teil{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 8px;} h2.teil:first-child{margin-top:4px;}
+  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:1.06rem;padding:13px;cursor:pointer;margin:0 0 14px;text-align:center;text-decoration:none;} .go small{display:block;font-weight:600;font-size:.86rem;}
+  .stop{display:flex;gap:12px;align-items:center;width:100%;text-align:left;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 13px;margin:0 0 8px;cursor:pointer;}
+  .stop:hover{border-color:var(--accent);} .stop .ic{font-size:1.45rem;} .stop .in{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto;} .stop b{display:block;line-height:1.35;} .stop small{color:var(--muted);display:block;line-height:1.4;}
+  .stop.next{border-color:var(--accent);background:#f5f9ff;} .stop.zw{border-style:dashed;}
+  .st{white-space:nowrap;color:#c3c9da;font-size:1rem;letter-spacing:1px;} .st i{font-style:normal;color:#e0a72e;}
+  .more{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px;} .more a{font-size:.86rem;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:7px 13px;background:#fff;}
+  .read{display:block;font-weight:700;color:var(--accent);text-decoration:none;background:#f5f9ff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:0 0 12px;}
+  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;} .bar2 .skip{min-height:40px;} .bar2 .re{color:var(--warm);}
+  .steps{height:6px;background:#e9ecf5;border-radius:6px;overflow:hidden;margin:2px 0 12px;} .steps i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--das));}
+  .task{color:var(--muted);font-size:.86rem;font-weight:700;text-align:center;margin:0 0 6px;}
+  .ctx{text-align:center;color:var(--muted);margin:0 0 4px;font-size:.98rem;} .q-prompt small{font-weight:600;color:var(--muted);font-size:.86em;}
+  .q-prompt input{width:var(--w);max-width:100%;padding:6px 8px;margin:3px 0;line-height:1.4;border:1.5px solid #cfd5e6;border-radius:9px;font-weight:700;text-align:center;font-size:1.06rem;}
+  .q-prompt input.ok{border-color:var(--good);background:var(--good-bg);} .q-prompt input.no{border-color:var(--bad);background:var(--bad-bg);}
+  .pic{display:block;width:100%;max-width:360px;margin:2px auto 8px;}
+  .fb{text-align:left;} .fb p{margin:.35em 0;} .fb .full{color:var(--ink);font-weight:600;} .fb ul{margin:.3em 0;padding-left:1.2em;}
+  .card1{font-size:1.25rem;font-weight:800;text-align:center;border:1.5px dashed #cfd5e6;border-radius:12px;padding:16px 12px;margin:8px 0 12px;overflow-wrap:anywhere;}
+  .bask{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:8px;} .bask>div{min-width:0;}
+  .bask button{width:100%;font-weight:700;border:1.5px solid var(--line);border-top:5px solid var(--accent);background:#fff;border-radius:10px;padding:11px 5px;cursor:pointer;min-height:48px;overflow-wrap:anywhere;hyphens:auto;line-height:1.3;} .bask button:disabled{cursor:default;color:inherit;}
+  .bask span{display:block;font-size:.88rem;border-radius:8px;padding:4px 7px;margin-top:5px;background:var(--good-bg);color:#155e34;overflow-wrap:anywhere;hyphens:auto;line-height:1.35;} .bask span.no{background:var(--bad-bg);color:#922;}
+  .line{min-height:58px;border-bottom:2px solid var(--line);padding:4px 0 8px;margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+  .chip{font-weight:700;border:1.5px solid #cfd5e6;background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;} .chip:disabled{color:inherit;opacity:1;cursor:default;} .line .chip:disabled{background:#f3f5fb;}
+  .pool{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;}
+  .txt{font-size:1.08rem;line-height:2;margin:8px 0 12px;overflow-wrap:anywhere;} .txt button{display:inline;font:inherit;text-align:left;border:0;background:none;padding:1px 0;margin:0;cursor:pointer;border-radius:5px;} .txt button:hover{background:#eef2fb;} .txt button:disabled{cursor:default;color:inherit;}
+  .txt .fine{text-decoration:underline dotted #9aa1b5;} .txt s{color:var(--bad);} .txt b{color:var(--good);} .txt .hole{display:inline-block;min-width:3.4em;text-align:center;border-bottom:2.5px dashed #9aa6c4;line-height:1.5;} .txt .hole.now{background:#fff3c4;border-color:#e0a72e;border-radius:5px;}
+  .txt .bad{color:var(--bad);font-weight:700;} .txt .good{color:var(--good);font-weight:700;}
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;} .pairs>div{display:grid;gap:8px;align-content:start;min-width:0;}
+  .pairs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 8px;font-weight:700;cursor:pointer;min-height:52px;font-size:.96rem;line-height:1.3;overflow-wrap:anywhere;hyphens:auto;}
+  .pairs button[aria-pressed=true]{border-color:var(--accent);background:#eaf2ff;} .pairs button.ok{background:var(--good-bg);border-color:var(--good);color:#155e34;opacity:1;} .pairs button.no{background:var(--bad-bg);border-color:var(--bad);}
+  .stars{font-size:2.2rem;line-height:1.2;letter-spacing:4px;color:#d5d9e6;} .stars i{font-style:normal;color:#e0a72e;}
+  .missed .plain{padding:7px 0;border-bottom:1px solid var(--line);font-size:.97rem;} .missed small{display:block;color:var(--muted);}
+  @media (max-width:400px){.panel{padding:14px 12px;} .bask button{font-size:.92rem;}}
+`;
+const V=(document.currentScript.src.split('?')[1]||''), {shuffle,load,store,norm}=DG, {teile,stops}=DG.kurs;
+const SIZE=8, MIX=12, STAR=75, BEST='deutschgame:training:best', q=new URLSearchParams(location.search), P=DG.progress('training');
+const LEVEL=[['Erkennen','Auswählen und zuordnen'],['Anwenden','Selbst schreiben und bauen'],['Profi','Ganze Texte und feine Unterschiede']];
+const best=()=>{const b=load(BEST,{});return b&&typeof b==='object'?b:{};};
+const star=k=>(+best()[k]||0)>=STAR, stars=t=>[0,1,2].map(i=>star(t+':'+i)?'<i>★</i>':'★').join('');
+const say3=t=>'<span class="st" aria-label="'+[0,1,2].filter(i=>star(t+':'+i)).length+' von 3 Sternen">'+stars(t)+'</span>';
+const topics=stops.filter(s=>s.t), byId=Object.fromEntries(topics.map(s=>[s.t,s])), lesson=s=>'../lessons/'+s.f+'.html', nr=n=>String(n).padStart(2,'0');
+store('deutschgame:training:n',topics.reduce((a,s)=>a+s.c[0]+s.c[1]+s.c[2],0));
+const style=document.createElement('style'); style.textContent=CSS; document.head.appendChild(style);
+
+// ---- loading ----
+const packs={};
+window.TRAINING=(id,p)=>{ packs[id]=p; p.levels.forEach((l,i)=>l.forEach(x=>{ x.id=id+'.'+x[0]; x.lv=i; })); };
+const need=ids=>Promise.all(ids.filter(i=>!packs[i]).map(i=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='data/training/'+i+'.js?'+V; s.onload=ok; s.onerror=no; document.head.appendChild(s); })));
+const all=ids=>ids.flatMap(i=>packs[i].levels.flat());
+const dueIds=()=>{ const m=load('deutschgame:training',{})||{}; return Object.keys(m).filter(k=>byId[k.split('.')[0]]&&P.isDue(k)); };
+
+let panel,$,root,keys=null,shown=0,round=null;
+const foot=(links,extra='')=>'<nav class="gamenav">'+links.join('')+'</nav><footer>'+extra+'Methode: aktives Abrufen und Wiederholen mit wachsenden Abständen.</footer>';
+function page(cfg){
+  ({root,panel,$}=DG.page(cfg));
+  // The second tap of a double tap must not hit a button of the screen that just appeared.
+  panel.addEventListener('click',e=>{ if(Date.now()-shown<250){ e.preventDefault(); e.stopPropagation(); } },true);
+}
+const draw=html=>{ keys=null; shown=Date.now(); panel.innerHTML=html; };
+const top=()=>{ if(root.getBoundingClientRect().top<-140) panel.scrollIntoView({block:'start'}); };
+
+// ---- overview ----
+function overview(){
+  page({title:'Üben, Schritt für Schritt 🎯',tag:'Zu den Lektionen',subtitle:'Zu jeder Lektion gehört eine Übung mit drei Stufen. Lies zuerst die Lektion, dann hol dir hier die Sterne.',
+    footer:foot(['<a href="index.html">← Alle Spiele</a>','<a href="../index.html">⌂ Alle Lektionen</a>'])});
+  const d=dueIds().length, next=topics.find(s=>[0,1,2].some(i=>!star(s.t+':'+i))&&Object.keys(load('deutschgame:training',{})||{}).some(k=>k.startsWith(s.t+'.')))||topics.find(s=>!star(s.t+':0'));
+  draw((d?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+(d===1?'Eine Aufgabe ist':d+' Aufgaben sind')+' fällig</small></a>':'')+
+    teile.map(([z,name])=>'<h2 class="teil">Teil '+z+' · '+name+'</h2>'+stops.filter(s=>s.z===z).map(s=>
+      (s.t?'<a class="stop'+(s===next?' next':'')+'" href="?t='+s.t+'"><span class="ic" aria-hidden="true">'+s.ic+'</span><span class="in"><b>'+s.name+'</b><small>Zu Lektion '+nr(s.n)+' · '+s.d+'</small></span>'+say3(s.t)+'</a>'
+          :'<div class="hint" style="margin:10px 0 6px">Zu Lektion '+nr(s.n)+': '+s.name+'</div>')+
+      (s.more?'<div class="more">'+s.more.map(([h,n])=>'<a href="'+h+'">'+n+'</a>').join('')+'</div>':'')).join('')+
+      '<a class="stop zw" href="?z='+z+'"><span class="ic" aria-hidden="true">🏁</span><span class="in"><b>Zwischenstopp Teil '+z+'</b><small>Zwölf Aufgaben quer durch alle Themen</small></span><span class="st">'+(star('z'+z)?'<i>★</i>':'★')+'</span></a>').join(''));
+}
+
+// ---- one topic ----
+const low=(a,b)=>P.box(a.id)-P.box(b.id);
+const pick=(items,n)=>{ const due=shuffle(items.filter(x=>P.isDue(x.id))).sort(low), fresh=shuffle(items.filter(x=>!P.seen(x.id))), rest=shuffle(items.filter(x=>P.seen(x.id)&&!P.isDue(x.id))).sort(low);
+  return shuffle(fresh.concat(due,rest).slice(0,n)); };
+function follow(s){ const i=stops.indexOf(s), n=stops[i+1]; return n?'<a href="'+lesson(n)+'">Weiter: Lektion '+nr(n.n)+' →</a>':'<a href="?z='+s.z+'">Zwischenstopp →</a>'; }
+function topic(s){
+  page({title:s.name+' '+s.ic,tag:'Übung zu Lektion '+nr(s.n),subtitle:s.d+(/[?!…]$/.test(s.d)?'':'.'),
+    footer:foot(['<a href="training.html">← Alle Übungen</a>','<a href="../index.html">⌂ Alle Lektionen</a>',follow(s)])});
+  const menu=()=>{
+    round=null; const pk=packs[s.t], nx=[0,1,2].find(i=>!star(s.t+':'+i));
+    draw('<a class="read" href="'+lesson(s)+'">📖 Lektion '+nr(s.n)+': '+s.lt+'</a>'+
+      (pk.explore?'<button type="button" class="stop" id="ex"><span class="ic" aria-hidden="true">🔎</span><span class="in"><b>'+pk.explore[0]+'</b><small>Zum Ausprobieren, ohne Punkte</small></span></button>':'')+
+      LEVEL.map(([n,d],i)=>{ const b=best()[s.t+':'+i], seen=pk.levels[i].filter(x=>P.seen(x.id)).length;
+        return '<button type="button" class="stop'+(i===nx?' next':'')+'" data-l="'+i+'"><span class="st" aria-hidden="true">'+(star(s.t+':'+i)?'<i>'+'★'.repeat(i+1)+'</i>':'★'.repeat(i+1))+'</span><span class="in"><b>'+n+'</b><small>'+d+'<br>'+
+          (seen?seen+' von '+pk.levels[i].length+' geübt'+(b!=null?' · beste Runde '+b+' %':''):pk.levels[i].length+' Aufgaben')+'</small></span></button>'; }).join('')+
+      (s.more?'<p class="hint" style="margin:14px 0 6px">Dazu passt auch:</p><div class="more">'+s.more.map(([h,n])=>'<a href="'+h+'">'+n+'</a>').join('')+'</div>':'')+
+      '<div class="note">Acht Aufgaben pro Runde. Ab sechs richtigen bekommst du den Stern. Was du verfehlst, kommt später noch einmal, was du kannst, nach 1, 3, 7 und 21 Tagen.<br><b>Am Computer:</b> Zifferntasten für Antworten, Enter für „Weiter“.</div><div id="foot"></div>');
+    $('foot').appendChild(DG.muteButton());
+    panel.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
+    if(pk.explore) $('ex').onclick=()=>{ draw('<div class="bar2"><button type="button" class="skip" id="quit">← Zurück</button></div><div id="exp"></div>'); $('quit').onclick=menu; pk.explore[1]($('exp')); };
+  };
+  const level=i=>start(pick(packs[s.t].levels[i],SIZE),{key:s.t+':'+i,again:()=>level(i),back:menu,s,i,next:i<2?()=>level(i+1):null});
+  menu();
+}
+function mixed(title,sub,items,meta){
+  page({title,tag:'Gemischt',subtitle:sub,footer:foot(['<a href="training.html">← Alle Übungen</a>','<a href="../index.html">⌂ Alle Lektionen</a>'])});
+  if(!items.length){ draw('<div class="end"><div class="score">🎉</div><b>Heute ist nichts mehr fällig.</b></div><div class="btns"><a class="go" href="training.html">Alle Übungen</a></div>'); return; }
+  start(items,meta);
+}
+
+// ---- a round ----
+const MULTI='sfpt';
+function start(items,meta){ round={items,meta,queue:items.map(x=>({x})),i:0,right:0,done:0,missed:[]}; ask(); }
+const gapped=(s,a)=>{ let i=0; return s.replace(/___/g,()=>'<b>'+a[i++]+'</b>'); };
+const body=s=>{ const k=s.indexOf(' ¦ '); return k<0?['',s]:[s.slice(0,k),s.slice(k+3)]; };
+const quiz=s=>s.replace(/___/g,'<span class="gap">&nbsp;</span>');
+function ask(){
+  if(DG.canSpeak) speechSynthesis.cancel();
+  if(round.i>=round.queue.length) return finish();
+  const card=round.queue[round.i], x=card.x, n=round.items.length, s=byId[x.id.split('.')[0]];
+  draw('<div class="bar2"><button type="button" class="skip" id="quit">✕ Beenden</button><span>'+(card.retry?'<span class="re">↻ nochmal</span>':(round.done+1)+' / '+n)+'</span></div><div class="steps"><i style="width:'+Math.round(100*round.done/n)+'%"></i></div>'+
+    (round.meta.s?'':'<p class="task">'+s.ic+' '+s.name+'</p>')+'<div id="q"></div><div id="after"></div>');
+  $('quit').onclick=round.meta.back; TYPES[x[1]](x,$('q'),card); top();
+}
+const pic=(x,k)=>x[k]?DG.bild(x[k]):'';
+const TYPES={
+  w(x,el,card){
+    const [ctx,main]=body(x[2]), opts=shuffle(x[3]), g=main.includes('___');
+    el.innerHTML=pic(x,5)+(ctx?'<p class="ctx">'+ctx+'</p>':'')+'<div class="q-prompt long">'+quiz(main)+'</div><div class="opts" style="margin-top:12px">'+opts.map((t,i)=>'<button type="button" class="opt"><kbd>'+(i+1)+'</kbd>'+t+'</button>').join('')+'</div>';
+    const b=[...el.querySelectorAll('.opt')], answer=i=>{ if(!b[i]||b[0].disabled) return; const ok=opts[i]===x[3][0];
+      b.forEach((y,j)=>{ y.disabled=true; if(opts[j]===x[3][0]){ y.classList.add('correct'); y.append(' ✓'); } else if(j===i){ y.classList.add('wrong'); y.append(' ✗'); } });
+      result(card,ok,(g?'<p class="full">'+gapped(main,[x[3][0]])+'</p>':'')+'<p>'+x[4]+'</p>',g?gapped(main,[x[3][0]]):x[3][0]); };
+    b.forEach((y,i)=>y.onclick=()=>answer(i)); keys=e=>{ if(/^[1-5]$/.test(e.key)){ answer(e.key-1); return true; } };
+  },
+  l(x,el,card){
+    const [ctx,main]=body(x[2]), sol=[].concat(x[3]).map(a=>a.split('|')); let n=0;
+    el.innerHTML=pic(x,5)+(ctx?'<p class="ctx">'+ctx+'</p>':'')+'<form id="f"><div class="q-prompt long" style="line-height:2.1">'+main.replace(/___/g,()=>{ const i=n++; return '<input style="--w:'+Math.max(6,Math.min(20,sol[i][0].length+3))+'ch" aria-label="Lücke '+(i+1)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" enterkeyhint="'+(i<sol.length-1?'next':'done')+'">'; })+
+      '</div><div class="btns"><button type="button" id="dunno">Weiß ich nicht</button><button class="main">Prüfen</button></div></form>';
+    const ins=[...el.querySelectorAll('input')]; ins[0].focus({preventScroll:true});
+    const solve=give=>{ if(ins[0].disabled) return; const hit=ins.map((b,i)=>!give&&sol[i].some(a=>norm(a)===norm(b.value))), ok=hit.every(Boolean), seen=sol.map((a,i)=>hit[i]?a.find(y=>norm(y)===norm(ins[i].value)):a[0]);
+      ins.forEach((b,i)=>{ b.disabled=true; b.classList.add(hit[i]?'ok':'no'); }); el.querySelector('.btns').remove();
+      result(card,ok,'<p class="full">'+gapped(main.replace(/<small>.*?<\/small>/g,''),seen)+'</p><p>'+x[4]+'</p>',gapped(main.replace(/<small>.*?<\/small>/g,''),seen)); };
+    $('dunno').onclick=()=>solve(true);
+    $('f').onsubmit=e=>{ e.preventDefault(); const empty=ins.find(b=>!b.value.trim()); empty?empty.focus():solve(false); };
+  },
+  s(x,el,card){
+    const K=Object.keys(x[3]), list=shuffle(K.flatMap(k=>x[3][k].map(t=>[t,k]))); let i=0,right=0;
+    el.innerHTML='<p class="ctx">'+x[2]+'</p><div class="card1" id="c" aria-live="polite"></div><div class="bask" style="--k:'+K.length+'">'+K.map((k,j)=>'<div><button type="button">'+k+'</button></div>').join('')+'</div>';
+    const cols=[...el.querySelectorAll('.bask>div')], show=()=>{ $('c').textContent=list[i][0]; };
+    const put=j=>{ if(i>=list.length||!cols[j]) return; const [t,k]=list[i], ok=K[j]===k, y=document.createElement('span'); y.textContent=t; if(ok) right++; else y.className='no'; cols[K.indexOf(k)].append(y); i++;
+      ok?i<list.length&&DG.sound.ok():DG.sound.bad(); if(i<list.length) return show();
+      $('c').remove(); cols.forEach(c=>c.firstChild.disabled=true); result(card,right/list.length>=.8,'<p><b>'+right+' von '+list.length+'</b> richtig.'+(right<list.length?' Die roten gehören dorthin, wo sie jetzt stehen.':'')+'</p>'+(x[4]?'<p>'+x[4]+'</p>':'')); };
+    cols.forEach((c,j)=>c.firstChild.onclick=()=>put(j)); keys=e=>{ if(/^[1-4]$/.test(e.key)){ put(e.key-1); return true; } }; show();
+  },
+  b(x,el,card){
+    const end=(x[3].match(/[.!?]$/)||['.'])[0], cut=s=>s.replace(/[.!?]$/,'').split(' / '), sol=cut(x[3]), rest=shuffle(sol.slice(1)), orders=[sol].concat((x[5]||[]).map(cut)).map(o=>o.join(' ')); let put=[];
+    const same=()=>rest.join(' ')===sol.slice(1).join(' '); for(let k=0;k<9&&same()&&rest.length>1;k++) rest.push(rest.shift());
+    el.innerHTML='<p class="task">Bau den Satz</p>'+(x[2]?'<p class="ctx">'+x[2]+'</p>':'')+'<div class="line" id="ln"></div><div class="pool" id="po"></div><div class="btns"><button type="button" id="dunno">Weiß ich nicht</button><button type="button" class="main" id="ck" disabled>Prüfen</button></div>';
+    const join=o=>o.join(' ').replace(/ ,/g,',')+end;
+    const redraw=()=>{ $('ln').innerHTML='<button type="button" class="chip" disabled>'+sol[0]+'</button>'; $('po').innerHTML='';
+      put.forEach((r,j)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=rest[r]; b.onclick=()=>{ put.splice(j,1); redraw(); }; $('ln').append(b); });
+      rest.forEach((t,r)=>{ if(put.includes(r)) return; const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t; b.onclick=()=>{ put.push(r); redraw(); }; $('po').append(b); });
+      $('ck').disabled=put.length<rest.length; };
+    const solve=give=>{ const mine=[sol[0]].concat(put.map(r=>rest[r])), ok=!give&&orders.includes(mine.join(' ')); el.querySelectorAll('.chip').forEach(b=>b.disabled=true); el.querySelector('.btns').remove();
+      result(card,ok,'<p class="full">'+(ok?join(mine):join(sol))+'</p>'+(!ok&&x[5]?'<p>Auch richtig: '+x[5].map(o=>join(cut(o))).join(' ')+'</p>':'')+'<p>'+x[4]+'</p>',ok?join(mine):join(sol)); };
+    $('dunno').onclick=()=>solve(true); $('ck').onclick=()=>solve(false); redraw();
+    keys=e=>{ if(e.key==='Enter'&&!$('ck').disabled){ solve(false); return true; } if(e.key==='Backspace'&&put.length){ put.pop(); redraw(); return true; } const b=/^[1-9]$/.test(e.key)&&$('po').children[e.key-1]; if(b){ b.click(); return true; } };
+  },
+  f(x,el,card){
+    const bits=x[3].split(/(\[[^\]]+\])/).flatMap(s=>s[0]==='['?[s.slice(1,-1).split('>')]:s.split(/(\s+)/)), bad=bits.filter(Array.isArray); let found=0,miss=0,done=false;
+    el.innerHTML='<p class="task">Finde '+(bad.length===1?'den Fehler':'die '+bad.length+' Fehler')+' und tippe sie an</p><p class="ctx">'+x[2]+'</p><div class="txt" id="tx"></div><div class="btns"><button type="button" id="dunno">Auflösen</button></div>';
+    const tx=$('tx'), fix=[], end=()=>{ done=true; fix.forEach(f=>f()); tx.querySelectorAll('button').forEach(b=>b.disabled=true); el.querySelector('.btns').remove();
+      result(card,found===bad.length&&miss<=1,'<p><b>'+found+' von '+bad.length+'</b> gefunden'+(miss?', '+miss+(miss===1?' Wort war':' Wörter waren')+' schon richtig':'')+'.</p><ul>'+bad.map(b=>'<li><s>'+b[0]+'</s> → <b>'+b[1]+'</b>: '+b[2]+'</li>').join('')+'</ul>'); };
+    bits.forEach(w=>{ if(typeof w==='string'&&!w.trim()){ tx.append(w); return; } const b=document.createElement('button'); b.type='button';
+      if(Array.isArray(w)){ b.textContent=w[0]; b.dataset.bad=1; const open=()=>{ if(b.dataset.ok) return; b.dataset.ok=1; b.innerHTML='<s>'+w[0]+'</s> <b>'+w[1]+'</b>'; b.disabled=true; }; fix.push(open); b.onclick=()=>{ if(done||b.dataset.ok) return; open(); found++; if(found===bad.length) end(); else DG.sound.ok(); }; }
+      else{ b.textContent=w; b.onclick=()=>{ if(done||b.className) return; b.className='fine'; miss++; DG.sound.bad(); }; }
+      tx.append(b); });
+    $('dunno').onclick=end;
+  },
+  p(x,el,card){
+    const L=shuffle(x[3].map((a,i)=>i)), R=shuffle(x[3].map((a,i)=>i)); let sel=null,done=0,miss=0;
+    el.innerHTML='<p class="ctx">'+x[2]+'</p><div class="pairs"><div>'+L.map(i=>'<button type="button" data-a="'+i+'">'+x[3][i][0]+'</button>').join('')+'</div><div>'+R.map(i=>'<button type="button" data-b="'+i+'">'+x[3][i][1]+'</button>').join('')+'</div></div>';
+    const mark=()=>el.querySelectorAll('.pairs button').forEach(b=>b.setAttribute('aria-pressed',b===sel));
+    el.querySelectorAll('.pairs button').forEach(b=>b.onclick=()=>{ const side=y=>'a' in y.dataset, val=y=>y.dataset.a||y.dataset.b;
+      if(!sel||side(sel)===side(b)){ sel=sel===b?null:b; return mark(); }
+      if(val(sel)===val(b)){ [sel,b].forEach(y=>{ y.disabled=true; y.className='ok'; }); sel=null; mark(); if(++done===x[3].length) result(card,miss<=1,'<p>'+(miss?(miss===1?'Ein Paar war':miss+' Versuche waren')+' zuerst falsch.':'Alle Paare auf Anhieb!')+'</p>'+(x[4]?'<p>'+x[4]+'</p>':'')); else DG.sound.ok(); }
+      else{ miss++; DG.sound.bad(); const two=[sel,b]; sel=null; mark(); two.forEach(y=>y.classList.add('no')); setTimeout(()=>two.forEach(y=>y.classList.remove('no')),600); } });
+  },
+  t(x,el,card){
+    const holes=[], html=x[3].replace(/\{([^}]+)\}/g,(m,s)=>{ const [o,why]=s.split('|'); holes.push([o.split('/'),why]); return '<span class="hole">&nbsp;</span>'; }); let i=0,right=0; const notes=[];
+    el.innerHTML='<p class="task">Was passt in die gelbe Lücke?</p><p class="ctx">'+x[2]+'</p><div class="txt">'+html+'</div><div class="opts" id="op"></div>';
+    const hs=[...el.querySelectorAll('.hole')]; let opts=[];
+    const show=()=>{ hs[i].classList.add('now'); opts=shuffle(holes[i][0]); $('op').innerHTML=opts.map((t,j)=>'<button type="button" class="opt"><kbd>'+(j+1)+'</kbd>'+t+'</button>').join(''); [...$('op').children].forEach((b,j)=>b.onclick=()=>put(j)); };
+    const put=j=>{ if(i>=holes.length||opts[j]===undefined) return; const [o,why]=holes[i], ok=opts[j]===o[0], h=hs[i]; h.className=ok?'good':'bad'; h.textContent=o[0]; if(ok) right++; else notes.push('<li><s>'+opts[j]+'</s> → <b>'+o[0]+'</b>'+(why?': '+why:'')+'</li>'); i++;
+      if(i<holes.length){ ok?DG.sound.ok():DG.sound.bad(); return show(); } $('op').remove(); el.querySelector('.task').remove();
+      result(card,right/holes.length>=.8,'<p><b>'+right+' von '+holes.length+'</b> richtig.</p>'+(notes.length?'<ul>'+notes.join('')+'</ul>':''),DG.plain(el.querySelector('.txt').innerHTML)); };
+    keys=e=>{ if(/^[1-4]$/.test(e.key)){ put(e.key-1); return true; } }; show();
+  }
+};
+function result(card,ok,html,say){
+  const x=card.x; DG.logAnswer(); ok?DG.sound.ok():DG.sound.bad();
+  if(!ok){ P.grade(x.id,false); if(!card.retry) round.missed.push(x); // comes back up to twice in the same round, so that every round ends
+    const again=(card.retry||0)+1; if(again<3&&!MULTI.includes(x[1])) round.queue.splice(Math.min(round.i+4,round.queue.length),0,{x,retry:again}); }
+  else if(!card.retry){ round.right++; P.grade(x.id,true); }
+  if(!card.retry) round.done++;
+  shown=Date.now(); $('after').innerHTML='<div class="fb show '+(ok?'ok':'no')+'" role="status"><b>'+(ok?'✓ Richtig!':'✗ Noch nicht.')+'</b>'+html+'</div><div class="btns"><button type="button" class="main" id="next">Weiter →</button></div>';
+  if(DG.canSpeak&&say){ const b=document.createElement('button'); b.type='button'; b.className='say'; b.textContent='🔊 Anhören'; b.onclick=()=>DG.speak(DG.plain(say)); $('after').firstChild.appendChild(b); }
+  $('next').onclick=()=>{ round.i++; ask(); }; $('next').focus({preventScroll:true}); $('next').scrollIntoView({block:'nearest'});
+  keys=e=>{ if(e.key==='Enter'){ $('next').click(); return true; } };
+}
+// One exercise in short, for the list at the end.
+const short=x=>{ const [,m]=body(x[2]), clean=s=>s.replace(/<small>.*?<\/small>/g,'');
+  return x[1]==='w'?(m.includes('___')?gapped(m,[x[3][0]]):x[3][0])+'<small>'+x[4]+'</small>':x[1]==='l'?gapped(clean(m),[].concat(x[3]).map(a=>a.split('|')[0]))+'<small>'+x[4]+'</small>':
+    x[1]==='b'?x[3].replace(/ \/ /g,' ').replace(/ ,/g,',')+'<small>'+x[4]+'</small>':DG.plain(x[2])+(x[1]!=='f'&&x[1]!=='t'&&x[4]?'<small>'+x[4]+'</small>':''); };
+function finish(){
+  const {right,items,missed,meta}=round, n=items.length, pct=Math.round(100*right/n), won=pct>=STAR, had=meta.key&&star(meta.key);
+  if(meta.key){ const b=best(); if(!(b[meta.key]>=pct)){ b[meta.key]=pct; store(BEST,b); } }
+  if(won) DG.sound.win();
+  const btn=[];
+  if(meta.s){
+    if(won&&meta.next) btn.push(['Nochmal',meta.again],['Weiter zu '+'★'.repeat(meta.i+2)+' →',meta.next,1]);
+    else if(won) btn.push(['Nochmal',meta.again],['Übersicht →',meta.back,1]);
+    else btn.push(['Übersicht',meta.back],['Noch eine Runde →',meta.again,1]);
+  }else btn.push(['Alle Übungen',meta.back],['Noch eine Runde →',meta.again,1]);
+  draw('<div class="end">'+(meta.s?'<div class="stars">'+stars(meta.s.t)+'</div>':'')+'<div class="score">'+right+' / '+n+'</div>'+
+    (won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt bald wieder.'))+'</div>'+
+    (missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+missed.map(x=>'<div class="plain">'+short(x)+'</div>').join('')+'</div>':'')+
+    '<div class="btns">'+btn.map(([t,,m],i)=>'<button type="button" data-i="'+i+'"'+(m?' class="main"':'')+'>'+t+'</button>').join('')+'</div>'+
+    (won&&meta.s&&meta.i===2?'<p style="text-align:center;margin:14px 0 0;font-weight:700">'+follow(meta.s).replace('<a ','<a style="color:var(--accent)" ')+'</p>':''));
+  panel.querySelectorAll('.btns [data-i]').forEach(b=>b.onclick=btn[b.dataset.i][1]); panel.querySelector('.btns .main').focus({preventScroll:true}); round=null; top();
+}
+document.addEventListener('keydown',e=>{
+  if(!keys||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.tagName==='INPUT') return;
+  if(e.key==='Enter'&&e.target.closest('button,a')) return;   // the focused element handles it
+  if(keys(e)) e.preventDefault();
+});
+
+// ---- which page? ----
+const home=()=>{ location.href='training.html'; }, fail=()=>{ panel||page({title:'Üben 🎯',tag:'Zu den Lektionen',subtitle:'',footer:''}); draw('<p>Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.</p><a class="go" href="training.html">Alle Übungen</a>'); };
+const t=q.get('t'), z=+q.get('z');
+if(t==='heute'){ const go=()=>{ const ids=dueIds(); return need([...new Set(ids.map(i=>i.split('.')[0]))]).then(()=>{ const items=all(Object.keys(packs)).filter(x=>P.isDue(x.id));
+    mixed('Heute wiederholen 🔁','Aus allen Themen, die du schon geübt hast: zuerst das, was wackelt.',shuffle(shuffle(items).sort(low).slice(0,MIX)),{again:go,back:home}); }).catch(fail); }; go(); }
+else if(teile.some(x=>x[0]===z)){ const ids=topics.filter(s=>s.z===z).map(s=>s.t), go=()=>need(ids).then(()=>{
+    // one exercise per topic in turn, weak and due ones first, the easy level only when nothing else is left
+    const per=shuffle(ids).map(i=>shuffle(packs[i].levels.flat()).sort((a,b)=>(P.isDue(b.id)-P.isDue(a.id))||((b.lv>0)-(a.lv>0)))), items=[]; for(let k=0;items.length<MIX;k++) per.forEach(l=>{ if(items.length<MIX&&l[k]) items.push(l[k]); });
+    mixed('Zwischenstopp Teil '+z+' 🏁','Zwölf Aufgaben quer durch „'+teile.find(x=>x[0]===z)[1]+'“.',shuffle(items),{key:'z'+z,again:go,back:home}); }).catch(fail); go(); }
+else if(byId[t]) need([t]).then(()=>{ document.title='Üben — '+DG.plain(byId[t].name); topic(byId[t]); }).catch(fail);
+else overview();
+addEventListener('pageshow',e=>{ if(e.persisted&&!round) location.reload(); });
+DG.training={packs,need,topics,TYPES};
+})();

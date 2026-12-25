@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiel — Der Verb-Tresor (unregelmäßige Verben)</title>
+<link rel="stylesheet" href="../schrift.css">
 <style>
   :root{--steel:#39415a;--steel2:#262c40;--gold:#ffd166;}
   .playing .lead,.playing .eyebrow,.playing .home,.playing footer,.playing .gamenav{display:none;} .playing h1{font-size:1.05rem;color:var(--muted);margin:0 0 6px;}
@@ -24,7 +25,7 @@
   .disc{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c3cbdd,#7f8aa8 55%,#5a6583);box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;}
   .disc svg{width:68%;} .open .ring::before{background:radial-gradient(#fff3c4,var(--gold) 60%,#c8922e);} .open .disc{transform-origin:0 50%;transform:rotateY(-66deg);}
   .open .ring::after{content:'★';position:absolute;inset:0 0 0 22px;display:grid;place-items:center;color:#7a5200;font-size:1.5rem;}
-  .door b{display:block;font-size:.88rem;overflow-wrap:anywhere;} .door small{display:block;font-size:.76rem;color:#d5dbea;} .door small.jam{color:#ffc2b3;font-weight:700;}
+  .door b{display:block;font-size:.88rem;overflow-wrap:anywhere;} .door small{display:block;font-size:.8rem;color:#d5dbea;} .door small.jam{color:#ffc2b3;font-weight:700;}
   .door.next .ring{box-shadow:0 0 0 3px #fff;}
   .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
   .modes button{display:flex;flex-direction:column;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;line-height:1.35;} .modes button:hover{border-color:var(--accent);}
@@ -35,12 +36,12 @@
   .gold{background:linear-gradient(#fff8e0,#ffeab0);border:1.5px solid #e0a72e;border-radius:12px;padding:10px 14px;margin-top:14px;} .gold q{font-weight:800;font-size:1.12rem;} .gold p{margin:.2em 0 0;font-size:.92rem;}
   .gold q{quotes:'„' '“';}
   .vrow{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.45;} .vrow .in{min-width:0;overflow-wrap:anywhere;} .vrow.sub2{padding-left:16px;} .vrow small{color:var(--muted);font-size:.84rem;}
-  .lamps{flex:none;display:flex;gap:3px;padding-top:2px;} .lamps i{width:20px;height:20px;border-radius:50%;border:1.5px solid #9aa6c4;font-style:normal;font-size:.72rem;font-weight:800;line-height:17px;text-align:center;color:#fff;background:#fff;}
+  .lamps{flex:none;display:flex;gap:3px;padding-top:2px;} .lamps i{width:20px;height:20px;border-radius:50%;border:1.5px solid #9aa6c4;font-style:normal;font-size:.8rem;font-weight:800;line-height:17px;text-align:center;color:#fff;background:#fff;}
   .lamps .on{background:var(--good);border-color:var(--good);} .lamps .star{background:#8a5a00;border-color:#8a5a00;} .lamps .jam{background:var(--bad);border-color:var(--bad);}
   .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin:4px 0;} .key span{display:inline-flex;gap:5px;align-items:center;} .key .lamps{padding:0;}
   /* ---- a round ---- */
   .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;}
-  .dots{display:flex;gap:4px;margin:0 0 8px;} .dots i{flex:1;max-width:44px;height:18px;border-radius:5px;background:#e9ecf5;font-style:normal;font-size:.74rem;font-weight:800;line-height:18px;text-align:center;color:#fff;}
+  .dots{display:flex;gap:4px;margin:0 0 8px;} .dots i{flex:1;max-width:44px;height:18px;border-radius:5px;background:#e9ecf5;font-style:normal;font-size:.8rem;font-weight:800;line-height:18px;text-align:center;color:#fff;}
   .dots .ok{background:var(--good)} .dots .no{background:var(--bad)} .dots .now{box-shadow:inset 0 0 0 2px var(--accent);}
   .who{text-align:center;line-height:1.3;margin-bottom:6px;} .who .verb{font-size:1.5rem;font-weight:800;} .who .meta{color:var(--muted);font-size:.9rem;}
   .plate{display:inline-block;border-radius:8px;background:#eef4fc;color:var(--accent);font-weight:800;padding:2px 12px;font-size:.95rem;margin:4px 0;}
@@ -49,13 +50,13 @@
   .front{border:5px solid var(--steel2);border-radius:18px;padding:8px 6px 10px;color:#fff;background:linear-gradient(150deg,#66718f,var(--steel));transform-origin:0 50%;transition:transform .9s cubic-bezier(.5,0,.3,1) .25s,opacity .25s .9s,visibility 0s 1.15s;}
   .lights{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.8rem;margin-bottom:4px;} .lights i{width:13px;height:13px;border-radius:50%;background:#7be0a3;box-shadow:0 0 6px #7be0a3;} .lights i.off{background:none;border:2px solid #aab4cc;box-shadow:none;}
   .dials{display:grid;gap:5px;} .dial{min-width:0;text-align:center;border-radius:12px;padding:3px;border:2px solid transparent;}
-  .dial .cap{font-size:.8rem;line-height:1.25;font-weight:700;} .dial .cap small{display:block;font-weight:500;font-size:.72rem;color:#d5dbea;}
+  .dial .cap{font-size:.8rem;line-height:1.25;font-weight:700;} .dial .cap small{display:block;font-weight:500;font-size:.8rem;color:#d5dbea;}
   .tw{display:block;width:100%;height:42px;border:0;background:none;color:#fff;font-size:1.05rem;cursor:pointer;border-radius:8px;touch-action:manipulation;} .tw:hover:enabled{background:rgba(255,255,255,.14);} .tw:disabled{opacity:.25;cursor:default;}
   .win{position:relative;height:138px;overflow:hidden;border-radius:10px;color:var(--ink);cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;
     background:linear-gradient(#98a2bb,#e9edf6 28%,#fff 40%,#fff 60%,#e9edf6 72%,#98a2bb);box-shadow:inset 0 0 0 2px var(--steel2);}
   .win:focus-visible{outline:3px solid var(--gold);outline-offset:1px;}
   .win span{display:grid;place-content:center;height:46px;padding:0 3px;font-size:.86rem;font-weight:600;line-height:1.15;overflow-wrap:anywhere;color:#454c61;}
-  .win .c{font-size:.95rem;font-weight:800;color:var(--ink);border:solid var(--steel2);border-width:2px 0;background:#fff;} .win span.s{font-size:.79rem;line-height:1.08;} .win small{display:block;font-size:.78rem;font-weight:700;line-height:1.05;}
+  .win .c{font-size:.95rem;font-weight:800;color:var(--ink);border:solid var(--steel2);border-width:2px 0;background:#fff;} .win span.s{font-size:.8rem;line-height:1.08;} .win small{display:block;font-size:.8rem;font-weight:700;line-height:1.05;}
   .dial.ok .c{background:var(--good-bg);color:#155e34;border-color:var(--good);} .dial.no .c{background:var(--bad-bg);color:#922;border-color:var(--bad);}
   .dial.ok .win,.dial.ok .win>*{cursor:default;} .dial.ok .win span:not(.c){visibility:hidden;}
   .handle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:12px;background:var(--gold);color:#3a2a00;font-weight:800;font-size:1.08rem;cursor:pointer;touch-action:manipulation;}
@@ -90,10 +91,10 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=9"></script>
-<script src="data/answers.js?v=9"></script>
-<script src="data/perfekt.js?v=9"></script>
-<script src="data/tresor.js?v=9"></script>
+<script src="engine.js?v=10"></script>
+<script src="data/answers.js?v=10"></script>
+<script src="data/perfekt.js?v=10"></script>
+<script src="data/tresor.js?v=10"></script>
 <script>
 (()=>{
 'use strict';
@@ -113,7 +114,7 @@ store(KEY+':n',VERBS.length);
 const {root,panel,$}=DG.page({title:'Der Verb-Tresor 🔐',tag:'Unregelmäßige Verben',
   subtitle:'Unregelmäßige Verben sind kein Zufall: Fast alle gehören zu einer <b>Familie</b> mit demselben Vokalmuster. Finde das Muster, knack die Kombination und öffne alle '+DOORS.length+' Türen.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="perfekt.html">Perfekt &amp; Präteritum →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0006-perfekt-praeteritum.html">Lektion 06</a>, die Bonustür Konjunktiv II zu <a href="../lessons/0014-bedingungen.html">Lektion 14</a>. Formen maschinell gegen ein Konjugationswörterbuch geprüft. Zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
+    '<footer>Zu <a href="../lessons/0014-perfekt-praeteritum.html">Lektion 14</a>, die Bonustür Konjunktiv II zu <a href="../lessons/0022-bedingungen.html">Lektion 22</a>. Formen maschinell gegen ein Konjugationswörterbuch geprüft. Zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
 
 const WHEEL='<svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#20263a" stroke-width="9" stroke-linecap="round"><path d="M0 0V-36M0 0L31 18M0 0L-31 18"/></g>'+
   '<g fill="#20263a"><circle cy="-38" r="9"/><circle cx="33" cy="19" r="9"/><circle cx="-33" cy="19" r="9"/><circle r="15"/></g><circle r="6" fill="#ffd166"/></svg>';

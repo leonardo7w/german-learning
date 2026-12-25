@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Bedingungen und Konjunktiv II</title>
+<link rel="stylesheet" href="../schrift.css">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#f5f6fa; margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
+    border-radius:10px; border:1px solid #dbe6fb; margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:#f0f2f8; font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:#fffaf0; border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Bedingungen und Konjunktiv II</h1>
+  <p class="sub">Was wäre, wenn …? Die drei Arten von wenn-Sätzen und die Formen dazu. Referenz 0022 (zu Lektion 22).</p>
+
+  <div class="rule"><b>haben</b> = vielleicht · <b>hätten</b> = jetzt nicht so · <b>gehabt hätten</b> = damals nicht so</div>
+
+  <h2>Drei Arten von wenn-Sätzen</h2>
+  <table>
+    <tr><th>Bedeutung</th><th>Beispiel</th><th>Bau</th></tr>
+    <tr class="c1"><td class="z">möglich</td><td>Wenn ich Zeit <b>habe</b>, <b>komme</b> ich.</td><td>Präsens, Präsens</td></tr>
+    <tr class="c2"><td class="z">Vorstellung (jetzt)</td><td>Wenn ich Zeit <b>hätte</b>, <b>würde</b> ich <b>kommen</b>.</td><td>Konjunktiv II, Konjunktiv II</td></tr>
+    <tr class="c6"><td class="z">vorbei</td><td>Wenn ich Zeit <b>gehabt hätte</b>, <b>wäre</b> ich <b>gekommen</b>.</td><td>hätte / wäre + Partizip II in beiden Teilen</td></tr>
+    <tr class="c3"><td class="z">gemischt</td><td>Wenn ich damals umgezogen <b>wäre</b>, <b>hätte</b> ich heute mehr Platz.</td><td>Bedingung früher, Folge jetzt</td></tr>
+  </table>
+
+  <h2>Formen: „würde“ oder kurz?</h2>
+  <table>
+    <tr><th>Verb</th><th>ich / er, sie, es</th><th>wir / sie, Sie</th><th>du</th></tr>
+    <tr><td><b>sein</b></td><td>wäre</td><td>wären</td><td>wärst</td></tr>
+    <tr><td><b>haben</b></td><td>hätte</td><td>hätten</td><td>hättest</td></tr>
+    <tr><td><b>werden</b></td><td>würde</td><td>würden</td><td>würdest</td></tr>
+    <tr><td><b>Modalverben</b></td><td>könnte, müsste, dürfte, sollte, wollte</td><td>könnten …</td><td>könntest …</td></tr>
+    <tr><td><b>oft kurz</b></td><td>wüsste, gäbe, käme, ginge, bräuchte, fände, ließe</td><td>wüssten …</td><td>wüsstest …</td></tr>
+    <tr><td><b>alle anderen</b></td><td colspan="3">würde + Infinitiv: Ich <b>würde</b> das anders <b>machen</b>.</td></tr>
+  </table>
+  <p class="ex">„Wenn ich mehr Geld haben würde“ klingt schwer. Besser: „Wenn ich mehr Geld <b>hätte</b>“.</p>
+
+  <h2>Wortstellung</h2>
+  <table>
+    <tr><th>Muster</th><th>Beispiel</th></tr>
+    <tr><td>wenn-Satz zuerst</td><td>Wenn ich Zeit <b>hätte</b>, <b>würde</b> ich kommen.</td></tr>
+    <tr><td>Hauptsatz zuerst</td><td>Ich <b>würde</b> kommen, wenn ich Zeit <b>hätte</b>.</td></tr>
+    <tr><td>ohne „wenn“</td><td><b>Hätte</b> ich Zeit, <b>würde</b> ich kommen.</td></tr>
+    <tr><td>Bedingung ohne Satz</td><td><b>Ohne</b> dich <b>hätte</b> ich das nicht geschafft. · <b>Mit</b> mehr Zeit <b>wäre</b> es besser.</td></tr>
+  </table>
+
+  <div class="warn"><b>hätte oder wäre?</b> Wie im Perfekt: Ich <b>habe</b> gefragt → ich <b>hätte</b> gefragt. Ich <b>bin</b> gefahren → ich <b>wäre</b> gefahren.
+    „Würde“ gibt es in dieser Vergangenheit nicht.</div>
+
+  <footer>
+    Üben: <a href="../lessons/0022-bedingungen.html">Lektion 22</a> ·
+    <a href="0019-modalverben-cheatsheet.html">Spickzettel Modalverben</a><br>
+    Quellen:
+    <a href="https://www.lingoda.com/blog/de/deutsche-konditionalsaetze/">Lingoda — Konditionalsätze</a> ·
+    <a href="https://quillbot.com/de/blog/verben/konjunktiv-2/">QuillBot — Konjunktiv II</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

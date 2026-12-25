@@ -45,7 +45,12 @@ DECK({
       ['Ruhe','die',null,'quiet, calm','-e → die'],
       ['Rücksicht','die','Rücksichten','consideration (for others)','Rücksicht nehmen auf + Akk'],
       ['Zettel','der','Zettel','note, slip of paper'],
-      ['Gespräch','das','Gespräche','conversation, talk','Ge- → oft das']
+      ['Gespräch','das','Gespräche','conversation, talk','Ge- → oft das'],
+      ['Heimat','die','Heimaten','home (country), homeland'],
+      ['Friseur','der','Friseure','hairdresser'],
+      ['Höflichkeit','die','Höflichkeiten','politeness','-keit → die'],
+      ['Neugier','die',null,'curiosity'],
+      ['Scham','die',null,'shame']
     ]),
     ...N('Zeit',[
       ['Tag','der','Tage','day'],
@@ -72,7 +77,9 @@ DECK({
       ['Pause','die','Pausen','break','-e → die'],
       ['Urlaub','der','Urlaube','holiday, leave','CH: die Ferien (Plural)'],
       ['Frühling','der','Frühlinge','spring','-ling → der'],
-      ['Zeitpunkt','der','Zeitpunkte','point in time']
+      ['Zeitpunkt','der','Zeitpunkte','point in time'],
+      ['Mitternacht','die',null,'midnight'],
+      ['Jahreszeit','die','Jahreszeiten','season']
     ]),
     ...N('Wohnen & Stadt',[
       ['Haus','das','Häuser','house'],
@@ -121,7 +128,15 @@ DECK({
       ['Haushalt','der','Haushalte','household; budget'],
       ['Schublade','die','Schubladen','drawer','-e → die'],
       ['Garage','die','Garagen','garage','-e → die'],
-      ['Baustelle','die','Baustellen','construction site, roadworks','-e → die']
+      ['Baustelle','die','Baustellen','construction site, roadworks','-e → die'],
+      ['Leiter','die','Leitern','ladder','der Leiter = head, manager'],
+      ['Regal','das','Regale','shelf'],
+      ['Lift','der','Lifte','lift, elevator'],
+      ['Balkon','der','Balkone','balcony'],
+      ['Spielplatz','der','Spielplätze','playground'],
+      ['Briefkasten','der','Briefkästen','letterbox'],
+      ['Leine','die','Leinen','leash; line','-e → die'],
+      ['Sanierung','die','Sanierungen','renovation, refurbishment','-ung → die']
     ]),
     ...N('Reisen & Verkehr',[
       ['Auto','das','Autos','car'],
@@ -151,7 +166,13 @@ DECK({
       ['Abfahrt','die','Abfahrten','departure'],
       ['Ankunft','die','Ankünfte','arrival'],
       ['Anschluss','der','Anschlüsse','connection (train, internet)'],
-      ['Ausland','das',null,'foreign countries, abroad','im Ausland = abroad']
+      ['Ausland','das',null,'foreign countries, abroad','im Ausland = abroad'],
+      ['Kreuzung','die','Kreuzungen','crossroads, junction','-ung → die'],
+      ['Ecke','die','Ecken','corner','-e → die'],
+      ['Ampel','die','Ampeln','traffic light'],
+      ['Treffpunkt','der','Treffpunkte','meeting point'],
+      ['Strecke','die','Strecken','route, distance','-e → die'],
+      ['Reihe','die','Reihen','row; turn','-e → die']
     ]),
     ...N('Essen & Trinken',[
       ['Wasser','das',null,'water','-er, aber das'],
@@ -182,7 +203,8 @@ DECK({
       ['Glas','das','Gläser','glass'],
       ['Flasche','die','Flaschen','bottle','-e → die'],
       ['Rezept','das','Rezepte','recipe, prescription'],
-      ['Frühstück','das','Frühstücke','breakfast']
+      ['Frühstück','das','Frühstücke','breakfast'],
+      ['Kürbis','der','Kürbisse','pumpkin']
     ]),
     ...N('Körper & Gesundheit',[
       ['Hand','die','Hände','hand'],
@@ -215,7 +237,8 @@ DECK({
       ['Behandlung','die','Behandlungen','treatment','-ung → die'],
       ['Untersuchung','die','Untersuchungen','examination','-ung → die'],
       ['Verletzung','die','Verletzungen','injury','-ung → die'],
-      ['Apotheke','die','Apotheken','pharmacy','-e → die']
+      ['Apotheke','die','Apotheken','pharmacy','-e → die'],
+      ['Praxis','die','Praxen','(doctor\'s) practice; practical experience']
     ]),
     ...N('Natur & Wetter',[
       ['Wetter','das',null,'weather','-er, aber das'],
@@ -239,7 +262,9 @@ DECK({
       ['Landschaft','die','Landschaften','landscape','-schaft → die'],
       ['Luft','die','Lüfte','air'],
       ['Umwelt','die',null,'environment'],
-      ['Klima','das',null,'climate','-ma → das']
+      ['Klima','das',null,'climate','-ma → das'],
+      ['Ufer','das','Ufer','shore, bank'],
+      ['Kälte','die',null,'cold','-e → die']
     ]),
     ...N('Abstrakt (B1–B2)',[
       ['Arbeit','die','Arbeiten','work'],
@@ -326,7 +351,10 @@ DECK({
       ['Befehl','der','Befehle','command, order'],
       ['Meldung','die','Meldungen','news item, report','-ung → die'],
       ['Dialekt','der','Dialekte','dialect'],
-      ['Vorsilbe','die','Vorsilben','prefix','-e → die']
+      ['Vorsilbe','die','Vorsilben','prefix','-e → die'],
+      ['Absicht','die','Absichten','intention'],
+      ['Ausnahme','die','Ausnahmen','exception','-e → die'],
+      ['Zufall','der','Zufälle','coincidence, chance']
     ]),
     ...N('Arbeit & Büro',[
       ['Stelle','die','Stellen','job, position','-e → die'],
@@ -407,7 +435,8 @@ DECK({
       ['Prämie','die','Prämien','premium, bonus','-e → die'],
       ['Bescheid','der','Bescheide','official notice, decision'],
       ['Vorschrift','die','Vorschriften','regulation, rule','-schrift → die'],
-      ['Verwaltung','die','Verwaltungen','property management; administration','-ung → die']
+      ['Verwaltung','die','Verwaltungen','property management; administration','-ung → die'],
+      ['Kasse','die','Kassen','till, checkout','-e → die']
     ]),
     ...N('IT & Software',[
       ['Computer','der','Computer','computer','-er → der'],
@@ -483,7 +512,10 @@ DECK({
       ['Anleitung','die','Anleitungen','instructions, manual','-ung → die'],
       ['Zugang','der','Zugänge','access; entrance'],
       ['Stromausfall','der','Stromausfälle','power cut','Ausfall → der'],
-      ['Kabel','das','Kabel','cable']
+      ['Kabel','das','Kabel','cable'],
+      ['Website','die','Websites','website'],
+      ['Seite','die','Seiten','page; side','-e → die'],
+      ['Defekt','der','Defekte','fault, defect']
     ])
   ]
 });

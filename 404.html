@@ -17,15 +17,25 @@
   <p><a id="hub" href="/">Zum Deutsch-Lernzentrum</a></p>
 </div>
 <script>
-// The lessons and cheat sheets were renumbered in December 2026. Old links are sent to the new number; the name after the number is the same.
-const NEW={
-  '0004-prepositions-and-cases':'0002','0002-adjective-endings':'0003','0005-determiners-der-ein-words':'0004','0003-mixed-review-cases-endings':'0005',
-  '0007-zeitformen-im-vergleich':'0010','0008-modalverben-im-vergleich':'0011',
-  '0003-prepositions-cheatsheet':'0002','0002-adjective-endings-cheatsheet':'0003','0005-perfekt-praeteritum-cheatsheet':'0006',
-  '0006-zeitformen-cheatsheet':'0010','0007-modalverben-cheatsheet':'0011'
+// The lessons and cheat sheets were renumbered twice in December 2026. The name after the number never changed, so every old number leads to the new one.
+const NOW={
+  lessons:{'the-four-cases':1, 'prepositions-and-cases':2, 'adjective-endings':3, 'determiners-der-ein-words':4,
+    'mixed-review-cases-endings':5, 'wo-und-wohin':6, 'woher-aus-von':7, 'hin-und-her':8,
+    'weg-und-lage':9, 'zeit-praepositionen':10, 'grund-und-zweck':11, 'feste-ausdruecke':12,
+    'formelle-praepositionen':13, 'perfekt-praeteritum':14, 'trennbare-verben':15, 'reflexive-verben':16,
+    'imperativ':17, 'zeitformen-im-vergleich':18, 'modalverben-im-vergleich':19, 'verben-mit-praeposition':20,
+    'infinitiv-mit-zu':21, 'bedingungen':22, 'wuensche-und-als-ob':23, 'passiv':24,
+    'passiv-alternativen':25, 'nomen-verb-verbindungen':26, 'partizipien-als-adjektive':27, 'indirekte-rede':28},
+  reference:{'case-system-cheatsheet':1, 'prepositions-cheatsheet':2, 'adjective-endings-cheatsheet':3, 'determiners-cheatsheet':4,
+    'wo-und-wohin-cheatsheet':6, 'woher-aus-von-cheatsheet':7, 'hin-und-her-cheatsheet':8, 'weg-und-lage-cheatsheet':9,
+    'zeit-praepositionen-cheatsheet':10, 'grund-und-zweck-cheatsheet':11, 'feste-ausdruecke-cheatsheet':12, 'formelle-praepositionen-cheatsheet':13,
+    'perfekt-praeteritum-cheatsheet':14, 'trennbare-verben-cheatsheet':15, 'reflexive-verben-cheatsheet':16, 'imperativ-cheatsheet':17,
+    'zeitformen-cheatsheet':18, 'modalverben-cheatsheet':19, 'verben-mit-praeposition-cheatsheet':20, 'infinitiv-mit-zu-cheatsheet':21,
+    'bedingungen-cheatsheet':22, 'wuensche-und-als-ob-cheatsheet':23, 'passiv-cheatsheet':24, 'passiv-alternativen-cheatsheet':25,
+    'nomen-verb-verbindungen-cheatsheet':26, 'partizipien-als-adjektive-cheatsheet':27, 'indirekte-rede-cheatsheet':28}
 };
-const m=location.pathname.match(/^(.*\/)(lessons|reference)\/(\d{4})(-[a-z-]+)(\.html)?$/);
-if(m&&NEW[m[3]+m[4]]) location.replace(m[1]+m[2]+'/'+NEW[m[3]+m[4]]+m[4]+'.html'+location.hash);
+const m=location.pathname.match(/^(.*\/)(lessons|reference)\/(\d{4})-([a-z-]+?)(\.html)?$/), n=m&&NOW[m[2]][m[4]];
+if(n&&n!==+m[3]) location.replace(m[1]+m[2]+'/'+String(n).padStart(4,'0')+'-'+m[4]+'.html'+location.hash);
 // The hub is the folder above lessons/, reference/ or games/.
 document.getElementById('hub').href=m?m[1]:location.pathname.replace(/(lessons|reference|games)\/.*$|[^/]*$/,'');
 </script>
