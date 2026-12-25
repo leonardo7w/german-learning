@@ -27,7 +27,10 @@
   names + English definitions). The rendered mission/glossary/resources.html keep English content.
 - Standard German instruction register: Ergänze…, Wähle…, Markiere…, Bestimme den Kasus…,
   Richtig oder falsch?, Lies…, Stell deinem Lehrer Fragen…
-- Retrofit status: 01–05 to be converted; 06+ authored in German. (See LR-0006.)
+- Retrofit status: done, all lessons (01–06) are in German. Cheat sheets 0001–0004 are still English,
+  0005 is German. (See LR-0006.)
+- German quotation marks are „…“ (not „…"). Standard spelling with ß; Swiss ss only in
+  `games/schweiz.html` and in hints that say so.
 
 ## Spaced repetition (standing request)
 - The user is **still mixing up cases** (the weak spot), even though adjective endings are now strong
@@ -46,17 +49,39 @@
 - Lesson 0005 (determiners): **19/26** — concept fine; misses clustered on adjective endings in the
   determiner+adjective combos. → Adjective-ending recall is fragile under combined load; keep recycling.
 
+## Corrected lesson content (worth recycling, the learner saw the old version)
+- L1: "weiterleiten" was explained as dative because of "an jemanden" (that is accusative). Now "jemandem
+  etwas schicken".
+- L3: "Sie dankt den Kollegen" was marked wrong, but it is right as a plural. Now "den Chef".
+- L4: the case drill showed the article, so the answer was visible. Articles are now blanked.
+- L6: "Gestern bin ich sehr müde gewesen" was marked wrong. It is correct and common in Switzerland;
+  "war" is only the more usual form in Standard German.
+
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner SRS engine (`games/engine.js`); progress saved per-game in browser localStorage.
-- Games so far: **gender.html** (~100 nouns: A1–B2 + IT), **verbs.html** (~95 verbs + Perfekt/Präteritum),
-  **verb-prepositions.html** (~40 verb+prep+case pairs), **perfekt.html** (~75 verbs: haben/sein +
-  Partizip II + Präteritum, kind `aux`). Arcade landing: `games/index.html`.
-- Engine `kind`s supported: `gender`, `meaning`, `case`, `aux`. Adding a game = new data file on the
-  same engine. **Bump the `engine.js?v=N` query in every game file whenever engine.js changes**
+- Shared Leitner engine (`games/engine.js`, currently `v=5`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Games (arcade landing: `games/index.html`):
+
+  | File | Kind | Content |
+  | --- | --- | --- |
+  | `gender.html` | `gender` | 395 nouns with plural, 11 topics |
+  | `verbs.html` | `meaning` | 229 verbs with past forms |
+  | `verb-prepositions.html` | `prep` | 91 verb + preposition + case pairs |
+  | `perfekt.html` | `aux` | 130 verbs: haben/sein, Partizip II, Präteritum |
+  | `adjektive.html` | `meaning` | 97 adjectives |
+  | `konnektoren.html` | `konn` | 49 connector gaps, incl. word order |
+  | `redemittel.html` | `cloze` | 77 phrases for meetings, e-mail, phone, offices |
+  | `schweiz.html` | `meaning` | 86 Swiss Standard German words |
+  | `endungen.html` | `gen` | 48 adjective-ending cells, sentences are generated |
+
+- Modes: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
+- `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
+  `deutschgame:_days` for the streak. **Never rename a card id**: it loses that card's progress.
+- **Bump the `engine.js?v=N` query in every game file whenever engine.js changes**
   (browsers cache it aggressively — this already caused a stale-"undefined" bug once).
-- **Enrich as we progress**: add industry/topic vocab, adjectives, connectors; add new games on the
-  same engine (new data file → done). Linked from the hub "Games" section.
-- Modes per game: Flashcards (Leitner), Quiz (MC + instant feedback), Browse (study list).
+- Every quiz question must have exactly one right answer. Check new distractors for near-synonyms;
+  in `prep`, list other valid prepositions in the `no` field, and in `aux` use `noquiz` for
+  sitzen/stehen/liegen (haben in Germany, sein in Switzerland).
+- **Enrich as we progress**: new lesson vocabulary goes into the games; a new game = a new data file.
 
 ## Teaching sequence (working plan, revise freely)
 1. ✅ The four cases + article system (keystone) — Lesson 0001.
@@ -76,7 +101,9 @@
    c. **Relativsätze** (der/die/das as relative pronouns) — recycles the case system hard.
    d. **Passiv** (werden + Partizip II) — essential for technical/process German.
    e. **Konnektoren & Flüssigkeit** (deshalb, trotzdem, allerdings…) — sounding natural.
+      `games/konnektoren.html` already previews these and the verb position from (a).
    f. **Fachwortschatz**: Softwarearchitektur-Deutsch, Meetings, Schweizer Behörden.
+      `games/redemittel.html` and `games/schweiz.html` already cover a first set.
 
 ## Lesson UX conventions (added per user request)
 - Every lesson has **prev/next navigation** + "All lessons" (hub) link at the bottom, and a top Hub link.
@@ -95,9 +122,6 @@
 > Note on file numbering: lessons/0003 is the review drill, so the prepositions lesson is file 0004.
 > User refers to prepositions as "L3" verbally — the warm-up they want "in L4" = the NEXT teaching
 > lesson after prepositions (file 0005).
-4. Verb position & word order (V2, subordinate clauses, TeKaMoLo).
-5. Tenses: Perfekt vs Präteritum; then Konjunktiv II; then Passiv.
-6. Connectors/fluency + topic vocabulary (workplace, Behörden) once domain is confirmed.
 
 ## Context (confirmed)
 - **Location: Zurich, Switzerland.** Everyday spoken language is Swiss German (Züritüütsch), but

@@ -40,6 +40,8 @@
   a{color:var(--accent);}
   @media print{ body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} }
   @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -51,19 +53,20 @@
 
   <div class="grp perf"><span class="pill perf">PERFEKT</span> — Gespräch, Telefon, E-Mail, Chat
     <div class="w">Ich <b>habe</b> gestern den Fehler <b>gefunden</b>.</div>
-    <div class="n">~90 % der gesprochenen Vergangenheit.</div></div>
+    <div class="n">Die normale Vergangenheit im Gespräch.</div></div>
 
   <div class="grp prat"><span class="pill prat">PRÄTERITUM</span> — Bücher, Zeitungen, Berichte, Protokolle
     <div class="w">Das Team <b>fand</b> den Fehler nach zwei Stunden.</div>
     <div class="n">Erzählende Texte.</div></div>
 
-  <div class="warn"><b>Ausnahme — auch beim Sprechen im Präteritum:</b>
+  <div class="warn"><b>Ausnahme — auch beim Sprechen meistens im Präteritum:</b>
     <b>sein</b> → war · <b>haben</b> → hatte · <b>es gibt</b> → es gab ·
     Modalverben: <b>konnte, musste, wollte, sollte, durfte, mochte</b>.
-    <br><span class="ex">„Ich <b>war</b> müde." / „Ich <b>konnte</b> nicht kommen." — nicht im Perfekt.</span></div>
+    <br><span class="ex">„Ich <b>war</b> müde.“ / „Ich <b>konnte</b> nicht kommen.“ — das Perfekt klingt hier umständlich.</span></div>
 
   <div class="warn" style="border-left-color:#c0392b"><b>🇨🇭 Schweiz:</b> Beim Sprechen dominiert das
-    Perfekt noch stärker; im Dialekt fehlt das Präteritum ganz. Geschrieben gilt die normale Regel.</div>
+    Perfekt noch stärker; im Dialekt fehlt das Präteritum ganz. Geschrieben gilt die normale Regel.
+    <b>sitzen, stehen, liegen</b> bilden das Perfekt hier mit <b>sein</b> (ich bin gesessen).</div>
 
   <h2>Satzklammer: Hilfsverb auf Position 2, Partizip II ans Ende</h2>
   <p class="klammer">Ich <span class="k">habe</span> gestern mit dem Kunden <span class="k">gesprochen</span>.</p>
@@ -74,6 +77,7 @@
     <tr><th>Verbtyp</th><th>Regel</th><th>Beispiel</th></tr>
     <tr><td>schwach</td><td><b>ge-</b> + Stamm + <b>-t</b></td><td>machen → gemacht</td></tr>
     <tr><td>stark</td><td><b>ge-</b> + Stamm (neuer Vokal) + <b>-en</b></td><td>sprechen → gesprochen</td></tr>
+    <tr><td>gemischt</td><td><b>ge-</b> + neuer Vokal + <b>-t</b></td><td>bringen → gebracht · denken → gedacht · kennen → gekannt</td></tr>
     <tr><td>Stamm auf -t/-d</td><td>+ <b>-e-</b></td><td>arbeiten → gearbeit<b>e</b>t</td></tr>
     <tr><td>auf <b>-ieren</b></td><td><u>kein</u> ge-</td><td>programmieren → programmiert</td></tr>
     <tr><td>untrennbar: be-, ge-, er-, ver-, zer-, ent-, emp-, miss-</td><td><u>kein</u> ge-</td><td>besuchen → besucht · verstehen → verstanden</td></tr>
@@ -117,7 +121,7 @@
     Quellen: <a href="https://learngerman.dw.com/en/overview">Deutsche Welle</a> ·
     <a href="https://www.lingoda.com/blog/en/past-participle-german/">Lingoda — Partizip II</a> ·
     <a href="https://preply.com/en/blog/german-past-tense-explained/">Preply — Perfekt vs. Präteritum</a>.
-    Für „Deutsch für Leben &amp; Arbeit in Zürich".
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
   </footer>
 </div>
 </body>

@@ -61,6 +61,8 @@
   code{background:#eef0f7; padding:1px 5px; border-radius:4px; font-size:.9em;}
   footer{margin-top:24px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -81,20 +83,20 @@
 
   <div class="card">
     <h2><span class="n">i</span>Drei Gruppen</h2>
-    <p>Jede Präposition gehört zu genau einer davon. Die ersten beiden sind reines Auswendiglernen —
+    <p>Fast jede Präposition gehört zu einer davon. Die ersten beiden sind reines Auswendiglernen —
     drill sie, bis sie automatisch kommen.</p>
 
     <div class="grp akk"><span class="pill akk">IMMER AKKUSATIV</span>
       <div class="words">durch · für · gegen · ohne · um</div>
-      <span class="en">(+ bis, entlang, wider) — Merkhilfe: <b>„DOGFU"</b> durch-ohne-gegen-für-um.</span></div>
+      <span class="en">(+ bis; <i>entlang</i> steht nach dem Substantiv: den Fluss entlang) — Merkhilfe: <b>„DOGFU“</b> durch-ohne-gegen-für-um.</span></div>
 
     <div class="grp dat"><span class="pill dat">IMMER DATIV</span>
       <div class="words">aus · außer · bei · mit · nach · seit · von · zu · gegenüber</div>
-      <span class="en">Diese sind sehr häufig (mit, nach, bei, zu, von…) — gründlich lernen.</span></div>
+      <span class="en">Diese sind sehr häufig (mit, nach, bei, zu, von…) — gründlich lernen. 🇨🇭 In der Schweiz auch <i>innert</i>: innert 30 Tagen.</span></div>
 
     <div class="grp two"><span class="pill two">WECHSEL (Akk oder Dat)</span>
       <div class="words">an · auf · hinter · in · neben · über · unter · vor · zwischen</div>
-      <span class="en">Die 9 „Wechselpräpositionen" — der Fall hängt vom Verb ab (nächster Kasten).</span></div>
+      <span class="en">Die 9 „Wechselpräpositionen“ — der Fall hängt vom Verb ab (nächster Kasten).</span></div>
     <p class="en">Es gibt auch Genitiv-Präpositionen (während, wegen, trotz, statt, innerhalb…) — eine
     B2-Ergänzung für später.</p>
   </div>
@@ -103,16 +105,16 @@
     <h2><span class="n">ii</span>Der Wechsel-Schalter</h2>
     <div class="big-rule"><b>Wohin?</b> (Bewegung <i>in</i> einen Ort hinein) → <span class="pill akk">AKKUSATIV</span><br>
       <b>Wo?</b> (feste Position <i>an</i> einem Ort) → <span class="pill dat">DATIV</span></div>
-    <p>Der Trick ist nicht „bewegt sich etwas" — sondern, ob die Handlung <b>eine Grenze in einen neuen
+    <p>Der Trick ist nicht „bewegt sich etwas“ — sondern, ob die Handlung <b>eine Grenze in einen neuen
     Ort überschreitet</b> (Akk) oder <b>innerhalb eines Ortes passiert</b> (Dat). Dafür gibt es im
     Deutschen sogar eigene Verbpaare:</p>
     <table>
-      <tr><th>Wohin? → AKK (hinstellen)</th><th>Wo? → DAT (sein)</th></tr>
-      <tr><td><b>legen</b> – etw. hinlegen</td><td><b>liegen</b> – liegen</td></tr>
-      <tr><td><b>stellen</b> – hinstellen</td><td><b>stehen</b> – stehen</td></tr>
-      <tr><td><b>setzen</b> – hinsetzen</td><td><b>sitzen</b> – sitzen</td></tr>
-      <tr><td><b>hängen</b> (reg.) – aufhängen</td><td><b>hängen</b> (stark) – hängen</td></tr>
-      <tr><td><b>gehen, fahren, springen…</b> – sich hinbewegen</td><td><b>sein, bleiben, arbeiten, warten…</b> – bleiben/sein</td></tr>
+      <tr><th>Wohin? → AKK (Bewegung zum Ziel)</th><th>Wo? → DAT (Position am Ort)</th></tr>
+      <tr><td><b>legen</b>, legte: Ich lege das Heft auf <b>den</b> Tisch.</td><td><b>liegen</b>, lag: Das Heft liegt auf <b>dem</b> Tisch.</td></tr>
+      <tr><td><b>stellen</b>, stellte: Ich stelle die Tasse in <b>den</b> Schrank.</td><td><b>stehen</b>, stand: Die Tasse steht in <b>dem</b> Schrank.</td></tr>
+      <tr><td><b>setzen</b>, setzte: Ich setze das Kind auf <b>den</b> Stuhl.</td><td><b>sitzen</b>, saß: Das Kind sitzt auf <b>dem</b> Stuhl.</td></tr>
+      <tr><td><b>hängen</b>, hängte: Ich hänge die Jacke an <b>die</b> Tür.</td><td><b>hängen</b>, hing: Die Jacke hängt an <b>der</b> Tür.</td></tr>
+      <tr><td><b>gehen, fahren, springen, steigen …</b></td><td><b>sein, bleiben, wohnen, arbeiten, warten …</b></td></tr>
     </table>
     <p><span class="de">Ich <b>lege</b> den Laptop <span style="color:var(--akk)">auf den Tisch</span>.</span>
       <span class="en">(Wohin? → Akk)</span><br>
@@ -131,7 +133,7 @@
 
   <div class="card">
     <h2><span class="n">B</span>Wechsel: Akkusativ oder Dativ?</h2>
-    <p>Lies das Verb. Ist es <b>Wohin?</b> (hinein → Akk) oder <b>Wo?</b> (innerhalb → Dat)?</p>
+    <p>Der Artikel fehlt — lies das Verb. Ist es <b>Wohin?</b> (hinein → Akk) oder <b>Wo?</b> (innerhalb → Dat)?</p>
     <div id="partB"></div>
   </div>
 
@@ -143,7 +145,7 @@
 
   <div class="card">
     <h2><span class="n">D</span>Finde den Fehler</h2>
-    <p>Richtig oder falsch? Die typische Falle: ein „Wo?"-Verb (liegen/stehen/sein) mit Akkusativ.</p>
+    <p>Richtig oder falsch? Die typische Falle: ein „Wo?“-Verb (liegen/stehen/sein) mit Akkusativ.</p>
     <div id="partD"></div>
   </div>
 
@@ -153,23 +155,23 @@
     einfach auswendig (ein großer B2-Wortschatz-Hebel). Ein Vorgeschmack:</p>
     <table>
       <tr><th>Verb + Präposition</th><th>Fall</th></tr>
-      <tr><td>warten <b>auf</b> – auf etw. warten</td><td>Akkusativ</td></tr>
-      <tr><td>denken <b>an</b> – an etw. denken</td><td>Akkusativ</td></tr>
-      <tr><td>sich interessieren <b>für</b></td><td>Akkusativ</td></tr>
-      <tr><td>teilnehmen <b>an</b> – teilnehmen</td><td>Dativ</td></tr>
-      <tr><td>gehören <b>zu</b> – dazugehören</td><td>Dativ</td></tr>
-      <tr><td>sich kümmern <b>um</b> – sich kümmern</td><td>Akkusativ</td></tr>
+      <tr><td>warten <b>auf</b>: Ich warte auf <b>den</b> Bus.</td><td>Akkusativ</td></tr>
+      <tr><td>denken <b>an</b>: Denkst du an <b>den</b> Termin?</td><td>Akkusativ</td></tr>
+      <tr><td>sich interessieren <b>für</b>: Sie interessiert sich für <b>den</b> Kurs.</td><td>Akkusativ</td></tr>
+      <tr><td>sich kümmern <b>um</b>: Ich kümmere mich um <b>den</b> Fehler.</td><td>Akkusativ</td></tr>
+      <tr><td>teilnehmen <b>an</b>: Wir nehmen an <b>dem</b> Kurs teil.</td><td>Dativ</td></tr>
+      <tr><td>gehören <b>zu</b>: Das gehört zu <b>dem</b> Projekt.</td><td>Dativ</td></tr>
     </table>
-    <p class="en">Hier ist der Fall durchs Verb fest, nicht durch Wohin/Wo. Frag mich nach einem ganzen Satz, abgestimmt auf deinen Bereich.</p>
+    <p class="en">Hier ist der Fall durchs Verb fest, nicht durch Wohin/Wo. Über 90 solche Paare übst du im Spiel <a href="../games/verb-prepositions.html">Verben + Präpositionen</a>.</p>
     <div id="partE"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„Drill mich nur mit den Wechselpräpositionen und zufälligen Verben."</li>
-      <li>„Gib mir 10 Verb-Präposition-Paare für Beruf/Software und frag mich ab."</li>
-      <li>„Mein Ergebnis war ___ / ___" — damit ich die nächste Lektion vorbereite (sie beginnt mit einem Kasus-Aufwärmen).</li>
+      <li>„Drill mich nur mit den Wechselpräpositionen und zufälligen Verben.“</li>
+      <li>„Gib mir 10 Verb-Präposition-Paare für Beruf/Software und frag mich ab.“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion vorbereite (sie beginnt mit einem Kasus-Aufwärmen).</li>
     </ul>
   </div>
 
@@ -180,6 +182,7 @@
   </nav>
   <p style="text-align:center;font-size:.85rem;color:#5b6172;margin:8px 0 0;">📎
     <a href="../reference/0003-prepositions-cheatsheet.html">Spickzettel</a> ·
+    <a href="../games/verb-prepositions.html">Spiel: Verben + Präpositionen</a> ·
     <a href="../glossary.html">Glossar</a> · <a href="../mission.html">Mission</a></p>
 
   <footer>
@@ -227,54 +230,54 @@ const tf=(ok)=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok
 // A — einordnen
 const A=document.getElementById('partA');
 [
- ['<b>durch</b>','akk','„durch" steht immer mit dem Akkusativ (DOGFU).'],
- ['<b>mit</b>','dat','„mit" steht immer mit dem Dativ — eine der häufigsten Präpositionen.'],
- ['<b>zwischen</b>','two','„zwischen" ist eine Wechselpräposition: Wohin?→Akk, Wo?→Dat.'],
- ['<b>seit</b>','dat','„seit" steht immer mit dem Dativ.'],
- ['<b>ohne</b>','akk','„ohne" steht immer mit dem Akkusativ.'],
- ['<b>auf</b>','two','„auf" ist eine Wechselpräposition — der Fall hängt von Wohin/Wo ab.']
+ ['<b>durch</b>','akk','„durch“ steht immer mit dem Akkusativ (DOGFU).'],
+ ['<b>mit</b>','dat','„mit“ steht immer mit dem Dativ — eine der häufigsten Präpositionen.'],
+ ['<b>zwischen</b>','two','„zwischen“ ist eine Wechselpräposition: Wohin?→Akk, Wo?→Dat.'],
+ ['<b>seit</b>','dat','„seit“ steht immer mit dem Dativ.'],
+ ['<b>ohne</b>','akk','„ohne“ steht immer mit dem Akkusativ.'],
+ ['<b>auf</b>','two','„auf“ ist eine Wechselpräposition — der Fall hängt von Wohin/Wo ab.']
 ].forEach(([p,c,e])=>makeMC(A,{prompt:p,options:grp(c),explain:e}));
 
 // B — Wechsel Akk/Dat mit verschiedenen Verben
 const B=document.getElementById('partB');
 [
- ['Ich <b>hänge</b> das Bild an die Wand.','Akkusativ','„hängen" (transitiv, hinhängen) = Wohin? → Akkusativ. an <b>die</b> Wand.'],
- ['Das Poster <b>hängt</b> an der Wand.','Dativ','„hängen" (intransitiv, hängen) = Wo? → Dativ. an <b>der</b> Wand.'],
- ['Sie <b>stellt</b> die Tassen in den Schrank.','Akkusativ','„stellen" = Wohin? → Akk. in <b>den</b> Schrank.'],
- ['Wir <b>treffen</b> uns vor dem Bahnhof.','Dativ','Treffen <i>an</i> einem Ort = Wo? → Dativ. vor <b>dem</b> Bahnhof.'],
- ['Die Katze <b>springt</b> auf das Sofa.','Akkusativ','„springen" hinauf = überschreitet eine Grenze, Wohin? → Akk. auf <b>das</b> Sofa.'],
- ['Er <b>arbeitet</b> in einem Start-up in Zürich.','Dativ','„arbeiten" = statisch, Wo? → Dativ. in <b>einem</b> Start-up.'],
- ['Leg den Schlüssel <b>unter</b> die Matte.','Akkusativ','Dahin legen = Wohin? → Akk. unter <b>die</b> Matte.'],
- ['Der Hund <b>schläft</b> unter dem Tisch.','Dativ','„schlafen" = feste Position, Wo? → Dativ. unter <b>dem</b> Tisch.']
+ ['Ich <b>hänge</b> das Bild an ___ Wand.','Akkusativ','„hängen“ (transitiv, hinhängen) = Wohin? → Akkusativ. an <b>die</b> Wand.'],
+ ['Das Poster <b>hängt</b> an ___ Wand.','Dativ','„hängen“ (intransitiv, hängen) = Wo? → Dativ. an <b>der</b> Wand.'],
+ ['Sie <b>stellt</b> die Tassen in ___ Schrank.','Akkusativ','„stellen“ = Wohin? → Akk. in <b>den</b> Schrank.'],
+ ['Wir <b>treffen</b> uns vor ___ Bahnhof.','Dativ','Treffen <i>an</i> einem Ort = Wo? → Dativ. vor <b>dem</b> Bahnhof.'],
+ ['Die Katze <b>springt</b> vom Tisch auf ___ Sofa.','Akkusativ','„springen“ hinauf = überschreitet eine Grenze, Wohin? → Akk. auf <b>das</b> Sofa.'],
+ ['Er <b>arbeitet</b> in ein___ Start-up in Zürich.','Dativ','„arbeiten“ = statisch, Wo? → Dativ. in <b>einem</b> Start-up.'],
+ ['<b>Leg</b> den Schlüssel unter ___ Matte.','Akkusativ','Dahin legen = Wohin? → Akk. unter <b>die</b> Matte.'],
+ ['Der Hund <b>schläft</b> unter ___ Tisch.','Dativ','„schlafen“ = feste Position, Wo? → Dativ. unter <b>dem</b> Tisch.']
 ].forEach(([p,c,e])=>makeMC(B,{prompt:p,options:adC(c),explain:e}));
 
 // C — volle Form nach der Präposition
 const C=document.getElementById('partC');
 [
- ['Ich fahre mit ___ Bus zur Arbeit. <span class="ctx">(mit→Dat · mask)</span>',['der','den','dem'],'dem','„mit"→Dat, mask → <b>dem</b> Bus.'],
- ['Wir spazieren durch ___ Park. <span class="ctx">(durch→Akk · mask)</span>',['der','den','dem'],'den','„durch"→Akk, mask → <b>den</b> Park.'],
- ['Das Fahrrad steht vor ___ Haus. <span class="ctx">(steht=Wo? · neutr)</span>',['das','dem','des'],'dem','„stehen"=Wo?→Dat (Wechsel), neutr → <b>dem</b> Haus.'],
- ['Stell die Pflanze auf ___ Balkon. <span class="ctx">(stellen=Wohin? · mask)</span>',['der','den','dem'],'den','„stellen"=Wohin?→Akk, mask → <b>den</b> Balkon.'],
- ['Nach ___ Arbeit gehe ich joggen. <span class="ctx">(nach→Dat · fem)</span>',['die','der','den'],'der','„nach"→Dat, fem → <b>der</b> Arbeit.'],
- ['Sie kommt aus ___ Schweiz. <span class="ctx">(aus→Dat · fem)</span>',['die','der','den'],'der','„aus"→Dat, fem → <b>der</b> Schweiz.']
+ ['Ich fahre mit ___ Bus zur Arbeit. <span class="ctx">(mit→Dat · mask)</span>',['der','den','dem'],'dem','„mit“→Dat, mask → <b>dem</b> Bus.'],
+ ['Wir spazieren durch ___ Park. <span class="ctx">(durch→Akk · mask)</span>',['der','den','dem'],'den','„durch“→Akk, mask → <b>den</b> Park.'],
+ ['Das Fahrrad steht vor ___ Haus. <span class="ctx">(steht=Wo? · neutr)</span>',['das','dem','des'],'dem','„stehen“=Wo?→Dat (Wechsel), neutr → <b>dem</b> Haus.'],
+ ['Stell die Pflanze auf ___ Balkon. <span class="ctx">(stellen=Wohin? · mask)</span>',['der','den','dem'],'den','„stellen“=Wohin?→Akk, mask → <b>den</b> Balkon.'],
+ ['Nach ___ Arbeit gehe ich joggen. <span class="ctx">(nach→Dat · fem)</span>',['die','der','den'],'der','„nach“→Dat, fem → <b>der</b> Arbeit.'],
+ ['Sie kommt aus ___ Schweiz. <span class="ctx">(aus→Dat · fem)</span>',['die','der','den'],'der','„aus“→Dat, fem → <b>der</b> Schweiz.']
 ].forEach(([p,ch,c,e])=>makeMC(C,{prompt:p,options:art(ch,c),explain:e}));
 
 // D — Finde den Fehler
 const D=document.getElementById('partD');
 [
- ['Ich gehe in die Schule.',true,'<b>Richtig.</b> „gehen"=Wohin?→Akk, fem → in <b>die</b> Schule.'],
- ['Das Buch liegt auf den Tisch.',false,'<b>Falsch.</b> „liegen"=Wo?→Dat → auf <b>dem</b> Tisch.'],
- ['Wir fahren mit dem Auto nach Bern.',true,'<b>Richtig.</b> „mit"→Dat (dem Auto); „nach" + Stadt ist korrekt.'],
- ['Er stellt die Flasche in dem Kühlschrank.',false,'<b>Falsch.</b> „stellen"=Wohin?→Akk → in <b>den</b> Kühlschrank.'],
- ['Die Lampe hängt über dem Tisch.',true,'<b>Richtig.</b> „hängen" (Zustand) = Wo?→Dat → über <b>dem</b> Tisch.']
-].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'"',options:tf(ok),explain:e}));
+ ['Ich gehe in die Schule.',true,'<b>Richtig.</b> „gehen“=Wohin?→Akk, fem → in <b>die</b> Schule.'],
+ ['Das Buch liegt auf den Tisch.',false,'<b>Falsch.</b> „liegen“=Wo?→Dat → auf <b>dem</b> Tisch.'],
+ ['Wir fahren mit dem Auto nach Bern.',true,'<b>Richtig.</b> „mit“→Dat (dem Auto); „nach“ + Stadt ist korrekt.'],
+ ['Er stellt die Flasche in dem Kühlschrank.',false,'<b>Falsch.</b> „stellen“=Wohin?→Akk → in <b>den</b> Kühlschrank.'],
+ ['Die Lampe hängt über dem Tisch.',true,'<b>Richtig.</b> „hängen“ (Zustand) = Wo?→Dat → über <b>dem</b> Tisch.']
+].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
 
 // E — Verb + feste Präposition
 const E=document.getElementById('partE');
 [
- ['Ich warte schon lange auf ___ Bus. <span class="ctx">(warten auf + ? · mask)</span>',['den','dem'],'den','„warten auf" ist fest <b>Akkusativ</b> (nicht räumlich!) → den Bus.'],
- ['Sie nimmt an ___ Meeting teil. <span class="ctx">(teilnehmen an + ? · neutr)</span>',['das','dem'],'dem','„teilnehmen an" ist fest <b>Dativ</b> → dem Meeting.'],
- ['Das gehört zu ___ Plan. <span class="ctx">(gehören zu + ? · mask)</span>',['den','dem'],'dem','„gehören zu" → fest <b>Dativ</b> → dem Plan.']
+ ['Ich warte schon lange auf ___ Bus. <span class="ctx">(warten auf + ? · mask)</span>',['den','dem'],'den','„warten auf“ ist fest <b>Akkusativ</b> (nicht räumlich!) → den Bus.'],
+ ['Sie nimmt an ___ Meeting teil. <span class="ctx">(teilnehmen an + ? · neutr)</span>',['das','dem'],'dem','„teilnehmen an“ ist fest <b>Dativ</b> → dem Meeting.'],
+ ['Das gehört zu ___ Plan. <span class="ctx">(gehören zu + ? · mask)</span>',['den','dem'],'dem','„gehören zu“ → fest <b>Dativ</b> → dem Plan.']
 ].forEach(([p,ch,c,e])=>makeMC(E,{prompt:p,options:art(ch,c),explain:e}));
 
 tally();

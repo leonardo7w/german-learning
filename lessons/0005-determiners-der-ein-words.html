@@ -66,6 +66,8 @@
   .related a{color:var(--accent);}
   footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -103,10 +105,10 @@
       <span class="en">Gleiche Endungen wie der bestimmte Artikel → lösen <b>SCHWACHE</b> Adjektivendungen aus.</span></div>
 
     <div class="grp ein"><span class="pill ein">ein-WÖRTER</span> — deklinieren wie <b>ein / kein</b>
-      <div class="words">ein · kein · mein, dein, sein, ihr, unser, euer, Ihr (Possessivartikel) · irgendein</div>
+      <div class="words">ein · kein · mein, dein, sein, ihr, unser, euer, Ihr (Possessivartikel) · irgendein (Plural: irgendwelche)</div>
       <span class="en">Gleiche Endungen wie der unbestimmte Artikel → lösen <b>GEMISCHTE</b> Adjektivendungen aus.</span></div>
 
-    <div class="tip"><b>„eigen" ist eine Falle:</b> Es ist <u>kein</u> Artikelwort — es ist ein normales
+    <div class="tip"><b>„eigen“ ist eine Falle:</b> Es ist <u>kein</u> Artikelwort — es ist ein normales
       <b>Adjektiv</b>. Es bekommt also eine normale Adjektivendung: <span class="de">mein <b>eigenes</b> Büro</span>
       (gemischt, neutr), <span class="de">in meinem <b>eigenen</b> Büro</span> (gemischt, Dat).</div>
   </div>
@@ -132,10 +134,11 @@
     <p class="en">Achtung: Das ist <i>genau</i> die Artikeltabelle aus
       <a href="../reference/0001-case-system-cheatsheet.html">Spickzettel 01</a>, nur mit
       <b>dies-</b> oder <b>kein-/mein-</b> vorne dran.</p>
-    <div class="tip">Numerus-Besonderheiten: <b>jeder</b> gibt es nur im Singular („jede/r"); der Plural
+    <div class="tip">Numerus-Besonderheiten: <b>jeder</b> gibt es nur im Singular („jede/r“); der Plural
       ist <b>alle</b>. <span class="de">jeden Tag</span> → <span class="de">alle Tage</span>. Und
-      <b>alle / diese / meine</b> + Adjektiv → das Adjektiv steht im Plural (meist <b>-en</b>):
-      <span class="de">alle neu<b>en</b> Kollegen</span>.</div>
+      nach <b>alle / diese / meine / keine</b> im Plural bekommt das Adjektiv immer <b>-en</b>:
+      <span class="de">alle neu<b>en</b> Kollegen</span>.
+      <br><b>euer</b> verliert vor einer Endung ein e: <span class="de">euer Büro</span>, aber <span class="de">eure Firma, mit eurem Chef</span>.</div>
   </div>
 
   <div class="card">
@@ -165,9 +168,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„Drill mich zu jeder/alle und Singular vs. Plural."</li>
-      <li>„Zeig mir der-Wörter + Adjektive in allen vier Fällen."</li>
-      <li>„Mein Ergebnis war ___ / ___" — damit ich Lektion 06 plane (Zeitformen: Perfekt vs. Präteritum).</li>
+      <li>„Drill mich zu jeder/alle und Singular vs. Plural.“</li>
+      <li>„Zeig mir der-Wörter + Adjektive in allen vier Fällen.“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich Lektion 06 plane (Zeitformen: Perfekt vs. Präteritum).</li>
     </ul>
     <p>Die hier verwendeten Begriffe stehen im <a href="../glossary.html">Glossar</a>.</p>
   </div>
@@ -175,9 +178,10 @@
   <nav class="lessonnav">
     <a href="0004-prepositions-and-cases.html">← Präpositionen &amp; Fälle</a>
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
-    <span class="none">Weiter: bald →</span>
+    <a href="0006-perfekt-praeteritum.html">Perfekt &amp; Präteritum →</a>
   </nav>
   <p class="related">📎 <a href="../reference/0004-determiners-cheatsheet.html">Artikelwörter-Spickzettel</a> ·
+    <a href="../games/endungen.html">Spiel: Endungs-Trainer</a> ·
     <a href="../glossary.html">Glossar</a> · <a href="../mission.html">Mission</a></p>
 
   <footer>
@@ -223,18 +227,18 @@ const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}]
 const W=document.getElementById('warmup');
 [
  ['Ich schreibe ___ Chef eine E-Mail. <span class="ctx">(mask · Empfänger → Dat)</span>',['der','den','dem'],'dem','Empfänger → Dativ mask → <b>dem</b> Chef.'],
- ['Das Ticket ist für ___ Kunden. <span class="ctx">(mask · für → Akk)</span>',['der','den','dem'],'den','„für" → Akkusativ mask → <b>den</b> Kunden.'],
- ['Wir fahren mit ___ Auto. <span class="ctx">(neutr · mit → Dat)</span>',['das','dem','des'],'dem','„mit" → Dativ neutr → <b>dem</b> Auto.']
+ ['Das Ticket ist für ___ Kunden. <span class="ctx">(mask · für → Akk)</span>',['der','den','dem'],'den','„für“ → Akkusativ mask → <b>den</b> Kunden.'],
+ ['Wir fahren mit ___ Auto. <span class="ctx">(neutr · mit → Dat)</span>',['das','dem','des'],'dem','„mit“ → Dativ neutr → <b>dem</b> Auto.']
 ].forEach(([p,ch,c,e])=>makeMC(W,{prompt:p,options:art(ch,c),explain:e}));
 
 // A — einordnen
 const A=document.getElementById('partA');
 [
- ['<b>dieser</b>','der','„dieser" dekliniert wie der/die/das → <b>der-Wort</b> (schwache Adjektive danach).'],
+ ['<b>dieser</b>','der','„dieser“ dekliniert wie der/die/das → <b>der-Wort</b> (schwache Adjektive danach).'],
  ['<b>mein</b>','ein','Possessivartikel → <b>ein-Wort</b> (gemischte Adjektive danach).'],
- ['<b>jeder</b>','der','„jeder" = der-Wort (Singular „jede/r").'],
- ['<b>kein</b>','ein','„kein" dekliniert genau wie „ein" → <b>ein-Wort</b>.'],
- ['<b>welche</b>','der','„welcher" (Frageartikel) ist ein der-Wort.'],
+ ['<b>jeder</b>','der','„jeder“ = der-Wort (Singular „jede/r“).'],
+ ['<b>kein</b>','ein','„kein“ dekliniert genau wie „ein“ → <b>ein-Wort</b>.'],
+ ['<b>welche</b>','der','„welcher“ (Frageartikel) ist ein der-Wort.'],
  ['<b>unser</b>','ein','Possessivartikel → <b>ein-Wort</b>.']
 ].forEach(([p,c,e])=>makeMC(A,{prompt:p,options:fam(c),explain:e}));
 
@@ -243,7 +247,7 @@ const B=document.getElementById('partB');
 [
  ['___ Kollege ist neu hier. <span class="ctx">(dieser · Nom mask)</span>',['dieser','diesen','diesem'],'dieser','der-Wort, Nom mask → <b>dieser</b> Kollege.'],
  ['Ich kenne ___ Frau nicht. <span class="ctx">(dieser · Akk fem)</span>',['diese','dieser','diesem'],'diese','Akk fem → <b>diese</b> Frau.'],
- ['Wir sprechen mit ___ Kunden. <span class="ctx">(dieser · Dat mask)</span>',['dieser','diesen','diesem'],'diesem','„mit"→Dat mask → <b>diesem</b> Kunden.'],
+ ['Wir sprechen mit ___ Kunden. <span class="ctx">(dieser · Dat mask)</span>',['dieser','diesen','diesem'],'diesem','„mit“→Dat mask → <b>diesem</b> Kunden.'],
  ['Ich arbeite ___ Tag daran. <span class="ctx">(jeder · Akk mask)</span>',['jeder','jeden','jedem'],'jeden','jeden Tag — Akk mask → <b>jeden</b> (feste Zeitangabe).'],
  ['Ich habe ___ Zeit dafür. <span class="ctx">(kein · Akk fem)</span>',['kein','keine','keinen'],'keine','ein-Wort, Akk fem → <b>keine</b> Zeit.'],
  ['___ Mitarbeiter sind eingeladen. <span class="ctx">(alle · Nom Plural)</span>',['Aller','Alle','Allen'],'Alle','der-Wort, Nom Plural → <b>Alle</b> Mitarbeiter.']
@@ -255,20 +259,20 @@ const C=document.getElementById('partC');
  ['dieser neu__ Kollege <span class="ctx">(der-Wort → schwach · Nom mask)</span>',['-e','-en','-er'],'-e','der-Wort → SCHWACH; Nom mask → <b>-e</b>. dieser neu<b>e</b> Kollege.'],
  ['mein neu__ Laptop <span class="ctx">(ein-Wort → gemischt · Nom mask)</span>',['-e','-en','-er'],'-er','ein-Wort → GEMISCHTe Lücke; Nom mask → <b>-er</b>. mein neu<b>er</b> Laptop.'],
  ['Das ist kein gut__ Argument. <span class="ctx">(ein-Wort → gemischt · Nom neutr)</span>',['-e','-es','-en'],'-es','Gemischte Lücke, neutr → <b>-es</b>. kein gut<b>es</b> Argument.'],
- ['Ich arbeite jeden neu__ Tag daran. <span class="ctx">(der-Wort → schwach · Akk mask)</span>',['-e','-en','-er'],'-en','der-Wort → SCHWACH; Akk mask → <b>-en</b>.'],
+ ['Wir besprechen jeden neu__ Vorschlag. <span class="ctx">(der-Wort → schwach · Akk mask)</span>',['-e','-en','-er'],'-en','der-Wort → SCHWACH; Akk mask → <b>-en</b>. jeden neu<b>en</b> Vorschlag.'],
  ['alle neu__ Mitarbeiter <span class="ctx">(der-Wort → schwach · Nom Plural)</span>',['-e','-en','-er'],'-en','der-Wort → SCHWACH Plural → <b>-en</b>. alle neu<b>en</b> Mitarbeiter.'],
- ['in meinem eigen__ Büro <span class="ctx">(„eigen" = Adjektiv! gemischt · Dat)</span>',['-e','-es','-en'],'-en','„eigen" ist ein Adjektiv; ein-Wort→GEMISCHT, Dat → <b>-en</b>. mein<b>em</b> eigen<b>en</b> Büro.']
+ ['in meinem eigen__ Büro <span class="ctx">(„eigen“ = Adjektiv! gemischt · Dat)</span>',['-e','-es','-en'],'-en','„eigen“ ist ein Adjektiv; ein-Wort→GEMISCHT, Dat → <b>-en</b>. mein<b>em</b> eigen<b>en</b> Büro.']
 ].forEach(([p,ch,c,e])=>makeMC(C,{prompt:p,options:art(ch,c),explain:e}));
 
 // D — Finde den Fehler
 const D=document.getElementById('partD');
 [
- ['Welche Farbe gefällt dir?',true,'<b>Richtig.</b> „welche" der-Wort, Nom fem → welche Farbe.'],
- ['Diese Mann ist sehr kompetent.',false,'<b>Falsch.</b> mask Nom → <b>Dieser</b> Mann (nicht „Diese").'],
- ['Jeden Tag nehme ich das Tram.',true,'<b>Richtig.</b> „jeden Tag" — Akk mask, Zeitangabe.'],
- ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit"→Dat Plural → mit <b>meinen</b> Kollegen.'],
- ['Das ist mein eigenes Projekt.',true,'<b>Richtig.</b> „eigen" = Adjektiv, gemischt neutr → eigen<b>es</b>.']
-].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'"',options:tf(ok),explain:e}));
+ ['Welche Farbe gefällt dir?',true,'<b>Richtig.</b> „welche“ der-Wort, Nom fem → welche Farbe.'],
+ ['Diese Mann ist sehr kompetent.',false,'<b>Falsch.</b> mask Nom → <b>Dieser</b> Mann (nicht „Diese“).'],
+ ['Jeden Tag nehme ich das Tram.',true,'<b>Richtig.</b> „jeden Tag“ — Akk mask, Zeitangabe.'],
+ ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit“→Dat Plural → mit <b>meinen</b> Kollegen.'],
+ ['Das ist mein eigenes Projekt.',true,'<b>Richtig.</b> „eigen“ = Adjektiv, gemischt neutr → eigen<b>es</b>.']
+].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
 
 tally();
 </script>

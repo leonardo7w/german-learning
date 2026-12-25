@@ -37,6 +37,8 @@
   a{color:var(--accent);}
   @media print{ body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table{break-inside:avoid} }
   @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -52,7 +54,7 @@
       <ul>
         <li><span class="pill weak">WEAK</span> after <b>der</b>-words: der, die, das, dieser, jeder, jener, welcher, alle, solche, manche, beide</li>
         <li><span class="pill mix">MIXED</span> after <b>ein</b>-words: ein, kein, mein, dein, sein, ihr, unser, euer, Ihr</li>
-        <li><span class="pill strong">STRONG</span> no article (or after viel, wenig, etwas, mehr, numbers 2+)</li>
+        <li><span class="pill strong">STRONG</span> no article (or after viel, wenig, etwas, mehr, viele, einige, mehrere, numbers 2+)</li>
       </ul></div>
     <div class="box"><b>Procedure</b>
       <ul>
@@ -108,7 +110,7 @@
     <div class="box"><span class="pill strong">STRONG</span><br>
       gut<b>er</b> Code · mit modern<b>en</b> Technologien · bei schön<b>em</b> Wetter</div>
     <div class="box"><b>Trap</b><br>
-      ✗ ein guter<b>n</b>… ✗ ein gut Mann →<br> ✓ ein gut<b>er</b> Mann (marker once, on the adjective)</div>
+      ✗ ein gut<b>e</b> Mann ✗ ein gut Mann →<br> ✓ ein gut<b>er</b> Mann (marker once, on the adjective)</div>
   </div>
 
   <footer>

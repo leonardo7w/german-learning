@@ -37,6 +37,8 @@
   a{color:var(--accent);}
   @media print{ body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} }
   @media (max-width:680px){ .grid2{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -46,7 +48,7 @@
 
   <div class="grp akk"><span class="pill akk">ALWAYS AKKUSATIV</span>
     <div class="w">durch · für · gegen · ohne · um</div>
-    <div class="n">(+ bis · entlang · wider) — hook: "DOGFU".</div></div>
+    <div class="n">(+ bis; entlang follows its noun: den Fluss entlang) — hook: "DOGFU".</div></div>
 
   <div class="grp dat"><span class="pill dat">ALWAYS DATIV</span>
     <div class="w">aus · außer · bei · mit · nach · seit · von · zu · gegenüber</div>

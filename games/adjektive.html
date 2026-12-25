@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Adjektive & falsche Freunde</title>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=5"></script>
+<script>
+// [Adjektiv, English, Gegenteil/Hinweis ('' = keins), Beispiel]
+const A=ROWS('id','a','sub','ex');
+GAME({
+  id:'adjektive', kind:'meaning', tag:'Adjektive',
+  title:'Adjektive &amp; falsche Freunde',
+  subtitle:'Genauer beschreiben als „gut“ und „schlecht“: Menschen, Arbeit, Technik — mit Gegenteil und Beispielsatz.',
+  browseNote:'Lern Adjektive immer <b>mit ihrem Gegenteil</b> und <b>mit ihrer Präposition</b> (zufrieden mit, zuständig für). '+
+    'Die Vorsilbe <b>un-</b> verneint viele Adjektive (un+zuverlässig), aber nicht alle: gründlich ↔ oberflächlich.',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
+    '<a href="../index.html">⌂ Hub</a><a href="redemittel.html">Redemittel →</a></nav>'+
+    '<footer>Tipp: Bau jedes neue Adjektiv in einen eigenen Satz ein — die Endungen übst du im <a href="endungen.html">Endungs-Trainer</a>.</footer>',
+  items:[
+    ...A('Falsche Freunde',[
+      ['aktuell','current, up to date','nicht „actually“ (= eigentlich)','Das ist die aktuelle Version.'],
+      ['eventuell','possibly, perhaps','nicht „eventually“ (= schließlich)','Ich komme eventuell etwas später.'],
+      ['sensibel','sensitive','nicht „sensible“ (= vernünftig)','Das sind sensible Daten.'],
+      ['sympathisch','likeable, pleasant','Gegenteil: unsympathisch · nicht „sympathetic“ (= verständnisvoll)','Die neue Kollegin ist sehr sympathisch.'],
+      ['konsequent','consistent, rigorous','Gegenteil: inkonsequent · nicht „consequently“ (= folglich)','Wir testen konsequent jede Änderung.'],
+      ['brav','well-behaved, good','Gegenteil: frech · nicht „brave“ (= mutig)','Der Hund ist ganz brav.'],
+      ['seriös','reputable, trustworthy','Gegenteil: unseriös · nicht „serious“ (= ernst)','Ist das ein seriöser Anbieter?'],
+      ['engagiert','committed, dedicated','nicht „engaged“ (= verlobt)','Sie ist sehr engagiert.'],
+      ['irritiert','confused, puzzled','nicht „irritated“ (= genervt)','Er schaute mich irritiert an.'],
+      ['prägnant','concise, succinct','nicht „pregnant“ (= schwanger)','Fass dich bitte kurz und prägnant.'],
+      ['genial','brilliant, ingenious','nicht „genial“ (= freundlich)','Das ist eine geniale Idee!'],
+      ['ordinär','vulgar, crude','nicht „ordinary“ (= gewöhnlich)','Der Witz war ziemlich ordinär.']
+    ]),
+    ...A('Menschen & Charakter',[
+      ['zuverlässig','reliable','Gegenteil: unzuverlässig','Unser Lieferant ist sehr zuverlässig.'],
+      ['ehrlich','honest','Gegenteil: unehrlich','Sei bitte ehrlich zu mir.'],
+      ['geduldig','patient','Gegenteil: ungeduldig','Mein Lehrer ist sehr geduldig.'],
+      ['höflich','polite','Gegenteil: unhöflich','Bleiben Sie bitte höflich.'],
+      ['neugierig','curious','+ auf (Akk)','Ich bin neugierig auf das neue Büro.'],
+      ['ehrgeizig','ambitious','','Sie hat ehrgeizige Ziele.'],
+      ['selbstbewusst','self-confident','Gegenteil: unsicher','Er tritt sehr selbstbewusst auf.'],
+      ['hilfsbereit','helpful, willing to help','','Die Nachbarn sind sehr hilfsbereit.'],
+      ['fleißig','hard-working, diligent','Gegenteil: faul','Du warst heute aber fleißig!'],
+      ['schüchtern','shy','','Als Kind war ich schüchtern.'],
+      ['zurückhaltend','reserved, restrained','Gegenteil: aufdringlich','Viele Leute hier sind am Anfang zurückhaltend.'],
+      ['aufgeschlossen','open-minded','Gegenteil: verschlossen','Das Team ist aufgeschlossen für neue Ideen.'],
+      ['großzügig','generous','Gegenteil: geizig','Das ist ein großzügiges Angebot.'],
+      ['streng','strict','Gegenteil: nachsichtig','Die Regeln sind streng.'],
+      ['vernünftig','sensible, reasonable','Gegenteil: unvernünftig','Das klingt vernünftig.'],
+      ['gelassen','calm, composed','Gegenteil: nervös','Bleib gelassen, das ist nur ein Test.'],
+      ['stolz','proud','+ auf (Akk)','Ich bin stolz auf unser Team.'],
+      ['begeistert','enthusiastic, thrilled','+ von (Dat)','Alle waren von der Demo begeistert.'],
+      ['enttäuscht','disappointed','+ von (Dat) / über (Akk)','Ich bin vom Ergebnis enttäuscht.'],
+      ['erschöpft','exhausted','Gegenteil: ausgeruht','Nach der Wanderung war ich völlig erschöpft.'],
+      ['zufrieden','satisfied, content','Gegenteil: unzufrieden · + mit (Dat)','Wir sind mit der Lösung zufrieden.'],
+      ['dankbar','grateful','Gegenteil: undankbar · + für (Akk)','Ich bin dankbar für jede Hilfe.']
+    ]),
+    ...A('Arbeit & Leistung',[
+      ['zuständig','responsible, in charge','+ für (Akk)','Wer ist für die Datenbank zuständig?'],
+      ['verfügbar','available','','Der Dienst ist wieder verfügbar.'],
+      ['erreichbar','reachable, contactable','','Ich bin bis 17 Uhr erreichbar.'],
+      ['erfahren','experienced','Gegenteil: unerfahren','Wir suchen eine erfahrene Architektin.'],
+      ['geeignet','suitable','Gegenteil: ungeeignet · + für (Akk)','Dieses Werkzeug ist nicht dafür geeignet.'],
+      ['erforderlich','required','','Eine Anmeldung ist erforderlich.'],
+      ['notwendig','necessary','Gegenteil: unnötig','Ist diese Sitzung wirklich notwendig?'],
+      ['dringend','urgent','','Ich brauche dringend deine Hilfe.'],
+      ['gründlich','thorough','Gegenteil: oberflächlich','Lies den Vertrag bitte gründlich.'],
+      ['sorgfältig','careful, meticulous','Gegenteil: nachlässig','Sie arbeitet sehr sorgfältig.'],
+      ['pünktlich','punctual, on time','Gegenteil: unpünktlich','Der Zug fährt pünktlich ab.'],
+      ['erfolgreich','successful','Gegenteil: erfolglos','Die Migration war erfolgreich.'],
+      ['anspruchsvoll','demanding, challenging','Gegenteil: anspruchslos','Das ist eine anspruchsvolle Aufgabe.'],
+      ['vielseitig','versatile, varied','Gegenteil: einseitig','Meine Arbeit ist sehr vielseitig.'],
+      ['verbindlich','binding, firm','Gegenteil: unverbindlich','Ist das eine verbindliche Zusage?'],
+      ['vorläufig','provisional, preliminary','Gegenteil: endgültig','Das ist nur eine vorläufige Lösung.'],
+      ['endgültig','final, definitive','Gegenteil: vorläufig','Die Entscheidung ist endgültig.'],
+      ['gemeinsam','joint, together','Gegenteil: einzeln','Wir finden gemeinsam eine Lösung.'],
+      ['selbstständig','independent, self-employed','Gegenteil: unselbstständig · angestellt','Sie arbeitet sehr selbstständig.'],
+      ['überfordert','overwhelmed, out of one’s depth','Gegenteil: unterfordert','Am Anfang war ich völlig überfordert.'],
+      ['ausgelastet','working at full capacity','','Das Team ist im Moment voll ausgelastet.']
+    ]),
+    ...A('Technik & Software',[
+      ['fehlerhaft','faulty, buggy','Gegenteil: fehlerfrei','Die Eingabe ist fehlerhaft.'],
+      ['stabil','stable','Gegenteil: instabil','Die Verbindung ist jetzt stabil.'],
+      ['skalierbar','scalable','','Wir brauchen eine skalierbare Architektur.'],
+      ['wartbar','maintainable','','Gut benannter Code bleibt wartbar.'],
+      ['veraltet','outdated, obsolete','Gegenteil: aktuell','Diese Bibliothek ist veraltet.'],
+      ['nachvollziehbar','comprehensible, traceable','','Die Entscheidung ist gut nachvollziehbar.'],
+      ['benutzerfreundlich','user-friendly','Gegenteil: umständlich','Die Oberfläche ist benutzerfreundlich.'],
+      ['umständlich','cumbersome, awkward','Gegenteil: einfach','Der Prozess ist viel zu umständlich.'],
+      ['wiederverwendbar','reusable','','Wir bauen wiederverwendbare Komponenten.'],
+      ['verteilt','distributed','Gegenteil: zentral','Verteilte Systeme sind schwer zu testen.'],
+      ['verschlüsselt','encrypted','Gegenteil: unverschlüsselt','Die Daten sind verschlüsselt gespeichert.'],
+      ['vertraulich','confidential','Gegenteil: öffentlich','Bitte behandeln Sie das vertraulich.'],
+      ['eindeutig','unambiguous, clear','Gegenteil: mehrdeutig','Jeder Datensatz hat einen eindeutigen Schlüssel.'],
+      ['einheitlich','uniform, standardised','Gegenteil: uneinheitlich','Wir brauchen einen einheitlichen Stil.'],
+      ['überflüssig','superfluous, redundant','Gegenteil: notwendig','Dieser Schritt ist überflüssig.'],
+      ['gültig','valid','Gegenteil: ungültig','Das Zertifikat ist noch bis Mai gültig.'],
+      ['leistungsfähig','powerful, high-performing','','Der neue Server ist sehr leistungsfähig.'],
+      ['aufwendig','time-consuming, elaborate','Gegenteil: einfach','Die Umstellung war ziemlich aufwendig.']
+    ]),
+    ...A('Beschreiben & Bewerten',[
+      ['beeindruckend','impressive','','Die Aussicht vom Uetliberg ist beeindruckend.'],
+      ['überzeugend','convincing','','Das ist ein überzeugendes Argument.'],
+      ['sinnvoll','useful, meaningful','Gegenteil: sinnlos','Wäre es sinnvoll, das zu automatisieren?'],
+      ['üblich','usual, customary','Gegenteil: unüblich','Hier ist es üblich, sich zu duzen.'],
+      ['merkwürdig','strange, odd','','Das Verhalten ist wirklich merkwürdig.'],
+      ['häufig','frequent','Gegenteil: selten','Das ist ein häufiger Fehler.'],
+      ['selten','rare','Gegenteil: häufig','Ich fahre nur selten Auto.'],
+      ['offensichtlich','obvious','','Der Grund ist offensichtlich.'],
+      ['wahrscheinlich','probable, likely','Gegenteil: unwahrscheinlich','Wahrscheinlich liegt es am Netzwerk.'],
+      ['wesentlich','essential, substantial','Gegenteil: unwesentlich','Das ist ein wesentlicher Unterschied.'],
+      ['erheblich','considerable','Gegenteil: unerheblich','Die Kosten sind erheblich gestiegen.'],
+      ['gering','low, slight','Gegenteil: hoch, groß','Das Risiko ist gering.'],
+      ['ausreichend','sufficient','Gegenteil: unzureichend','Haben wir ausreichend Zeit?'],
+      ['vollständig','complete','Gegenteil: unvollständig','Sind die Unterlagen vollständig?'],
+      ['günstig','inexpensive, favourable','Gegenteil: teuer, ungünstig','Die Wohnung ist günstig für Zürich.'],
+      ['umstritten','controversial','Gegenteil: unumstritten','Die Entscheidung ist umstritten.'],
+      ['vergeblich','futile, in vain','Gegenteil: erfolgreich','Ich habe vergeblich versucht, dich zu erreichen.'],
+      ['nachhaltig','sustainable, lasting','','Wir suchen eine nachhaltige Lösung.'],
+      ['gesetzlich','legal, statutory','','Der 1. August ist ein gesetzlicher Feiertag.'],
+      ['unterschiedlich','different, varying','Gegenteil: gleich','Wir haben unterschiedliche Meinungen.'],
+      ['abhängig','dependent','Gegenteil: unabhängig · + von (Dat)','Das ist vom Wetter abhängig.'],
+      ['ähnlich','similar','Gegenteil: verschieden','Die beiden Lösungen sind sehr ähnlich.'],
+      ['entscheidend','decisive, crucial','','Das ist der entscheidende Punkt.'],
+      ['gegenseitig','mutual, each other','','Wir helfen uns gegenseitig.']
+    ])
+  ].map(it=>({...it,q:it.id}))
+});
+</script>
+</body>
+</html>

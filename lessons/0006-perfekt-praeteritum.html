@@ -78,6 +78,8 @@
   .related a{color:var(--accent);}
   footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -111,21 +113,24 @@
       <b>Präteritum</b> = geschriebene, erzählende Sprache.</div>
     <div class="grp perf"><span class="pill perf">PERFEKT</span> — im Gespräch, am Telefon, in der E-Mail, im Chat
       <div class="words">Ich <b>habe</b> gestern den Fehler <b>gefunden</b>.</div>
-      <span class="en">Rund 90% der Vergangenheit im Gespräch läuft über das Perfekt.</span></div>
+      <span class="en">Im Gespräch ist das Perfekt die normale Vergangenheitsform.</span></div>
     <div class="grp prat"><span class="pill prat">PRÄTERITUM</span> — in Büchern, Zeitungen, Berichten, Protokollen
       <div class="words">Das Team <b>fand</b> den Fehler nach zwei Stunden.</div>
       <span class="en">Erzählende Texte stehen fast immer im Präteritum.</span></div>
 
-    <div class="tip"><b>Die wichtige Ausnahme:</b> Diese Wörter sagt man <u>auch beim Sprechen</u> im
-      Präteritum, nie im Perfekt:<br>
+    <div class="tip"><b>Die wichtige Ausnahme:</b> Diese Wörter stehen <u>auch beim Sprechen</u> meistens im
+      Präteritum:<br>
       <b>sein</b> → war · <b>haben</b> → hatte · <b>es gibt</b> → es gab ·
       und alle <b>Modalverben</b>: konnte, musste, wollte, sollte, durfte, mochte.<br>
-      <span class="en">Also: „Ich <b>war</b> müde", nicht „ich bin müde gewesen". Und: „Ich <b>konnte</b>
-      nicht kommen", nicht „ich habe nicht kommen können".</span></div>
+      <span class="en">Also lieber „Ich <b>war</b> müde“ als „Ich bin müde gewesen“, und lieber „Ich <b>konnte</b>
+      nicht kommen“ als „Ich habe nicht kommen können“. Das Perfekt ist hier nicht falsch, nur länger — im Süden
+      und in der Schweiz hörst du es oft.</span></div>
 
     <div class="tip" style="border-left-color:#c0392b"><b>🇨🇭 In Zürich:</b> In der Schweiz und
       Süddeutschland ist das Perfekt beim Sprechen noch dominanter als im Norden. Im Schweizer Dialekt
-      gibt es das Präteritum praktisch gar nicht. Geschrieben (Hochdeutsch) gilt aber die normale Regel.</div>
+      gibt es das Präteritum gar nicht. Geschrieben (Hochdeutsch) gilt aber die normale Regel.
+      <br>Noch ein Unterschied: <b>sitzen, stehen, liegen</b> bilden das Perfekt hier mit <b>sein</b> — „Ich <b>bin</b> lange
+      <b>gesessen</b>“ (in Deutschland meist: „Ich <b>habe</b> lange gesessen“). Beides ist korrekt.</div>
   </div>
 
   <div class="card">
@@ -143,6 +148,7 @@
       <tr><th>Verbtyp</th><th>Regel</th><th>Beispiel</th></tr>
       <tr><td>schwach (regelmäßig)</td><td><b>ge-</b> + Stamm + <b>-t</b></td><td>machen → <b>ge</b>mach<b>t</b></td></tr>
       <tr><td>stark (unregelmäßig)</td><td><b>ge-</b> + Stamm (oft neuer Vokal) + <b>-en</b></td><td>sprechen → <b>ge</b>sproch<b>en</b></td></tr>
+      <tr><td>gemischt</td><td><b>ge-</b> + neuer Vokal + <b>-t</b></td><td>bringen → <b>ge</b>brach<b>t</b><br>denken → <b>ge</b>dach<b>t</b><br>kennen → <b>ge</b>kann<b>t</b></td></tr>
       <tr><td>Stamm auf -t/-d</td><td>ein <b>-e-</b> dazwischen</td><td>arbeiten → gearbeit<b>e</b>t</td></tr>
       <tr><td>Verben auf <b>-ieren</b></td><td><u>kein</u> ge-</td><td>programmieren → programmier<b>t</b></td></tr>
       <tr><td>untrennbare Vorsilbe<br><span class="en">be-, ge-, er-, ver-, zer-, ent-, emp-, miss-</span></td>
@@ -167,7 +173,8 @@
     </table>
     <div class="tip"><b>Merkhilfe:</b> Kannst du das Verb auf einer Landkarte verfolgen (A → B) oder
       ändert sich ein Zustand? Dann <b>sein</b>. Sonst <b>haben</b>.
-      <br><span class="en">Achtung: „bleiben" bewegt sich nicht — nimmt aber trotzdem <i>sein</i>. Einfach merken.</span></div>
+      <br><span class="en">Achtung: „bleiben“ bewegt sich nicht — nimmt aber trotzdem <i>sein</i>. Einfach merken.
+      <br>Und: Mit Akkusativobjekt wechselt „fahren“ zu <i>haben</i>: Ich <b>bin</b> nach Bern gefahren, aber: Ich <b>habe</b> den Bus gefahren.</span></div>
   </div>
 
   <div class="card">
@@ -177,15 +184,18 @@
     gehen → ich <b>ging</b>, er <b>ging</b>.</p>
     <table>
       <tr><th>Infinitiv</th><th>Präteritum</th><th>Infinitiv</th><th>Präteritum</th></tr>
+      <tr><th colspan="4">auch im Gespräch</th></tr>
       <tr><td>sein</td><td><b>war</b></td><td>können</td><td><b>konnte</b></td></tr>
       <tr><td>haben</td><td><b>hatte</b></td><td>müssen</td><td><b>musste</b></td></tr>
       <tr><td>werden</td><td><b>wurde</b></td><td>wollen</td><td><b>wollte</b></td></tr>
       <tr><td>es gibt</td><td><b>es gab</b></td><td>dürfen</td><td><b>durfte</b></td></tr>
+      <tr><td>mögen</td><td><b>mochte</b></td><td>sollen</td><td><b>sollte</b></td></tr>
+      <tr><th colspan="4">vor allem beim Schreiben und Lesen</th></tr>
       <tr><td>gehen</td><td><b>ging</b></td><td>kommen</td><td><b>kam</b></td></tr>
       <tr><td>sehen</td><td><b>sah</b></td><td>finden</td><td><b>fand</b></td></tr>
     </table>
-    <p class="en">Diese Formen brauchst du auch im Gespräch — sie sind die Ausnahme von der Faustregel.
-    Übe sie im Spiel <a href="../games/perfekt.html">Perfekt &amp; Präteritum</a>.</p>
+    <p class="en">Die obere Hälfte brauchst du auch im Gespräch — das sind die Ausnahmen von der Faustregel.
+    Übe alle Formen im Spiel <a href="../games/perfekt.html">Perfekt &amp; Präteritum</a>.</p>
   </div>
 
   <div class="card">
@@ -227,10 +237,10 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„Gib mir 10 unregelmäßige Verben und frag mich das Partizip II ab."</li>
-      <li>„Lass uns ein Standup auf Deutsch simulieren — ich erzähle von gestern."</li>
-      <li>„Warum heißt es <i>ist gelaufen</i>, aber <i>hat gearbeitet</i>?"</li>
-      <li>„Mein Ergebnis war ___ / ___" — damit ich Lektion 07 abstimme.</li>
+      <li>„Gib mir 10 unregelmäßige Verben und frag mich das Partizip II ab.“</li>
+      <li>„Lass uns ein Standup auf Deutsch simulieren — ich erzähle von gestern.“</li>
+      <li>„Warum heißt es <i>ist gelaufen</i>, aber <i>hat gearbeitet</i>?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich Lektion 07 abstimme.</li>
     </ul>
     <p>Die Begriffe stehen im <a href="../glossary.html">Glossar</a>.</p>
   </div>
@@ -288,18 +298,18 @@ const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}]
 // AUFWÄRMEN (Fälle)
 const W=document.getElementById('warmup');
 [
- ['Sie dankt ___ Kollegin für die Hilfe. <span class="ctx">(fem · danken)</span>',['die','der','den'],'der','„danken" + Dativ; feminin Dativ → <b>der</b> Kollegin.'],
- ['Das neue Tool hilft ___ Team sehr. <span class="ctx">(neutr · helfen)</span>',['das','dem','des'],'dem','„helfen" + Dativ; neutrum Dativ → <b>dem</b> Team.'],
+ ['Sie dankt ___ Kollegin für die Hilfe. <span class="ctx">(fem · danken)</span>',['die','der','den'],'der','„danken“ + Dativ; feminin Dativ → <b>der</b> Kollegin.'],
+ ['Das neue Tool hilft ___ Team sehr. <span class="ctx">(neutr · helfen)</span>',['das','dem','des'],'dem','„helfen“ + Dativ; neutrum Dativ → <b>dem</b> Team.'],
  ['Ich habe ___ Fehler sofort gesehen. <span class="ctx">(mask · direktes Objekt)</span>',['der','den','dem'],'den','Direktes Objekt → Akkusativ mask → <b>den</b> Fehler.']
 ].forEach(([p,ch,c,e])=>makeMC(W,{prompt:p,options:art(ch,c),explain:e}));
 
 // A — Perfekt oder Präteritum?
 const A=document.getElementById('partA');
 [
- ['Beim Mittagessen erzählst du einem Kollegen von gestern.','perf','Gespräch → <b>Perfekt</b>: „Ich habe gestern …"'],
- ['Du schreibst einen Projektbericht über das letzte Quartal.','prat','Bericht, erzählender Text → <b>Präteritum</b>: „Das Team lieferte …"'],
- ['Du sagst im Gespräch: „Ich ___ gestern sehr müde." <span class="ctx">(sein)</span>','prat','<b>sein</b> steht auch beim Sprechen im Präteritum: „Ich <b>war</b> müde."'],
- ['Du sagst im Gespräch: „Ich ___ leider nicht kommen." <span class="ctx">(können)</span>','prat','Modalverben immer im Präteritum: „Ich <b>konnte</b> nicht kommen."']
+ ['Beim Mittagessen erzählst du einem Kollegen von gestern.','perf','Gespräch → <b>Perfekt</b>: „Ich habe gestern …“'],
+ ['Du schreibst einen Projektbericht über das letzte Quartal.','prat','Bericht, erzählender Text → <b>Präteritum</b>: „Das Team lieferte …“'],
+ ['Du sagst im Gespräch: „Ich ___ gestern sehr müde.“ <span class="ctx">(sein)</span>','prat','<b>sein</b> steht auch beim Sprechen im Präteritum: „Ich <b>war</b> müde.“'],
+ ['Du sagst im Gespräch: „Ich ___ leider nicht kommen.“ <span class="ctx">(können)</span>','prat','Modalverben stehen am besten im Präteritum: „Ich <b>konnte</b> nicht kommen.“']
 ].forEach(([p,c,e])=>makeMC(A,{prompt:p,options:tense(c),explain:e}));
 
 // B — haben oder sein?
@@ -316,9 +326,9 @@ const B=document.getElementById('partB');
 // C — Partizip II
 const C=document.getElementById('partC');
 [
- ['machen → ich habe …',['gemacht','gemachen','gemacht?'],'gemacht','Schwach: ge- + Stamm + -t → <b>gemacht</b>.'],
+ ['machen → ich habe …',['gemacht','gemachen','machte'],'gemacht','Schwach: ge- + Stamm + -t → <b>gemacht</b>.'],
  ['sprechen → ich habe …',['gesprecht','gesprochen','gesprachen'],'gesprochen','Stark: ge- + neuer Vokal + -en → <b>gesprochen</b>.'],
- ['programmieren → ich habe …',['geprogrammiert','programmiert','geprogramiert'],'programmiert','Verben auf <b>-ieren</b> bekommen <u>kein</u> ge- → programmiert.'],
+ ['programmieren → ich habe …',['geprogrammiert','programmiert','programmieren'],'programmiert','Verben auf <b>-ieren</b> bekommen <u>kein</u> ge- → programmiert.'],
  ['besuchen → ich habe …',['gebesucht','besucht','besuchen'],'besucht','Untrennbare Vorsilbe <b>be-</b> → kein ge- → besucht.'],
  ['aufstehen → ich bin …',['geaufstanden','aufgestanden','aufstehen'],'aufgestanden','Trennbare Vorsilbe: ge- kommt in die <b>Mitte</b> → auf<b>ge</b>standen.'],
  ['arbeiten → ich habe …',['gearbeitet','gearbeit','gearbeiten'],'gearbeitet','Stamm auf -t → ein <b>-e-</b> dazwischen → gearbeit<b>e</b>t.']
@@ -327,20 +337,20 @@ const C=document.getElementById('partC');
 // D — Finde den Fehler
 const D=document.getElementById('partD');
 [
- ['Ich habe gestern nach Bern gefahren.',false,'<b>Falsch.</b> „fahren" ist Bewegung → sein: Ich <b>bin</b> nach Bern gefahren.'],
- ['Wir haben das Problem schnell gelöst.',true,'<b>Richtig.</b> „lösen" hat ein Akkusativobjekt → haben.'],
+ ['Ich habe gestern nach Bern gefahren.',false,'<b>Falsch.</b> „fahren“ ist Bewegung → sein: Ich <b>bin</b> nach Bern gefahren.'],
+ ['Wir haben das Problem schnell gelöst.',true,'<b>Richtig.</b> „lösen“ hat ein Akkusativobjekt → haben.'],
  ['Ich habe den ganzen Tag geprogrammiert.',false,'<b>Falsch.</b> -ieren bekommt kein ge-: Ich habe <b>programmiert</b>.'],
  ['Sie ist um sieben Uhr aufgestanden.',true,'<b>Richtig.</b> Zustandsänderung → sein, und ge- steht in der Mitte.'],
- ['Gestern bin ich sehr müde gewesen.',false,'<b>Falsch</b> im Gespräch. „sein" sagt man im Präteritum: Gestern <b>war</b> ich sehr müde.']
-].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'"',options:tf(ok),explain:e}));
+ ['Ich habe gestern nicht kommen gekonnt.',false,'<b>Falsch.</b> Modalverben sagt man am besten im Präteritum: Ich <b>konnte</b> gestern nicht kommen. (Im Perfekt hieße es: nicht kommen <b>können</b>, nicht „gekonnt“.)']
+].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
 
 // E — Szene: Standup
 const E=document.getElementById('partE');
 [
- ['„Gestern ___ ich den Bug behoben."','haben','„beheben" + Akkusativobjekt → habe. (Partizip: behoben, untrennbar → kein ge-.)'],
- ['„Das Deployment ___ heute Nacht gelaufen."','sein','„laufen" = Bewegung/Verlauf → ist gelaufen.'],
- ['„Ich ___ lange mit dem Kunden telefoniert."','haben','-ieren, kein Weg → habe telefoniert.'],
- ['„Danach ___ ich noch ins Review gegangen."','sein','„gehen" = Bewegung → bin gegangen.']
+ ['„Gestern ___ ich den Bug behoben.“','haben','„beheben“ + Akkusativobjekt → habe. (Partizip: behoben, untrennbar → kein ge-.)'],
+ ['„Das Deployment ___ heute Nacht gelaufen.“','sein','„laufen“ = Bewegung/Verlauf → ist gelaufen.'],
+ ['„Ich ___ lange mit dem Kunden telefoniert.“','haben','-ieren, kein Weg → habe telefoniert.'],
+ ['„Danach ___ ich noch ins Review gegangen.“','sein','„gehen“ = Bewegung → bin gegangen.']
 ].forEach(([p,c,e])=>makeMC(E,{prompt:p,options:aux(c),explain:e}));
 
 // F — Karteikarten (Präteritum)

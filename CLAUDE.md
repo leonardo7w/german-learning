@@ -19,8 +19,10 @@ root as the workspace and reads/writes the following state:
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 
-These files don't exist yet — they're created on demand as learning progresses. See
-`.claude/skills/teach/` for the formats.
+- `games/*.html` — vocabulary and grammar games on one shared engine (`games/engine.js`); see the
+  games section in `NOTES.md` before changing them.
+
+See `.claude/skills/teach/` for the formats.
 
 ## Conventions for the teacher (Claude)
 

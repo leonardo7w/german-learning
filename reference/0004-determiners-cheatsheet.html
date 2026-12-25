@@ -35,6 +35,8 @@
   a{color:var(--accent);}
   @media print{ body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} }
   @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -51,7 +53,7 @@
 
   <div class="grp ein"><span class="pill ein">ein-WORDS</span> → decline like ein/kein → <b>MIXED</b> adjectives after
     <div class="w">ein · kein · mein · dein · sein · ihr · unser · euer · Ihr · irgendein</div>
-    <div class="n">"eigen" is NOT here — it's an ordinary adjective (mein eigen<b>es</b> Büro).</div></div>
+    <div class="n">"eigen" is NOT here — it's an ordinary adjective (mein eigen<b>es</b> Büro). euer drops an e before endings: eure, eurem.</div></div>
 
   <h2>Endings</h2>
   <div class="cols">
@@ -80,7 +82,7 @@
   <h2>+ adjective (the payoff)</h2>
   <table>
     <tr><th>after der-word → WEAK</th><th>after ein-word → MIXED</th></tr>
-    <tr><td>dieser neu<b>e</b> Kollege · jeden neu<b>en</b> Tag · alle neu<b>en</b> Kollegen</td>
+    <tr><td>dieser neu<b>e</b> Kollege · jeden neu<b>en</b> Vorschlag · alle neu<b>en</b> Kollegen</td>
         <td>mein neu<b>er</b> Laptop · kein gut<b>es</b> Argument · in meinem eigen<b>en</b> Büro</td></tr>
   </table>
   <p class="ex">It's the same machinery as Cheat Sheet 02 — the determiner family just selects weak vs mixed.</p>

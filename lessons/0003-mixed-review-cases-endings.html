@@ -73,6 +73,7 @@
     ich stimme die nächste Lektion ab. Fakten auffrischen:
     <a href="../reference/0001-case-system-cheatsheet.html">Kasus-Spickzettel</a> ·
     <a href="../reference/0002-adjective-endings-cheatsheet.html">Endungen-Spickzettel</a>.
+    Noch mehr Endungen: <a href="../games/endungen.html">Endungs-Trainer</a>.
   </div>
 
   <nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 4px;padding-top:16px;border-top:1px solid #e6e9f2;font-size:.92rem;font-weight:600;">
@@ -91,7 +92,7 @@
 const POOL=[
  // Kasus bestimmen
  {tag:'Welcher Fall?',prompt:'Sie hilft <b>dem Kind</b>.',o:[['Nominativ',0],['Akkusativ',0],['Dativ',1],['Genitiv',0]],
-  e:'<b>Dativ.</b> „helfen" steht immer mit dem Dativ — wem? → dem Kind.'},
+  e:'<b>Dativ.</b> „helfen“ steht immer mit dem Dativ — wem? → dem Kind.'},
  {tag:'Welcher Fall?',prompt:'Ich kaufe <b>den Apfel</b>.',o:[['Nominativ',0],['Akkusativ',1],['Dativ',0],['Genitiv',0]],
   e:'<b>Akkusativ.</b> Direktes Objekt — wen/was? → den Apfel.'},
  {tag:'Welcher Fall?',prompt:'<b>Der Zug</b> kommt zu spät.',o:[['Nominativ',1],['Akkusativ',0],['Dativ',0],['Genitiv',0]],
@@ -99,44 +100,44 @@ const POOL=[
  {tag:'Welcher Fall?',prompt:'Das ist das Auto <b>des Chefs</b>.',o:[['Nominativ',0],['Akkusativ',0],['Dativ',0],['Genitiv',1]],
   e:'<b>Genitiv.</b> Besitz — wessen Auto? → des Chefs.'},
  {tag:'Welcher Fall?',prompt:'Er gibt <b>der Frau</b> einen Tipp.',o:[['Nominativ',0],['Akkusativ',0],['Dativ',1],['Genitiv',0]],
-  e:'<b>Dativ.</b> Der Empfänger bei „geben" — wem? → der Frau.'},
+  e:'<b>Dativ.</b> Der Empfänger bei „geben“ — wem? → der Frau.'},
  // Artikel wählen
  {tag:'Wähle den Artikel',prompt:'Ich danke ___ Lehrer. <span class="ctx">(mask · danken)</span>',o:[['der',0],['den',0],['dem',1]],
-  e:'„danken" + <b>Dativ</b> → dem Lehrer.'},
+  e:'„danken“ + <b>Dativ</b> → dem Lehrer.'},
  {tag:'Wähle den Artikel',prompt:'Wir fahren mit ___ Bus. <span class="ctx">(mask · mit)</span>',o:[['der',0],['den',0],['dem',1]],
-  e:'„mit" → Dativ → <b>dem</b> Bus.'},
+  e:'„mit“ → Dativ → <b>dem</b> Bus.'},
  {tag:'Wähle den Artikel',prompt:'Er kauft ___ Apfel. <span class="ctx">(mask · direktes Objekt)</span>',o:[['der',0],['den',1],['dem',0]],
   e:'Akkusativ mask → <b>den</b> Apfel.'},
  {tag:'Wähle den Artikel',prompt:'Ich kaufe Futter für ___ Hund. <span class="ctx">(mask · für)</span>',o:[['der',0],['den',1],['dem',0]],
-  e:'„für" → Akkusativ → <b>den</b> Hund.'},
+  e:'„für“ → Akkusativ → <b>den</b> Hund.'},
  {tag:'Wähle den Artikel',prompt:'___ Termin ist um neun. <span class="ctx">(mask · Subjekt)</span>',o:[['Der',1],['Den',0],['Dem',0]],
   e:'Subjekt → Nominativ → <b>Der</b> Termin.'},
  {tag:'Wähle den Artikel',prompt:'Ich arbeite bei ___ Firma. <span class="ctx">(fem · bei)</span>',o:[['die',0],['der',1],['den',0]],
-  e:'„bei" → Dativ; feminin Dativ → <b>der</b> Firma.'},
+  e:'„bei“ → Dativ; feminin Dativ → <b>der</b> Firma.'},
  {tag:'Wähle den Artikel',prompt:'Wir gehen in ___ Büro. <span class="ctx">(neutr · Richtung → wohin?)</span>',o:[['das',1],['dem',0],['des',0]],
-  e:'„in" + Richtung → Akkusativ; neutrum Akk → <b>das</b> Büro.'},
+  e:'„in“ + Richtung → Akkusativ; neutrum Akk → <b>das</b> Büro.'},
  {tag:'Wähle den Artikel',prompt:'Der Laptop liegt auf ___ Tisch. <span class="ctx">(mask · Ort → wo?)</span>',o:[['den',0],['dem',1],['der',0]],
-  e:'„auf" + Ort → Dativ; mask Dativ → <b>dem</b> Tisch.'},
+  e:'„auf“ + Ort → Dativ; mask Dativ → <b>dem</b> Tisch.'},
  // Dativ-Verben richtig/falsch
- {tag:'Richtig oder falsch?',prompt:'„Ich helfe den Mann."',o:[['✅ Richtig',0],['❌ Falsch',1]],
-  e:'<b>Falsch.</b> „helfen" + Dativ → <b>dem</b> Mann.'},
- {tag:'Richtig oder falsch?',prompt:'„Das gefällt dem Chef."',o:[['✅ Richtig',1],['❌ Falsch',0]],
-  e:'<b>Richtig.</b> „gefallen" + Dativ → dem Chef.'},
- {tag:'Richtig oder falsch?',prompt:'„Sie dankt den Kollegen." <span class="ctx">(gemeint: ein Kollege)</span>',o:[['✅ Richtig',0],['❌ Falsch',1]],
-  e:'<b>Falsch.</b> „danken" + Dativ → <b>dem</b> Kollegen.'},
- {tag:'Richtig oder falsch?',prompt:'„Ich folge der Anleitung."',o:[['✅ Richtig',1],['❌ Falsch',0]],
-  e:'<b>Richtig.</b> „folgen" + Dativ; feminin Dativ → der Anleitung.'},
+ {tag:'Richtig oder falsch?',prompt:'„Ich helfe den Mann.“',o:[['✅ Richtig',0],['❌ Falsch',1]],
+  e:'<b>Falsch.</b> „helfen“ + Dativ → <b>dem</b> Mann.'},
+ {tag:'Richtig oder falsch?',prompt:'„Das gefällt dem Chef.“',o:[['✅ Richtig',1],['❌ Falsch',0]],
+  e:'<b>Richtig.</b> „gefallen“ + Dativ → dem Chef.'},
+ {tag:'Richtig oder falsch?',prompt:'„Sie dankt den Chef.“',o:[['✅ Richtig',0],['❌ Falsch',1]],
+  e:'<b>Falsch.</b> „danken“ + Dativ → <b>dem</b> Chef.'},
+ {tag:'Richtig oder falsch?',prompt:'„Ich folge der Anleitung.“',o:[['✅ Richtig',1],['❌ Falsch',0]],
+  e:'<b>Richtig.</b> „folgen“ + Dativ; feminin Dativ → der Anleitung.'},
  // Adjektivendungen (frisch halten)
  {tag:'Endung',prompt:'ein erfahren__ Entwickler <span class="ctx">(gemischt · Nom mask)</span>',o:[['-e',0],['-en',0],['-er',1]],
   e:'Gemischte Lücke → Adjektiv nimmt <b>-er</b>: ein erfahren<b>er</b> Entwickler.'},
  {tag:'Endung',prompt:'mit dem neu__ Framework <span class="ctx">(schwach · Dat)</span>',o:[['-e',0],['-en',1],['-em',0]],
-  e:'Nach „dem" (der-Wort) → schwach, Dat → <b>-en</b>.'},
+  e:'Nach „dem“ (der-Wort) → schwach, Dat → <b>-en</b>.'},
  {tag:'Endung',prompt:'gut__ Kaffee weckt mich. <span class="ctx">(stark · Nom mask)</span>',o:[['-e',0],['-er',1],['-en',0]],
   e:'Ohne Artikel → stark; Nom mask → <b>-er</b>: gut<b>er</b> Kaffee.'},
  {tag:'Endung',prompt:'Ich suche eine neu__ Stelle. <span class="ctx">(gemischt · Akk fem)</span>',o:[['-e',1],['-en',0],['-er',0]],
   e:'Gemischt, fem Akk → <b>-e</b>: eine neu<b>e</b> Stelle.'},
  {tag:'Endung',prompt:'bei schön__ Wetter <span class="ctx">(stark · Dat neutr)</span>',o:[['-e',0],['-en',0],['-em',1]],
-  e:'„bei"→Dat, ohne Artikel→stark; neutr Dat → <b>-em</b>: schön<b>em</b> Wetter.'},
+  e:'„bei“→Dat, ohne Artikel→stark; neutr Dat → <b>-em</b>: schön<b>em</b> Wetter.'},
  // Artikelwort + Adjektiv (die Last aus Lektion 05)
  {tag:'Artikelwort + Endung',prompt:'dieser neu__ Kollege <span class="ctx">(der-Wort → schwach · Nom mask)</span>',o:[['-e',1],['-en',0],['-er',0]],
   e:'der-Wort → SCHWACH; Nom mask → <b>-e</b>: dieser neu<b>e</b> Kollege.'},
@@ -145,10 +146,64 @@ const POOL=[
  {tag:'Artikelwort + Endung',prompt:'alle neu__ Mitarbeiter <span class="ctx">(der-Wort → schwach · Nom Plural)</span>',o:[['-e',0],['-en',1],['-er',0]],
   e:'der-Wort → SCHWACH Plural → <b>-en</b>: alle neu<b>en</b> Mitarbeiter.'},
  {tag:'Artikelwort + Endung',prompt:'kein gut__ Argument <span class="ctx">(ein-Wort → gemischt · Nom neutr)</span>',o:[['-e',0],['-es',1],['-en',0]],
-  e:'ein-Wort → GEMISCHTe Lücke; neutr → <b>-es</b>: kein gut<b>es</b> Argument.'}
+  e:'ein-Wort → GEMISCHTe Lücke; neutr → <b>-es</b>: kein gut<b>es</b> Argument.'},
+ // Mehr Fälle: Dativ-Verben, feste Präpositionen, Alltag und Büro
+ {tag:'Welcher Fall?',prompt:'Der Vertrag gehört <b>der Firma</b>.',o:[['Nominativ',0],['Akkusativ',0],['Dativ',1],['Genitiv',0]],
+  e:'<b>Dativ.</b> „gehören“ + Dativ — wem gehört er? → der Firma.'},
+ {tag:'Welcher Fall?',prompt:'Wegen <b>des Wetters</b> hat der Zug Verspätung.',o:[['Nominativ',0],['Akkusativ',0],['Dativ',0],['Genitiv',1]],
+  e:'<b>Genitiv.</b> „wegen“ + Genitiv (im Gespräch hörst du auch den Dativ).'},
+ {tag:'Welcher Fall?',prompt:'<b>Den Fehler</b> hat niemand bemerkt.',o:[['Nominativ',0],['Akkusativ',1],['Dativ',0],['Genitiv',0]],
+  e:'<b>Akkusativ.</b> Das Objekt steht auf Platz 1. Subjekt ist „niemand“ — wen/was hat niemand bemerkt? → den Fehler.'},
+ {tag:'Welcher Fall?',prompt:'<b>Dem Kunden</b> fehlen noch zwei Dokumente.',o:[['Nominativ',0],['Akkusativ',0],['Dativ',1],['Genitiv',0]],
+  e:'<b>Dativ.</b> „fehlen“ + Dativ — wem fehlen sie? Subjekt ist „zwei Dokumente“.'},
+ {tag:'Welcher Fall?',prompt:'Morgen kommt <b>der neue Nachbar</b> vorbei.',o:[['Nominativ',1],['Akkusativ',0],['Dativ',0],['Genitiv',0]],
+  e:'<b>Nominativ.</b> Das Subjekt muss nicht vorn stehen — wer kommt vorbei? → der neue Nachbar.'},
+ {tag:'Wähle den Artikel',prompt:'Dieses Fahrrad gehört ___ Nachbarn. <span class="ctx">(mask, Singular · gehören)</span>',o:[['der',0],['den',0],['dem',1]],
+  e:'„gehören“ + Dativ → <b>dem</b> Nachbarn.'},
+ {tag:'Wähle den Artikel',prompt:'Ich frage ___ Chef. <span class="ctx">(mask · fragen)</span>',o:[['der',0],['den',1],['dem',0]],
+  e:'„fragen“ + <b>Akkusativ</b> → den Chef. Aber: „antworten“ + Dativ → Ich antworte <b>dem</b> Chef.'},
+ {tag:'Wähle den Artikel',prompt:'Ich antworte ___ Chef heute noch. <span class="ctx">(mask · antworten)</span>',o:[['der',0],['den',0],['dem',1]],
+  e:'„antworten“ + <b>Dativ</b> → dem Chef. Aber: „fragen“ + Akkusativ → Ich frage <b>den</b> Chef.'},
+ {tag:'Wähle den Artikel',prompt:'Ohne ___ Ausweis geht es nicht. <span class="ctx">(mask · ohne)</span>',o:[['der',0],['den',1],['dem',0]],
+  e:'„ohne“ → Akkusativ → <b>den</b> Ausweis.'},
+ {tag:'Wähle den Artikel',prompt:'Seit ___ Umzug wohne ich in Oerlikon. <span class="ctx">(mask · seit)</span>',o:[['der',0],['den',0],['dem',1]],
+  e:'„seit“ → Dativ → <b>dem</b> Umzug.'},
+ {tag:'Wähle den Artikel',prompt:'Ich hänge den Mantel an ___ Haken. <span class="ctx">(mask · wohin?)</span>',o:[['der',0],['den',1],['dem',0]],
+  e:'„hängen“ mit Objekt = wohin? → Akkusativ → <b>den</b> Haken.'},
+ {tag:'Wähle den Artikel',prompt:'Der Mantel hängt an ___ Haken. <span class="ctx">(mask · wo?)</span>',o:[['der',0],['den',0],['dem',1]],
+  e:'Position = wo? → Dativ → <b>dem</b> Haken.'},
+ {tag:'Wähle den Artikel',prompt:'Wir warten auf ___ Handwerker. <span class="ctx">(mask, Singular · warten auf)</span>',o:[['der',0],['den',1],['dem',0]],
+  e:'„warten auf“ ist fest mit dem Akkusativ → <b>den</b> Handwerker.'},
+ {tag:'Wähle den Artikel',prompt:'Hast du an ___ Sitzung teilgenommen? <span class="ctx">(fem · teilnehmen an)</span>',o:[['die',0],['der',1],['das',0]],
+  e:'„teilnehmen an“ ist fest mit dem Dativ; feminin → <b>der</b> Sitzung.'},
+ {tag:'Wähle den Artikel',prompt:'Die Kosten ___ Umzugs waren hoch. <span class="ctx">(mask · wessen?)</span>',o:[['der',0],['dem',0],['des',1]],
+  e:'Wessen Kosten? → Genitiv mask → <b>des</b> Umzugs (Substantiv + -s).'},
+ {tag:'Richtig oder falsch?',prompt:'„Kannst du mir helfen?“',o:[['✅ Richtig',1],['❌ Falsch',0]],
+  e:'<b>Richtig.</b> „helfen“ + Dativ → <b>mir</b>, nicht „mich“.'},
+ {tag:'Richtig oder falsch?',prompt:'„Das Büro gefällt mich gut.“',o:[['✅ Richtig',0],['❌ Falsch',1]],
+  e:'<b>Falsch.</b> „gefallen“ + Dativ → Das Büro gefällt <b>mir</b> gut.'},
+ {tag:'Richtig oder falsch?',prompt:'„Ich gratuliere dir zum neuen Job.“',o:[['✅ Richtig',1],['❌ Falsch',0]],
+  e:'<b>Richtig.</b> „gratulieren“ + Dativ (dir) + „zu“ + Dativ (zum neuen Job).'},
+ {tag:'Richtig oder falsch?',prompt:'„Ich rufe dem Vermieter morgen an.“',o:[['✅ Richtig',0],['❌ Falsch',1]],
+  e:'<b>Falsch.</b> „anrufen“ + Akkusativ → Ich rufe <b>den</b> Vermieter an.'},
+ {tag:'Endung',prompt:'Wir suchen einen zuverlässig__ Nachmieter. <span class="ctx">(gemischt · Akk mask)</span>',o:[['-e',0],['-en',1],['-er',0]],
+  e:'Akk mask → immer <b>-en</b>: einen zuverlässig<b>en</b> Nachmieter.'},
+ {tag:'Endung',prompt:'viele offen__ Fragen <span class="ctx">(stark · Nom Plural)</span>',o:[['-e',1],['-en',0],['-er',0]],
+  e:'Nach „viele“ → stark; Plural Nom → <b>-e</b>: viele offen<b>e</b> Fragen.'},
+ {tag:'Artikelwort + Endung',prompt:'mit unserer neu__ Architektin <span class="ctx">(ein-Wort · Dat fem)</span>',o:[['-e',0],['-en',1],['-er',0]],
+  e:'„unserer“ zeigt das Signal schon; Dativ → <b>-en</b>: mit unserer neu<b>en</b> Architektin.'},
+ {tag:'Artikelwort + Endung',prompt:'keine gut__ Argumente <span class="ctx">(ein-Wort · Akk Plural)</span>',o:[['-e',0],['-en',1],['-er',0]],
+  e:'Nach „keine“ im Plural immer <b>-en</b>: keine gut<b>en</b> Argumente.'},
+ {tag:'Artikelwort + Endung',prompt:'Ich habe jedes einzeln__ Ticket geprüft. <span class="ctx">(der-Wort → schwach · Akk neutr)</span>',o:[['-e',1],['-en',0],['-es',0]],
+  e:'der-Wort → SCHWACH; Akk neutr → <b>-e</b>: jedes einzeln<b>e</b> Ticket.'},
+ {tag:'Artikelwort + Endung',prompt:'Welcher neu__ Termin passt dir? <span class="ctx">(der-Wort → schwach · Nom mask)</span>',o:[['-e',1],['-en',0],['-er',0]],
+  e:'der-Wort → SCHWACH; Nom mask → <b>-e</b>: welcher neu<b>e</b> Termin.'},
+ {tag:'Artikelwort + Endung',prompt:'Sie hat ihr alt__ Büro vermisst. <span class="ctx">(ein-Wort → gemischt · Akk neutr)</span>',o:[['-e',0],['-en',0],['-es',1]],
+  e:'ein-Wort → GEMISCHTe Lücke; neutr → <b>-es</b>: ihr alt<b>es</b> Büro.'}
 ];
 
 const ROUND=8;
+let deck=[];
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot');
 const quiz=document.getElementById('quiz'),summary=document.getElementById('summary');
@@ -158,7 +213,9 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.rando
 function render(){
   score=0;total=0;answered=0; scEl.textContent=0;
   quiz.innerHTML='';summary.innerHTML='';
-  const set=shuffle(POOL).slice(0,ROUND);
+  // Stapel: erst wenn alle Fragen dran waren, wird neu gemischt — so wiederholt sich nichts sofort.
+  if(deck.length<ROUND)deck=deck.concat(shuffle(POOL.filter(q=>!deck.includes(q))));
+  const set=deck.splice(0,ROUND);
   totEl.textContent=set.length;
   set.forEach(q=>makeQ(q));
 }

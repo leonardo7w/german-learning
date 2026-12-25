@@ -71,6 +71,8 @@
   code{background:#eef0f7; padding:1px 5px; border-radius:4px; font-size:.9em;}
   footer{margin-top:26px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -127,9 +129,9 @@
       <tr class="gen"><td class="c"><span class="pill gen">GEN</span> wessen?</td><td class="hl">des</td><td>der</td><td>des</td><td>der</td></tr>
     </table>
     <div class="tip"><b>80/20-Trick:</b> Feminin, Neutrum und Plural ändern sich zwischen Nom und Akk
-    fast nicht. Die echte Bewegung steckt in der <b>maskulinen Spalte</b> (<b>der → den → dem → des</b>)
+    <b>nie</b>. Die echte Bewegung steckt in der <b>maskulinen Spalte</b> (<b>der → den → dem → des</b>)
     und in der <b>Dativ-Zeile</b>. Wer diese beiden beherrscht, schafft die meisten Sätze.
-    <br>Dazu zwei Endungen am Substantiv: <b>Dativ Plural</b> bekommt ein <b>-n</b> (mit den Kinder<b>n</b>),
+    <br>Dazu zwei Endungen am Substantiv: <b>Dativ Plural</b> bekommt ein <b>-n</b> (mit den Kinder<b>n</b>; nicht bei Plural auf -n oder -s: mit den Autos),
     und im <b>Genitiv mask./neutr.</b> kommt <b>-s/-es</b> dazu (des Mann<b>es</b>).</div>
     <p class="en">Alle Tabellen (auch ein/kein/mein) findest du im druckbaren
     <a href="../reference/0001-case-system-cheatsheet.html">Spickzettel zum Kasussystem</a>.</p>
@@ -175,9 +177,9 @@
     <p>Unklar, warum ein Verb den Dativ verlangt? Willst du mehr Übungen oder Beispiele aus
     <i>deinem</i> Bereich? Schreib es einfach in den Chat. Gute nächste Schritte:</p>
     <ul>
-      <li>„Frag mich mündlich mit schwereren Sätzen zu den Fällen."</li>
-      <li>„Warum stehen <i>helfen, danken, folgen, gefallen</i> mit dem Dativ?"</li>
-      <li>„Ich bin bereit — erklär mir als Nächstes die Adjektivendungen." (Lektion 02 baut direkt darauf auf.)</li>
+      <li>„Frag mich mündlich mit schwereren Sätzen zu den Fällen.“</li>
+      <li>„Warum stehen <i>helfen, danken, folgen, gefallen</i> mit dem Dativ?“</li>
+      <li>„Ich bin bereit — erklär mir als Nächstes die Adjektivendungen.“ (Lektion 02 baut direkt darauf auf.)</li>
     </ul>
   </div>
 
@@ -188,6 +190,7 @@
   </nav>
   <p style="text-align:center;font-size:.85rem;color:#5b6172;margin:8px 0 0;">📎
     <a href="../reference/0001-case-system-cheatsheet.html">Spickzettel</a> ·
+    <a href="../games/gender.html">Spiel: Der · Die · Das</a> ·
     <a href="../glossary.html">Glossar</a> · <a href="../mission.html">Mission</a></p>
 
   <footer>
@@ -244,13 +247,13 @@ const A=document.getElementById('partA');
  {prompt:'<b>Die Katze</b> schläft auf dem Sofa.',
   correct:'nom', explain:'Frage: <b>wer</b> schläft? → die Katze. Das Subjekt steht immer im Nominativ.'},
  {prompt:'Ich kaufe <b>den Apfel</b>.',
-  correct:'akk', explain:'Frage: <b>wen/was</b> kaufe ich? → den Apfel. Direktes Objekt = Akkusativ („der Apfel" → „den").'},
+  correct:'akk', explain:'Frage: <b>wen/was</b> kaufe ich? → den Apfel. Direktes Objekt = Akkusativ („der Apfel“ → „den“).'},
  {prompt:'Sie hilft <b>dem Kind</b>.',
   correct:'dat', explain:'<b>helfen</b> steht immer mit dem Dativ — hier gibt es kein Akkusativobjekt. wem? → dem Kind.'},
  {prompt:'Das ist das Fahrrad <b>des Lehrers</b>.',
   correct:'gen', explain:'<b>wessen</b> Fahrrad? → des Lehrers. Besitz = Genitiv (das Substantiv bekommt ein -s).'},
  {prompt:'Er gibt <b>der Frau</b> einen Tipp.',
-  correct:'dat', explain:'wem gibt er den Tipp? → der Frau. Der Empfänger bei „geben" steht im Dativ.'},
+  correct:'dat', explain:'wem gibt er den Tipp? → der Frau. Der Empfänger bei „geben“ steht im Dativ.'},
  {prompt:'<b>Der Zug</b> kommt zu spät.',
   correct:'nom', explain:'wer/was kommt? → der Zug. Subjekt = Nominativ.'}
 ].forEach(d=>makeMC(A,{prompt:d.prompt, options:caseOpts(d.correct), explain:d.explain}));
@@ -262,18 +265,18 @@ function artQ(prompt, choices, correct, explain){
 }
 [
  artQ('Ich sehe ___ Mann. <span class="en">(maskulin · direktes Objekt → Akk)</span>',['der','den','dem'],'den',
-   'Akkusativ maskulin: der → <b>den</b>. „sehen" verlangt ein direktes Objekt.'),
+   'Akkusativ maskulin: der → <b>den</b>. „sehen“ verlangt ein direktes Objekt.'),
  artQ('Er gibt ___ Frau Blumen. <span class="en">(feminin · Empfänger → Dat)</span>',['die','der','den'],'der',
    'Dativ feminin = <b>der</b>. Die Frau ist Empfängerin, also Dativ.'),
- artQ('Wir fahren mit ___ Bus. <span class="en">(maskulin · nach „mit")</span>',['der','den','dem'],'dem',
+ artQ('Wir fahren mit ___ Bus. <span class="en">(maskulin · nach „mit“)</span>',['der','den','dem'],'dem',
    '<b>mit</b> steht immer mit dem Dativ → maskulin <b>dem</b> Bus.'),
- artQ('Ich helfe ___ Kindern. <span class="en">(Plural · „helfen")</span>',['die','den','der'],'den',
-   '„helfen" + Dativ, und Dativ Plural = <b>den</b> (Substantiv: Kinder → Kinder<b>n</b>).'),
+ artQ('Ich helfe ___ Kindern. <span class="en">(Plural · „helfen“)</span>',['die','den','der'],'den',
+   '„helfen“ + Dativ, und Dativ Plural = <b>den</b> (Substantiv: Kinder → Kinder<b>n</b>).'),
  artQ('Sie liest ___ Buch. <span class="en">(neutrum · direktes Objekt → Akk)</span>',['das','dem','des'],'das',
    'Neutrum ändert sich von Nom zu Akk nicht: <b>das</b> Buch.'),
  artQ('Das ist das Haus ___ Familie. <span class="en">(feminin · Besitz → Gen)</span>',['die','der','den'],'der',
    'Genitiv feminin = <b>der</b>: das Haus <b>der</b> Familie.'),
- artQ('Ich kaufe ein Geschenk für ___ Chef. <span class="en">(maskulin · nach „für")</span>',['der','den','dem'],'den',
+ artQ('Ich kaufe ein Geschenk für ___ Chef. <span class="en">(maskulin · nach „für“)</span>',['der','den','dem'],'den',
    '<b>für</b> steht immer mit dem Akkusativ → maskulin <b>den</b> Chef.'),
  artQ('___ Termin ist um neun Uhr. <span class="en">(maskulin · Subjekt → Nom)</span>',['Der','Den','Dem'],'Der',
    'Subjekt = Nominativ → <b>Der</b> Termin.')
@@ -282,23 +285,23 @@ function artQ(prompt, choices, correct, explain){
 // TEIL C (richtig vs. falsch)
 const C=document.getElementById('partC');
 function tfQ(sentence, isCorrect, explain){
-  return {prompt:'„'+sentence+'"',
+  return {prompt:'„'+sentence+'“',
     options:[{label:'✅ Richtig',correct:isCorrect},{label:'❌ Falsch',correct:!isCorrect}],
     explain:explain};
 }
 [
  tfQ('Ich helfe den Mann.', false,
-   '<b>Falsch.</b> „helfen" steht mit dem Dativ → <b>dem</b> Mann. (den = Akkusativ.)'),
+   '<b>Falsch.</b> „helfen“ steht mit dem Dativ → <b>dem</b> Mann. (den = Akkusativ.)'),
  tfQ('Er gibt dem Kind einen Ball.', true,
    '<b>Richtig.</b> dem Kind = Dativ (Empfänger), einen Ball = Akkusativ (Objekt).'),
  tfQ('Ich fahre mit dem Auto zur Arbeit.', true,
-   '<b>Richtig.</b> „mit" → Dativ, neutrum „das Auto" → <b>dem</b> Auto.'),
+   '<b>Richtig.</b> „mit“ → Dativ, neutrum „das Auto“ → <b>dem</b> Auto.'),
  tfQ('Sie dankt den Lehrer.', false,
-   '<b>Falsch.</b> „danken" + Dativ → <b>dem</b> Lehrer.'),
+   '<b>Falsch.</b> „danken“ + Dativ → <b>dem</b> Lehrer.'),
  tfQ('Das ist die Tasche der Frau.', true,
    '<b>Richtig.</b> Genitiv feminin = der: die Tasche der Frau.'),
  tfQ('Ich besuche dem Freund.', false,
-   '<b>Falsch.</b> „besuchen" verlangt ein direktes Objekt → Akkusativ <b>den</b> Freund.')
+   '<b>Falsch.</b> „besuchen“ verlangt ein direktes Objekt → Akkusativ <b>den</b> Freund.')
 ].forEach(q=>makeMC(C,q));
 
 // KARTEIKARTEN
@@ -318,12 +321,12 @@ cards.forEach(([front,back])=>{
 // TEIL E — Szene
 const E=document.getElementById('partE');
 [
- artQ('Kollege: „Können Sie ___ Chef diese E-Mail weiterleiten?" <span class="en">(an wen? → Empfänger → Dat)</span>',['der','den','dem'],'dem',
-   '„weiterleiten" — du leitest sie <i>an jemanden</i> weiter (Empfänger) → Dativ <b>dem</b> Chef.'),
- artQ('Sie: „Natürlich. Ich brauche nur ___ Termin im Kalender." <span class="en">(maskulin · direktes Objekt → Akk)</span>',['der','den','dem'],'den',
-   '„brauchen" verlangt ein direktes Objekt → Akkusativ <b>den</b> Termin.'),
- artQ('Kollege: „Danke! Das hilft ___ Team sehr." <span class="en">(neutrum · „helfen")</span>',['das','dem','des'],'dem',
-   '„helfen" + Dativ, neutrum „das Team" → <b>dem</b> Team.')
+ artQ('Kollege: „Können Sie ___ Chef diese E-Mail schicken?“ <span class="en">(wem? → Empfänger → Dat)</span>',['der','den','dem'],'dem',
+   '„jemandem etwas schicken“: Empfänger (wem?) = Dativ → <b>dem</b> Chef; Objekt (was?) = Akkusativ → diese E-Mail.'),
+ artQ('Sie: „Natürlich. Ich brauche nur ___ Termin im Kalender.“ <span class="en">(maskulin · direktes Objekt → Akk)</span>',['der','den','dem'],'den',
+   '„brauchen“ verlangt ein direktes Objekt → Akkusativ <b>den</b> Termin.'),
+ artQ('Kollege: „Danke! Das hilft ___ Team sehr.“ <span class="en">(neutrum · „helfen“)</span>',['das','dem','des'],'dem',
+   '„helfen“ + Dativ, neutrum „das Team“ → <b>dem</b> Team.')
 ].forEach(q=>makeMC(E,q));
 
 tallyUp();

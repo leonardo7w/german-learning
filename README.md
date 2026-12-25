@@ -24,10 +24,12 @@ thing at a time — and track your progress across sessions.
 | `GLOSSARY.md` | Canonical German terms you've mastered |
 | `lessons/` | Self-contained HTML lessons (`0001-…html`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
+| `games/` | Nine spaced-repetition games (gender, verbs, endings, phrases, Swiss Standard German…) |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 
-> The content files are created on demand as you learn — the repo starts mostly empty by design.
+> No build step: open `index.html` in a browser. Game progress is stored in that browser's
+> `localStorage`; the games page can save it to a file and load it again on another device.
 
 ## Updating the skill
 
