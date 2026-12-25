@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Der Verb-Tresor (unregelmäßige Verben)</title>
+<style>
+  :root{--steel:#39415a;--steel2:#262c40;--gold:#ffd166;}
+  .playing .lead,.playing .eyebrow,.playing .home,.playing footer,.playing .gamenav{display:none;} .playing h1{font-size:1.05rem;color:var(--muted);margin:0 0 6px;}
+  .playing #panel{padding:10px;} #app.playing{padding:10px 10px 50px;}
+  #panel *{-webkit-tap-highlight-color:transparent;}
+  .gamenav a{display:inline-flex;align-items:center;min-height:42px;}
+  h2.sub{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 8px;}
+  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:1.12rem;padding:14px;cursor:pointer;}
+  .go small{display:block;font-weight:600;font-size:.86rem;opacity:.92;}
+  .skip{min-height:40px;} .say{min-height:40px;} .btns{flex-wrap:wrap;} .btns button{min-height:46px;flex:1 1 120px;}
+  /* ---- vault wall ---- */
+  .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;margin:0 -8px;padding:14px 6px;border-radius:14px;background:linear-gradient(#4a5370,var(--steel2));}
+  @media (min-width:560px){.wall{grid-template-columns:repeat(5,minmax(0,1fr));}}
+  .door{display:flex;flex-direction:column;align-items:center;border:0;background:none;color:#fff;cursor:pointer;padding:4px 0;border-radius:12px;line-height:1.25;text-align:center;min-width:0;}
+  .door:hover .ring{filter:brightness(1.15);} .wall :focus-visible{outline-color:var(--gold);}
+  .ring{position:relative;flex:none;display:block;width:78px;height:78px;margin:0 auto 6px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),#6b7694 0);perspective:300px;}
+  .ring::before{content:'';position:absolute;inset:6px;border-radius:50%;background:#20263a;}
+  .disc{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c3cbdd,#7f8aa8 55%,#5a6583);box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;}
+  .disc svg{width:68%;} .open .ring::before{background:radial-gradient(#fff3c4,var(--gold) 60%,#c8922e);} .open .disc{transform-origin:0 50%;transform:rotateY(-66deg);}
+  .open .ring::after{content:'★';position:absolute;inset:0 0 0 22px;display:grid;place-items:center;color:#7a5200;font-size:1.5rem;}
+  .door b{display:block;font-size:.88rem;overflow-wrap:anywhere;} .door small{display:block;font-size:.76rem;color:#d5dbea;} .door small.jam{color:#ffc2b3;font-weight:700;}
+  .door.next .ring{box-shadow:0 0 0 3px #fff;}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
+  .modes button{display:flex;flex-direction:column;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;line-height:1.35;} .modes button:hover{border-color:var(--accent);}
+  .modes b{display:block;} .modes small{color:var(--muted);font-size:.82rem;display:block;}
+  /* ---- one family ---- */
+  .pattern{font-size:1.9rem;font-weight:800;text-align:center;line-height:1.25;color:var(--accent);} .rule{margin:.4em 0 0;}
+  .vo{color:var(--warm);font-weight:800;} .aux{font-weight:700;color:var(--haben);} .aux.ist{color:var(--sein);}
+  .gold{background:linear-gradient(#fff8e0,#ffeab0);border:1.5px solid #e0a72e;border-radius:12px;padding:10px 14px;margin-top:14px;} .gold q{font-weight:800;font-size:1.12rem;} .gold p{margin:.2em 0 0;font-size:.92rem;}
+  .gold q{quotes:'„' '“';}
+  .vrow{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.45;} .vrow .in{min-width:0;overflow-wrap:anywhere;} .vrow.sub2{padding-left:16px;} .vrow small{color:var(--muted);font-size:.84rem;}
+  .lamps{flex:none;display:flex;gap:3px;padding-top:2px;} .lamps i{width:20px;height:20px;border-radius:50%;border:1.5px solid #9aa6c4;font-style:normal;font-size:.72rem;font-weight:800;line-height:17px;text-align:center;color:#fff;background:#fff;}
+  .lamps .on{background:var(--good);border-color:var(--good);} .lamps .star{background:#8a5a00;border-color:#8a5a00;} .lamps .jam{background:var(--bad);border-color:var(--bad);}
+  .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin:4px 0;} .key span{display:inline-flex;gap:5px;align-items:center;} .key .lamps{padding:0;}
+  /* ---- a round ---- */
+  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;}
+  .dots{display:flex;gap:4px;margin:0 0 8px;} .dots i{flex:1;max-width:44px;height:18px;border-radius:5px;background:#e9ecf5;font-style:normal;font-size:.74rem;font-weight:800;line-height:18px;text-align:center;color:#fff;}
+  .dots .ok{background:var(--good)} .dots .no{background:var(--bad)} .dots .now{box-shadow:inset 0 0 0 2px var(--accent);}
+  .who{text-align:center;line-height:1.3;margin-bottom:6px;} .who .verb{font-size:1.5rem;font-weight:800;} .who .meta{color:var(--muted);font-size:.9rem;}
+  .plate{display:inline-block;border-radius:8px;background:#eef4fc;color:var(--accent);font-weight:800;padding:2px 12px;font-size:.95rem;margin:4px 0;}
+  .who .skip{padding:4px 8px;}
+  .safe{display:grid;perspective:1300px;} .safe>*{grid-area:1/1;min-width:0;}
+  .front{border:5px solid var(--steel2);border-radius:18px;padding:8px 6px 10px;color:#fff;background:linear-gradient(150deg,#66718f,var(--steel));transform-origin:0 50%;transition:transform .9s cubic-bezier(.5,0,.3,1) .25s,opacity .25s .9s,visibility 0s 1.15s;}
+  .lights{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.8rem;margin-bottom:4px;} .lights i{width:13px;height:13px;border-radius:50%;background:#7be0a3;box-shadow:0 0 6px #7be0a3;} .lights i.off{background:none;border:2px solid #aab4cc;box-shadow:none;}
+  .dials{display:grid;gap:5px;} .dial{min-width:0;text-align:center;border-radius:12px;padding:3px;border:2px solid transparent;}
+  .dial .cap{font-size:.8rem;line-height:1.25;font-weight:700;} .dial .cap small{display:block;font-weight:500;font-size:.72rem;color:#d5dbea;}
+  .tw{display:block;width:100%;height:42px;border:0;background:none;color:#fff;font-size:1.05rem;cursor:pointer;border-radius:8px;touch-action:manipulation;} .tw:hover:enabled{background:rgba(255,255,255,.14);} .tw:disabled{opacity:.25;cursor:default;}
+  .win{position:relative;height:138px;overflow:hidden;border-radius:10px;color:var(--ink);cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;
+    background:linear-gradient(#98a2bb,#e9edf6 28%,#fff 40%,#fff 60%,#e9edf6 72%,#98a2bb);box-shadow:inset 0 0 0 2px var(--steel2);}
+  .win:focus-visible{outline:3px solid var(--gold);outline-offset:1px;}
+  .win span{display:grid;place-content:center;height:46px;padding:0 3px;font-size:.86rem;font-weight:600;line-height:1.15;overflow-wrap:anywhere;color:#454c61;}
+  .win .c{font-size:.95rem;font-weight:800;color:var(--ink);border:solid var(--steel2);border-width:2px 0;background:#fff;} .win span.s{font-size:.79rem;line-height:1.08;} .win small{display:block;font-size:.78rem;font-weight:700;line-height:1.05;}
+  .dial.ok .c{background:var(--good-bg);color:#155e34;border-color:var(--good);} .dial.no .c{background:var(--bad-bg);color:#922;border-color:var(--bad);}
+  .dial.ok .win,.dial.ok .win>*{cursor:default;} .dial.ok .win span:not(.c){visibility:hidden;}
+  .handle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:12px;background:var(--gold);color:#3a2a00;font-weight:800;font-size:1.08rem;cursor:pointer;touch-action:manipulation;}
+  .handle svg{width:38px;height:38px;transition:transform .35s;} .handle:hover svg{transform:rotate(20deg);} .turned .handle svg{transform:rotate(200deg);}
+  .inside{border:5px solid var(--steel2);border-radius:18px;padding:12px 12px 14px;background:radial-gradient(circle at 50% 0,#fffbe9,#ffe9ab);visibility:hidden;text-align:center;} .inside.alarm{background:var(--bad-bg);}
+  .safe.open .inside{visibility:visible;} .safe.open .front{transform:rotateY(-100deg);opacity:0;visibility:hidden;}
+  .forms{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;width:fit-content;max-width:100%;margin:6px auto;font-size:1.15rem;font-weight:700;line-height:1.4;} .forms dt{font-weight:500;color:var(--muted);font-size:.86rem;align-self:center;} .forms dd{margin:0;overflow-wrap:anywhere;}
+  .inside p{margin:.4em 0;font-size:.94rem;} .kin{background:rgba(255,255,255,.7);border-radius:10px;padding:6px 10px;}
+  .fb{line-height:1.5;text-align:left;} .fb p{margin:.4em 0;} .fb.hint{background:#fffaf0;color:#6b4a00;} .fb .big2{font-size:1.1rem;font-weight:600;color:var(--ink);} .fb small,.last small{font-weight:500;}
+  .opts.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .opts.two .opt{min-height:78px;text-align:center;line-height:1.3;padding:8px;} .opt .pt{display:block;font-size:1.12rem;} .opt small{display:block;font-weight:500;color:var(--muted);}
+  /* ---- sentences ---- */
+  .task{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:4px 0 10px;} .task .verb{font-size:1.35rem;font-weight:800;}
+  .chip{border-radius:20px;padding:3px 13px;font-weight:800;font-size:.92rem;color:#fff;background:var(--accent);} .chip.t{background:#6b3fa0;} .chip.f{background:#8a4a00;} .chip.k{background:#7a5200;}
+  .sent{font-size:1.2rem;font-weight:600;line-height:2.3;text-align:center;margin:.6em 0;} .hole{margin:4px 5px;width:7.2em;max-width:100%;padding:7px 8px;border:1.5px solid #9aa6c4;border-radius:9px;font-weight:700;font-size:1.05rem;text-align:center;background:#fff;}
+  .hole.ok{border-color:var(--good);background:var(--good-bg);color:#155e34;} .hole.no{border-color:var(--bad);background:var(--bad-bg);color:#922;}
+  .from{text-align:center;color:var(--muted);margin:0;} .last{min-height:2.9em;margin:0 0 8px;padding:6px 10px;border-radius:9px;font-size:.92rem;line-height:1.4;background:#f4f6fb;color:var(--muted);} .last.ok{background:var(--good-bg);color:#155e34;}
+  .clock{display:flex;align-items:center;gap:10px;margin:2px 0 8px;} .clock b{font-size:1.3rem;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums;} .clock div{flex:1;height:12px;background:#e9ecf5;border-radius:8px;overflow:hidden;} .clock i{display:block;height:100%;background:var(--accent);} .clock.low b{color:var(--bad);} .clock.low i{background:var(--bad);}
+  .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;} .check input{width:22px;height:22px;}
+  .missed .vrow{font-size:.98rem;} .steps{padding-left:1.3em;margin:.4em 0;} .steps li{margin:.3em 0;}
+  .state{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:.92rem;margin-top:8px;}
+  /* ---- a family door opens ---- */
+  .vault{position:relative;width:200px;height:200px;margin:18px auto;perspective:900px;} .vault>*{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;}
+  .vault .in2{border:12px solid var(--steel);background:radial-gradient(#fffbe0,var(--gold) 65%,#c8922e);font-size:4.4rem;color:#7a5200;} .vault .leaf{inset:10px;background:radial-gradient(circle at 35% 28%,#c3cbdd,#7f8aa8 55%,#5a6583);transform-origin:0 50%;transform:rotateY(-104deg);} .leaf svg{width:70%;}
+  @media (prefers-reduced-motion:no-preference){
+    .win.up span{animation:up .13s ease-out;} .win.down span{animation:down .13s ease-out;} @keyframes up{from{transform:translateY(-34px)}} @keyframes down{from{transform:translateY(34px)}}
+    .front.bad{animation:shake .32s;} @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+    .vault .leaf{animation:swing 1.1s .95s cubic-bezier(.5,0,.3,1) both;} @keyframes swing{from{transform:none}} .leaf svg{animation:spin .95s ease-in-out both;} @keyframes spin{from{transform:rotate(-290deg)}}
+    .rise{animation:rise .5s 1.7s both;} @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js?v=6"></script>
+<script src="data/answers.js?v=6"></script>
+<script src="data/perfekt.js?v=6"></script>
+<script src="data/tresor.js?v=6"></script>
+<script>
+(()=>{
+'use strict';
+/* Progress ids per verb: <id> = dials, <id>#satz = typed in a sentence, <id>#fam = sorted into the family, <id>#k2 = Konjunktiv II.
+   A lamp is on from box 2 (the last answer was right). A door opens when all its lamps are on, and then stays open.
+   Storage (deutschgame:tresor:…): open {door id: day} · best {fam,dial,satz,master,k2: points, level} · opts {calm} */
+const {esc,shuffle,load,store,norm}=DG, T=DG.tresor, VERBS=T.verbs, KEY='deutschgame:tresor', P=DG.progress('tresor');
+const BONUS={id:'k2',name:'Konjunktiv II',bonus:true,verbs:T.k2,
+  rule:'Basis ist das Präteritum, meist mit Umlaut und ‑e: kam – käme, wusste – wüsste, gab – gäbe. Mit diesen Formen klingst du höflich und sprichst über Dinge, die nicht (oder noch nicht) real sind. '+
+    'Heute benutzt man die kurze Form nur bei häufigen Verben. Bei den meisten anderen ist „würde“ + Infinitiv normal: ich würde helfen.',
+  gold:['Wenn das Wörtchen wenn nicht wär’, wär’ mein Vater Millionär.','Antwort für Leute, die zu oft „wenn“ sagen: Wünschen allein hilft nicht.']};
+const DOORS=[...T.families,BONUS];
+const map=k=>{ const v=load(KEY+k,{}); return v&&typeof v==='object'&&!Array.isArray(v)?v:{}; };
+let opened=map(':open'), best=map(':best'), opts=map(':opts');
+store(KEY+':n',VERBS.length);
+
+const {root,panel,$}=DG.page({title:'Der Verb-Tresor 🔐',tag:'Unregelmäßige Verben',
+  subtitle:'Unregelmäßige Verben sind kein Zufall: Fast alle gehören zu einer <b>Familie</b> mit demselben Vokalmuster. Finde das Muster, knack die Kombination und öffne alle '+DOORS.length+' Türen.',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="perfekt.html">Perfekt &amp; Präteritum →</a></nav>'+
+    '<footer>Zu Lektion 06. Formen maschinell gegen ein Konjugationswörterbuch geprüft. Zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
+
+const WHEEL='<svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#20263a" stroke-width="9" stroke-linecap="round"><path d="M0 0V-36M0 0L31 18M0 0L-31 18"/></g>'+
+  '<g fill="#20263a"><circle cy="-38" r="9"/><circle cx="33" cy="19" r="9"/><circle cx="-33" cy="19" r="9"/><circle r="15"/></g><circle r="6" fill="#ffd166"/></svg>';
+const TENSE={p:'Präsens',t:'Präteritum',f:'Perfekt',k:'Konjunktiv II'};
+const q=t=>'„'+esc(t)+'“', en=t=>'<span lang="en">'+esc(t)+'</span>', any=a=>a[Math.random()*a.length|0];
+
+// ---- sounds: the toolkit has no clicks, so the lock makes its own ----
+let ac=null;
+function noise(notes){
+  if(DG.muted()) return;
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+    notes.forEach(([f,at,len,vol,type])=>{ const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+at; o.type=type||'square'; o.frequency.value=f;
+      g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len); });
+  }catch(e){}
+}
+const tick=()=>noise([[1700,0,.018,.05],[420,.004,.03,.05]]);
+const clunk=()=>noise([[95,0,.16,.16,'triangle'],[62,.12,.25,.16,'triangle'],[523,.3,.14,.06,'sine'],[784,.42,.3,.06,'sine']]);
+
+// ---- progress ----
+const lit=cid=>P.seen(cid)&&P.box(cid)>=2;
+const lamps=(door,v)=>door.bonus?[v.id]:[v.id,v.id+'#satz'];
+const missing=(door,track='')=>door.verbs.filter(v=>!lit(v.id+track));
+function info(door){
+  const ids=door.verbs.flatMap(v=>lamps(door,v)), on=ids.filter(lit).length;
+  return {n:door.verbs.length,done:door.verbs.filter(v=>lamps(door,v).every(lit)).length,pct:100*on/ids.length,open:!!opened[door.id],started:ids.some(P.seen)};
+}
+const openCount=()=>DOORS.filter(d=>opened[d.id]).length;
+function status(){
+  const ids=DOORS.flatMap(d=>d.verbs.flatMap(v=>lamps(d,v)));
+  if(!ids.some(P.seen)&&!Object.keys(best).length) return;
+  DG.status('tresor',openCount()+' / '+DOORS.length+' Tresore offen',Math.round(100*ids.filter(lit).length/ids.length));
+}
+// Doors that are complete now but were not open yet.
+function unlock(){
+  const f=DOORS.filter(d=>!opened[d.id]&&info(d).done===d.verbs.length);
+  if(f.length){ f.forEach(d=>opened[d.id]=DG.day()); store(KEY+':open',opened); status(); }
+  return f;
+}
+const low=track=>(a,b)=>P.box(a.id+track)-P.box(b.id+track);
+// Due verbs first, then new ones; only if there is nothing to do, the rest.
+function pick(list,track,n,order){
+  const is=v=>P.seen(v.id+track), due=shuffle(list.filter(v=>P.isDue(v.id+track))).sort(low(track)), fresh=list.filter(v=>!is(v));
+  const need=due.concat(order?fresh:shuffle(fresh).sort((a,b)=>track==='#satz'?lit(b.id)-lit(a.id):0));
+  if(!n) n=need.length<=10?10:8;
+  return (need.length?need:shuffle(list).sort(low(track))).slice(0,n);
+}
+// What this door needs next: first the dials, then the sentences.
+function step(door){
+  const word=(n,a,b)=>n+' '+(n===1?a:b);
+  if(door.bonus){ const m=missing(door); return m.length?{kind:'k2',door,items:pick(m,'',10),text:word(m.length,'Form fehlt','Formen fehlen')+' noch'}:null; }
+  const d=missing(door), s=missing(door,'#satz');
+  return d.length?{kind:'dial',door,items:pick(d,'',0,true),text:word(d.length,'Kombination fehlt','Kombinationen fehlen')+' noch'}
+    :s.length?{kind:'satz',door,items:pick(s,'#satz',0,true),text:word(s.length,'Satz fehlt','Sätze fehlen')+' noch'}:null;
+}
+function next(){
+  for(const [track,kind,name] of [['','dial','Kombinationen'],['#satz','satz','Sätze'],['','k2','Formen im Konjunktiv II']]){
+    const list=kind==='k2'?T.k2:VERBS, due=list.filter(v=>P.isDue(v.id+track));
+    if(due.length>=4) return {kind,items:pick(due,track,8),title:'Wiederholen',text:due.length+' '+name+' sind heute fällig'};
+  }
+  const door=DOORS.filter(d=>!opened[d.id]).map(d=>[d,info(d).pct]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0], s=door&&step(door);
+  return s?{...s,title:door.name}:{kind:'master',title:'Meistertresor',text:openCount()===DOORS.length?'Alle Türen sind offen. Bleib in Form!':'12 Sätze gegen die Uhr'};
+}
+
+// ---- forms as HTML, the stem vowel is highlighted ----
+const mark=(w,slot)=>{ const s=T.stem(w,slot); return esc(w.slice(0,s.at))+'<span class="vo">'+esc(s.v)+'</span>'+esc(w.slice(s.at+s.v.length)); };
+const infin=v=>esc(v.pre)+mark(v.bare,3);
+function form(v,slot){
+  const w=v.right[slot];
+  return slot<2?(v.sep?mark(w,slot)+' '+esc(v.pre):esc(v.pre)+mark(w,slot)):esc(v.pre)+mark(v.pre&&!v.sep?w.replace(/^ge/,''):w,2);
+}
+const aux=a=>'<span class="aux '+a+'">'+a+'</span>';
+const perfekt=v=>aux(v.auxes[0])+' '+form(v,2)+(v.auxes[1]?' <small>(🇨🇭 auch: '+v.auxes[1]+')</small>':'');
+const chain=v=>'<b>'+infin(v)+'</b> – '+form(v,0)+' – '+form(v,1)+(v.fam.modal?'':' – '+perfekt(v));
+const say=v=>[v.name,v.dials[0][0].t,v.dials[1][0].t].concat(v.fam.modal?[]:v.auxes[0]+' '+v.pp).join(', ');
+// {gap} → the solution; typed = what was entered, if one of several right words
+const solve=(text,typed=[],b=['<b>','</b>'])=>{ let i=0; return text.split(/(\{[^}]+\})/).map(p=>{ if(p[0]!=='{') return b[0]?esc(p):p;
+  const a=p.slice(1,-1).split('/'), t=typed[i++], w=a.find(x=>t!=null&&norm(x)===norm(t))||a[0]; return b[0]+w+b[1]; }).join(''); };
+
+// ---- screens ----
+let round=null, cur=null, timer=0, beat=0, keys=null, shown=0;
+// The second tap of a double tap must not hit a button that has just appeared.
+panel.addEventListener('click',e=>{ if(Date.now()-shown<300){ e.preventDefault(); e.stopPropagation(); } },true);
+function stop(){ clearTimeout(timer); clearInterval(beat); beat=0; keys=null; if(DG.canSpeak) speechSynthesis.cancel(); }
+function screen(html,playing){
+  stop(); root.classList.toggle('playing',!!playing); panel.innerHTML=html; scrollTo(0,0);
+}
+function buttons(list,at){
+  const box=$(at||'ends'); list.filter(Boolean).forEach(([label,fn,main])=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML=label; if(main) b.className='main'; b.onclick=fn; box.appendChild(b); if(main) b.focus({preventScroll:true}); });
+}
+function speaker(text,box){
+  if(!DG.canSpeak) return; const b=document.createElement('button'); b.type='button'; b.className='say'; b.textContent='🔊 Anhören'; b.onclick=()=>DG.speak(text); box.appendChild(b);
+}
+
+function home(){
+  const f=unlock(); if(f.length) return celebrate(f,home);
+  round=cur=null; const n=next(), started=VERBS.some(v=>lit(v.id)||P.seen(v.id+'#fam')||P.seen(v.id+'#satz'));
+  screen('<button class="go" id="go">▶ '+(n.door?'Weiter: ':'')+esc(n.title)+'<small>'+esc(n.text)+'</small></button>'+
+    '<h2 class="sub">Deine Tresorwand: '+openCount()+' von '+DOORS.length+' offen</h2><div class="wall">'+DOORS.map((d,i)=>{ const x=info(d), jam=x.open?x.n-x.done:0;
+      return '<button class="door'+(x.open?' open':'')+(d===n.door?' next':'')+'" data-i="'+i+'"><span class="ring" style="--p:'+x.pct.toFixed(1)+'"><span class="disc">'+WHEEL+'</span></span><b>'+esc(d.name)+'</b>'+
+        (jam?'<small class="jam">'+jam+' klemm'+(jam===1?'t':'en')+'</small>':'<small>'+(x.open?'✓ offen':x.done+' / '+x.n)+'</small>')+'</button>'; }).join('')+'</div>'+
+    '<h2 class="sub">Alle Verben gemischt</h2><div class="modes">'+[['fam','👪 Familie finden','Welches Muster passt?'],['dial','🔐 Tresor knacken','Drei Räder, ein Griff'],['master','⏱ Meistertresor','Sätze gegen die Uhr'],['k2','🌟 Konjunktiv II','Höflich und hypothetisch']]
+      .map(([k,a,b])=>'<button data-k="'+k+'"><b>'+a+'</b><small>'+b+(best[k]?'<br>Rekord: '+best[k]:'')+'</small></button>').join('')+'</div>'+
+    '<div class="note"><b>So öffnest du eine Tür:</b> Jedes Verb einer Familie braucht zwei Lampen. Die erste geht an, wenn du die Kombination beim ersten Versuch knackst, die zweite, wenn du das Verb in einem Satz richtig schreibst. '+
+      'Hinter jeder Tür liegt ein Sprichwort.<br>Alles ist von Anfang an offen für dich: Tippe auf die Tür, die dich interessiert, oder geh direkt zum Meistertresor.<br>'+
+      '<b>Tastatur:</b> ←/→ wählt das Rad, ↑/↓ dreht, Enter zieht den Griff. Bei „Familie finden“ die Tasten 1–4.</div><div id="tools"></div>');
+  $('tools').appendChild(DG.muteButton());
+  if(started||Object.keys(best).length){
+    const r=document.createElement('button'); r.className='skip'; r.style.marginLeft='12px'; r.textContent='Fortschritt zurücksetzen';
+    r.onclick=()=>{ if(confirm('Fortschritt für dieses Spiel wirklich zurücksetzen?')){ P.reset(); opened={}; best={}; store(KEY+':open',opened); store(KEY+':best',best); DG.status('tresor',''); home(); } };
+    $('tools').appendChild(r);
+  }
+  $('go').onclick=()=>n.kind==='master'?lobby():start(n.kind,n.items,n.door);
+  panel.querySelectorAll('.door').forEach(b=>b.onclick=()=>family(DOORS[b.dataset.i]));
+  panel.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>mode(b.dataset.k));
+}
+function mode(k){
+  if(k==='master') return lobby();
+  if(k==='k2') return family(BONUS);
+  if(k==='dial') return start('dial',pick(VERBS,'',8));
+  // One verb per root: sprechen and versprechen in the same round would be too easy.
+  const roots=new Set(), pool=VERBS.filter(v=>!v.fam.modal);
+  start('fam',pick(pool,'#fam',pool.length).concat(shuffle(pool)).filter(v=>!roots.has(v.bare)&&roots.add(v.bare)).slice(0,12));
+}
+
+const LAMP={off:['','noch dunkel'],jam:['✗','klemmt, bitte wiederholen'],on:['✓','geschafft'],star:['★','sitzt auch nach Tagen']};
+const lamp=(cid,what)=>{ const s=!P.seen(cid)?'off':P.box(cid)<2?'jam':P.box(cid)<4?'on':'star'; return '<i class="'+s+'" role="img" aria-label="'+what+': '+LAMP[s][1]+'">'+LAMP[s][0]+'</i>'; };
+function family(d){
+  const f=unlock(); if(f.length) return celebrate(f,()=>family(d));
+  round=cur=null; const x=info(d), s=step(d), jam=x.open?x.n-x.done:0;
+  screen('<button class="skip" id="back">← Tresorwand</button><div class="pattern">'+esc(d.name)+'</div><p class="rule">'+esc(d.rule)+'</p>'+
+    '<div class="state"><span>'+(x.open?'★ Diese Tür ist offen.'+(jam?' Aber '+jam+(jam===1?' Verb klemmt.':' Verben klemmen.'):''):'🔒 '+x.done+' von '+x.n+' Verben fertig')+'</span></div>'+
+    '<div class="btns" id="ends"></div>'+(x.open?'<div class="gold"><q>'+esc(d.gold[0])+'</q><p>'+esc(d.gold[1])+'</p></div>':'')+
+    '<h2 class="sub">'+(d.bonus?'Kurze Form':'Alle Verben')+'</h2>'+(d.bonus?'':'<div class="key"><span>1. Lampe: Kombination</span><span>2. Lampe: Satz</span></div>')+
+    '<div class="key">'+['on','star','jam'].map(k=>'<span><span class="lamps"><i class="'+k+'" aria-hidden="true">'+LAMP[k][0]+'</i></span>'+LAMP[k][1]+'</span>').join('')+'</div>'+
+    d.verbs.map((v,i)=>d.bonus?(!v.short&&d.verbs[i-1].short?'<h2 class="sub">Besser mit „würde“</h2>':'')+'<div class="vrow"><span class="lamps">'+lamp(v.id,'Konjunktiv II')+'</span><span class="in">'+esc(v.inf)+' → <b>'+esc(v.form)+'</b></span></div>'
+      :'<div class="vrow'+(v.base?' sub2':'')+'"><span class="lamps">'+lamp(v.id,'Kombination')+lamp(v.id+'#satz','Satz')+'</span><span class="in">'+chain(v)+'<br><small>'+en(v.en)+'</small></span></div>').join(''));
+  $('back').onclick=home;
+  const all=(kind,track,label)=>[label,()=>start(kind,pick(d.verbs,track,0,true),d),s&&s.kind===kind];
+  buttons(d.bonus?[['🌟 Üben'+(s?'<br><small>'+s.text+'</small>':''),()=>start('k2',pick(d.verbs,'',10),d),1]]
+    :[all('dial','','🔐 Kombinationen knacken<br><small>'+(missing(d).length?missing(d).length+' fehlen':'alle Lampen an')+'</small>'),
+      all('satz','#satz','⌨️ Sätze schreiben<br><small>'+(missing(d,'#satz').length?missing(d,'#satz').length+' fehlen':'alle Lampen an')+'</small>')]);
+}
+
+function lobby(){
+  round=cur=null; const lv=best.level||0;
+  screen('<button class="skip" id="back">← Tresorwand</button><div class="pattern">Meistertresor</div><div class="state"><span>Stufe '+(lv+1)+'</span><span>Startzeit: '+secs()+' Sekunden</span>'+(best.master?'<span>Rekord: '+best.master+'</span>':'')+'</div>'+
+    '<ol class="steps"><li>Der Tresor hat <b>12 Schlösser</b>. Für jedes schreibst du ein Verb in der richtigen Form in einen Satz. Die Zeitform steht immer dabei.</li>'+
+    '<li>Jede richtige Antwort bringt <b>+'+BONUSTIME+' Sekunden</b>. Nach einem Fehler steht die Uhr still, bis du weitergehst. Das Verb kommt am Ende noch einmal.</li>'+
+    '<li>Schaffst du alle 12, steigst du eine Stufe auf und bekommst beim nächsten Mal weniger Zeit.</li></ol>'+
+    '<label class="check"><input type="checkbox" id="calm"'+(opts.calm?' checked':'')+'> Ohne Uhr spielen (ohne Aufstieg)</label><div class="btns" id="ends"></div>');
+  $('back').onclick=home; $('calm').onchange=e=>{ opts.calm=e.target.checked; store(KEY+':opts',opts); };
+  buttons([['▶ Los!',()=>start('master',pick(VERBS,'#satz',12)),1]]);
+}
+const BONUSTIME=7, secs=()=>Math.max(45,80-5*(best.level||0));
+
+// ---- one round ----
+const TRACK={fam:'#fam',dial:'',satz:'#satz',master:'#satz',k2:''};
+function start(kind,items,door){
+  if(!items.length) return home();
+  round={kind,door:door||null,items,queue:items.map(it=>({it})),i:0,right:0,points:0,streak:0,marks:[],missed:[],last:'',
+    clock:kind==='master'&&!opts.calm?secs():0}; round.max=round.clock;
+  shown=Date.now(); show();
+}
+function show(){
+  if(round.i>=round.queue.length) return finish();
+  const card=round.queue[round.i]; cur={card,v:card.it,done:false,help:0};
+  ({fam:showFam,dial:showDial,satz:showSatz,master:showSatz,k2:showK2})[round.kind]();
+  $('quit').onclick=()=>round.door?family(round.door):home(); score();
+}
+const NAME={fam:'Verb',dial:'Tresor',satz:'Satz',master:'Schloss',k2:'Satz'};
+const bar=()=>'<div class="bar2"><button class="skip" id="quit">✕ Beenden</button><span>'+(cur.card.retry?'↻ nochmal':NAME[round.kind]+' '+(round.marks.length+1)+' / '+round.items.length)+'</span><span id="score"></span></div><div class="dots" id="dots" aria-hidden="true"></div>';
+function score(){
+  $('score').textContent='⭐ '+round.points+(round.streak>1?' · 🔥 '+round.streak:'');
+  $('dots').innerHTML=round.items.map((_,i)=>{ const m=round.marks[i]; return '<i class="'+(m||(i===round.marks.length&&!cur.card.retry&&!cur.booked?'now':''))+'">'+({ok:'✓',no:'✗'}[m]||'')+'</i>'; }).join('');
+}
+const factor=()=>round.streak>=6?2:round.streak>=3?1.5:1;
+// Books the first answer to a card. A retry in the same round gives half the points and no lamp.
+function grade(ok,points){
+  const {card,v}=cur, cid=v.id+TRACK[round.kind]; DG.logAnswer();
+  if(ok){
+    round.streak++; if(!card.retry){ P.grade(cid,true); round.right++; }
+    const gain=Math.max(5,Math.round(points*(card.retry?.5:factor()))-5*cur.help); round.points+=gain; cur.gain=gain;
+  }else{
+    round.streak=0; P.grade(cid,false); if(!card.retry) round.missed.push(v);
+    // In the timed game the lock stays shut, so the sentence comes back at the very end.
+    round.queue.splice(round.kind==='master'?round.queue.length:Math.min(round.i+4,round.queue.length),0,{it:v,retry:true});
+  }
+  if(!card.retry){ round.marks.push(ok?'ok':'no'); cur.booked=true; }
+  status(); score();
+}
+const go=()=>{ round.i++; shown=Date.now(); show(); };
+const plate=v=>'<span class="plate">'+esc(v.fam.name)+'</span>';
+function patternButton(v){
+  const b=$('plate'); if(b) b.onclick=()=>{ if(cur.done) return; cur.help=1; b.outerHTML=plate(v); const i=panel.querySelector('.hole'); (i||panel.querySelector('.dial:not(.ok) .win')).focus({preventScroll:true}); };
+}
+
+// ---- 1. which family? ----
+// Only families that are possible with this vowel; the others would give the answer away.
+function options(v){
+  const o=T.families.filter(f=>!f.modal&&f.verbs.some(x=>x.vowels[0]===v.vowels[0]));
+  for(const id of ['solo','te','x-ie-x','a-u-a']){ const f=T.families.find(x=>x.id===id); if(o.length<4&&!o.includes(f)) o.push(f); }
+  return T.families.filter(f=>o.includes(f));
+}
+const like=(f,v)=>[...new Set(f.like.concat(f.verbs.map(x=>x.inf)))].filter(i=>{ const x=f.verbs.find(y=>y.inf===i); return x&&x.bare!==v.bare; }).slice(0,2);
+function showFam(){
+  const v=cur.v, o=options(v);
+  screen(bar()+'<div class="who"><div class="meta">Zu welcher Familie gehört dieses Verb?</div><div class="verb" style="font-size:2rem">'+esc(v.name)+'</div><div class="meta">'+en(v.en)+'</div></div>'+
+    '<div class="opts two" id="opts">'+o.map((f,i)=>'<button class="opt" data-i="'+i+'"><span class="pt"><kbd>'+(i+1)+'</kbd>'+esc(f.name)+'</span><small>wie '+esc(like(f,v).join(', '))+'</small></button>').join('')+'</div><div class="fb" id="fb" role="status"></div>',true);
+  const choose=i=>{
+    if(cur.done||!o[i]) return; const ok=o[i]===v.fam; cur.done=true; shown=Date.now(); grade(ok,10);
+    ok?round.streak>1?DG.sound.combo(round.streak):DG.sound.ok():DG.sound.bad();
+    [...$('opts').children].forEach((b,k)=>{ b.disabled=true; if(o[k]===v.fam) b.classList.add('correct'); else if(k===i) b.classList.add('wrong'); });
+    const f=v.fam, fb=$('fb'), pair=like(f,v)[0], h=f.verbs.find(x=>x.inf===pair);
+    fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'✓ <b>Richtig!</b> +'+cur.gain:'✗ <b>'+esc(v.inf)+'</b> gehört zu <b>'+esc(f.name)+'</b>.')+'<p class="big2">'+chain(v)+'</p>'+(ok?'':'<p>'+esc(f.rule)+'</p>'+(f.id==='solo'?'':'<p>Genauso: '+chain(h)+'</p>'))+(v.note&&!ok?'<p>'+esc(v.note)+'</p>':'');
+    after(fb,ok?2200:0);
+  };
+  $('opts').onclick=e=>{ const b=e.target.closest('.opt'); if(b) choose(+b.dataset.i); };
+  keys=e=>{ if(/^[1-4]$/.test(e.key)){ choose(e.key-1); return true; } };
+}
+// "Weiter" below the feedback; ms = go on alone
+function after(fb,ms){
+  const w=document.createElement('div'); w.className='btns'; w.id='ends'; fb.after(w); buttons([['Weiter →',go,1]]);
+  w.scrollIntoView({block:'nearest'}); if(ms) timer=setTimeout(go,ms);
+  keys=e=>{ if(e.key==='Enter'||e.key===' '){ w.firstChild.click(); return true; } };
+}
+
+// ---- 2. the safe ----
+const CAP=[['Präsens','er, sie, es'],['Präteritum','er, sie, es'],['Perfekt','mit hat oder ist']];
+// Long words may break after the prefix.
+const soft=w=>w.length>10?esc(w).replace(/(ver|ent|unter|über|wider|statt|teil|hoch|vor)(?=[^ ]{5})/,'$1&shy;'):esc(w);
+const face=(o,k)=>{ const p=o.t.split(' '); return k===2?'<small>'+p[0]+'</small>'+soft(p[1]):soft(p[0])+(p[1]?' '+soft(p[1]):''); };
+function showDial(){
+  const v=cur.v, key=v.base&&lit(v.base.id);   // the base verb is known: two dials are already right
+  do cur.dials=v.dials.map((o,k)=>{ const s=shuffle(o), lock=!!key&&k<2; return {o:s,i:lock?s.findIndex(x=>x.ok):Math.random()*s.length|0,lock,bad:false}; }); while(cur.dials.every(d=>d.o[d.i].ok));
+  cur.sel=key?2:0; cur.left=3; cur.moved=true;
+  screen(bar()+'<div class="who"><div class="verb">'+esc(v.name)+'</div><div class="meta">'+en(v.en)+(v.eg?' · zum Beispiel: '+esc(v.eg):'')+'</div>'+
+      (round.door?plate(v):'<button class="skip" id="plate">🩺 Muster abhören (−5 Punkte)</button>')+(key?'<div class="meta">🔑 <b>Nachschlüssel:</b> „'+esc(v.base.inf)+'“ kennst du schon. Dir fehlt nur noch das Perfekt.</div>':'')+'</div>'+
+    '<div class="safe" id="safe"><div class="inside" id="inside"></div><div class="front" id="front"><div class="lights" id="lights"></div>'+
+      '<div class="dials" id="dials" style="grid-template-columns:'+(cur.dials.length===2?'1fr 1fr':'minmax(0,.94fr) minmax(0,1fr) minmax(0,1.25fr)')+'">'+cur.dials.map((d,k)=>
+        '<div class="dial" data-k="'+k+'"><div class="cap">'+CAP[k][0]+'<small></small></div><button type="button" class="tw" tabindex="-1" data-d="-1" aria-label="'+CAP[k][0]+': nach oben drehen">▲</button>'+
+        '<div class="win" role="spinbutton" tabindex="0" aria-label="'+CAP[k][0]+'" aria-valuemin="1" aria-valuemax="'+d.o.length+'"></div><button type="button" class="tw" tabindex="-1" data-d="1" aria-label="'+CAP[k][0]+': nach unten drehen">▼</button></div>').join('')+
+      '</div><button type="button" class="handle" id="pull">'+WHEEL+'<span>Griff ziehen</span></button></div></div><div class="fb" id="fb" role="status"></div>',true);
+  cur.dials.forEach((_,k)=>draw(k)); lights(); select(cur.sel); patternButton(v);
+  $('pull').onclick=pull;
+  $('dials').querySelectorAll('.dial').forEach((el,k)=>{
+    const win=el.querySelector('.win'); let y=null, moved=false, rest=0, at=0;
+    el.querySelectorAll('.tw').forEach(b=>b.onclick=()=>{ select(k); turn(k,+b.dataset.d); });
+    win.onfocus=()=>{ cur.sel=k; };
+    win.addEventListener('wheel',e=>{ e.preventDefault(); if(e.timeStamp-at>250) rest=0; at=e.timeStamp; rest+=e.deltaMode?e.deltaY*40:e.deltaY; if(Math.abs(rest)>=40){ turn(k,Math.sign(rest)); rest=0; } },{passive:false});
+    win.onpointerdown=e=>{ y=e.clientY; moved=false; win.setPointerCapture(e.pointerId); };
+    win.onpointermove=e=>{ if(y!=null&&Math.abs(e.clientY-y)>=30){ turn(k,e.clientY>y?-1:1); y=e.clientY; moved=true; } };
+    win.onpointerup=e=>{ if(y!=null&&!moved){ const r=win.getBoundingClientRect(), p=(e.clientY-r.top)/r.height; select(k); if(p<.34) turn(k,-1); else if(p>.66) turn(k,1); } y=null; };
+    win.onpointercancel=()=>{ y=null; };
+  });
+  keys=e=>{
+    const s={ArrowLeft:-1,ArrowRight:1}[e.key], d={ArrowUp:-1,ArrowDown:1}[e.key], n=cur.dials.length;
+    if(s){ let k=cur.sel; do k=(k+s+n)%n; while(cur.dials[k].lock&&k!==cur.sel); select(k); return true; }
+    if(d){ select(cur.sel); turn(cur.sel,d); return true; }
+    if(e.key==='Enter'||e.key===' '){ pull(); return true; }
+  };
+}
+const dialAt=k=>$('dials').children[k];
+function select(k){ cur.sel=k; dialAt(k).querySelector('.win').focus({preventScroll:true}); }
+function draw(k,d){
+  const x=cur.dials[k], n=x.o.length, el=dialAt(k), win=el.querySelector('.win');
+  win.innerHTML=[-1,0,1].map(j=>{ const o=x.o[(x.i+j+n)%n]; return '<span class="'+(j?'':'c')+(Math.max(...o.t.split(' ').map(w=>w.length))>11?' s':'')+'">'+face(o,k)+'</span>'; }).join('');
+  win.setAttribute('aria-valuenow',x.i+1); win.setAttribute('aria-valuetext',x.o[x.i].t+(x.lock?', eingerastet':x.bad?', falsch':''));
+  win.classList.remove('up','down'); if(d){ void win.offsetWidth; win.classList.add(d<0?'up':'down'); }
+  el.className='dial'+(x.lock?' ok':x.bad?' no':''); el.querySelector('.cap small').textContent=x.lock?'✓ sitzt':x.bad?'✗ klemmt':CAP[k][1];
+  el.querySelectorAll('.tw').forEach(b=>b.disabled=x.lock);
+}
+function turn(k,d){
+  const x=cur.dials[k]; if(cur.done||x.lock) return;
+  x.i=(x.i+d+x.o.length)%x.o.length; x.bad=false; cur.moved=true; draw(k,d); tick();
+}
+function lights(){ $('lights').innerHTML='<span>Versuche</span>'+[0,1,2].map(i=>'<i class="'+(i<cur.left?'':'off')+'"></i>').join('')+'<span>'+cur.left+' / 3</span>'; }
+function pull(){
+  if(cur.done) return;
+  const v=cur.v, fb=$('fb'), wrong=cur.dials.map((d,k)=>k).filter(k=>!cur.dials[k].o[cur.dials[k].i].ok);
+  if(!cur.moved){ fb.className='fb show hint'; fb.innerHTML='Dreh zuerst an einem Rad mit ✗. Sonst verlierst du nur einen Versuch.'; return; }
+  const first=cur.left===3; cur.moved=false;
+  if(!wrong.length){
+    cur.done=true; keys=null; if(first) grade(true,30); else { cur.gain=cur.left*5; round.points+=cur.gain; score(); }
+    $('safe').classList.add('turned'); cur.dials.forEach((d,k)=>{ d.lock=true; draw(k); }); clunk(); if(round.streak>1) DG.sound.combo(round.streak);
+    fb.className='fb'; return openSafe(v,true);
+  }
+  cur.left--; if(first) grade(false); lights(); DG.sound.bad();
+  cur.dials.forEach((d,k)=>{ if(wrong.includes(k)) d.bad=true; else d.lock=true; draw(k); });
+  if(!cur.left){ cur.done=true; keys=null; fb.className='fb'; return openSafe(v,false); }
+  const f=$('front'); f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad');
+  fb.className='fb show no';
+  fb.innerHTML=(wrong.length<cur.dials.length?'<b>'+(cur.dials.length-wrong.length===1?'Ein Rad ist':'Zwei Räder sind')+' eingerastet.</b> ':'<b>Es klemmt noch.</b> ')+'Hinweise:'+
+    wrong.map(k=>'<p><b>'+CAP[k][0]+':</b> '+clue(v,k,cur.dials[k].o[cur.dials[k].i])+'</p>').join('');
+  select(wrong[0]); fb.scrollIntoView({block:'nearest'});
+}
+function openSafe(v,ok){
+  const box=$('inside'), kin=v.base?VERBS.filter(x=>x!==v&&(x===v.base||x.base===v.base)):VERBS.filter(x=>x.base===v), s=any(v.s);
+  box.classList.toggle('alarm',!ok);
+  box.innerHTML='<b>'+(ok?'🔓 Offen! +'+cur.gain:'🚨 Alarm! So lautet die Kombination:')+'</b><dl class="forms"><dt>Infinitiv</dt><dd>'+infin(v)+'</dd><dt>Präsens</dt><dd>'+form(v,0)+'</dd><dt>Präteritum</dt><dd>'+form(v,1)+'</dd>'+
+      (v.fam.modal?'':'<dt>Perfekt</dt><dd>'+perfekt(v)+'</dd>')+'</dl>'+plate(v)+(v.note?'<p>💡 '+esc(v.note)+'</p>':'')+'<p><i>'+solve(s.text)+'</i></p>'+
+      (kin.length?'<p class="kin">🔑 '+(v.base?'Verwandt mit ':'Damit kennst du auch ')+kin.map(x=>'<b>'+esc(x.inf)+'</b> ('+esc(x.dials[1][0].t)+', '+x.auxes[0]+' '+esc(x.pp)+')').join(' · ')+'</p>':'')+'<div id="talk"></div><div class="btns" id="ends"></div>';
+  $('front').inert=true; $('safe').classList.add('open'); speaker(say(v),$('talk')); shown=Date.now();
+  buttons([['Weiter →',go,1]]); keys=e=>{ if(e.key==='Enter'||e.key===' '){ $('ends').firstChild.click(); return true; } };
+  $('safe').scrollIntoView({block:'nearest'});
+}
+
+// ---- clues ----
+const vowel=(w,slot)=>T.stem(w,slot).v, K2FORM=['könnte','müsste','dürfte','möchte','würde'];
+// A verb of the same family with the same behaviour, if possible one the learner has already opened.
+function helper(v,k,test){
+  const l=shuffle(v.fam.verbs.filter(x=>x.bare!==v.bare&&!x.pre&&(!test||test(x)))).sort((a,b)=>lit(b.id)-lit(a.id)), x=l[0];
+  return x?' Wie bei <b>'+esc(x.inf)+'</b>: '+(k<2?form(x,k):perfekt(x))+(lit(x.id)?' (kennst du schon!)':'')+'.':'';
+}
+const WHY={m:'Das Verb beschreibt eine Bewegung von A nach B. Dann steht im Perfekt „sein“.',c:'Hier verändert sich etwas, oder es passiert etwas. Dann steht im Perfekt „sein“.',x:'„sein“ und „bleiben“ bilden das Perfekt immer mit „sein“.'};
+// The vowel changes in both verbs, or in neither.
+const sameWay=(v,j)=>x=>(x.vowels[j]===x.vowels[0])===(v.vowels[j]===v.vowels[0]);
+function clue(v,k,o){
+  const w=o.w, right=v.right[k], solo=v.fam.id==='solo', tip=v.tip[k]?' '+esc(v.tip[k]):'', other=T.OTHER[w];
+  if(k===2&&o.kind==='aux') return 'Das Partizip stimmt, aber das Hilfsverb nicht. '+(v.auxes[0]==='ist'?WHY[v.why]
+    :'Dieses Verb braucht „haben“, wie die meisten Verben. „ist“ + Partizip wäre höchstens ein Zustand („Die Tür ist geschlossen“).');
+  if(o.kind==='ge') return v.sep?'„'+esc(v.pre)+'“ ist trennbar. Dann steht „ge“ zwischen „'+esc(v.pre)+'“ und dem Verb.':'„'+esc(v.pre)+'“ ist nicht trennbar. Dann hat das Partizip kein „ge“.';
+  if(other&&other!==v.bare) return q(w)+' kommt von <b>'+other+'</b>, das ist ein anderes Verb.'+(solo?tip:helper(v,k));
+  if(k===0){
+    if(v.fam.modal) return (vowel(w,0)===vowel(right,0)?'Modalverben haben bei „er/sie/es“ keine Endung.':'Der Vokal passt nicht. '+(v.vowels[1]===v.vowels[0]?'Hier bleibt er wie im Infinitiv.':'Modalverben haben im Präsens meistens einen eigenen Vokal, und bei „er/sie/es“ steht keine Endung.'))+helper(v,0,sameWay(v,1));
+    if(tip) return tip;
+    if(vowel(w,0)!==vowel(right,0)) return v.vowels[1]===v.vowels[0]?'Im Präsens bleibt der Vokal vom Infinitiv: '+v.vowels[0]+'.'+helper(v,0,x=>x.vowels[1]===x.vowels[0])
+      :'Bei „er/sie/es“ wird aus '+v.vowels[0]+' ein '+v.vowels[1]+'.'+helper(v,0,x=>x.vowels[1]===v.vowels[1]&&x.vowels[0]===v.vowels[0]);
+    if(/et$/.test(right)) return 'Der Stamm endet auf d oder t. Dann kommt vor das ‑t noch ein e, wie bei „er arbeitet“.';
+    if(/et$/.test(w)) return 'Der Vokal stimmt. Aber mit dem neuen Vokal fällt das e vor dem ‑t weg.';
+    return /t$/.test(w)?'Der Klang stimmt fast. Achte auf die Schreibung.':'Bei „er/sie/es“ fehlt noch die Endung ‑t.';
+  }
+  if(k===1){
+    if(K2FORM.includes(w)) return q(w)+' ist Konjunktiv II, nicht Präteritum. Im Präteritum steht kein Umlaut.';
+    if(tip) return tip;
+    if(/[td]e$/.test(right)) return (/te$/.test(w)?'Die Endung ‑te stimmt, aber '+(v.vowels[2]===v.vowels[0]?'der Vokal nicht: Hier bleibt er wie im Infinitiv.':v.fam.modal?'der Vokal nicht: Modalverben verlieren im Präteritum den Umlaut.':'der Vokal wechselt auch.'):'Hier kommt nach dem Stamm noch die Endung ‑te.')+helper(v,1,v.fam.modal&&sameWay(v,2));
+    if(w.replace(/e?t$/,'')===right) return 'Fast! Starke Verben haben bei „er/sie/es“ im Präteritum keine Endung, auch kein ‑t.'+helper(v,1);
+    if(/te$/.test(w)) return '„‑te“ ist die Endung der regelmäßigen Verben. Hier wechselt dafür der Vokal.'+helper(v,1);
+    return (vowel(w,1)===v.vowels[2]?'Der Vokal stimmt, aber der Konsonant danach nicht.':'Der Vokal passt nicht. In dieser Familie steht im Präteritum '+(v.bare==='fangen'?'ie oder ein kurzes i':v.vowels[2])+'.')+helper(v,1);
+  }
+  if(tip) return tip;
+  if(/t$/.test(right)) return (/t$/.test(w)?'Die Endung ‑t stimmt, aber der Vokal wechselt auch.':'In dieser Familie endet das Partizip auf ‑t.')+helper(v,2);
+  return (/t$/.test(w)?'Das Partizip endet hier auf ‑en, nicht auf ‑t.':vowel(w,2)===v.vowels[3]?'Der Vokal stimmt, aber der Konsonant danach nicht.':'Die Endung ‑en stimmt, aber der Vokal nicht: Im Partizip steht '+v.vowels[3]+'.')+helper(v,2);
+}
+
+// ---- 3. sentences (with and without the clock) ----
+const lastUsed={};
+// Another sentence than last time, if there is one.
+function sentence(v){ const l=v.s, i=lastUsed[v.id]==null?Math.random()*l.length|0:(lastUsed[v.id]+1)%l.length; lastUsed[v.id]=i; return l[i]; }
+function holes(text){
+  const n=(text.match(/\{/g)||[]).length; let i=0;
+  return text.split(/(\{[^}]+\})/).map(p=>p[0]!=='{'?esc(p):'<input class="hole" type="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="'+(++i<n?'next':'done')+'" aria-label="Lücke'+(n>1?' '+i+' von '+n:'')+'">').join('');
+}
+function askTyped(text,head,below){
+  screen(bar()+(round.max?'<div class="clock" id="clock"><div><i></i></div><b role="timer"></b></div>':'')+'<div class="last'+(round.last?' ok':'')+'" role="status">'+(round.last||(cur.v.dials?'Schreib die fehlende Form. Bei zwei Lücken bringt dich Enter oder die Leertaste weiter.':'Schreib die Form in einem Wort.'))+'</div>'+head+
+    '<form id="form"><p class="sent">'+holes(text)+'</p><div class="btns"><button class="main">Prüfen</button></div></form><div style="text-align:center">'+below+'<button class="skip" id="give">Lösung zeigen</button></div><div class="fb" id="fb" role="status"></div>',true);
+  const inputs=[...panel.querySelectorAll('.hole')]; cur.inputs=inputs; cur.text=text;
+  inputs.forEach((x,i)=>{
+    // „rief an“ typed in one go fills both gaps.
+    x.oninput=()=>{ const y=inputs[i+1], m=x.value.match(/^\s*(\S+)\s+(.*)$/); if(y&&m){ x.value=m[1]; y.value=m[2]||y.value; y.focus(); } };
+    x.onkeydown=e=>{ if(e.key==='Enter'&&inputs[i+1]&&!e.repeat){ e.preventDefault(); const y=inputs.find(z=>!z.value.trim())||null; y&&x.value.trim()?y.focus():x.value.trim()&&$('form').requestSubmit(); } };
+  });
+  $('form').onsubmit=e=>{ e.preventDefault(); check(); };
+  $('give').onclick=()=>{ if(!cur.done) wrongTyped([]); };
+  inputs[0].focus(); if(round.max) runClock();
+}
+function showSatz(){
+  const v=cur.v, s=cur.s=sentence(v);
+  askTyped(s.text,'<div class="task"><span class="verb">'+esc(v.name)+'</span><span class="chip '+s.t+'">'+TENSE[s.t]+'</span></div>',
+    round.door?plate(v)+' ':'<button class="skip" id="plate">🩺 Muster zeigen (−5 Punkte)</button> &nbsp; ');
+  patternButton(v);
+}
+const gaps=text=>[...text.matchAll(/\{([^}]+)\}/g)].map(m=>m[1].split('/'));
+// One consonant wrong or missing and not a form we know: probably a typo. Wrong vowels are real mistakes here.
+function typo(a,b){
+  if(a.length<4||Math.abs(a.length-b.length)>1||a===b) return false;
+  const bone=s=>s.replace(/[aeiou]/g,''), vow=s=>s.replace(/[^aeiou]/g,''); if(bone(a)===bone(b)&&vow(a)!==vow(b)) return false;
+  let i=0; while(a[i]===b[i]&&i<a.length) i++;
+  const x=a.slice(i), y=b.slice(i); return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2));
+}
+const HABEN=['habe','hast','hat','haben','habt'], SEIN=['bin','bist','ist','sind','seid'];
+const known=v=>v.dials?v.dials.flat().flatMap(o=>[o.w,...o.t.split(' ')]).concat(HABEN,SEIN).map(norm):[];
+function check(){
+  if(cur.done) return;
+  const {v,inputs,text}=cur, typed=inputs.map(x=>x.value.trim()), g=gaps(text);
+  if(typed.some(t=>!t)){ inputs.find(x=>!x.value.trim()).focus(); return; }
+  const fix=t=>norm(t).replace(/ aus$/,''), fits=g.map((a,i)=>a.some(x=>norm(x)===(v.short?fix(typed[i]):norm(typed[i])))), fb=$('fb');
+  if(fits.every(Boolean)) return rightTyped(typed);
+  if(v.short&&v.inf!=='werden'&&/^wuerde/.test(norm(typed[0]))){   // right German, but not the exercise: free second try
+    fb.className='fb show hint'; fb.innerHTML='<b>„würde“ + Infinitiv gibt es auch.</b> Hier übst du aber die kurze Form von '+q(v.inf)+': ein einziges Wort. Versuch es noch einmal.'; inputs[0].select(); return;
+  }
+  if(!cur.near&&fits.every((ok,i)=>ok||g[i].some(x=>typo(norm(typed[i]),norm(x)))&&!known(v).includes(norm(typed[i])))){
+    cur.near=true; const i=fits.indexOf(false); fb.className='fb show hint'; fb.innerHTML='<b>Fast!</b> Schau dir bei '+q(typed[i])+' die Buchstaben und die Endung noch einmal an.'; inputs[i].focus(); return;
+  }
+  wrongTyped(typed,fits);
+}
+function rightTyped(typed){
+  cur.done=true; clearInterval(beat); grade(true,cur.near?10:15); feedPerfekt([true,true]);
+  if(round.max) round.clock=Math.min(99,round.clock+BONUSTIME);
+  round.streak>1?DG.sound.combo(round.streak):DG.sound.ok();
+  // Straight on to the next sentence: the keyboard of a phone stays open, and the solution stays visible on top.
+  round.last='✓ <b>+'+cur.gain+'</b>'+(round.max?' · +'+BONUSTIME+' s':'')+' &nbsp;'+solve(cur.text,typed); go();
+}
+function wrongTyped(typed,fits=[]){
+  cur.done=true; clearInterval(beat); grade(false); if(typed.length) feedPerfekt(fits); DG.sound.bad(); round.last='';
+  const {v,inputs,text}=cur, fb=$('fb'); panel.querySelector('.last').remove();
+  inputs.forEach((x,i)=>{ x.disabled=true; if(typed[i]) x.classList.add(fits[i]?'ok':'no'); }); $('form').querySelector('.btns').remove(); $('give').parentNode.remove();
+  const why=typed.map((t,i)=>t&&!fits[i]?(v.dials?whyTyped(v,cur.s.t,i,t):whyK2(v,t)):'').filter(Boolean);
+  fb.className='fb show no';
+  fb.innerHTML=(typed.length?'✗ '+(why.join(' ')||(v.dials?'Schau auf das Muster und auf das Subjekt im Satz.':'')):'So ist es richtig:')+'<p class="big2">'+solve(text)+'</p>'+
+    (v.dials?'<p>'+chain(v)+(v.fam.id==='solo'?'':' · Muster: <b>'+esc(v.fam.name)+'</b>')+'</p>'+(v.note?'<p>💡 '+esc(v.note)+'</p>':''):'<p>'+esc(v.inf)+' → <b>'+esc(v.form)+'</b>. '+K2RULE+'</p>');
+  speaker(solve(text,[],['','']),fb); shown=Date.now(); after(fb);
+}
+function whyTyped(v,t,i,typed){
+  const n=norm(typed), k={p:0,t:1,f:2}[t], two=gaps(cur.text).length>1, forms=x=>x.map(norm);
+  if(t==='f'&&i===0){
+    const H=forms(HABEN), S=forms(SEIN), sein=v.auxes[0]==='ist';
+    if((sein?H:S).includes(n)) return sein?WHY[v.why]:'Das Perfekt von '+q(v.inf)+' bildet man mit „haben“.';
+    return (sein?S:H).includes(n)?'Das Hilfsverb ist richtig, aber es passt nicht zum Subjekt.':'In die erste Lücke gehört eine Form von „haben“ oder „sein“.';
+  }
+  if(two&&t!=='f'&&i===1) return 'In die zweite Lücke gehört nur die Vorsilbe '+q(v.pre)+'.';
+  const bare=(o,j)=>forms([o.w,j<2&&!v.sep?o.t:o.t.split(' ').pop()]), is=[0,1,2].map(j=>v.dials[j]&&v.dials[j].some(o=>o.ok&&bare(o,j).includes(n)));
+  const at=is.indexOf(true); if(at>=0&&!is[k]) return q(typed)+' ist '+(at===2?'das Partizip':CAP[at][0])+'. Gefragt ist hier '+(k===2?'das Partizip II':'das '+CAP[k][0])+'.';
+  if(is[k]) return 'Die Form ist richtig gebildet, aber sie passt nicht zum Subjekt.';
+  if(n===norm(v.inf)||n===norm(v.bare)&&k<2) return q(typed)+' ist der Infinitiv.';
+  const o=v.dials[k]&&v.dials[k].find(x=>!x.ok&&x.kind!=='aux'&&bare(x,k).includes(n));
+  return o?clue(v,k,o):'';
+}
+// Typing the participle is the same skill as the writing mode of the Perfekt deck, so it counts there too.
+function feedPerfekt(fits){
+  if(!cur.v.dials||cur.s.t!=='f'||cur.card.retry) return;
+  const it=DG.decks.perfekt&&DG.decks.perfekt.items.find(x=>x.q===cur.v.inf); if(it) DG.progress('perfekt').grade(it.id+'#pp',!!fits[1]);
+}
+function runClock(){
+  const c=$('clock'), draw=()=>{ c.querySelector('b').textContent=Math.ceil(round.clock)+' s'; c.querySelector('i').style.width=Math.min(100,100*round.clock/round.max)+'%'; c.classList.toggle('low',round.clock<=10); };
+  let last=Date.now(), sec=Math.ceil(round.clock); draw();
+  beat=setInterval(()=>{
+    const now=Date.now(); if(!document.hidden) round.clock-=(now-last)/1000; last=now;
+    if(round.clock<=0){ round.clock=0; cur.done=true; return finish(); }
+    const s=Math.ceil(round.clock); if(s<sec&&s<=10) tick(); sec=s; draw();
+  },200);
+}
+
+// ---- 4. Konjunktiv II ----
+const K2RULE='Der Konjunktiv II kommt vom Präteritum, meist mit Umlaut und ‑e.';
+function whyK2(v,t){
+  const n=norm(t), x=VERBS.find(y=>y.inf===v.inf), pret=x&&x.dials[1][0].t.split(' ')[0];
+  if(pret&&(n===norm(pret)||n===norm(pret)+'en'||n===norm(pret)+'n')) return q(t)+' ist Präteritum, also etwas, was wirklich passiert ist.';
+  return n.slice(0,3)===norm(v.form).slice(0,3)?'Die Form ist fast richtig. Schau auf das Subjekt und die Endung.':q(t)+' ist nicht der Konjunktiv II.';
+}
+function showK2(){
+  const v=cur.v, s=cur.s=sentence(v);
+  if(!s.pick) return askTyped(s.text,'<div class="task"><span class="verb">'+esc(v.inf)+'</span><span class="chip k">Konjunktiv II, ein Wort</span></div>'+(s.from?'<p class="from">Direkt: '+q(s.from)+'<br>Höflicher:</p>':''),'');
+  const o=shuffle([0,1]);
+  screen(bar()+(round.last?'<div class="last ok" role="status">'+round.last+'</div>':'')+'<div class="who"><div class="verb">Was sagt man heute normalerweise?</div><div class="meta">Beide Sätze versteht man, aber nur einer klingt natürlich.</div></div>'+
+    '<div class="opts" id="opts">'+o.map((j,i)=>'<button class="opt" data-i="'+i+'"><kbd>'+(i+1)+'</kbd>'+esc(s.pick[j])+'</button>').join('')+'</div><div class="fb" id="fb" role="status"></div>',true);
+  round.last='';
+  const choose=i=>{
+    if(cur.done||i>1) return; const ok=o[i]===0; cur.done=true; shown=Date.now(); grade(ok,10); ok?DG.sound.ok():DG.sound.bad();
+    [...$('opts').children].forEach((b,k)=>{ b.disabled=true; b.classList.add(o[k]===0?'correct':k===i?'wrong':'x'); });
+    const fb=$('fb'); fb.className='fb show '+(ok?'ok':'hint');
+    fb.innerHTML=(ok?'✓ <b>Genau!</b> +'+cur.gain:'≈ <b>Den Satz versteht man, aber er klingt heute ungewöhnlich.</b>')+'<p>'+(v.short?'Bei '+q(v.inf)+' nimmt man die kurze Form: <b>'+esc(v.form)+'</b>. „würde“ + Infinitiv klingt hier umständlich.'
+      :'Bei '+q(v.inf)+' ist „würde“ + Infinitiv normal. Die kurze Form gibt es, aber sie klingt sehr altmodisch oder literarisch.')+'</p>';
+    after(fb);
+  };
+  $('opts').onclick=e=>{ const b=e.target.closest('.opt'); if(b) choose(+b.dataset.i); };
+  keys=e=>{ if(/^[12]$/.test(e.key)){ choose(e.key-1); return true; } };
+}
+
+// ---- end of a round ----
+function finish(){
+  const f=unlock(), r=round; if(f.length&&!r.shown){ r.shown=true; return celebrate(f,finish); }
+  const n=r.items.length, master=r.kind==='master', time=master&&r.max>0, won=master?r.i>=r.queue.length:r.right/n>=.7, solved=n-new Set(r.queue.slice(r.i).map(c=>c.it)).size;
+  const level=best.level||0, up=time&&won; if(up&&!r.booked){ r.points+=2*Math.floor(r.clock); }
+  const old=best[r.kind]||0, record=r.points>old; if(!r.booked){ if(record) best[r.kind]=r.points; if(up) best.level=level+1; if(record||up) store(KEY+':best',best); r.booked=true; r.record=record; } status();
+  if(won) DG.sound.win();
+  const door=r.door, s=door&&step(door), x=door&&info(door), again=()=>master?start('master',pick(VERBS,'#satz',12)):r.kind==='k2'?start('k2',pick(T.k2,'',10),BONUS):door?start(r.kind,pick(door.verbs,TRACK[r.kind],0,true),door):mode(r.kind);
+  cur=null;
+  screen('<div class="end"><div class="score">⭐ '+r.points+'</div><b>'+(master?won?'🔓 Meistertresor offen!':'🚨 Die Zeit ist um.':r.right+' von '+n+' beim ersten Versuch')+'</b><br>'+
+      (master?(won?(time?'Alle 12 Schlösser geknackt, '+Math.floor(r.clock)+' Sekunden übrig. Du bist jetzt auf Stufe '+(best.level+1)+'.':r.right+' von '+n+' beim ersten Versuch.'):'Offene Schlösser: '+solved+' von 12. Gleich noch einmal?')+'<br>':'')+
+      (r.record?'🏆 Neuer Rekord!':'Rekord: '+(best[r.kind]||0))+'</div>'+
+    (door&&!x.open?'<div class="note"><b>'+esc(door.name)+':</b> '+x.done+' von '+x.n+' Verben fertig'+(s?', '+s.text+'.':'.')+'</div>':'')+
+    (r.missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+[...new Set(r.missed)].map(v=>'<div class="vrow"><span class="in">'+(v.dials?chain(v)+'<br><small>Muster: '+esc(v.fam.name)+'</small>':esc(v.inf)+' → <b>'+esc(v.form)+'</b>')+'</span></div>').join('')+'</div>':'')+
+    '<div class="btns" id="ends"></div>');
+  // The family needs something else, or it is complete: go on there. Otherwise the same mode again.
+  const nx=door&&!s?next():null, on=s||nx;
+  buttons([['Tresorwand',home],on&&!(s&&s.kind===r.kind)?['Nochmal',again]:0,
+    on?['Weiter: '+(s?{dial:'Kombinationen',satz:'Sätze',k2:'Konjunktiv II'}[s.kind]:esc(nx.title))+' →',()=>on.kind==='master'?lobby():start(on.kind,on.items,on.door),1]:['Nächste Runde →',again,1]]);
+}
+function celebrate(list,then){
+  const d=list[0], done=openCount(); cur=null;
+  screen('<div class="end"><div class="eyebrow">Tresor '+done+' von '+DOORS.length+'</div><div class="pattern">'+esc(d.name)+'</div><div class="vault" role="img" aria-label="Die Tresortür geht auf"><div class="in2">★</div><div class="leaf">'+WHEEL+'</div></div>'+
+    '<div class="rise"><b>Die Tür ist offen!</b> '+(d.bonus?'Alle Formen sitzen.':'Alle '+d.verbs.length+' Verben sitzen.')+'<div class="gold">Im Tresor liegt ein Sprichwort:<br><q>'+esc(d.gold[0])+'</q><p>'+esc(d.gold[1])+'</p></div></div></div><div class="btns" id="ends"></div>');
+  shown=Date.now(); clunk(); timer=setTimeout(DG.sound.win,900); speaker(d.gold[0],panel.querySelector('.gold'));
+  buttons([[done===DOORS.length?'🏆 Alle Türen sind offen! →':'Weiter →',()=>list.length>1?celebrate(list.slice(1),then):then(),1]]);
+}
+
+document.addEventListener('keydown',e=>{
+  if(!keys||e.ctrlKey||e.metaKey||e.altKey) return;
+  const arrow=e.key.startsWith('Arrow'); if(e.repeat&&!arrow){ if(e.key==='Enter') e.preventDefault(); return; }
+  if(e.target.tagName==='INPUT') return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest('button,a,summary')) return;   // the focused element handles it
+  if(keys(e)) e.preventDefault();
+});
+home(); status();
+})();
+</script>
+</body>
+</html>

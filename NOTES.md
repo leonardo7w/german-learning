@@ -84,6 +84,7 @@
   | `diktat.html` | numbers, 72 sentences, 16 announcements | needs a German voice in the browser; falls back to „Blitzlesen“ |
   | `blitz.html` | der/die/das against the clock | uses the `gender` deck; skips nouns with two genders |
   | `satzbau.html` | 129 sentences, 11 word-order topics | list every acceptable order |
+  | `tresor.html` | 135 irregular verbs in 14 vowel families, 273 sentences, 36 Konjunktiv II verbs | wrong dial forms must not be valid in that slot; typed participles also count in `perfekt` |
 
 - Modes of the card games: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
 - `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
@@ -113,6 +114,7 @@
       leverage: word order was a flagged weak spot and it's the gateway to complex B2 sentences.
    b. **Konjunktiv II** (wäre, hätte, könnte, würde) — politeness + hypotheticals; very high value
       for Zurich workplace register ("Könnten Sie…", "Ich hätte eine Frage").
+      `games/tresor.html` already previews the forms (bonus door).
    c. **Relativsätze** (der/die/das as relative pronouns) — recycles the case system hard.
    d. **Passiv** (werden + Partizip II) — essential for technical/process German.
    e. **Konnektoren & Flüssigkeit** (deshalb, trotzdem, allerdings…) — sounding natural.

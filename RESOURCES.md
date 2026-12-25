@@ -23,7 +23,7 @@ lessons is drawn from here, not from memory.
 - In-workspace **mini-games** (`games/`): nine card decks (gender, verbs, verbs + prepositions, Perfekt,
   adjectives, connectors, phrases for work, Swiss Standard German, adjective endings) with Leitner
   spaced repetition, plus a daily mixed challenge, a daily word, branching stories, proofreading,
-  dictation, a gender speed game and sentence building. Progress saved in-browser.
+  dictation, a gender speed game, sentence building and irregular verbs by vowel pattern. Progress saved in-browser.
   Use for: building vocabulary, listening and word order between lessons.
 - [Anki](https://apps.ankiweb.net/) — free, powerful spaced-repetition flashcards.
   Use for: long-term vocabulary retention; import or build German decks.
