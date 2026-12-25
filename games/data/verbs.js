@@ -89,7 +89,13 @@ DECK({
       ['lesen','lesen','to read','hat gelesen'],
       ['schreiben','schreiben','to write','hat geschrieben'],
       ['lernen','lernen','to learn','hat gelernt'],
-      ['sehen','sehen','to see','hat gesehen']
+      ['sehen','sehen','to see','hat gesehen'],
+      ['mitteilen','mitteilen','to inform, announce','hat mitgeteilt · +Dat · Prät. teilte mit','Die Polizei teilte mit, es gebe keine Verletzten.'],
+      ['ansprechen','ansprechen','to bring up (a topic); to speak to','hat angesprochen · Prät. sprach an','Ich möchte noch ein schwieriges Thema ansprechen.'],
+      ['bitten','bitten','to ask, request','hat gebeten · Prät. bat · +Akk der Person · um + Akk','Ich bitte dich, etwas früher zu kommen.'],
+      ['warnen','warnen','to warn','hat gewarnt','Ich habe euch vor dem Ausfall gewarnt.'],
+      ['sich-vorstellen','sich vorstellen','to introduce oneself','hat sich vorgestellt · „sich etwas vorstellen“ = to imagine sth.','Ich möchte mich kurz vorstellen.'],
+      ['sich-einigen','sich einigen','to agree, reach an agreement','hat sich geeinigt · auf + Akk','Wir haben uns auf einen Termin geeinigt.']
     ]),
     ...V('Meinung & Diskussion',[
       ['meinen','meinen','to mean, be of the opinion','hat gemeint','Was meinst du dazu?'],
@@ -152,7 +158,15 @@ DECK({
       ['beginnen','beginnen','to begin','hat begonnen'],
       ['gewinnen','gewinnen','to win','hat gewonnen'],
       ['verlieren','verlieren','to lose','hat verloren'],
-      ['entscheiden','entscheiden','to decide','hat entschieden']
+      ['entscheiden','entscheiden','to decide','hat entschieden'],
+      ['anschließen','anschließen','to connect, plug in','hat angeschlossen · Prät. schloss an','Ich habe den Router noch nicht angeschlossen.'],
+      ['abgeben','abgeben','to hand in, hand over','hat abgegeben · Prät. gab ab','Ich gebe den Schlüssel am Montag ab.'],
+      ['umtauschen','umtauschen','to exchange (goods in a shop)','hat umgetauscht · Prät. tauschte um','Sie tauscht die Lampe im Geschäft um.'],
+      ['sich-merken','sich merken','to memorise, remember','hat sich gemerkt · sich (Dativ) etwas merken','Kannst du dir die Zahl merken?'],
+      ['sich-ueberlegen','sich überlegen','to think over, consider','hat sich überlegt · sich (Dativ) etwas überlegen','Das muss ich mir noch überlegen.'],
+      ['sich-verlaufen','sich verlaufen','to get lost (on foot)','hat sich verlaufen · Prät. verlief sich','Ich habe mich im Gebäude verlaufen.'],
+      ['stattfinden','stattfinden','to take place','hat stattgefunden · Prät. fand statt','Das Straßenfest findet am 12. Juni statt.'],
+      ['besichtigen','besichtigen','to view, visit','hat besichtigt · Prät. besichtigte','Am Samstag besichtigen wir eine Wohnung in Wiedikon.']
     ]),
     ...V('Haushalt & Alltag',[
       ['aufräumen','aufräumen','to tidy up','hat aufgeräumt','Am Samstag räume ich die Wohnung auf.'],
@@ -169,7 +183,10 @@ DECK({
       ['reparieren','reparieren','to repair','hat repariert · kein ge-!','Der Techniker repariert die Heizung.'],
       ['dauern','dauern','to last, take (time)','hat gedauert','Wie lange dauert die Fahrt?'],
       ['sich-beeilen','sich beeilen','to hurry','hat sich beeilt','Wir müssen uns beeilen!'],
-      ['sich-ausruhen','sich ausruhen','to rest, relax','hat sich ausgeruht','Am Sonntag ruhe ich mich aus.']
+      ['sich-ausruhen','sich ausruhen','to rest, relax','hat sich ausgeruht','Am Sonntag ruhe ich mich aus.'],
+      ['streichen','streichen','to paint; to cross out, cancel','hat gestrichen · Prät. strich','Wir lassen die Wände neu streichen.'],
+      ['klemmen','klemmen','to be stuck, jam','hat geklemmt','Die Schublade klemmt schon wieder.'],
+      ['platzen','platzen','to burst','ist geplatzt · Prät. platzte','In der Nacht ist ein Rohr geplatzt.']
     ]),
     ...V('Gefühle & Beziehungen',[
       ['überraschen','überraschen','to surprise','hat überrascht','Ihre Absage hat uns überrascht.'],
@@ -181,7 +198,11 @@ DECK({
       ['sich-streiten','sich streiten','to argue, quarrel','hat sich gestritten · Prät. stritt sich','Sie streiten sich oft über Geld.'],
       ['sich-entschuldigen','sich entschuldigen','to apologise','hat sich entschuldigt','Er hat sich sofort entschuldigt.'],
       ['sich-wundern','sich wundern','to be surprised','hat sich gewundert','Ich wundere mich über den Preis.'],
-      ['sich-trauen','sich trauen','to dare','hat sich getraut','Ich traue mich noch nicht, Dialekt zu sprechen.']
+      ['sich-trauen','sich trauen','to dare','hat sich getraut','Ich traue mich noch nicht, Dialekt zu sprechen.'],
+      ['verlassen','verlassen','to leave (a place, a person)','hat verlassen · Prät. verließ','Sie verlässt das Team im Juni.'],
+      ['enttäuschen','enttäuschen','to disappoint','hat enttäuscht · Prät. enttäuschte','Das Spiel hat die Fans enttäuscht.'],
+      ['wünschen','wünschen','to wish','hat gewünscht · Prät. wünschte','Ich wünschte, die Küche wäre größer.'],
+      ['sich-wohlfuehlen','sich wohlfühlen','to feel comfortable, at ease','hat sich wohlgefühlt','Er fühlt sich in Zürich wohl.']
     ]),
     ...V('Veränderung',[
       ['zunehmen','zunehmen','to increase, gain weight','hat zugenommen · Prät. nahm zu','Der Verkehr nimmt zu.'],
@@ -237,7 +258,11 @@ DECK({
       ['erreichen','erreichen','to reach, achieve','hat erreicht','Sie erreichen mich unter dieser Nummer.'],
       ['umsetzen','umsetzen','to implement, put into practice','hat umgesetzt','Wie setzen wir das konkret um?'],
       ['beitragen','beitragen','to contribute','hat beigetragen · Prät. trug bei · +zu (Dat)','Jeder kann etwas beitragen.'],
-      ['sich-lohnen','sich lohnen','to be worth it','hat sich gelohnt','Der Aufwand hat sich gelohnt.']
+      ['sich-lohnen','sich lohnen','to be worth it','hat sich gelohnt','Der Aufwand hat sich gelohnt.'],
+      ['bestehen','bestehen','to consist (of); to insist (on); to pass (a test)','hat bestanden · Prät. bestand · aus + Dat / auf + Dat','Das Gespräch besteht aus zwei Teilen.'],
+      ['senken','senken','to lower, reduce','hat gesenkt · Prät. senkte','Wir müssen die Kosten senken.'],
+      ['sperren','sperren','to close off, block','hat gesperrt · Prät. sperrte','Die Polizei hat die Straße gesperrt.'],
+      ['verschicken','verschicken','to send out, ship','hat verschickt','Die Einladungen sind gestern verschickt worden.']
     ]),
     ...V('IT & Technik',[
       ['bereitstellen','bereitstellen','to provide, deploy','hat bereitgestellt','Wir stellen die neue Version heute bereit.'],
@@ -264,7 +289,9 @@ DECK({
       ['sichern','sichern','to back up, secure','hat gesichert','Die Datenbank wird jede Nacht gesichert.'],
       ['zurücksetzen','zurücksetzen','to reset','hat zurückgesetzt','Ich muss mein Passwort zurücksetzen.'],
       ['nachvollziehen','nachvollziehen','to follow, comprehend','hat nachvollzogen · Prät. vollzog nach','Ich kann den Fehler nicht nachvollziehen.'],
-      ['vereinfachen','vereinfachen','to simplify','hat vereinfacht','Das vereinfacht die Wartung.']
+      ['vereinfachen','vereinfachen','to simplify','hat vereinfacht','Das vereinfacht die Wartung.'],
+      ['abschalten','abschalten','to switch off, shut down','hat abgeschaltet','Der alte Server wird am Freitag abgeschaltet.'],
+      ['austauschen','austauschen','to replace, exchange','hat ausgetauscht','Die alten Laptops müssen ausgetauscht werden.']
     ]),
     ...V('Behörden & Geld',[
       ['beantragen','beantragen','to apply for (officially)','hat beantragt','Ich möchte eine Bewilligung beantragen.'],
@@ -281,7 +308,8 @@ DECK({
       ['ausgeben','ausgeben','to spend (money)','hat ausgegeben · Prät. gab aus','Ich gebe zu viel Geld für Kaffee aus.'],
       ['sparen','sparen','to save (money, time)','hat gespart','So sparen wir viel Zeit.'],
       ['mieten','mieten','to rent (as a tenant)','hat gemietet','Wir haben ein Auto gemietet.'],
-      ['vermieten','vermieten','to rent out, let','hat vermietet','Sie vermietet ein Zimmer.']
+      ['vermieten','vermieten','to rent out, let','hat vermietet','Sie vermietet ein Zimmer.'],
+      ['erstatten','erstatten','to refund','hat erstattet','Der Shop hat mir den Kaufpreis erstattet.']
     ])
   ]
 });

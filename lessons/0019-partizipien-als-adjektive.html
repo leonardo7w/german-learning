@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 19 — Partizipien als Adjektive</title>
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.74rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.72rem; font-weight:800; color:#fff; vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:#f0f2f8; font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
+    border-radius:12px; border:1px solid #dbe6fb; margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#fafbff;}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:#fff3c4; padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:#fff;
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:#155e34;} .fb.no{background:var(--bad-bg); color:#922;}
+  .score{position:sticky; top:0; z-index:5; background:rgba(238,240,247,.93); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:#eef4ff; border:1px solid #cfe0ff; border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:#6d748a;}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:#fff;
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:#fff;}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:#fafbff; min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:#fafbff;}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid #cfd5e6; border-radius:9px; background:#fff; color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 19 · Verben als Adjektive</div>
+  <h1>Steigende Kosten, gestiegene Kosten</h1>
+  <p class="lead">Aus einem Verb wird ein Adjektiv. Das eine Partizip zeigt, was <span class="de">gerade passiert</span>. Das andere zeigt, was
+  <span class="de">schon passiert ist</span> oder was <span class="de">jemand gemacht hat</span>.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> In der S-Bahn liest du: „Die seit Wochen steigenden Mieten …“ Im Büro schreibst du einen Statusbericht über
+    laufende Arbeiten und geprüfte Verträge. Danach verstehst du solche Wortgruppen beim ersten Lesen und setzt die Endungen richtig.
+    Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <!-- WISSEN -->
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Läuft es noch, oder ist es passiert?</h2>
+    <p>Tippe die drei Knöpfe der Reihe nach an. Nur das Partizip ändert sich, und mit ihm die ganze Geschichte.</p>
+    <div class="trip" id="trip" role="group" aria-label="Partizip wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>steigende</b> Kosten → Sie steigen gerade.<br><b>gestiegene</b> Kosten → Sie sind schon gestiegen.<br><b>gesenkte</b> Kosten → Jemand hat sie gesenkt.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Noch dabei oder schon fertig?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">PARTIZIP I</span><p class="s">Das <mark>sinkende</mark> Schiff funkt um Hilfe.</p><p class="en">Es sinkt gerade. Noch ist es über Wasser.</p></div>
+      <div class="c2"><span class="pill">PARTIZIP II</span><p class="s">Das <mark>gesunkene</mark> Schiff liegt tief im See.</p><p class="en">Es ist schon gesunken.</p></div>
+    </div>
+    <p class="en">„Gerade“ heißt: in dem Moment, von dem der Satz erzählt. „Das <b>sinkende</b> Schiff funkte um Hilfe“ ist also auch richtig.</p>
+
+    <h3>2. Wer macht etwas, und mit wem?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">PARTIZIP I</span><p class="s">Das war ein <mark>enttäuschendes</mark> Spiel.</p><p class="en">Das Spiel enttäuscht die Fans.</p></div>
+      <div class="c3"><span class="pill">PARTIZIP II</span><p class="s">Vor dem Stadion standen <mark>enttäuschte</mark> Fans.</p><p class="en">Das Spiel hat sie enttäuscht.</p></div>
+    </div>
+    <p class="en">Genauso: eine <b>überraschende</b> Nachricht und <b>überraschte</b> Gesichter.</p>
+
+    <h3>3. Mit oder ohne Endung?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">NACH „SEIN“</span><p class="s">Der Vertrag ist <mark>geprüft</mark>.</p><p class="en">Keine Endung, wie in „Der Vertrag ist neu“.</p></div>
+      <div class="c5"><span class="pill">VOR DEM NOMEN</span><p class="s">Das ist ein <mark>geprüfter</mark> Vertrag.</p><p class="en">Mit Endung, wie in „ein neuer Vertrag“.</p></div>
+    </div>
+    <p class="en">Vorsicht mit dem Englischen: Für „The costs are rising“ nimmst du kein Partizip, sondern das normale Verb:
+      Die Kosten <b>steigen</b>.</p>
+
+    <h3>4. Lang oder kurz?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">RELATIVSATZ</span><p class="s">Die Migration, <mark>die seit Montag läuft</mark>, macht Probleme.</p><p class="en">So sprichst du im Meeting.</p></div>
+      <div class="c4"><span class="pill">KURZ</span><p class="s">Die <mark>seit Montag laufende</mark> Migration macht Probleme.</p><p class="en">So steht es in Berichten und in der Zeitung.</p></div>
+    </div>
+    <p class="en">Lies die kurze Form von hinten: die <b>Migration</b> → welche? die <b>laufende</b> → seit wann? <b>seit Montag</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>So baust du die Formen</h2>
+    <table>
+      <tr><th>Form</th><th>Bau</th><th>Beispiel</th></tr>
+      <tr class="c1"><td><mark>Partizip I</mark></td><td>Infinitiv + d + Endung</td><td>steigen → die steigend<b>en</b> Preise</td></tr>
+      <tr class="c2"><td><mark>Partizip II</mark></td><td>Partizip vom Perfekt + Endung</td><td>prüfen → ein geprüft<b>er</b> Vertrag</td></tr>
+      <tr class="c4"><td><mark>mit Zusatz</mark></td><td>Artikel + Zusatz + Partizip + Nomen</td><td>der <b>gestern</b> geprüfte Vertrag</td></tr>
+      <tr class="c5"><td><mark>als Nomen</mark></td><td>groß geschrieben, Endung wie beim Adjektiv</td><td>der Angestellt<b>e</b><br>ein Angestellt<b>er</b><br>die Reisend<b>en</b><br>viele Reisend<b>e</b></td></tr>
+    </table>
+    <div class="tip"><b>Der Trick für die Endung:</b> Denk dir statt des Partizips das Wort „neu“. Mit den <b>neuen</b> Verträgen → mit den
+      <b>geprüften</b> Verträgen. Die Endung ist immer dieselbe.</div>
+    <div class="tip" style="margin-top:10px"><b>Nicht jedes Partizip II geht.</b> Vor dem Nomen stehen fast nur zwei Gruppen: Verben mit Akkusativ (etwas prüfen → geprüft) und
+      Verben der Veränderung mit „sein“ im Perfekt (ist gestiegen → gestiegen). „Der geholfene Kollege“ geht nicht. Sag: der Kollege,
+      dem ich geholfen habe.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das Wort mit der richtigen Endung</h2>
+    <p>In der Klammer steht, welche Form du brauchst. Statt ü kannst du auch ue tippen.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Das Rohr in der Altstadt</h2>
+    <p>In der Nacht ist in der Altstadt ein Wasserrohr geplatzt. Am Morgen liest du den Artikel dazu.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Gib mir fünf Relativsätze. Ich mache daraus kurze Wortgruppen mit Partizip.“</li>
+      <li>„Ich schicke dir einen Absatz aus der Zeitung. Hilf mir, die langen Wortgruppen von hinten zu lesen.“</li>
+      <li>„Wann heißt es <i>aufregend</i> und wann <i>aufgeregt</i>?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <nav class="lessonnav">
+    <a href="0018-nomen-verb-verbindungen.html">← Nomen-Verb-Verbindungen</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0020-indirekte-rede.html">Indirekte Rede →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0019-partizipien-als-adjektive-cheatsheet.html">Spickzettel: Partizipien</a> ·
+    <a href="../games/endungen.html">Spiel: Endungs-Trainer</a> ·
+    <a href="0003-adjective-endings.html">Lektion 3: Adjektivendungen</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/verben/partizipien/">QuillBot — Partizipien</a> ·
+    <a href="https://studyflix.de/deutsch/partizip-i-und-ii-3558">Studyflix — Partizip I und II</a> ·
+    <a href="https://sites.lsa.umich.edu/german-resources/grammatik/erweitert/">University of Michigan — Erweiterte Adjektive</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Angestellter">Duden — Angestellter</a> ·
+    <a href="https://www.duden.de/rechtschreibung/enttaeuschend">Duden — enttäuschend</a>.
+    <br>Lektion 0019 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=1"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+// Ein Satz, drei Partizipien
+steps('trip','stage',[
+ ['c1','passiert gerade','<p class="s">Die {steigenden} Kosten sind heute das Thema.</p><p class="job">Kosten, die gerade steigen.</p><p>Partizip I: steigen + d, dann die Endung. Morgen sind die Kosten vielleicht noch höher.</p>'],
+ ['c2','ist passiert','<p class="s">Die {gestiegenen} Kosten sind heute das Thema.</p><p class="job">Kosten, die gestiegen sind.</p><p>Partizip II, wie im Perfekt mit „sein“. Die Kosten sind jetzt höher als früher.</p>'],
+ ['c3','wurde gemacht','<p class="s">Die {gesenkten} Kosten sind heute das Thema.</p><p class="job">Kosten, die jemand gesenkt hat.</p><p>Partizip II, wie im Passiv: Die Kosten wurden gesenkt. Jemand hat etwas dafür getan.</p>']
+]);
+
+Aufwaermen('kette','tempo');
+
+// A — Welcher Satz passt?
+const A=$('partA');
+[
+ ['Das Feuer im dritten Stock ist noch nicht gelöscht. Was ruft die Feuerwehr den Leuten auf der Straße zu?',['Gehen Sie weg von dem brennenden Haus!','Gehen Sie weg von dem abgebrannten Haus!'],0,'Es brennt noch → <b>Partizip I</b>: brennend. Bei einem abgebrannten Haus ist das Feuer vorbei und das Haus schon zerstört.'],
+ ['Für den Salat brauchst du Kartoffeln. Sie sind schon fertig und ganz kalt.',['Ich schneide die kochenden Kartoffeln in Scheiben.','Ich schneide die gekochten Kartoffeln in Scheiben.'],1,'Das Kochen ist vorbei → <b>Partizip II</b>: gekocht. Kochende Kartoffeln sind noch im heißen Wasser.'],
+ ['Die neue App stürzt ständig ab. Eine Kundin ärgert sich darüber und ruft an.',['Eine enttäuschte Kundin ist am Telefon.','Eine enttäuschende Kundin ist am Telefon.'],0,'Die App hat die Kundin enttäuscht → <b>enttäuscht</b>. „Enttäuschend“ ist hier die App, nicht die Kundin.'],
+ ['Die Mieten sind bis vor zwei Jahren stark gestiegen. Seitdem bleiben sie gleich, aber sie sind hoch.',['Viele Familien leiden unter den steigenden Mieten.','Viele Familien leiden unter den gestiegenen Mieten.'],1,'Seit zwei Jahren steigen sie nicht mehr → <b>gestiegen</b>. „Steigende Mieten“ heißt: Sie werden immer noch höher.']
+].forEach(([p,ch,c,e])=>makeMC(A,{prompt:p,options:pick(ch,ch[c]),explain:e}));
+
+// B — Schreiben
+const B=$('partB');
+[
+ ['Die ___ Preise machen vielen Familien Sorgen. <span class="ctx">(steigen · Partizip I · Plural)</span>',['steigenden'],'steigen + d = steigend. Nach „die“ im Plural kommt -en: die steigend<b>en</b> Preise.'],
+ ['Auf dem Tisch liegt ein ___ Vertrag. <span class="ctx">(unterschreiben · Partizip II · der Vertrag)</span>',['unterschriebener'],'Nominativ maskulin. „Ein“ allein zeigt das Genus nicht. Das macht die Endung am Partizip: ein unterschrieben<b>er</b> Vertrag, wie „ein neuer Vertrag“.'],
+ ['Zum Frühstück trinke ich am liebsten frisch ___ Kaffee. <span class="ctx">(brühen · Partizip II · der Kaffee · kein Artikel)</span>',['gebrühten','aufgebrühten'],'Akkusativ maskulin ohne Artikel → -en, wie „heißen Kaffee“: frisch gebrüht<b>en</b> Kaffee. „Frisch“ gehört zum Partizip und bekommt keine Endung.'],
+ ['Ein ___ des Museums hat uns den Weg gezeigt. <span class="ctx">(der Angestellte)</span>',['Angestellter'],'Als Nomen behält das Partizip die Endungen vom Adjektiv: <b>der</b> Angestellte, aber <b>ein</b> Angestellt<b>er</b>.']
+].forEach(([p,a,e])=>makeGap(B,{prompt:p,answers:a,explain:e}));
+
+// C — Finde den Fehler
+const C=$('partC');
+[
+ ['Das ist ein überraschend Ergebnis.',false,'<b>Falsch.</b> Vor dem Nomen braucht das Partizip eine Endung: ein überraschend<b>es</b> Ergebnis, wie „ein neues Ergebnis“.'],
+ ['Die reparierte Heizung läuft wieder.',true,'<b>Richtig.</b> Jemand hat sie repariert → Partizip II. Nach „die“ im Nominativ Singular steht -e.'],
+ ['Der lange geschlafene Gast kam erst um elf zum Frühstück.',false,'<b>Falsch.</b> „Schlafen“ hat kein Akkusativobjekt und zeigt keine Veränderung. Hier brauchst du einen Relativsatz: Der Gast, <b>der lange geschlafen hatte</b>, kam erst um elf.'],
+ ['Die seit Montag laufenden Arbeiten dauern noch zwei Wochen.',true,'<b>Richtig.</b> Der Zusatz „seit Montag“ steht zwischen Artikel und Partizip. Gemeint sind die Arbeiten, die seit Montag laufen.']
+].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// D — Szene: Wasserrohr
+const D=$('partD');
+[
+ ['„Das in der Nacht geplatzte Rohr war 90 Jahre alt.“ <span class="ctx">Wie erzählst du das mit einem Relativsatz?</span>',['Das Rohr, das in der Nacht platzt, war 90 Jahre alt.','Das Rohr, das in der Nacht geplatzt ist, war 90 Jahre alt.','Das Rohr, das in der Nacht geplatzt wird, war 90 Jahre alt.'],'Das Rohr, das in der Nacht geplatzt ist, war 90 Jahre alt.','„Platzen“ bildet das Perfekt mit „sein“, also: das Rohr, das <b>geplatzt ist</b>. „Platzt“ passt nur zum Partizip I: das platzende Rohr. Ein Passiv mit „wird“ gibt es hier nicht.'],
+ ['„Die Polizei erklärte den ___ Autofahrern den Umweg.“',['wartenden','gewarteten','wartende'],'wartenden','Sie warteten in diesem Moment → Partizip I. Nach „den“ im Dativ Plural kommt -en: den wartend<b>en</b> Autofahrern.'],
+ ['<span class="ctx">Nur eine Wortgruppe ist richtig gebaut. Welche steht im Artikel?</span>',['Die gesperrte seit sechs Uhr Straße bleibt bis zum Abend zu.','Die seit sechs Uhr Straße gesperrte bleibt bis zum Abend zu.','Die seit sechs Uhr gesperrte Straße bleibt bis zum Abend zu.'],'Die seit sechs Uhr gesperrte Straße bleibt bis zum Abend zu.','Reihenfolge: Artikel, Zusatz, Partizip, Nomen. Von hinten: die Straße → die gesperrte → <b>seit sechs Uhr</b>.']
+].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+[
+ ['„Auch die vom Wasser ___ Keller müssen jetzt trocknen.“ <span class="ctx">(beschädigen · Partizip II · Plural)</span>',['beschädigten'],'Das Wasser hat die Keller beschädigt → beschädigt, ohne ge-. Nach „die“ im Plural kommt -en: die beschädigt<b>en</b> Keller.'],
+ ['„Auch der Bus fuhr nicht. Deshalb haben viele ___ ihren Zug verpasst.“ <span class="ctx">(die Reisenden)</span>',['Reisende'],'Nach „viele“ steht -e, wie in „viele neue Züge“: viele Reisend<b>e</b>. Mit Artikel heißt es: die Reisend<b>en</b>.']
+].forEach(([p,a,e])=>makeGap(D,{prompt:p,answers:a,explain:e}));
+tally();
+</script>
+</body>
+</html>

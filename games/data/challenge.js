@@ -74,7 +74,30 @@ DG.challenge={
       werden entstehen
       einrichten erstellen2
       aktualisieren ändern verbessern vereinfachen anpassen
-      programmieren umsetzen entwickeln`),
+      programmieren umsetzen entwickeln
+      abgeben einreichen beilegen übertragen
+      mitteilen sagen sagen2 melden2 erwähnen erklären ansprechen bestätigen
+      ansprechen sprechen erwähnen sagen sagen2 vorschlagen
+      bitten fragen nachfragen verlangen beantragen wünschen
+      warnen verbieten raten befürchten
+      sich-vorstellen kennenlernen melden2
+      sich-einigen vereinbaren zustimmen verhandeln
+      anschließen einrichten installieren2
+      umtauschen austauschen ersetzen ändern umsteigen
+      sich-merken lernen speichern
+      sich-ueberlegen denken planen berücksichtigen
+      stattfinden passieren2 auftreten entstehen
+      besichtigen besuchen
+      streichen löschen renovieren absagen2 entfernen
+      verlassen lassen gehen kündigen umziehen2
+      wünschen hoffen verlangen
+      sich-wohlfuehlen sich-fühlen genießen gefallen
+      bestehen verlangen schaffen gelingen
+      senken sinken abnehmen sparen
+      sperren schließen verhindern verbieten
+      verschicken weiterleiten beilegen übertragen
+      abschalten schließen löschen
+      erstatten bezahlen überweisen`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig
       konsequent streng gründlich einheitlich

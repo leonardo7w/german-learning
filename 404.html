@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1a1a2e;background:#eef0f7;margin:0;line-height:1.6;}
+  .box{max-width:460px;margin:12vh auto;padding:24px 22px;background:#fff;border:1px solid #e6e9f2;border-radius:14px;text-align:center;}
+  h1{font-size:1.4rem;margin:.2em 0;} a{color:#1f5fb0;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Diese Seite gibt es nicht</h1>
+  <p>Vielleicht hat sich die Nummer der Lektion geändert.</p>
+  <p><a id="hub" href="/">Zum Deutsch-Lernzentrum</a></p>
+</div>
+<script>
+// The lessons and cheat sheets were renumbered in December 2026. Old links are sent to the new number; the name after the number is the same.
+const NEW={
+  '0004-prepositions-and-cases':'0002','0002-adjective-endings':'0003','0005-determiners-der-ein-words':'0004','0003-mixed-review-cases-endings':'0005',
+  '0007-zeitformen-im-vergleich':'0010','0008-modalverben-im-vergleich':'0011',
+  '0003-prepositions-cheatsheet':'0002','0002-adjective-endings-cheatsheet':'0003','0005-perfekt-praeteritum-cheatsheet':'0006',
+  '0006-zeitformen-cheatsheet':'0010','0007-modalverben-cheatsheet':'0011'
+};
+const m=location.pathname.match(/^(.*\/)(lessons|reference)\/(\d{4})(-[a-z-]+)(\.html)?$/);
+if(m&&NEW[m[3]+m[4]]) location.replace(m[1]+m[2]+'/'+NEW[m[3]+m[4]]+m[4]+'.html'+location.hash);
+// The hub is the folder above lessons/, reference/ or games/.
+document.getElementById('hub').href=m?m[1]:location.pathname.replace(/(lessons|reference|games)\/.*$|[^/]*$/,'');
+</script>
+</body>
+</html>

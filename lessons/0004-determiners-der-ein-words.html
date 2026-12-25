@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 5 — Artikelwörter: dieser, jeder, kein, mein…</title>
+<title>Lektion 4 — Artikelwörter: dieser, jeder, kein, mein…</title>
 <style>
   :root{
     --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
@@ -20,11 +20,9 @@
   .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
   .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
     padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
-  .warmup{border:1px dashed var(--warm); background:#fdf6f0;}
   h2{font-size:1.22rem; margin:.1em 0 .5em;}
   h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
     color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
-  h2.wu .n{background:var(--warm);}
   h3{font-size:1.02rem; margin:1.05em 0 .3em;}
   p{margin:.55em 0;}
   .de{font-weight:600;} .en{color:var(--muted);}
@@ -74,7 +72,7 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 05 · Grundlagen</div>
+  <div class="eyebrow">Lektion 04 · Grundlagen</div>
   <h1>Artikelwörter: dieser, jeder, kein, mein…</h1>
   <p class="lead">Die kleinen Wörter vor dem Substantiv — <span class="de">dieser, jeder, welcher, alle,
   kein, mein, eigen</span>. Lern, zu welcher Familie jedes gehört, und die Endungen ergeben sich aus dem, was du schon kannst.</p>
@@ -82,17 +80,11 @@
   <div class="card">
     <p><b>Dein Ziel.</b> Diese Wörter sind im echten Deutsch überall — <span class="de">diese Woche,
     jeden Tag, mein eigenes Büro, alle Kollegen, welcher Zug</span>. Die gute Nachricht: Das ist keine
-    neue Grammatik, sondern dasselbe Kasus- und Endungssystem aus Lektion 01–02 in neuem Gewand.
+    neue Grammatik, sondern dasselbe Kasus- und Endungssystem aus Lektion 01 und Lektion 03 in neuem Gewand.
     Diese Lektion verbindet alles. ~20–25 Min.</p>
   </div>
 
-  <!-- AUFWÄRMEN -->
-  <div class="card warmup">
-    <h2 class="wu"><span class="n">↻</span>Aufwärmen: Fälle (30 Sekunden)</h2>
-    <p>Kurze Wiederholung, bevor wir bauen — das sind die Fälle, die bei dir noch wackeln. (Neu: Jede
-    Lektion beginnt jetzt mit so einer Übung.)</p>
-    <div id="warmup"></div>
-  </div>
+  <div id="aufwaermen"></div>
 
   <div class="card">
     <h2><span class="n">i</span>Zwei Familien — das ist das ganze Geheimnis</h2>
@@ -156,7 +148,7 @@
   <div class="card">
     <h2><span class="n">C</span>Artikelwort + Adjektiv (der echte Test)</h2>
     <p>der-Wort → <span class="pill der">schwache</span> Endung · ein-Wort → <span class="pill ein">gemischte</span>
-    Endung. Denk an <a href="../reference/0002-adjective-endings-cheatsheet.html">Spickzettel 02</a>.</p>
+    Endung. Denk an <a href="../reference/0003-adjective-endings-cheatsheet.html">Spickzettel 03</a>.</p>
     <div id="partC"></div>
   </div>
 
@@ -170,15 +162,15 @@
     <ul>
       <li>„Drill mich zu jeder/alle und Singular vs. Plural.“</li>
       <li>„Zeig mir der-Wörter + Adjektive in allen vier Fällen.“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich Lektion 06 plane (Zeitformen: Perfekt vs. Präteritum).</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
     </ul>
     <p>Die hier verwendeten Begriffe stehen im <a href="../glossary.html">Glossar</a>.</p>
   </div>
 
   <nav class="lessonnav">
-    <a href="0004-prepositions-and-cases.html">← Präpositionen &amp; Fälle</a>
+    <a href="0003-adjective-endings.html">← Adjektivendungen</a>
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
-    <a href="0006-perfekt-praeteritum.html">Perfekt &amp; Präteritum →</a>
+    <a href="0005-mixed-review-cases-endings.html">Gemischte Wiederholung →</a>
   </nav>
   <p class="related">📎 <a href="../reference/0004-determiners-cheatsheet.html">Artikelwörter-Spickzettel</a> ·
     <a href="../games/endungen.html">Spiel: Endungs-Trainer</a> ·
@@ -189,10 +181,11 @@
     <a href="https://learngerman.dw.com/en/overview">Deutsche Welle</a> ·
     <a href="https://deutsch.lingolia.com/en/grammar/declensions/declension-articles">Lingolia — Determiners</a> ·
     <a href="https://www.goethe.de/en/spr/ueb.html">Goethe-Institut</a>.
-    <br>Lektion 0005 · Deutsch für Leben &amp; Arbeit in Zürich.
+    <br>Lektion 0004 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
 
+<script src="warmup.js?v=1"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
@@ -223,13 +216,7 @@ const art=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
 const fam=c=>[['der','der-Wort'],['ein','ein-Wort']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c}));
 const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
 
-// AUFWÄRMEN (Fälle)
-const W=document.getElementById('warmup');
-[
- ['Ich schreibe ___ Chef eine E-Mail. <span class="ctx">(mask · Empfänger → Dat)</span>',['der','den','dem'],'dem','Empfänger → Dativ mask → <b>dem</b> Chef.'],
- ['Das Ticket ist für ___ Kunden. <span class="ctx">(mask · für → Akk)</span>',['der','den','dem'],'den','„für“ → Akkusativ mask → <b>den</b> Kunden.'],
- ['Wir fahren mit ___ Auto. <span class="ctx">(neutr · mit → Dat)</span>',['das','dem','des'],'dem','„mit“ → Dativ neutr → <b>dem</b> Auto.']
-].forEach(([p,ch,c,e])=>makeMC(W,{prompt:p,options:art(ch,c),explain:e}));
+Aufwaermen('kette','ausreisser');
 
 // A — einordnen
 const A=document.getElementById('partA');

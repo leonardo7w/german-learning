@@ -40,7 +40,12 @@ DECK({
       ['Hilfe','die','Hilfen','help','-e → die'],
       ['Erinnerung','die','Erinnerungen','memory, reminder','-ung → die'],
       ['Einladung','die','Einladungen','invitation','-ung → die'],
-      ['Verein','der','Vereine','club, association']
+      ['Verein','der','Vereine','club, association'],
+      ['Geduld','die',null,'patience'],
+      ['Ruhe','die',null,'quiet, calm','-e → die'],
+      ['Rücksicht','die','Rücksichten','consideration (for others)','Rücksicht nehmen auf + Akk'],
+      ['Zettel','der','Zettel','note, slip of paper'],
+      ['Gespräch','das','Gespräche','conversation, talk','Ge- → oft das']
     ]),
     ...N('Zeit',[
       ['Tag','der','Tage','day'],
@@ -110,7 +115,13 @@ DECK({
       ['Treppenhaus','das','Treppenhäuser','stairwell','wie das Haus'],
       ['Einzug','der','Einzüge','moving in','Gegenteil: der Auszug'],
       ['Lärm','der',null,'noise'],
-      ['Handwerker','der','Handwerker','tradesman, workman','-er (Person) → der']
+      ['Handwerker','der','Handwerker','tradesman, workman','-er (Person) → der'],
+      ['Besichtigung','die','Besichtigungen','viewing, tour','-ung → die'],
+      ['Hausverwaltung','die','Hausverwaltungen','property management','-ung → die'],
+      ['Haushalt','der','Haushalte','household; budget'],
+      ['Schublade','die','Schubladen','drawer','-e → die'],
+      ['Garage','die','Garagen','garage','-e → die'],
+      ['Baustelle','die','Baustellen','construction site, roadworks','-e → die']
     ]),
     ...N('Reisen & Verkehr',[
       ['Auto','das','Autos','car'],
@@ -139,7 +150,8 @@ DECK({
       ['Richtung','die','Richtungen','direction','-ung → die'],
       ['Abfahrt','die','Abfahrten','departure'],
       ['Ankunft','die','Ankünfte','arrival'],
-      ['Anschluss','der','Anschlüsse','connection (train, internet)']
+      ['Anschluss','der','Anschlüsse','connection (train, internet)'],
+      ['Ausland','das',null,'foreign countries, abroad','im Ausland = abroad']
     ]),
     ...N('Essen & Trinken',[
       ['Wasser','das',null,'water','-er, aber das'],
@@ -306,7 +318,15 @@ DECK({
       ['Behauptung','die','Behauptungen','claim, assertion','-ung → die'],
       ['Vorwurf','der','Vorwürfe','reproach, accusation'],
       ['Fähigkeit','die','Fähigkeiten','ability, skill','-keit → die'],
-      ['Regel','die','Regeln','rule']
+      ['Regel','die','Regeln','rule'],
+      ['Vorstellung','die','Vorstellungen','idea, imagination; performance','-ung → die'],
+      ['Folge','die','Folgen','consequence','-e → die'],
+      ['Ursache','die','Ursachen','cause','-e → die'],
+      ['Wirklichkeit','die',null,'reality','-keit → die'],
+      ['Befehl','der','Befehle','command, order'],
+      ['Meldung','die','Meldungen','news item, report','-ung → die'],
+      ['Dialekt','der','Dialekte','dialect'],
+      ['Vorsilbe','die','Vorsilben','prefix','-e → die']
     ]),
     ...N('Arbeit & Büro',[
       ['Stelle','die','Stellen','job, position','-e → die'],
@@ -349,7 +369,14 @@ DECK({
       ['Bericht','der','Berichte','report'],
       ['Kantine','die','Kantinen','canteen, staff restaurant','-ine → die'],
       ['Zusammenfassung','die','Zusammenfassungen','summary','-ung → die'],
-      ['Notfall','der','Notfälle','emergency']
+      ['Notfall','der','Notfälle','emergency'],
+      ['Geschäftsleitung','die','Geschäftsleitungen','management, executive board','-ung → die'],
+      ['Vorbereitung','die','Vorbereitungen','preparation','-ung → die'],
+      ['Rückblick','der','Rückblicke','review, look back'],
+      ['Schulung','die','Schulungen','training course','-ung → die'],
+      ['Workshop','der','Workshops','workshop'],
+      ['Kundendienst','der','Kundendienste','customer service'],
+      ['Ablauf','der','Abläufe','process, sequence of events','von „ablaufen“']
     ]),
     ...N('Behörden & Geld',[
       ['Geld','das','Gelder','money'],
@@ -377,7 +404,10 @@ DECK({
       ['Unterlage','die','Unterlagen','document','-e → die · meist Plural'],
       ['Schalter','der','Schalter','counter, switch','-er → der'],
       ['Betrag','der','Beträge','amount'],
-      ['Prämie','die','Prämien','premium, bonus','-e → die']
+      ['Prämie','die','Prämien','premium, bonus','-e → die'],
+      ['Bescheid','der','Bescheide','official notice, decision'],
+      ['Vorschrift','die','Vorschriften','regulation, rule','-schrift → die'],
+      ['Verwaltung','die','Verwaltungen','property management; administration','-ung → die']
     ]),
     ...N('IT & Software',[
       ['Computer','der','Computer','computer','-er → der'],
@@ -449,7 +479,11 @@ DECK({
       ['Meilenstein','der','Meilensteine','milestone'],
       ['Freigabe','die','Freigaben','approval, release','-e → die'],
       ['Schwachstelle','die','Schwachstellen','vulnerability, weak spot','-e → die'],
-      ['Gerät','das','Geräte','device','Ge- → oft das']
+      ['Gerät','das','Geräte','device','Ge- → oft das'],
+      ['Anleitung','die','Anleitungen','instructions, manual','-ung → die'],
+      ['Zugang','der','Zugänge','access; entrance'],
+      ['Stromausfall','der','Stromausfälle','power cut','Ausfall → der'],
+      ['Kabel','das','Kabel','cable']
     ])
   ]
 });

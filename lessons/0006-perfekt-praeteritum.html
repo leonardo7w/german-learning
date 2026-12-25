@@ -21,11 +21,9 @@
   .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
   .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
     padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
-  .warmup{border:1px dashed var(--warm); background:#fdf6f0;}
   h2{font-size:1.22rem; margin:.1em 0 .5em;}
   h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
     color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
-  h2.wu .n{background:var(--warm);}
   h3{font-size:1.02rem; margin:1.05em 0 .3em;}
   p{margin:.55em 0;}
   .de{font-weight:600;} .en{color:var(--muted);}
@@ -98,13 +96,7 @@
     Faustregel</b> und die Formen dazu. Etwa 25 Minuten.</p>
   </div>
 
-  <!-- AUFWÄRMEN -->
-  <div class="card warmup">
-    <h2 class="wu"><span class="n">↻</span>Aufwärmen: Fälle (30 Sekunden)</h2>
-    <p>Kurze Wiederholung. Deine Präpositionen sitzen — deshalb heute Dativ-Verben und reine
-    Kasus-Bestimmung.</p>
-    <div id="warmup"></div>
-  </div>
+  <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
@@ -240,17 +232,16 @@
       <li>„Gib mir 10 unregelmäßige Verben und frag mich das Partizip II ab.“</li>
       <li>„Lass uns ein Standup auf Deutsch simulieren — ich erzähle von gestern.“</li>
       <li>„Warum heißt es <i>ist gelaufen</i>, aber <i>hat gearbeitet</i>?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich Lektion 07 abstimme.</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
     </ul>
-    <p>Die Begriffe stehen im <a href="../glossary.html">Glossar</a>.</p>
   </div>
 
   <nav class="lessonnav">
-    <a href="0005-determiners-der-ein-words.html">← Artikelwörter</a>
+    <a href="0005-mixed-review-cases-endings.html">← Gemischte Wiederholung</a>
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
-    <a href="0007-zeitformen-im-vergleich.html">Zeitformen im Vergleich →</a>
+    <a href="0007-trennbare-verben.html">Trennbare Verben →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0005-perfekt-praeteritum-cheatsheet.html">Spickzettel: Perfekt &amp; Präteritum</a> ·
+  <p class="related">📎 <a href="../reference/0006-perfekt-praeteritum-cheatsheet.html">Spickzettel: Perfekt &amp; Präteritum</a> ·
     <a href="../games/perfekt.html">Spiel: Perfekt &amp; Präteritum</a> ·
     <a href="../glossary.html">Glossar</a></p>
 
@@ -264,6 +255,7 @@
   </footer>
 </div>
 
+<script src="warmup.js?v=1"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
@@ -295,13 +287,7 @@ const tense=c=>[['perf','PERFEKT'],['prat','PRÄTERITUM']].map(([k,n])=>({label:
 const aux=c=>['haben','sein'].map(x=>({label:'<span class="pill '+x+'">'+x+'</span>',correct:x===c}));
 const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
 
-// AUFWÄRMEN (Fälle)
-const W=document.getElementById('warmup');
-[
- ['Sie dankt ___ Kollegin für die Hilfe. <span class="ctx">(fem · danken)</span>',['die','der','den'],'der','„danken“ + Dativ; feminin Dativ → <b>der</b> Kollegin.'],
- ['Das neue Tool hilft ___ Team sehr. <span class="ctx">(neutr · helfen)</span>',['das','dem','des'],'dem','„helfen“ + Dativ; neutrum Dativ → <b>dem</b> Team.'],
- ['Ich habe ___ Fehler sofort gesehen. <span class="ctx">(mask · direktes Objekt)</span>',['der','den','dem'],'den','Direktes Objekt → Akkusativ mask → <b>den</b> Fehler.']
-].forEach(([p,ch,c,e])=>makeMC(W,{prompt:p,options:art(ch,c),explain:e}));
+Aufwaermen('tempo','bild');
 
 // A — Perfekt oder Präteritum?
 const A=document.getElementById('partA');

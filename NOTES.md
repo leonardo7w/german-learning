@@ -27,20 +27,29 @@
   names + English definitions). The rendered mission/glossary/resources.html keep English content.
 - Standard German instruction register: Ergänze…, Wähle…, Markiere…, Bestimme den Kasus…,
   Richtig oder falsch?, Lies…, Stell deinem Lehrer Fragen…
-- Retrofit status: done, all lessons (01–08) are in German. Cheat sheets 0001–0004 are still English,
-  0005 to 0007 are German. (See LR-0006.)
+- Retrofit status: done, all lessons are in German. Cheat sheets 0001–0004 are still English,
+  the others are German. (See LR-0006.)
 - German quotation marks are „…“ (not „…"). Standard spelling with ß; Swiss ss only in
   `games/schweiz.html` and in hints that say so.
 
 ## Spaced repetition (standing request)
 - The user is **still mixing up cases** (the weak spot), even though adjective endings are now strong
   (38/40). Keep recycling case + ending exercises "every now and then."
-- **Convention:** every new lesson opens with a short **3–4 question case warm-up** (Aufwärmen)
-  before the new material.
-- **Tool:** `lessons/0003-mixed-review-cases-endings.html` is a short, **randomized, repeatable**
+- **Convention:** lessons open with the **shared warm-up** `lessons/warmup.js` (cases + endings) before the new material. The user found
+  the old three-question warm-ups "always the same" and asked for more creative and slightly longer ones (December 2026).
+  - Two small rounds, about 3 minutes. Eight formats: `detektiv` (who does what to whom), `fehler` (mistakes in a short text), `kette` (one noun through
+    five steps), `ausreisser` (odd one out), `tempo` (45 seconds, or without a clock), `rueckwaerts` (find the question), `kiste` (gap story with
+    a box of words), `bild` (picture: Wohin or Wo).
+  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=1"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
+    **different pair**, not the one of its neighbours; every format is used four times so far.
+  - Unseen tasks come first (`localStorage` key `deutsch:aufwaermen`), so a second visit shows other content. "Noch eine Runde" plays a new format.
+  - It has its own result and does **not** count for the points of the lesson. A weak result links to Lektion 05.
+  - Keep it fresh: add tasks to the lists at the top of the file (same one-right-answer rule as in the games) and raise `?v=` in all lessons.
+  - Lektion 01–03 (they teach exactly this; the user wanted none in 02) and 05 (is itself the review) have no warm-up.
+- **Tool:** `lessons/0005-mixed-review-cases-endings.html` is a short, **randomized, repeatable**
   drill (cases-heavy + some endings) — point the user back to it between lessons.
 
-## Score log
+## Score log (old lesson numbers, see "Teaching sequence")
 - Lesson 0001 (cases): not reported.
 - Lesson 0002 (adjective endings): **38/40** — near mastery of declension; residual errors are
   case-selection, not endings.
@@ -49,7 +58,7 @@
 - Lesson 0005 (determiners): **19/26** — concept fine; misses clustered on adjective endings in the
   determiner+adjective combos. → Adjective-ending recall is fragile under combined load; keep recycling.
 
-## Corrected lesson content (worth recycling, the learner saw the old version)
+## Corrected lesson content (worth recycling, the learner saw the old version; old numbers)
 - L1: "weiterleiten" was explained as dative because of "an jemanden" (that is accusative). Now "jemandem
   etwas schicken".
 - L3: "Sie dankt den Kollegen" was marked wrong, but it is right as a plural. Now "den Chef".
@@ -58,13 +67,13 @@
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=8`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=9`); boxes 1–5 come back after 0/1/3/7/21 days.
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
   | --- | --- | --- |
-  | `gender.html` | `gender` | 413 nouns with plural, 11 topics |
-  | `verbs.html` | `meaning` | 244 verbs with past forms |
+  | `gender.html` | `gender` | 447 nouns with plural, 11 topics |
+  | `verbs.html` | `meaning` | 272 verbs with past forms |
   | `verb-prepositions.html` | `prep` | 91 verb + preposition + case pairs |
   | `perfekt.html` | `aux` | 130 verbs: haben/sein, Partizip II, Präteritum |
   | `adjektive.html` | `meaning` | 97 adjectives |
@@ -104,60 +113,57 @@
   second try). It is loaded before the decks, so the card games and the challenge both use it.
 - **Enrich as we progress**: new lesson vocabulary goes into the games; a new game = a new data file.
 
-## Teaching sequence (working plan, revise freely)
-1. ✅ The four cases + article system (keystone) — Lesson 0001.
-2. ✅ Adjective endings (weak/mixed/strong) — Lesson 0002 (deliberately harder, 40 items).
-   - Repeatable mixed-review drill — Lesson 0003 (cases-heavy spaced repetition tool).
-3. ✅ Prepositions + cases (Akk/Dat sets + two-way Wohin/Wo) — Lesson 0004. NO warm-up (per user).
-   Used varied verbs (legen/liegen/stellen/stehen…) + a verb+preposition (feste Präp.) taster.
-4. ✅ Determiners: der-words & ein-words (dieser/jeder/welche/alle/kein/mein + the "eigen" trap) —
-   Lesson 0005. First lesson to **open with a case warm-up** (convention now established).
-5. ✅ Perfekt vs. Präteritum — Lektion 0006 (auf Deutsch, mit Kasus-Aufwärmen). Ref 0005 + neues
-   Spiel `games/perfekt.html`.
-6. ✅ All six tenses compared, by function (user request: "see the same sentences across tenses and their
-   function/usages") — Lektion 0007, Ref 0006, `games/zeitmaschine.html`. Core idea: Zeitform ≠ Zeit. The lesson
-   works with four contrast pairs (seit/vorbei, gleichzeitig/vorher, Plan/Vorhersage, jetzt/früher vermutet).
-   The game also shows Nebensatz, Modalverb and Passiv in every tense, as a preview of 7a and 7d.
-   Page fetches are blocked in the cloud session, so facts were confirmed through search results. Two points rest on
-   general knowledge: Futur II of modal verbs ("wird nicht haben kommen können") and "state verbs + Futur = usually
-   an assumption" (worded as a tendency).
-7. ✅ Modal verbs compared, also across the tenses (user request) — Lektion 0008, Ref 0007, `games/modalverben.html`.
-   Four contrast pairs: nicht dürfen/nicht müssen, soll/sollte, konnte/hätte können, musste sein/muss gewesen sein.
-   The percentages in „Vermuten“ come from one university handout and are marked as rough.
-8. ← NEXT candidates (in recommended order for the sentence as a whole; verb topics in detail below):
-   a. **Nebensätze & Wortstellung** (weil/dass/wenn/obwohl → Verb ans Ende; TeKaMoLo). Highest
-      leverage: word order was a flagged weak spot and it's the gateway to complex B2 sentences.
-   b. **Konjunktiv II** (wäre, hätte, könnte, würde) — politeness + hypotheticals; very high value
-      for Zurich workplace register ("Könnten Sie…", "Ich hätte eine Frage").
-      `games/tresor.html` already previews the forms (bonus door).
-   c. **Relativsätze** (der/die/das as relative pronouns) — recycles the case system hard.
-   d. **Passiv** (werden + Partizip II) — essential for technical/process German.
-   e. **Konnektoren & Flüssigkeit** (deshalb, trotzdem, allerdings…) — sounding natural.
-      `games/konnektoren.html` already previews these and the verb position from (a).
-   f. **Fachwortschatz**: Softwarearchitektur-Deutsch, Meetings, Schweizer Behörden.
-      `games/redemittel.html` and `games/schweiz.html` already cover a first set.
+## Teaching sequence
+The user asked (December 2026) for lessons in increasing complexity with everything about verbs in one row. File number = position =
+label on the page = number of the cheat sheet. Rebuilt then; **old numbers** appear in the learning records and in the score log above:
+old 0002 → 0003 (adjective endings), 0003 → 0005 (review), 0004 → 0002 (prepositions), 0005 → 0004 (determiners),
+0007 → 0010 (tenses), 0008 → 0011 (modal verbs); 0001 and 0006 stayed. `404.html` sends old links to the new pages.
 
-### Verb topics still missing (the user asked, December 2026)
-| Topic | What exists | What is missing |
-| --- | --- | --- |
-| Konjunktiv II & conditionals | forms of 36 verbs (`tresor`), modal verbs (Lektion 08) | wenn-Sätze (real, unreal now, unreal past), würde or short form, wishes, „als ob“ |
-| Passiv | one sentence in all tenses (`zeitmaschine`, Ref 0006), single sentences in `satzbau` | a lesson: werden/sein + Partizip, with modal verbs, alternatives (man, sich lassen, sein … zu) |
-| Infinitiv mit „zu“ | single sentences in `satzbau`, `konnektoren` | when „zu“, um/ohne/statt … zu, or a dass-Satz |
-| Konjunktiv I, reported speech | nothing | er sagt, er habe …; news and minutes (C1) |
-| Prefix verbs | participle rules (Lektion 06) | separable or not, and what um-, über-, ver-, be- … change |
-| Reflexive verbs | hints on single cards | mich or mir, and the fixed pairs with a preposition |
-| Verb + preposition | deck with 91 pairs | darauf/worauf, „darauf, dass …“ |
-| Imperativ | examples in two games | du/ihr/Sie forms and polite alternatives |
-| Partizip as adjective, Nomen-Verb-Verbindungen | 21 phrases with noun + verb in `redemittel`, no participles | die steigenden Kosten; eine Entscheidung treffen (C1) |
+| No. | Lesson | Core idea | Status |
+| --- | --- | --- | --- |
+| | **Teil 1: Fälle & Endungen** | | |
+| 01 | Die vier Fälle | wer / wen / wem / wessen | score not reported |
+| 02 | Präpositionen | three groups, Wohin/Wo | done, 27/28 |
+| 03 | Adjektivendungen | the signal appears exactly once | done, 38/40 |
+| 04 | Artikelwörter | der-words, ein-words | done, 19/26 |
+| 05 | Gemischte Wiederholung | repeatable drill, 8 random questions | repeat often |
+| | **Teil 2: Verben, Grundlagen (about B1)** | | |
+| 06 | Perfekt & Präteritum | spoken vs. written | |
+| 07 | Trennbare Verben | the stress decides | new |
+| 08 | Reflexive Verben | mich or mir | new |
+| 09 | Imperativ | three forms, six tones | new |
+| | **Teil 3: Verben, Aufbau (about B1–B2)** | | |
+| 10 | Zeitformen | tense ≠ time; game `zeitmaschine` | |
+| 11 | Modalverben | four contrast pairs; game `modalverben` | |
+| 12 | Verben mit Präposition | thing: darauf, person: auf ihn; game `verb-prepositions` | new |
+| 13 | Infinitiv mit „zu“ | same person: zu, other person: dass | new |
+| 14 | Bedingungen | haben / hätten / gehabt hätten | new |
+| 15 | Wünsche & „als ob“ | Konjunktiv II = distance from reality | new |
+| 16 | Passiv | what happens, not who does it | new |
+| | **Teil 4: Verben, Richtung C1 (about B2–C1)** | | |
+| 17 | Passiv-Alternativen | one meaning, five ways | new |
+| 18 | Nomen-Verb-Verbindungen | the noun carries the meaning; deck `redemittel` | new |
+| 19 | Partizipien als Adjektive | steigend = now, gestiegen = done | new |
+| 20 | Indirekte Rede | „I only pass it on“: Konjunktiv I | new |
 
-Suggested order: conditionals → Passiv → Infinitiv mit „zu“ → the smaller ones → Konjunktiv I and participles for C1.
+- "new" = written in one go in December 2026, not yet tried by the user. Ask for scores and adjust: maybe too much at once, so
+  suggest one lesson per session plus the review drill (05) and a game in between.
+- **Model for new lessons:** `lessons/0014-bedingungen.html`: goal, shared warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one
+  table, then A choose, B write (`makeGap`, accepts ae/oe/ue/ss), C find the mistake, D scene; about 17 questions besides the warm-up, 5+ to write.
+- To insert a lesson later, renumber the files behind it, or add it as a new part at the end. Also change: the navigation of both neighbours, the
+  label, the cheat sheet number, the hub, links in `games/`, and `404.html`.
+- **Next part, not started: Teil 5, Satzbau.** a) Nebensätze & Wortstellung (weil/dass/obwohl, TeKaMoLo), b) Relativsätze (recycles the cases), c) Konnektoren
+  (deshalb, trotzdem, allerdings), d) Fachwortschatz: Architektur, Meetings, Schweizer Behörden. Games that prepare it: `satzbau`, `konnektoren`, `redemittel`, `schweiz`.
+- Points that rest on general knowledge rather than a found source: Futur II of modal verbs; "state verbs + Futur = usually an assumption"; infinitives on
+  signs (Lektion 09). The percentages in the game „Vermuten“ come from one university handout and are marked as rough there.
+- Page fetches are blocked in the cloud session, so facts in Lektion 07–20 were confirmed through search results, not by opening the cited pages.
 
 ## Lesson UX conventions (added per user request)
 - Every lesson has **prev/next navigation** + "All lessons" (hub) link at the bottom, and a top Hub link.
 - File mentions are **real hyperlinks**, including to the **.md files** (Glossary.md, Mission.md) and
   the HTML cheat sheets — no more plain-text/`<code>` references.
 - The hub (index.html) **Workspace** section links the rendered HTML docs (mission/glossary/resources.html).
-- New lessons open with a 3–4 question **case warm-up** (spaced repetition).
+- New lessons open with the shared **warm-up** (see "Spaced repetition").
 
 ## Rendered workspace docs (.md → .html)
 - `mission.html`, `glossary.html`, `resources.html` are **styled HTML renderings** of the matching
@@ -165,10 +171,6 @@ Suggested order: conditionals → Passiv → Infinitiv mit „zu“ → the smal
 - The **`.md` files remain the source of truth** (the /teach workflow reads them). When a `.md`
   changes, **regenerate its `.html` sibling** to keep them in sync. NOTES.md and learning-records/
   are internal and intentionally NOT rendered.
-
-> Note on file numbering: lessons/0003 is the review drill, so the prepositions lesson is file 0004.
-> User refers to prepositions as "L3" verbally — the warm-up they want "in L4" = the NEXT teaching
-> lesson after prepositions (file 0005).
 
 ## Context (confirmed)
 - **Location: Zurich, Switzerland.** Everyday spoken language is Swiss German (Züritüütsch), but

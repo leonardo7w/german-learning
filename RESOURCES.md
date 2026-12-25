@@ -20,14 +20,35 @@ lessons is drawn from here, not from memory.
   on the case system between lessons.
 - [Deutsche Grammatik 2.0 — Gebrauch der Tempora](https://deutschegrammatik20.de/verbformen/der-gebrauch-der-tempora-zeiten/gebrauch-futur/)
   Explains, in German, what each tense is used for, e.g. Futur I for assumptions about the present.
-  Use for: the function of a tense, not just its form (Lektion 07).
+  Use for: the function of a tense, not just its form (Lektion 10).
 - [QuillBot — Zeitformen](https://quillbot.com/de/blog/category/zeitformen/)
   Overview tables, examples and exercises for all six tenses, in German. Use for: extra tense practice.
 - [Duden — Modalverben](https://duden.de/sprachwissen/sprachratgeber/modalverben)
-  Short German overview from the standard dictionary. Use for: checking meaning and usage of a modal verb (Lektion 08).
+  Short German overview from the standard dictionary. Use for: checking meaning and usage of a modal verb (Lektion 11).
 - [Masaryk University — Subjektive Bedeutung der Modalverben (PDF)](https://is.muni.cz/el/phil/podzim2012/NJI_01/Subjektive_Bedeutung_der_Modalverben.pdf)
   University handout, in German: modal verbs for assumptions, hearsay and claims, with rough percentages.
   Use for: „muss gewesen sein“, „soll“, „will“ (B2/C1).
+- [Deutsche Grammatik 2.0 — whole site](https://deutschegrammatik20.de/)
+  German-language grammar by topic, from B1 to C1, with many tables: separable verbs, da-words, infinitive clauses, „als ob“, noun-verb combinations, reported speech.
+  Use for: the verb lessons (Lektion 07, 12, 13, 15, 18, 20).
+- [University of Michigan — Grammatik](https://sites.lsa.umich.edu/german-resources/grammatik/)
+  Clear university grammar pages with explanations in English.
+  Use for: a second explanation when the German one doesn't click: reflexive verbs, imperative, Konjunktiv II, passive, extended adjectives (Lektion 08, 09, 12, 14, 16, 17, 19).
+- [Studyflix — Deutsch](https://studyflix.de/deutsch/imperativ-3682)
+  Short German explanations with videos, made for schools in Germany.
+  Use for: listening and grammar at once: imperative, conditionals, participles, Zustandspassiv (Lektion 08, 09, 13, 14, 16, 19).
+- [Lingoda — Grammatik auf Deutsch](https://www.lingoda.com/blog/de/passiv-deutsch/)
+  Short articles in easy German with many examples.
+  Use for: a quick recap: separable verbs, conditionals, passive, „lassen“, reported speech (Lektion 07, 09, 14, 16, 17, 20).
+- [QuillBot — Verben](https://quillbot.com/de/blog/verben/konjunktiv-2/)
+  Overview tables and examples in German for reflexive verbs, imperative, Konjunktiv I and II, participles.
+  Use for: looking up forms (Lektion 07–09, 12, 14, 17, 19, 20).
+- [Duden — Sprachratgeber](https://www.duden.de/sprachwissen/sprachratgeber/konjunktiv-1-oder-2)
+  Short answers from the standard dictionary on tricky points: Konjunktiv I or II, „als ob“, infinitive with „zu“, da-words.
+  Use for: settling a doubt (Lektion 12, 13, 15, 20).
+- [Forum Wirtschaftsdeutsch — Passiversatzformen (PDF)](https://www.wirtschaftsdeutsch.de/lehrmaterialien/grammatik-passiversatzformen-A.pdf)
+  Worksheet on „lässt sich“, „ist zu“ and „-bar“ in business German.
+  Use for: extra practice for Lektion 17 (B2/C1).
 
 ### Vocabulary & games (spaced repetition)
 - In-workspace **mini-games** (`games/`): nine card decks (gender, verbs, verbs + prepositions, Perfekt,

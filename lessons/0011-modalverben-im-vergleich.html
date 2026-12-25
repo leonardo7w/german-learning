@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 8 — Modalverben im Vergleich</title>
+<title>Lektion 11 — Modalverben im Vergleich</title>
 <style>
   :root{
     --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
@@ -20,11 +20,9 @@
   .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
   .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
     padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
-  .warmup{border:1px dashed var(--warm); background:#fdf6f0;}
   h2{font-size:1.22rem; margin:.1em 0 .5em;}
   h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
     color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
-  h2.wu .n{background:var(--warm);}
   h3{font-size:1.02rem; margin:1.05em 0 .3em;}
   p{margin:.55em 0;}
   .de{font-weight:600;} .en{color:var(--muted);}
@@ -85,7 +83,7 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 08 · Modalverben</div>
+  <div class="eyebrow">Lektion 11 · Modalverben</div>
   <h1>Ein Satz, sechs Modalverben</h1>
   <p class="lead">Können, dürfen, müssen, sollen, wollen, möchten: Ein kleines Wort verändert den ganzen Satz.
   Heute lernst du, was es <span class="de">jetzt</span>, <span class="de">gestern</span> und <span class="de">im Rückblick</span> bedeutet.</p>
@@ -96,12 +94,7 @@
     Etwa 25 Minuten.</p>
   </div>
 
-  <!-- AUFWÄRMEN -->
-  <div class="card warmup">
-    <h2 class="wu"><span class="n">↻</span>Aufwärmen: Fälle (30 Sekunden)</h2>
-    <p>Zwei Dativ-Verben und eine Wechselpräposition.</p>
-    <div id="warmup"></div>
-  </div>
+  <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
@@ -193,17 +186,16 @@
       <li>„Gib mir einen Satz, und ich setze ihn mit allen Modalverben ins Präteritum.“</li>
       <li>„Ich erzähle, was in meinem letzten Projekt schiefging. Korrigiere mein <i>hätte … sollen</i>.“</li>
       <li>„Wann sage ich <i>muss</i>, wann <i>soll</i> und wann <i>sollte</i>?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich Lektion 09 abstimme.</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
     </ul>
-    <p>Die Begriffe stehen im <a href="../glossary.html">Glossar</a>.</p>
   </div>
 
   <nav class="lessonnav">
-    <a href="0007-zeitformen-im-vergleich.html">← Zeitformen</a>
+    <a href="0010-zeitformen-im-vergleich.html">← Zeitformen</a>
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
-    <span class="none">Weiter: bald →</span>
+    <a href="0012-verben-mit-praeposition.html">Verben mit Präposition →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0007-modalverben-cheatsheet.html">Spickzettel: Modalverben</a> ·
+  <p class="related">📎 <a href="../reference/0011-modalverben-cheatsheet.html">Spickzettel: Modalverben</a> ·
     <a href="../games/modalverben.html">Spiel: Modal-Mischpult</a> ·
     <a href="../games/zeitmaschine.html">Spiel: Zeitmaschine</a></p>
 
@@ -214,10 +206,11 @@
     <a href="https://quillbot.com/de/blog/verben/modalverben/">QuillBot — Modalverben im Deutschen</a> ·
     <a href="https://www.lingoda.com/blog/de/modalverben-deutsch/">Lingoda — Modalverben</a> ·
     <a href="https://is.muni.cz/el/phil/podzim2012/NJI_01/Subjektive_Bedeutung_der_Modalverben.pdf">Masaryk-Universität — Subjektive Bedeutung der Modalverben (PDF)</a>.
-    <br>Lektion 0008 · Deutsch für Leben &amp; Arbeit in Zürich.
+    <br>Lektion 0011 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
 
+<script src="warmup.js?v=1"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
@@ -265,13 +258,7 @@ TRIP.forEach(([k,n,s,job,past,unreal])=>{
 });
 trip.firstChild.onclick();
 
-// AUFWÄRMEN (Fälle)
-const W=document.getElementById('warmup');
-[
- ['Ich helfe ___ neuen Praktikantin. <span class="ctx">(fem · helfen)</span>',['die','der','den'],'der','„helfen“ + Dativ; feminin Dativ → <b>der</b> neuen Praktikantin.'],
- ['Der Chef kann am Montag nicht. Der Termin passt ___ nicht. <span class="ctx">(er · passen)</span>',['er','ihn','ihm'],'ihm','„passen“ + Dativ; „er“ im Dativ → <b>ihm</b>.'],
- ['Stell den Laptop bitte auf ___ Tisch. <span class="ctx">(mask · Wohin?)</span>',['den','dem','der'],'den','Wohin? → Akkusativ; maskulin Akkusativ → auf <b>den</b> Tisch.']
-].forEach(([p,ch,c,e])=>makeMC(W,{prompt:p,options:pick(ch,c),explain:e}));
+Aufwaermen('detektiv','kiste');
 
 // A — Welcher Satz passt?
 const A=document.getElementById('partA');

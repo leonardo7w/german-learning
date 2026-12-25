@@ -32,6 +32,13 @@
   .tile h3{margin:.1em 0 .2em; font-size:1.12rem;}
   .tile p{margin:0; color:var(--muted); font-size:.92rem;}
   .tile .go{color:var(--accent); font-weight:700; font-size:.9rem; margin-top:8px; display:inline-block;}
+  h2.top{border:0; margin-bottom:0;} .hint{color:var(--muted); font-size:.9rem; margin:0 0 4px;}
+  .jump{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 0;}
+  .jump a{font-size:.88rem; font-weight:700; color:var(--accent); text-decoration:none; background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:8px 14px;}
+  .sheets{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:12px 0;}
+  .sheets a{display:block; text-decoration:none; color:inherit; background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--accent2); border-radius:10px;
+    padding:9px 11px; font-size:.9rem; font-weight:600; line-height:1.35; overflow-wrap:anywhere; hyphens:auto;}
+  .sheets a:hover{border-color:var(--accent2);} .sheets b{color:var(--accent2);}
   .note{background:#fffaf0; border-left:4px solid #e0a72e; padding:11px 14px; border-radius:6px;
     font-size:.9rem; color:#6b5a2a; margin-top:18px;}
   footer{margin-top:30px; color:var(--muted); font-size:.8rem; text-align:center;}
@@ -47,65 +54,143 @@
     <p class="lead">Von den Grundlagen zur Sprachgewandtheit — für Leben &amp; Arbeit in Zürich. Tippe auf eine Lektion.</p>
   </header>
 
-  <h2>Lektionen</h2>
+  <h2 class="top">Lektionen</h2>
+  <p class="hint">Die Reihenfolge ist auch der Weg: Jede Lektion baut auf den Lektionen davor auf, und ab Lektion 06 geht es nur noch um Verben.</p>
+  <nav class="jump" aria-label="Direkt zu"><a href="#teil1">Teil 1</a><a href="#teil2">Teil 2</a><a href="#teil3">Teil 3</a><a href="#teil4">Teil 4</a><a href="#spiele">Spiele</a><a href="#spickzettel">Spickzettel</a></nav>
+
+  <h2 id="teil1">Teil 1 · Fälle &amp; Endungen</h2>
+  <p class="hint">Das Fundament: Ohne Kasus keine Endung.</p>
 
   <a class="tile" href="lessons/0001-the-four-cases.html">
     <span class="num">LEKTION 01</span>
     <h3>Die vier Fälle</h3>
-    <p>der / den / dem / des — den Fall erkennen und den richtigen Artikel wählen. Interaktiv: Kasus bestimmen, Artikel-Übungen, Fehler finden, Karteikarten, Büro-Szene.</p>
-    <span class="go">Starten →</span>
+    <p>der / den / dem / des: den Fall erkennen und den richtigen Artikel wählen. Mit Karteikarten und Büro-Szene.</p>
   </a>
 
-  <a class="tile" href="lessons/0002-adjective-endings.html">
+  <a class="tile" href="lessons/0002-prepositions-and-cases.html">
     <span class="num">LEKTION 02</span>
-    <h3>Adjektivendungen</h3>
-    <p>schwach · gemischt · stark — die eine Regel, die der gut<b>e</b> / ein gut<b>er</b> / gut<b>er</b> Code entscheidet. Kern (Teil A–D) plus Bonus bis B2: Präpositionen, Fehler finden, eine Zürcher Einstellungs-Szene.</p>
-    <span class="go">Starten →</span>
-  </a>
-
-  <a class="tile" href="lessons/0004-prepositions-and-cases.html">
-    <span class="num">LEKTION 04</span>
     <h3>Präpositionen &amp; ihre Fälle</h3>
-    <p>Akkusativ-Gruppe, Dativ-Gruppe und die 9 Wechselpräpositionen mit dem Wohin?→Akk / Wo?→Dat-Schalter. Viele Verben (legen/liegen, stellen/stehen…), Fehler finden und Verb-Präposition-Paare.</p>
-    <span class="go">Starten →</span>
+    <p>Akkusativ, Dativ und die 9 Wechselpräpositionen mit dem Schalter Wohin? / Wo?. Mit legen/liegen, stellen/stehen und ersten festen Paaren.</p>
   </a>
 
-  <a class="tile" href="lessons/0005-determiners-der-ein-words.html">
-    <span class="num">LEKTION 05</span>
-    <h3>Artikelwörter: dieser, jeder, kein, mein…</h3>
-    <p>der-Wörter vs. ein-Wörter — diese/alle/welche/jeden/kein/mein und die „eigen“-Falle. Beginnt mit einem Kasus-Aufwärmen; verbindet Artikelwort-Endungen mit Fällen und Adjektivendungen.</p>
-    <span class="go">Starten →</span>
+  <a class="tile" href="lessons/0003-adjective-endings.html">
+    <span class="num">LEKTION 03</span>
+    <h3>Adjektivendungen</h3>
+    <p>Der gut<b>e</b>, ein gut<b>er</b>, gut<b>er</b> Code: die eine Regel dahinter. Kern (Teil A–D) plus Bonus bis B2.</p>
   </a>
+
+  <a class="tile" href="lessons/0004-determiners-der-ein-words.html">
+    <span class="num">LEKTION 04</span>
+    <h3>Artikelwörter: dieser, jeder, kein, mein …</h3>
+    <p>der-Wörter und ein-Wörter und die „eigen“-Falle. Verbindet Fälle, Artikel und Adjektivendungen.</p>
+  </a>
+
+  <a class="tile" href="lessons/0005-mixed-review-cases-endings.html">
+    <span class="num">WIEDERHOLUNG ↻</span>
+    <h3>Gemischte Wiederholung: Fälle &amp; Endungen</h3>
+    <p>Jede Runde 8 frische Fragen aus über 50, etwa 5 Minuten. Komm oft hierher zurück.</p>
+  </a>
+
+  <h2 id="teil2">Teil 2 · Verben: Grundlagen</h2>
+  <p class="hint">Etwa B1. Formen, die du jeden Tag brauchst.</p>
 
   <a class="tile" href="lessons/0006-perfekt-praeteritum.html">
     <span class="num">LEKTION 06</span>
     <h3>Perfekt &amp; Präteritum</h3>
-    <p>Die Vergangenheit: Perfekt zum Sprechen, Präteritum zum Schreiben — plus die Ausnahmen (war, hatte, konnte). Partizip II bilden, haben oder sein, Standup-Szene. Mit Kasus-Aufwärmen.</p>
-    <span class="go">Starten →</span>
+    <p>Perfekt zum Sprechen, Präteritum zum Schreiben, plus die Ausnahmen war, hatte, konnte. Partizip II, haben oder sein, Standup-Szene.</p>
   </a>
 
-  <a class="tile" href="lessons/0007-zeitformen-im-vergleich.html">
+  <a class="tile" href="lessons/0007-trennbare-verben.html">
     <span class="num">LEKTION 07</span>
-    <h3>Zeitformen im Vergleich</h3>
-    <p>Ein Satz, sechs Zeitformen, vom Präsens bis zum Futur II: Was ändert sich, und was willst du damit sagen? Mit vier Satzpaaren, einem Ausfall-Bericht und Kasus-Aufwärmen.</p>
-    <span class="go">Starten →</span>
+    <h3>Trennbare und untrennbare Verben</h3>
+    <p><b>Auf</b>stehen trennt sich, ver<b>steh</b>en nicht: Die Betonung entscheidet. Und was Vorsilben wie be-, ver-, um- und ab- bedeuten.</p>
   </a>
 
-  <a class="tile" href="lessons/0008-modalverben-im-vergleich.html">
+  <a class="tile" href="lessons/0008-reflexive-verben.html">
     <span class="num">LEKTION 08</span>
+    <h3>Reflexive Verben</h3>
+    <p>Ich wasche <b>mich</b>, ich wasche <b>mir</b> die Hände: wann Akkusativ, wann Dativ, und wo „sich“ im Satz steht.</p>
+  </a>
+
+  <a class="tile" href="lessons/0009-imperativ.html">
+    <span class="num">LEKTION 09</span>
+    <h3>Imperativ: auffordern und bitten</h3>
+    <p>Komm! Kommt! Kommen Sie! Drei Formen und sechs Töne, vom Schild bis zur sehr höflichen Bitte.</p>
+  </a>
+
+  <h2 id="teil3">Teil 3 · Verben: Aufbau</h2>
+  <p class="hint">Etwa B1 bis B2. Hier geht es darum, was du mit dem Verb sagen willst.</p>
+
+  <a class="tile" href="lessons/0010-zeitformen-im-vergleich.html">
+    <span class="num">LEKTION 10</span>
+    <h3>Zeitformen im Vergleich</h3>
+    <p>Ein Satz, sechs Zeitformen, vom Präsens bis zum Futur II: Was ändert sich, und was willst du damit sagen?</p>
+  </a>
+
+  <a class="tile" href="lessons/0011-modalverben-im-vergleich.html">
+    <span class="num">LEKTION 11</span>
     <h3>Modalverben im Vergleich</h3>
-    <p>Darf nicht oder muss nicht, soll oder sollte, konnte oder hätte können? Ein Satz mit sechs Modalverben, jetzt, gestern und im Rückblick. Mit einer Retrospektive als Szene und Kasus-Aufwärmen.</p>
-    <span class="go">Starten →</span>
+    <p>Darf nicht oder muss nicht, soll oder sollte, konnte oder hätte können? Ein Satz mit sechs Modalverben, jetzt, gestern und im Rückblick.</p>
   </a>
 
-  <a class="tile" href="lessons/0003-mixed-review-cases-endings.html">
-    <span class="num">WIEDERHOLUNG ↻</span>
-    <h3>Gemischte Wiederholung: Fälle &amp; Endungen</h3>
-    <p>Kurze, wiederholbare Übung — jede Runde 8 frische Fragen aus über 50, viele Fälle mit Endungen dazwischen. ~5 Min. Komm oft hierher zurück.</p>
-    <span class="go">Üben →</span>
+  <a class="tile" href="lessons/0012-verben-mit-praeposition.html">
+    <span class="num">LEKTION 12</span>
+    <h3>Verben mit Präposition: darauf, worauf</h3>
+    <p>Ich warte <b>darauf</b>, ich warte <b>auf ihn</b>: Sache oder Person? Und wie ein ganzer Satz nach „darauf“ passt.</p>
   </a>
 
-  <h2>Spiele 🎮</h2>
+  <a class="tile" href="lessons/0013-infinitiv-mit-zu.html">
+    <span class="num">LEKTION 13</span>
+    <h3>Infinitiv mit „zu“</h3>
+    <p>Wann „zu“ und wann ein dass-Satz? Dazu um … zu, ohne … zu, statt … zu und die Verben, die kein „zu“ brauchen.</p>
+  </a>
+
+  <a class="tile" href="lessons/0014-bedingungen.html">
+    <span class="num">LEKTION 14</span>
+    <h3>Bedingungen: Was wäre, wenn …?</h3>
+    <p>Wenn ich Zeit habe, hätte oder gehabt hätte: ein Satz, drei Wirklichkeiten. Mit einem Datenbank-Ausfall als Szene.</p>
+  </a>
+
+  <a class="tile" href="lessons/0015-wuensche-und-als-ob.html">
+    <span class="num">LEKTION 15</span>
+    <h3>Wünsche, Höflichkeit und „als ob“</h3>
+    <p>Hätte ich doch …! Ich wünschte, … Er tut so, als ob … Der Konjunktiv II für alles, was nicht ganz wirklich ist.</p>
+  </a>
+
+  <a class="tile" href="lessons/0016-passiv.html">
+    <span class="num">LEKTION 16</span>
+    <h3>Passiv</h3>
+    <p>Nicht wer, sondern was passiert: wird geprüft, wurde geprüft, ist geprüft worden. Und der Unterschied zu „ist geprüft“.</p>
+  </a>
+
+  <h2 id="teil4">Teil 4 · Verben: Richtung C1</h2>
+  <p class="hint">Etwa B2 bis C1. Die Sprache von Briefen, Berichten und Nachrichten.</p>
+
+  <a class="tile" href="lessons/0017-passiv-alternativen.html">
+    <span class="num">LEKTION 17</span>
+    <h3>Passiv mit Modalverb und Alternativen</h3>
+    <p>Muss geprüft werden, lässt sich prüfen, ist zu prüfen, ist prüfbar: So klingen Vorschriften, Briefe und Berichte.</p>
+  </a>
+
+  <a class="tile" href="lessons/0018-nomen-verb-verbindungen.html">
+    <span class="num">LEKTION 18</span>
+    <h3>Nomen-Verb-Verbindungen</h3>
+    <p>Eine Entscheidung <b>treffen</b>, zur Verfügung <b>stehen</b>, in Frage <b>kommen</b>: feste Paare für Büro und Behörden.</p>
+  </a>
+
+  <a class="tile" href="lessons/0019-partizipien-als-adjektive.html">
+    <span class="num">LEKTION 19</span>
+    <h3>Partizipien als Adjektive</h3>
+    <p>Die steigend<b>en</b> und die gestiegen<b>en</b> Kosten: lange Beschreibungen verstehen und selbst bauen, mit den richtigen Endungen.</p>
+  </a>
+
+  <a class="tile" href="lessons/0020-indirekte-rede.html">
+    <span class="num">LEKTION 20</span>
+    <h3>Indirekte Rede: Konjunktiv I</h3>
+    <p>Er sagt, er <b>habe</b> nichts gewusst: weitergeben, was andere gesagt haben, wie in Nachrichten und Protokollen.</p>
+  </a>
+
+  <h2 id="spiele">Spiele 🎮</h2>
 
   <a class="tile" href="games/index.html">
     <span class="num" style="background:#b8521a;">ARCADE</span>
@@ -114,56 +199,29 @@
     <span class="go">Arcade öffnen →</span>
   </a>
 
-  <h2>Spickzettel (jederzeit nachschlagen)</h2>
-
-  <a class="tile ref" href="reference/0001-case-system-cheatsheet.html">
-    <span class="num">REF 01</span>
-    <h3>Spickzettel: Kasussystem</h3>
-    <p>Alle vier Fälle, vollständige Artikeltabellen, die Tests wer/wen/wem/wessen und der 80/20-Trick. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
-
-  <a class="tile ref" href="reference/0002-adjective-endings-cheatsheet.html">
-    <span class="num">REF 02</span>
-    <h3>Spickzettel: Adjektivendungen</h3>
-    <p>Alle drei Deklinationstabellen nebeneinander, die „Signal genau einmal“-Regel, die Methode und durchgerechnete Software-Beispiele. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
-
-  <a class="tile ref" href="reference/0003-prepositions-cheatsheet.html">
-    <span class="num">REF 03</span>
-    <h3>Spickzettel: Präpositionen &amp; Fälle</h3>
-    <p>Die drei Präpositionsgruppen, der Wohin/Wo-Schalter mit Verbpaaren, Verschmelzungen (im/ins/am/zum…) und wichtige Verb-Präposition-Verbindungen. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
-
-  <a class="tile ref" href="reference/0004-determiners-cheatsheet.html">
-    <span class="num">REF 04</span>
-    <h3>Spickzettel: Artikelwörter</h3>
-    <p>Listen der der-Wörter und ein-Wörter, beide Deklinationstabellen und wie jede Familie schwache vs. gemischte Adjektivendungen auswählt. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
-
-  <a class="tile ref" href="reference/0005-perfekt-praeteritum-cheatsheet.html">
-    <span class="num">REF 05</span>
-    <h3>Spickzettel: Perfekt &amp; Präteritum</h3>
-    <p>Die Faustregel, die Ausnahmen (war/hatte/konnte), alle Partizip-II-Regeln, haben-vs-sein-Listen und die Präteritum-Pflichtformen. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
-
-  <a class="tile ref" href="reference/0006-zeitformen-cheatsheet.html">
-    <span class="num">REF 06</span>
-    <h3>Spickzettel: Zeitformen</h3>
-    <p>Dieselben Sätze in allen sechs Zeitformen, mit Aufgaben, Signalwörtern und den Paaren, die man leicht verwechselt. Auch für Modalverben, Nebensätze und Passiv. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
-
-  <a class="tile ref" href="reference/0007-modalverben-cheatsheet.html">
-    <span class="num">REF 07</span>
-    <h3>Spickzettel: Modalverben</h3>
-    <p>Bedeutung, Verneinung und alle Formen, auch im Nebensatz. Dazu der Rückblick mit „hätte“, Vermutungen und die Paare, die man leicht verwechselt. Druckfreundlich.</p>
-    <span class="go">Öffnen →</span>
-  </a>
+  <h2 id="spickzettel">Spickzettel</h2>
+  <p class="hint">Zum Nachschlagen und Ausdrucken. Die Nummer ist dieselbe wie bei der Lektion.</p>
+  <div class="sheets">
+    <a href="reference/0001-case-system-cheatsheet.html"><b>01</b> Kasussystem</a>
+    <a href="reference/0002-prepositions-cheatsheet.html"><b>02</b> Präpositionen &amp; Fälle</a>
+    <a href="reference/0003-adjective-endings-cheatsheet.html"><b>03</b> Adjektivendungen</a>
+    <a href="reference/0004-determiners-cheatsheet.html"><b>04</b> Artikelwörter</a>
+    <a href="reference/0006-perfekt-praeteritum-cheatsheet.html"><b>06</b> Perfekt &amp; Präteritum</a>
+    <a href="reference/0007-trennbare-verben-cheatsheet.html"><b>07</b> Trennbare Verben</a>
+    <a href="reference/0008-reflexive-verben-cheatsheet.html"><b>08</b> Reflexive Verben</a>
+    <a href="reference/0009-imperativ-cheatsheet.html"><b>09</b> Imperativ</a>
+    <a href="reference/0010-zeitformen-cheatsheet.html"><b>10</b> Zeitformen</a>
+    <a href="reference/0011-modalverben-cheatsheet.html"><b>11</b> Modalverben</a>
+    <a href="reference/0012-verben-mit-praeposition-cheatsheet.html"><b>12</b> Verben mit Präposition</a>
+    <a href="reference/0013-infinitiv-mit-zu-cheatsheet.html"><b>13</b> Infinitiv mit „zu“</a>
+    <a href="reference/0014-bedingungen-cheatsheet.html"><b>14</b> Bedingungen</a>
+    <a href="reference/0015-wuensche-und-als-ob-cheatsheet.html"><b>15</b> Wünsche &amp; „als ob“</a>
+    <a href="reference/0016-passiv-cheatsheet.html"><b>16</b> Passiv</a>
+    <a href="reference/0017-passiv-alternativen-cheatsheet.html"><b>17</b> Passiv-Alternativen</a>
+    <a href="reference/0018-nomen-verb-verbindungen-cheatsheet.html"><b>18</b> Nomen-Verb-Verbindungen</a>
+    <a href="reference/0019-partizipien-als-adjektive-cheatsheet.html"><b>19</b> Partizipien</a>
+    <a href="reference/0020-indirekte-rede-cheatsheet.html"><b>20</b> Indirekte Rede</a>
+  </div>
 
   <h2>Arbeitsbereich</h2>
 

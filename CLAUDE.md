@@ -15,7 +15,8 @@ root as the workspace and reads/writes the following state:
 - `RESOURCES.md` — curated, high-trust sources for German learning.
 - `GLOSSARY.md` — canonical terminology (built up only as concepts are genuinely understood).
 - `NOTES.md` — my teaching preferences and working notes.
-- `lessons/*.html` — self-contained, beautiful HTML lessons (`0001-<slug>.html`, incrementing).
+- `lessons/*.html` — beautiful HTML lessons (`0001-<slug>.html`; the number is the position in the course, see
+  "Teaching sequence" in `NOTES.md`). They share only the warm-up, `lessons/warmup.js`.
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 
@@ -34,6 +35,6 @@ See `.claude/skills/teach/` for the formats.
   The hub and the games UI are German too; only the explicit vocabulary translations (English
   meanings in the games) stay English. Workspace docs (MISSION/NOTES/RESOURCES/learning-records,
   GLOSSARY definitions) stay English. See `learning-records/0006` and the language policy in NOTES.md.
-- Every lesson opens with a short case warm-up (spaced repetition), and new vocabulary introduced in
-  a lesson gets added to the games in `games/`.
+- Every new lesson opens with the shared case warm-up (`lessons/warmup.js`, two formats per lesson, see `NOTES.md`),
+  and new vocabulary introduced in a lesson gets added to the games in `games/`.
 - Keep lessons openable with a single command (e.g. `open lessons/0001-*.html`).
