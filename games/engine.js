@@ -1,6 +1,8 @@
 /* ===========================================================================
    Mini-game engine for the German learning workspace.
-   Shared by all games in /games. A game supplies a config via GAME({...}).
+   Card games:  data/<name>.js registers a deck with DECK({...}); the page runs GAME(DG.decks.<id>).
+   Other games: build their own play area on the DG toolkit (documented at DG below) and can use
+                any deck by loading its data file.
 
    Modes: Karteikarten (flash) · Quiz · Schreiben (type) · Liste (browse)
    Spaced repetition: 5 Leitner boxes with real intervals. A card you know comes
@@ -12,14 +14,16 @@
      deutschgame:<id>:due    {cardId: 'YYYY-MM-DD'} (missing entry = due now)
      deutschgame:<id>:n      number of cards        (read by games/index.html)
      deutschgame:<id>:opts   {topic, dir}
+     deutschgame:<id>:status {text, pct?}           (tile text of non-card games, see DG.status)
      deutschgame:_days       {'YYYY-MM-DD': answers} (for the streak)
+     deutschgame:_mute       true = sound effects off
    Card ids are therefore permanent: never rename one, or its progress is lost.
    Typing exercises that test a different skill (plural, Partizip II) keep their
    own progress under "<cardId>#<track>".
 
-   To add a game: new HTML file with GAME({id, kind, title, subtitle, items, …}).
+   To add a card game: data/<name>.js with DECK({id, kind, title, subtitle, items, …}) plus a page.
    Kinds and the item fields they expect are documented at KINDS below.
-   After changing this file, bump ?v=N in every game file (browsers cache it).
+   After changing this file or a data file, bump ?v=N in every game page (browsers cache them).
    =========================================================================== */
 (function(){
   'use strict';
@@ -130,9 +134,9 @@
   const senses=s=>s.replace(/\([^)]*\)/g,'').split(/[,;/]/).map(x=>x.trim().replace(/^to /,'').toLowerCase()).filter(Boolean);
   const sameSense=(a,b)=>{const B=senses(b);return senses(a).some(x=>B.includes(x));};
 
-  function speak(text){
+  function speak(text,rate){
     try{
-      const u=new SpeechSynthesisUtterance(text); u.lang='de-DE'; u.rate=.92;
+      const u=new SpeechSynthesisUtterance(text); u.lang='de-DE'; u.rate=rate||.92;
       const v=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang)); if(v) u.voice=v;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     }catch(e){}
@@ -285,14 +289,96 @@
   const STEPS=[0,0,1,3,7,21];   // days until a card in box 1…5 is due again
   const MASTERED=4;
 
+  // Spaced-repetition state of one deck. cid = card id, or "<card id>#<track>".
+  function progress(deckId){
+    const KEY='deutschgame:'+deckId;
+    let boxes=load(KEY,{}), due=load(KEY+':due',{});
+    const save=()=>{store(KEY,boxes);store(KEY+':due',due);};
+    const P={
+      seen:cid=>cid in boxes,
+      box:cid=>boxes[cid]||1,
+      due:cid=>due[cid],
+      isDue:cid=>P.seen(cid)&&(due[cid]||'')<=day(),
+      weak:cid=>boxes[cid]===1,                 // the last answer was wrong
+      set(cid,b){ boxes[cid]=b; due[cid]=day(STEPS[b]); save(); },
+      // First answer to a card in a round. Practising ahead of schedule doesn't move a card up.
+      grade(cid,ok){
+        if(!ok) P.set(cid,1);
+        else if(!P.seen(cid)||P.isDue(cid)) P.set(cid,Math.min(5,P.box(cid)+1));
+      },
+      reset(){ boxes={};due={};save(); }
+    };
+    return P;
+  }
+  // Counts one answer for today's total and the streak on games/index.html.
+  function logAnswer(){
+    const log=load('deutschgame:_days',{}); log[day()]=(log[day()]||0)+1;
+    Object.keys(log).sort().slice(0,-90).forEach(k=>delete log[k]); store('deutschgame:_days',log);
+  }
+
+  // Short synthesised effects, no audio files. Browsers only allow sound after a first tap or key.
+  let ac=null;
+  const muted=()=>load('deutschgame:_mute',false);
+  function beep(notes,type='sine',vol=.08){
+    if(muted()) return;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+      notes.forEach(([freq,at,len])=>{
+        const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+at;
+        o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len);
+      });
+    }catch(e){}
+  }
+
+  /* ---- DG: toolkit for games that are not card decks ---------------------
+     DG.page({id,title,tag,subtitle,footer}) → {root, panel, $}   page shell in #app (same look as the card games)
+     DG.decks.<id>            decks registered by the loaded data files ({id,kind,items,…})
+     DG.ask(deck,item,{dir})  exercise object of a card (front/back/quiz/type/explain/say, see KINDS)
+     DG.canType(deck,item)    can this card be asked in writing?   DG.cid(deck,item,typing) progress id of a card
+     DG.progress(deckId)      seen/box/isDue/weak/grade/set/reset — shares its data with the card games
+     DG.logAnswer()           call once per answer (daily total + streak)
+     DG.status(id,text,pct?)  what the tile on games/index.html shows, e.g. ('blitz','Rekord: 1240')
+     DG.sound.ok/bad/combo/win(), DG.muted(), DG.muteButton()
+     DG.speak(text,rate?), DG.canSpeak
+     DG.shuffle, esc (HTML-escape), plain (HTML → text), norm (forgiving comparison), day(offset), load, store
+     ----------------------------------------------------------------------- */
+  const DG=window.DG={
+    decks:{},shuffle,esc,plain,norm,day,load,store,speak,canSpeak,progress,logAnswer,muted,
+    ask:(deck,it,ctx={})=>(deck.kind==='gen'?deck.make:KINDS[deck.kind].ask)(it,{dir:ctx.dir||'',items:deck.items}),
+    canType:(deck,it)=>KINDS[deck.kind].canType(it),
+    cid:(deck,it,typing)=>it.id+(typing&&KINDS[deck.kind].typeTrack?'#'+KINDS[deck.kind].typeTrack:''),
+    status:(id,text,pct)=>store('deutschgame:'+id+':status',pct==null?{text}:{text,pct}),
+    sound:{
+      ok:()=>beep([[660,0,.12],[880,.07,.16]]),
+      bad:()=>beep([[190,0,.22]],'triangle',.12),
+      combo:n=>beep([[520+40*Math.min(n||1,12),0,.1],[780+40*Math.min(n||1,12),.06,.14]]),
+      win:()=>beep([[523,0,.16],[659,.12,.16],[784,.24,.16],[1047,.36,.34]])
+    },
+    muteButton(){
+      const b=document.createElement('button'); b.type='button'; b.className='say';
+      const draw=()=>{ b.textContent=muted()?'🔇 Ton aus':'🔊 Ton an'; b.setAttribute('aria-pressed',!muted()); };
+      b.onclick=()=>{ store('deutschgame:_mute',!muted()); draw(); }; draw(); return b;
+    },
+    page(cfg){
+      addCSS(); const root=document.getElementById('app');
+      root.innerHTML=head(cfg)+'<div class="panel" id="panel"></div>'+(cfg.footer||'');
+      return {root,panel:document.getElementById('panel'),$:id=>document.getElementById(id)};
+    }
+  };
+  window.DECK=cfg=>{ cfg.items.forEach(it=>{ if(it.q==null) it.q=it.id; }); return DG.decks[cfg.id]=cfg; };
+
+  function addCSS(){ const s=document.createElement('style'); s.textContent=CSS; document.head.prepend(s); }
+  const head=cfg=>'<a class="home" href="index.html">← Spiele</a><div class="eyebrow">Spiel · '+(cfg.tag||'Wortschatz')+'</div>'+
+    '<h1>'+cfg.title+'</h1><p class="lead">'+cfg.subtitle+'</p>';
+
   window.GAME=function(cfg){
-    const style=document.createElement('style'); style.textContent=CSS; document.head.appendChild(style);
+    addCSS();
     const K=Object.assign({},KINDS[cfg.kind]);
     if(cfg.kind==='gen') K.ask=cfg.make;
-    cfg.items.forEach(it=>{ if(it.q==null) it.q=it.id; });
 
-    const KEY='deutschgame:'+cfg.id;
-    let boxes=load(KEY,{}), due=load(KEY+':due',{}), opts=load(KEY+':opts',{});
+    const KEY='deutschgame:'+cfg.id, P=progress(cfg.id);
+    let opts=load(KEY+':opts',{});
     store(KEY+':n',cfg.items.length);
     const groups=[...new Set(cfg.items.map(it=>it.group).filter(Boolean))];
     if(!groups.includes(opts.topic)) opts.topic='';
@@ -301,21 +387,15 @@
     // ---- spaced repetition ----
     let mode='flash';
     const cid=it=>it.id+(mode==='type'&&K.typeTrack?'#'+K.typeTrack:'');
-    const seen=it=>cid(it) in boxes;
-    const box=it=>boxes[cid(it)]||1;
-    const isDue=it=>seen(it)&&(due[cid(it)]||'')<=day();
-    function setBox(it,b){ boxes[cid(it)]=b; due[cid(it)]=day(STEPS[b]); store(KEY,boxes); store(KEY+':due',due); }
+    const seen=it=>P.seen(cid(it)), box=it=>P.box(cid(it)), isDue=it=>P.isDue(cid(it));
     function grade(card,ok){
-      const log=load('deutschgame:_days',{}); log[day()]=(log[day()]||0)+1;
-      Object.keys(log).sort().slice(0,-90).forEach(k=>delete log[k]); store('deutschgame:_days',log);
+      logAnswer();
       if(!ok){
         if(!card.retry) round.missed.push(card.it);
-        setBox(card.it,1);
+        P.grade(cid(card.it),false);
         round.queue.splice(Math.min(round.i+4,round.queue.length),0,{it:card.it,retry:true});
       }else if(!card.retry){
-        round.right++;
-        // Practising ahead of schedule is fine, but it doesn't move the card up.
-        if(!seen(card.it)||isDue(card.it)) setBox(card.it,Math.min(5,box(card.it)+1));
+        round.right++; P.grade(cid(card.it),true);
       }
       stats();
     }
@@ -330,8 +410,7 @@
 
     // ---- shell ----
     const app=document.getElementById('app');
-    app.innerHTML='<a class="home" href="index.html">← Spiele</a>'+
-      '<div class="eyebrow">Spiel · '+(cfg.tag||'Wortschatz')+'</div><h1>'+cfg.title+'</h1><p class="lead">'+cfg.subtitle+'</p>'+
+    app.innerHTML=head(cfg)+
       '<div class="stats"><div class="top"><span>Gemeistert: <b id="mst"></b></span><div class="barwrap"><div class="bar" id="bar"></div></div>'+
       '<button id="reset">zurücksetzen</button></div><div class="today" id="today"></div></div>'+
       '<div class="tabs"><button data-m="flash"><span>🃏</span>Karten</button><button data-m="quiz"><span>✍️</span>Quiz</button>'+
@@ -363,7 +442,7 @@
     app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.m));
     if($('topic')){ $('topic').value=opts.topic; $('topic').onchange=e=>{opts.topic=e.target.value;store(KEY+':opts',opts);go(mode);}; }
     if($('dir')){ $('dir').value=opts.dir==='en'?'en':'de'; $('dir').onchange=e=>{opts.dir=e.target.value;store(KEY+':opts',opts);go(mode);}; }
-    $('reset').onclick=()=>{ if(confirm('Fortschritt für dieses Spiel wirklich zurücksetzen?')){ boxes={};due={};store(KEY,boxes);store(KEY+':due',due);go(mode);} };
+    $('reset').onclick=()=>{ if(confirm('Fortschritt für dieses Spiel wirklich zurücksetzen?')){ P.reset(); go(mode); } };
 
     // ---- one round ----
     let round=null, timer=0, keys=null;
@@ -467,7 +546,7 @@
         .querySelector('.main').focus({preventScroll:true});
     }
     function nothingDue(){
-      const dates=pool().map(it=>due[cid(it)]).filter(d=>d>day()).sort(), d=dates[0];
+      const dates=pool().map(it=>P.due(cid(it))).filter(d=>d>day()).sort(), d=dates[0];
       const when=!d?'':d===day(1)?'morgen':'am '+d.split('-').reverse().slice(0,2).join('.')+'.';
       panel.innerHTML='<div class="end"><div class="score">🎉</div><b>Für heute ist hier alles erledigt.</b>'+
         (when?'<br>Die nächste Wiederholung kommt '+when+'.':'')+'<p class="small">Du kannst trotzdem weiterüben — richtige Antworten zählen dann nicht extra, Fehler kommen zurück in Stufe 1.</p></div>';

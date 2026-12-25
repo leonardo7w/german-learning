@@ -133,6 +133,13 @@ function render(){
     }
     t.appendChild(p);
   });
+  // Games without cards write their own line with DG.status().
+  document.querySelectorAll('.tile[data-status]').forEach(t=>{
+    const x=load(t.dataset.status+':status'), old=t.querySelector('.prog'); if(old) old.remove();
+    const p=document.createElement('div'), span=document.createElement('span'); p.className='prog';
+    if(x.pct!=null) p.innerHTML='<div class="barwrap"><div class="bar" style="width:'+Math.max(0,Math.min(100,+x.pct||0))+'%"></div></div>';
+    span.textContent=x.text||'Spielen →'; p.appendChild(span); t.appendChild(p);
+  });
   const days=load('_days'); let s=0;
   for(let i=days[day()]?0:-1;days[day(i)];i--) s++;
   due.textContent=all; done.textContent=days[day()]||0; streak.textContent=s; streaklabel.textContent=s===1?'Tag in Folge':'Tage in Folge';
