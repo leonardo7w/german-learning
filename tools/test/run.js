@@ -6,7 +6,7 @@
 const {start}=require('./lib');
 const ALL=['files','pages','lessons','practice','cards'];
 (async()=>{
-  const nur=process.argv.find(a=>a.startsWith('--nur=')); if(nur) process.env.NUR=nur.slice(6);
+  const nur=process.argv.find(a=>a.startsWith('--nur='));
   const want=process.argv.slice(2).filter(a=>a!==nur), names=want.length?want:nur?['files','pages','lessons','practice']:ALL, unknown=names.filter(n=>!ALL.includes(n));
   if(unknown.length){ console.error('Unknown check: '+unknown.join(', ')+'. There are: '+ALL.join(', ')); process.exit(2); }
   const t=await start(names.some(n=>n!=='files')); let bad=0;

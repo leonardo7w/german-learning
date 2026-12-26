@@ -3,9 +3,9 @@ const fs=require('fs'), path=require('path'), http=require('http'), vm=require('
 const ROOT=path.resolve(__dirname,'../..')+'/', BASE='/german-learning/';
 const read=f=>fs.readFileSync(ROOT+f,'utf8'), html=d=>fs.readdirSync(ROOT+d).filter(f=>f.endsWith('.html')).sort().map(f=>(d?d+'/':'')+f);
 const LESSONS=html('lessons').filter(f=>/\/\d{4}-/.test(f)), SHEETS=html('reference'), PAGES=[...html(''),...LESSONS,...SHEETS,...html('games')];
-// NUR=<slug>,<slug> (set by run.js --nur=…) limits the checks to these lessons with their cheat sheets and practice packs
-const NUR=(process.env.NUR||'').split(',').filter(Boolean);
-const nrs=()=>NUR.map(s=>(html('lessons').find(f=>f.slice(13,-5)===s)||'').slice(8,12)).filter(Boolean);
+// --nur=<slug>,<slug> limits the checks to these lessons with their cheat sheets and practice packs
+const NUR=(process.argv.find(a=>a.startsWith('--nur='))||'').slice(6).split(',').filter(Boolean);
+const NRS=NUR.map(s=>{ const f=LESSONS.find(f=>f.slice(13,-5)===s); if(!f){ console.error('No lesson is called „'+s+'“.'); process.exit(2); } return f.slice(8,12); });
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json'};
 
 // The practice packs and the order of the course, read without a browser
@@ -35,5 +35,5 @@ async function start(browser){
     },
     async stop(){ if(br) await br.close(); server.close(); }};
 }
-const only=l=>NUR.length?l.filter(f=>/^(lessons|reference)\//.test(f)&&nrs().includes(f.split('/')[1].slice(0,4))):l;
+const only=l=>NUR.length?l.filter(f=>/^(lessons|reference)\//.test(f)&&NRS.includes(f.split('/')[1].slice(0,4))):l;
 module.exports={ROOT,LESSONS,SHEETS,PAGES,NUR,only,read,course,start};

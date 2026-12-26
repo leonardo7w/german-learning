@@ -158,7 +158,7 @@ steps('trip','stage',[
 ]);
 
 mc('partA',[
- ['Ihr habt ein großes System in drei kleine Services aufgeteilt. Jemand fragt nach dem Nachteil.',['Dadurch können wir jeden Teil einzeln ändern.','Dafür müssen wir jetzt drei Services überwachen.','Deshalb haben wir jetzt drei Services.'],1,'Gefragt ist der <b>Preis</b> → <b>dafür</b>. „Dadurch können wir …“ ist ein Vorteil.'],
+ ['Ihr habt ein großes System in drei kleine Services aufgeteilt. Jemand fragt nach dem Nachteil.',['Dadurch können wir jetzt jeden Teil einzeln ändern und testen.','Dafür müssen wir jetzt drei Services überwachen.','Deshalb haben wir jetzt drei Services.'],1,'Gefragt ist der <b>Preis</b> → <b>dafür</b>. „Dadurch können wir …“ ist ein Vorteil.'],
  ['Ihr könnt den Kalender nicht ändern, ohne auch die Suche zu ändern. Das stört euch.',['Die Verfügbarkeit ist zu hoch.','Die Anforderung ist erfüllt.','Die Abhängigkeit ist zu stark.'],2,'Das eine geht nicht ohne das andere → <b>die Abhängigkeit</b>.'],
  ['Vor drei Jahren musste alles schnell gehen. Heute dauert deshalb jede kleine Änderung eine Woche.',['Wir müssen technische Schulden abbauen.','Wir müssen Geld zurückzahlen.','Wir müssen mehr Anforderungen sammeln.'],0,'Schnell gebaut und später mühsam: Das nennt man <b>technische Schulden</b>. Mit Geld bei der Bank hat das nichts zu tun.'],
  ['Eure Chefin kommt nicht aus der IT. Sie fragt, was der neue Cache bringt.',['Wir speichern die Responses jetzt für sechzig Sekunden im Memory.','Die Seite lädt schneller, aber neue Preise sieht man erst nach einer Minute.','Der Cache ist eine Abwägung zwischen Latenz und Konsistenz.'],1,'Sag, <b>was sich für sie ändert</b>, und nenne auch den Nachteil. Die Technik dahinter braucht sie nicht.']
@@ -179,14 +179,14 @@ rf('partC',[
  ['Am Samstag ist die Suche komplett ausgefallen.',true,'<b>Richtig.</b> Etwas <b>ist ausgefallen</b> = Es hat plötzlich nicht mehr funktioniert. Perfekt mit „sein“.']
 ]);
 
-mc('partD',[['Du beginnst mit dem Problem, in einem Satz.',['„Unter hoher Last fällt der Ticket-Service aus.“','„Der Ticket-Service hat eine hohe Verfügbarkeit.“','„Der Ticket-Service erfüllt alle Anforderungen.“'],0,'Bei vielen Anfragen gleichzeitig (= <b>unter hoher Last</b>) ging nichts mehr. Die anderen Sätze wären ein Lob.']]);
+mc('partD',[['Du beginnst mit dem Problem, in einem Satz.',['„Unter hoher Last fällt der Ticket-Service aus.“','„Der Ticket-Service hat im Moment eine hohe Verfügbarkeit.“','„Der Ticket-Service erfüllt alle Anforderungen.“'],0,'Bei vielen Anfragen gleichzeitig (= <b>unter hoher Last</b>) ging nichts mehr. Die anderen Sätze wären ein Lob.']]);
 wr('partD',[['Dann die Entscheidung: „Wir haben ___ für eine Warteschlange entschieden.“ <span class="ctx">(ein Wort)</span>','uns','<b>sich</b> entscheiden → wir haben <b>uns</b> entschieden.']]);
 mc('partD',[
  ['Der Grund: „Der Service muss nicht mehr alles sofort erledigen. ___ bleibt er auch bei 5000 Anfragen stabil.“',['Sonst','Trotzdem','Dadurch'],2,'Die Warteschlange ist die Ursache, die Stabilität ist die Folge → <b>dadurch</b>.'],
  ['Milena fragt: „Und was ist der Preis?“',['„Dadurch fällt die App nicht mehr so schnell aus.“','„Dafür warten manche Leute eine Minute auf ihr Ticket.“','„Deshalb haben wir zwei Wochen lang diskutiert.“'],1,'Der Preis = der Nachteil, den ihr <b>im Tausch</b> akzeptiert → <b>dafür</b>.']
 ]);
 wr('partD',[['Du nennst auch das Risiko: „Wenn die Warteschlange selbst ___, bekommt niemand mehr ein Ticket.“ <span class="ctx">(das Verb zu „der Ausfall“)</span>','ausfällt|ausfaellt','<b>ausfallen</b> ist trennbar. Im Nebensatz steht es zusammen am Ende: wenn sie <b>ausfällt</b>.']]);
-mc('partD',[['Am Nachmittag fragt die Zoodirektorin: „Und was habe ich davon?“ Sie kommt nicht aus der IT.',['„Wir haben jetzt eine Queue zwischen den Services.“','„Die Abhängigkeiten sind aufgelöst.“','„Auch an einem sonnigen Sonntag bekommt jeder sein Ticket.“'],2,'Sie will nicht wissen, <b>was</b> ihr gebaut habt, sondern <b>was sich ändert</b>.']]);
+mc('partD',[['Am Nachmittag fragt die Zoodirektorin: „Und was habe ich davon?“ Sie kommt nicht aus der IT.',['„Wir haben jetzt eine Queue zwischen dem Ticket-Service und der Bezahlung.“','„Die Abhängigkeiten sind aufgelöst.“','„Auch an einem sonnigen Sonntag bekommt jeder sein Ticket.“'],2,'Sie will nicht wissen, <b>was</b> ihr gebaut habt, sondern <b>was sich ändert</b>.']]);
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

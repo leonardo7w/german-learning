@@ -83,9 +83,8 @@ lessons is drawn from here, not from memory.
 ### Vocabulary & games (spaced repetition)
 - In-workspace **practice** (`games/training.html`): for every lesson exercises in three levels, with drawings for prepositions.
   Use for: going deeper right after a lesson, and for `Heute wiederholen`.
-- In-workspace **mini-games** (`games/`): nine card decks (gender, verbs, verbs + prepositions, Perfekt,
-  adjectives, connectors, phrases for work, Swiss Standard German, adjective endings) with Leitner
-  spaced repetition, plus a daily mixed challenge, a daily word, branching stories, proofreading,
+- In-workspace **mini-games** (`games/`): card decks (gender, verbs, verbs + prepositions, verbs with dative, Perfekt, adjectives, connectors, small
+  words, phrases for work, Swiss Standard German, adjective endings) with Leitner spaced repetition, plus a daily mixed challenge, a daily word, branching stories, proofreading,
   dictation, a gender speed game, sentence building, irregular verbs by vowel pattern and a comparison of the
   same sentences in all six tenses (`games/zeitmaschine.html`) and with all modal verbs (`games/modalverben.html`).
   Progress saved in-browser.
@@ -98,6 +97,29 @@ lessons is drawn from here, not from memory.
   Use for: predicting der/die/das from endings (-ung→die, -chen→das, -ling→der…).
 - [Lingoda — Verbs with prepositions list](https://www.lingoda.com/blog/en/german-verbs-with-prepositions-list/)
   Use for: the canonical B1–B2 verb + fixed-preposition + case pairs.
+
+## Regular input (listening and reading)
+
+For C1 the amount of German you hear and read counts more than more lessons. A little every day.
+
+- [Deutsche Welle — Langsam gesprochene Nachrichten](https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332)
+  World news read slowly and clearly, Monday to Saturday, with the text.
+  Use for: five minutes a day from B1 on: read along once, then listen without the text.
+- [Deutsche Welle — Top-Thema mit Vokabeln](https://learngerman.dw.com/de/top-thema/s-55861562)
+  A short article every week with audio and a word list (B1).
+  Use for: reading and listening on one topic; write down three words.
+- [SRF — News Plus](https://www.srf.ch/audio/news-plus)
+  Swiss public radio: one topic of the day in about 15 minutes.
+  Use for: the step to real speed (B2), short enough for a tram ride.
+- [SRF — Echo der Zeit](https://www.srf.ch/audio/echo-der-zeit)
+  The daily background programme on politics, with reports, interviews and analyses, in Standard German since 1945.
+  Use for: C1 listening, and Swiss politics before a vote.
+- [SRF News](https://www.srf.ch/news)
+  Short written news from Switzerland, free, in Swiss spelling (ss).
+  Use for: reading one article a day; the lesson „Zeitungskommentar und Abstimmungsbüchlein lesen“ shows how.
+- [Duden und DWDS — Wörter zum Anhören](https://www.dwds.de/)
+  Both dictionaries play a recorded voice for most words and mark the stress. In Duden (www.duden.de) look under „Aussprache“.
+  Use for: every new word you are not sure how to say.
 
 ## Wisdom (Communities)
 
@@ -129,6 +151,4 @@ lessons is drawn from here, not from memory.
 
 ## Notes
 
-- Network note: some sites (Lingolia, Wikipedia) block automated fetching in this
-  environment, so lessons are built from search-confirmed content and these links are for
-  the user to explore directly.
+- Which of these sites the teacher can open from the cloud session: `docs/lessons.md`, „Facts and sources“.
