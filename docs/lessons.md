@@ -53,7 +53,7 @@ Präteritum.
 - The verdict in the score bar appears from five answers on (🏆 from 90 %, 💪 from 75 %, 📈 from 50 %, 🌱).
 - „Nur die Fehler noch einmal“ (in „Dein Rückblick“ and in the line at the top, when every question is answered): the wrong questions open again, the right ones stay. The
   first result is kept as an earlier run, and the second tries do not count as first tries (`nurFehler()` in `merken.js`).
-- The hub opens the part with the lesson used last. Its search looks at title, teaser and `data-w`; ä may be typed as ä, ae or a.
+- The hub opens the part of the next lesson on the way (`empfehlung()` in `fortschritt.js`). Its search looks at title, teaser and `data-w`; ä may be typed as ä, ae or a.
 
 ## Facts and sources
 Take rules from a source you opened, and cite it in the lesson. In the cloud session these hosts can be opened: www.duden.de, www.dwds.de,

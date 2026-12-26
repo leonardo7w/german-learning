@@ -1,5 +1,6 @@
 // Without a browser: order and numbers of the course, script versions, build of every practice exercise.
 const fs=require('fs'), {execFileSync}=require('child_process'), {ROOT,LESSONS,SHEETS,PAGES,NUR,only,read,course}=require('./lib');
+const git=(...a)=>{ try{ return execFileSync('git',a,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']}); }catch(e){ return ''; } };
 module.exports=async(t,T)=>{
   // File names, labels, neighbours, hub and 404.html follow the order in index.js
   const probe=NUR.length?'Would change 0 files,':execFileSync('node',[ROOT+'tools/kurs.js','--probe'],{encoding:'utf8'}); T(/^Would change 0 files,/.test(probe),'the course is out of order, run node tools/kurs.js: '+probe.trim());
@@ -15,12 +16,14 @@ module.exports=async(t,T)=>{
   if(!NUR.length){ let m=null; try{ m=JSON.parse(read('manifest.webmanifest')); }catch(e){} T(!!m&&/<link rel="manifest" href="manifest\.webmanifest">/.test(read('index.html')),'manifest.webmanifest cannot be read, or index.html does not link it');
     if(m){ T(m.start_url==='./index.html'&&m.scope==='./'&&m.display==='standalone'&&m.name&&m.short_name,'manifest.webmanifest: name, short_name, start_url ./index.html, scope ./ and display standalone are needed');
       T(Array.isArray(m.icons)&&['192x192','512x512'].every(g=>m.icons.some(i=>i.sizes===g&&i.type==='image/png'))&&m.icons.every(i=>!/^[/]|:/.test(i.src)&&fs.existsSync(ROOT+i.src)),'manifest.webmanifest: icons with 192 and 512 px as PNG, all of them relative and present'); } }
+  // The repo is public: no e-mail address, no path of a session, no exported progress file (docs/learner-data.md)
+  const alle=git('ls-files','-co','--exclude-standard').split('\n').filter(f=>f&&!/\.(png|woff2?)$/.test(f)&&fs.existsSync(ROOT+f)); T(alle.length>300,'git lists only '+alle.length+' files, private data cannot be looked for');
+  alle.forEach(f=>{ const s=read(f), m=s.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}|\/tmp\/claude[\w/-]*/i); T(!m,f+': contains „'+(m&&m[0])+'“, is that private?'); T(!/^\s*\{[^]{0,200}"format"\s*:\s*"deutsch-lernstand"/.test(s),f+': looks like the progress file of the learner'); });
   // Every page asks for the same version of a shared script, otherwise the phone keeps an old one
   const v={}; [...PAGES,...fs.readdirSync(ROOT+'games').filter(f=>f.endsWith('.js')).map(f=>'games/'+f)].forEach(f=>{ for(const m of read(f).matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?(v=\d+))?"/g)){
     const name=m[1].split('/').pop(); ((v[name]=v[name]||{})[m[2]||'no version']=v[name][m[2]||'no version']||[]).push(f); } });
   for(const [name,x] of Object.entries(v)) T(Object.keys(x).length===1,name+' is asked for in different versions: '+Object.entries(x).map(([k,l])=>k+' ('+l.length+'×, '+l[0]+')').join(', '));
   // A shared file that differs from the published one needs a new version (no answer from git, for example in a shallow copy: nothing to compare)
-  const git=(...a)=>{ try{ return execFileSync('git',a,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']}); }catch(e){ return ''; } };
   git('diff','--name-only','--diff-filter=M','origin/main','--','assets','games').split('\n').filter(f=>/^assets\/.*\.(js|css)$|^games\/.*\.js$/.test(f)).forEach(f=>{ const name=f.startsWith('games/')?'engine.js':f.split('/').pop(), now=Object.keys(v[name]||{})[0];
     if(now) T(!git('grep','-hF','-m1',name+(now==='no version'?'"':'?'+now+'"'),'origin/main','--','*.html'),f+': changed, but the published pages already ask for '+name+'?'+now+'. Raise it, otherwise the phone keeps the old file'); });
   // Practice packs
