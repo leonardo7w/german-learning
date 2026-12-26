@@ -1,5 +1,5 @@
 /* The warm-up at the start of a lesson: two short rounds on cases and endings, in eight different formats.
-   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js"></script> with its ?v= number, then Aufwaermen('kette','detektiv');
+   In a lesson: <div id="aufwaermen"></div>, <script src="../assets/warmup.js"></script> with its ?v= number, then Aufwaermen('kette','detektiv');
    New content goes into POOL. Items that were not played yet come first (localStorage 'deutsch:aufwaermen'), together with
    some that went wrong earlier (ledger of ../fortschritt.js), see fresh().
    The rounds do not count for the points of the lesson. */

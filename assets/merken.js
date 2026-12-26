@@ -1,5 +1,5 @@
 /* Remembers the answers of a lesson, brings them back after a reload, and asks for two own sentences and a short rating at the end.
-   Loaded after the scripts of the lesson. It knows nothing about the quiz helpers: it watches the question blocks
+   Loaded after the scripts of the lesson (lektion.js builds the questions). It knows nothing about the quiz helpers: it watches the question blocks
    (.q-block > .q-prompt + button.opt or form.gap, result in .fb.show.ok|no) and restores by answering again with the stored answers.
 
    deutsch:lektion:<slug> = {v:1, n questions, lauf run number, von, zu first and last answer, s active seconds,

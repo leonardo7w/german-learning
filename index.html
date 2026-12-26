@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deutsch-Lernzentrum</title>
-<link rel="stylesheet" href="schrift.css">
-<link rel="stylesheet" href="farben.css">
+<link rel="stylesheet" href="assets/schrift.css">
+<link rel="stylesheet" href="assets/farben.css">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
@@ -697,7 +697,7 @@ document.querySelectorAll('[data-k]').forEach(a=>{const k=a.dataset.k,i=a.queryS
   i.innerHTML=L.map(x=>(+b[x]||0)>=75?'<b>★</b>':'★').join('');});}catch(e){}};
 sterne();addEventListener('stand',sterne);   // stand.js fires it after an import
 </script>
-<script src="fortschritt.js?v=4"></script>
-<script src="stand.js?v=5"></script>
+<script src="assets/fortschritt.js?v=5"></script>
+<script src="assets/stand.js?v=6"></script>
 </body>
 </html>

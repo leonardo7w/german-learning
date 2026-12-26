@@ -3,7 +3,7 @@
    Loaded before engine.js (games), before merken.js (lessons) and before stand.js (hub); tools/progress-report.js loads it in node.
    Documentation of the format: docs/learner-data.md. Keys:
 
-     deutsch:lektion:<slug>    state of one lesson (written by lessons/merken.js); slug = file name without the number
+     deutsch:lektion:<slug>    state of one lesson (written by merken.js); slug = file name without the number
      deutsch:verlauf:<source>  history of one source, written by STAND.log():
        lektion:<slug> · uebung:<topic> · karten:<deck> · spiel:<name> · aufwaermen
        {v:1, zu:'YYYY-MM-DD HH:MM' last answer, d:{day:[right,wrong]}, vor:[right,wrong] days that were dropped from d,

@@ -22,15 +22,13 @@ thing at a time — and track your progress across sessions.
 | `MISSION.md` | Why you're learning German + what success looks like |
 | `RESOURCES.md` | Curated, high-trust learning sources |
 | `GLOSSARY.md` | Canonical German terms you've mastered |
-| `lessons/` | 58 HTML lessons in ten parts, from the cases to C1 style, reading, listening, writing and speaking (`0001-…html`), with a shared warm-up (`warmup.js`) |
+| `lessons/` | 58 HTML lessons in ten parts, from the cases to C1 style, reading, listening, writing and speaking (`0001-…html`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
 | `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus ten spaced-repetition card decks |
-| `fortschritt.js`, `stand.js`, `lessons/merken.js` | Remember answers, mistakes and lesson ratings in the browser; save and load them as a file |
+| `assets/` | What the pages share: `lektion.css` and `lektion.js` (look and question types of the lessons), `warmup.js`, `schrift.css` (text size), `farben.css` (dark theme, follows the system), and `fortschritt.js`, `stand.js`, `merken.js` (remember answers, mistakes and lesson ratings in the browser; save and load them as a file) |
 | `tools/progress-report.js` | Turns that file into a report for the teacher: `node tools/progress-report.js <file>` |
 | `tools/test/` | Checks for the whole site: `node tools/test/run.js`; they also run on every push |
 | `docs/` | How lessons, games and learner data work, a checklist for reviewers, topics still missing |
-| `schrift.css` | The text size of all pages, in one place |
-| `farben.css` | The dark theme of all pages; it follows the system setting |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 
@@ -40,4 +38,4 @@ thing at a time — and track your progress across sessions.
 ## Updating the skill
 
 The `/teach` skill is vendored from `mattpocock/skills` (`skills/productivity/teach`).
-To update it, re-copy that directory into `.claude/skills/teach/`.
+To update it, re-copy that directory into `.claude/skills/teach/`. Keep `GLOSSARY-FORMAT.md`: the newer version no longer has it, but `GLOSSARY.md` follows it.

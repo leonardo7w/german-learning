@@ -42,12 +42,12 @@ are listed as raw pairs. *Mistakes in sentences with a dative verb*: the verb is
 The file is `{format:"deutsch-lernstand", version:1, erstellt, daten:{key: value}}`. Loading it replaces everything, after a question, and can be undone.
 
 ## Code
-`fortschritt.js` (storage, rules, export and import; also used by the script), `lessons/merken.js` (lessons), `stand.js` (hub), hooks in `lessons/warmup.js` and
+All in `assets/`: `fortschritt.js` (storage, rules, export and import; also used by the script), `merken.js` (lessons), `stand.js` (hub), hooks in `warmup.js` and
 `DG.logAnswer(info)` in the games. The comments at the top of these files describe the format in full.
 
 - **Ids are permanent.** The slug (file name without the number) is the key of a lesson: numbers may change, slugs may not. A question is found by its words: correcting
   a few words keeps the answer, a rewritten question counts as new. If the format changes, raise `VERSION` and keep reading older files.
-- New lesson: `../fortschritt.js` and `merken.js` before `</body>`; the usual `.q-block` helpers are recorded without further work. New game: pass
+- New lesson: `../assets/fortschritt.js` and `../assets/merken.js` before `</body>`; the usual `.q-block` helpers are recorded without further work. New game: pass
   `{q,id,ok,neu,sub,t,a,r}` to `DG.logAnswer` and add its name to `SPIELE` in `fortschritt.js`.
 
 **„Dein Stand“ on the hub** (at most three lines, rules at `empfehlung()` in `fortschritt.js`). The first line is always the way forward: nothing used yet → first lesson;

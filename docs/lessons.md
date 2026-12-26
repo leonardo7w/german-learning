@@ -14,8 +14,11 @@ search words in `data-w="…"`), links in `games/`, `index.js`, `404.html`. `too
 
 ## Build
 - **Model:** `lessons/0031-bedingungen.html`. Goal, warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one table, then A choose, B write (`makeGap`,
-  accepts ae/oe/ue/ss), C find the mistake, D scene. 15–20 questions besides the warm-up. The helper block (`let score=0` … `const tf=`) is the same in all lessons.
-- **Warm-up:** `<div id="aufwaermen"></div>`, `warmup.js`, then `Aufwaermen('kette','fehler');`. Eight formats, a different pair than the neighbours
+  accepts ae/oe/ue/ss), C find the mistake, D scene. 15–20 questions besides the warm-up.
+- **Shared parts:** look and question types are in `assets/lektion.css` and `assets/lektion.js` (its head lists them: `mc`, `wr`, `rf`, `makeMC`, `makeGap`, `steps`). A lesson
+  has its own `<style>` only for what no other lesson needs. Something a second lesson could use goes into `assets/`. After changing a shared file raise its `?v=` in **all**
+  pages (a test compares them), otherwise phones keep the old one.
+- **Warm-up:** `<div id="aufwaermen"></div>`, `assets/warmup.js`, then `Aufwaermen('kette','fehler');`. Eight formats, a different pair than the neighbours
   (`grep -o "Aufwaermen('[^)]*" lessons/*.html`). New tasks go into the lists at the top of `warmup.js`; the first field of a task is its permanent id. The first three
   lessons teach exactly this and have none.
 - **End:** box „Jetzt vertiefen“ with the practice stop (its first 🎯 link becomes the button in „Dein Rückblick“), links to the neighbours and the hub, sources, then
@@ -24,9 +27,9 @@ search words in `data-w="…"`), links in `games/`, `index.js`, `404.html`. `too
 - **Cheat sheet** in German, at most two A4 pages.
 
 ## Look
-- **Text size:** `schrift.css` sets it for the whole site (13 px on phones, 14.5 px on larger screens; the learner asked for „a bit larger than WhatsApp“). Every page links it
+- **Text size:** `assets/schrift.css` sets it for the whole site (13 px on phones, 14.5 px on larger screens; the learner asked for „a bit larger than WhatsApp“). Every page links it
   **before** its own styles, uses `rem`, nothing below `.8rem`.
-- **Dark theme** follows the system. All dark colours are in `farben.css`; light ones stay in the page as fallback: `background:var(--field,#fff)`. No bare hex colours. Emoji
+- **Dark theme** follows the system. All dark colours are in `assets/farben.css`; light ones stay in the page as fallback: `background:var(--field,#fff)`. No bare hex colours. Emoji
   in drawings get the class `emo`. `404.html` has its own small copy. Printing stays light.
 - **Touch areas:** 44 px, for wrapped links at least 36 px, through `::after` so that the layout stays.
 - Files are real links, also to the `.md` files.

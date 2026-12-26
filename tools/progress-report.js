@@ -5,7 +5,7 @@
    Needs nothing but node. Names and the "wobbles" rule come from fortschritt.js and games/data/training/index.js, so that the report and the
    website say the same. The report quotes the learner: do not commit it (see docs/learner-data.md). */
 'use strict';
-const fs=require('fs'), path=require('path'), S=require('../fortschritt.js');
+const fs=require('fs'), path=require('path'), S=require('../assets/fortschritt.js');
 const arg=process.argv.slice(2), file=arg.find((a,i)=>!a.startsWith('--')&&arg[i-1]!=='--today'), ALL=arg.includes('--all');
 if(!file){ console.error('Usage: node tools/progress-report.js <export file> [--all] [--today YYYY-MM-DD]'); process.exit(2); }
 let p; try{ p=S.pruefe(fs.readFileSync(file,'utf8')); }catch(e){ console.error('Cannot read '+file+': '+e.message); process.exit(1); }

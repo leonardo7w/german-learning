@@ -16,8 +16,8 @@ root as the workspace and reads/writes the following state:
 - `GLOSSARY.md` — canonical terminology (built up only as concepts are genuinely understood).
 - `NOTES.md` — my learning preferences, results and open questions. Read it before teaching or changing content.
 - `lessons/*.html` — beautiful HTML lessons (`0001-<slug>.html`; the number is the position in the course,
-  so refer to a lesson by its name). They share only the warm-up, `lessons/warmup.js`, and the
-  text size, `schrift.css`, and the dark theme, `farben.css` (both used by all pages).
+  so refer to a lesson by its name). They hold only their own content.
+- `assets/` — everything lessons and pages share: look, question types, warm-up, dark theme, learning record. Read it before writing a lesson.
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 
@@ -47,7 +47,7 @@ Read when needed:
   The hub and the games UI are German too; only the explicit vocabulary translations (English
   meanings in the games) stay English. Workspace docs (MISSION/NOTES/RESOURCES/learning-records,
   GLOSSARY definitions) stay English. See `learning-records/0006` and the language policy in `NOTES.md`.
-- Every new lesson opens with the shared case warm-up (`lessons/warmup.js`, two formats per lesson),
+- Every new lesson opens with the shared case warm-up (`assets/warmup.js`, two formats per lesson),
   new vocabulary introduced in a lesson gets added to the games in `games/`,
   and every lesson is followed by a practice stop with three levels (`games/training.html`).
 - Run `node tools/test/run.js` before every push (under a minute). The same checks run on GitHub after it. A mistake that a machine can find gets a check there.

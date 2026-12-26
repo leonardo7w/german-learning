@@ -5,6 +5,9 @@ module.exports=async(t,T)=>{
   LESSONS.forEach((f,i)=>{ const n=f.slice(8,12), s=read(f); T(+n===i+1,f+': the numbers of the lessons have a gap or a double');
     T(new RegExp('class="eyebrow">\\s*Lektion '+n.slice(2)+'\\b').test(s),f+': the line above the title does not say „Lektion '+n.slice(2)+'“');
     const foot=(s.match(/Lektion (\d{4}) ·/)||[])[1]; T(!foot||foot===n,f+': the last line says Lektion '+foot); });
+  // Shared code lives in assets/, a lesson holds only its own content
+  LESSONS.forEach(f=>{ const s=read(f); ['lektion.css','lektion.js','merken.js'].forEach(x=>T(s.includes('"../assets/'+x+'?v='),f+': does not load assets/'+x));
+    const own=['function makeMC','function makeGap','function steps','function tally','const mark=','const mc=','const wr=','const rf='].filter(x=>s.includes(x)); T(!own.length,f+': has its own copy of '+own.join(', ')+' (assets/lektion.js)'); });
   SHEETS.forEach(f=>{ const n=f.slice(12,14), m=read(f).match(/Referenz 00(\d\d) \(zu Lektion (\d\d)\)/); T(m&&m[1]===n&&m[2]===n,f+': label is „'+(m&&m[0])+'“'); });
   // Every page asks for the same version of a shared script, otherwise the phone keeps an old one
   const v={}; [...PAGES,...fs.readdirSync(ROOT+'games').filter(f=>f.endsWith('.js')).map(f=>'games/'+f)].forEach(f=>{ for(const m of read(f).matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?(v=\d+))?"/g)){

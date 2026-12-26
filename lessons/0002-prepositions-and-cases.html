@@ -4,76 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lektion 2 — Präpositionen & ihre Fälle</title>
-<link rel="stylesheet" href="../schrift.css">
-<link rel="stylesheet" href="../farben.css">
+<link rel="stylesheet" href="../assets/schrift.css">
+<link rel="stylesheet" href="../assets/farben.css">
+<link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
-  :root{
-    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
-    --akk:#1f5fb0; --dat:#b8521a; --two:#7a3aa6;
-    --akk-bg:#e7f0fb; --dat-bg:#fbeee4; --two-bg:#f2e9fa;
-    --accent:#1f5fb0; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
-  }
-  *{box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
-  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
-  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
-  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
-  h1{font-size:1.95rem; margin:.12em 0 .1em; line-height:1.15;}
-  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
-  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
-    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
-  h2{font-size:1.22rem; margin:.1em 0 .5em;}
-  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
-    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
-  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
-  p{margin:.55em 0;}
-  .de{font-weight:600;} .en{color:var(--muted);}
-  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
-  .pill.akk{background:var(--akk)} .pill.dat{background:var(--dat)} .pill.two{background:var(--two)}
+  :root{--akk:#1f5fb0; --dat:#b8521a; --two:#7a3aa6; --akk-bg:#e7f0fb; --dat-bg:#fbeee4; --two-bg:#f2e9fa;}
+  .pill.akk{background:var(--akk)}
+  .pill.dat{background:var(--dat)}
+  .pill.two{background:var(--two)}
   .grp{border-radius:10px; padding:12px 14px; margin:8px 0; border:1px solid var(--line);}
-  .grp.akk{background:var(--akk-bg)} .grp.dat{background:var(--dat-bg)} .grp.two{background:var(--two-bg)}
+  .grp.akk{background:var(--akk-bg)}
+  .grp.dat{background:var(--dat-bg)}
+  .grp.two{background:var(--two-bg)}
   .grp .words{font-weight:700; font-size:1.05rem; margin-top:3px;}
-  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.92rem;}
-  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left;}
-  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
-  .big-rule{font-size:1.06rem; text-align:center; padding:14px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
-    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
-  .big-rule b{color:var(--two);}
-  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
-  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
-  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
-  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
   .q-prompt .blank{display:inline-block; min-width:2.2em; border-bottom:2px dashed var(--edge,#aab); text-align:center;}
-  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
-  .opts{display:flex; flex-wrap:wrap; gap:7px;}
-  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
-    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
-  button.opt:hover{border-color:var(--accent);}
-  button.opt:disabled{cursor:default;}
-  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
-  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
-  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
-  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
-  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
-    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
-  .score b{color:var(--ink);}
-  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
-  .ask h3{margin-top:0; color:var(--accent);}
   code{background:var(--head,#eef0f7); padding:1px 5px; border-radius:4px; font-size:.9em;}
-  footer{margin-top:24px; color:var(--muted); font-size:.82rem; text-align:center;}
-  a{color:var(--accent);}
-  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
-  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
-  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
-  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
-  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
-  /* bigger touch areas, the layout stays as it is */
-  .home,.lessonnav a,button.opt{position:relative} .lessonnav{row-gap:18px!important} .home::after,.lessonnav a::after{content:"";position:absolute;inset:-13px -6px} button.opt::after{content:"";position:absolute;inset:-5px}
-  /* phones: tighter tables, and scroll inside the table rather than the page */
-  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -187,10 +134,10 @@
   </div>
 
   <!-- practice -->
-  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
-    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
-    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
-    <a href="../games/training.html?t=wechsel" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Wohin oder wo? →</a>
+  <div class="prac">
+    <b>Jetzt vertiefen</b>
+    <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=wechsel" class="los">🎯 Wohin oder wo? →</a>
   </div>
   <!-- /practice -->
   <nav class="lessonnav" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 4px;padding-top:16px;border-top:1px solid var(--line,#e6e9f2);font-size:.92rem;font-weight:600;">
@@ -213,63 +160,8 @@
   </footer>
 </div>
 
+<script src="../assets/lektion.js?v=1"></script>
 <script>
-let score=0,total=0,answered=0;
-const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(answered<5)return '—';const p=score/answered;
-  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
-function tally(){scEl.textContent=score;rankEl.textContent=rank();}
-function block(container,q){
-  total++;totEl.textContent=total;
-  const el=document.createElement('div');el.className='q-block';
-  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
-  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
-  el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
-}
-// Auswahl: options = [{label,correct}]
-function makeMC(container,q){
-  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
-  q.options.forEach(opt=>{
-    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
-    if(opt.correct)b.dataset.c='1';
-    b.onclick=()=>{
-      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
-      if(!opt.correct)b.classList.add('wrong');
-      done(!!opt.correct,q.explain);
-    };
-    opts.appendChild(b);
-  });
-  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
-  el.append(opts,fb);
-}
-// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
-const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
-// Groß geschrieben, aber klein getippt? Am Satzanfang zählt es nicht.
-const gross=(p,a,x)=>{const w=x.trim().split(/\s+/),vorn=/(^|[.!?:„–→])\s*$/.test(p.replace(/<[^>]+>/g,'').split('___')[0]);
-  return a.split(' ').filter((y,i)=>!(vorn&&!i)&&/^\p{Lu}/u.test(y)&&/^\p{Ll}/u.test(w[i]||''));};
-function makeGap(container,q){
-  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
-  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
-  const [inp,go,no]=f.children;
-  const solve=give=>{
-    if(inp.disabled)return;
-    const passt=give?[]:q.answers.filter(a=>norm(a)===norm(inp.value)),ok=passt.length>0,g=ok?gross(q.prompt,passt[0],inp.value):[];
-    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
-    done(ok,(!ok?'Richtig ist: <b>'+q.answers[0]+'</b>. ':g.length?'Achte auf '+(g.length>1?'die großen':'den großen')+' Anfangsbuchstaben: '+g.map(x=>'<b>'+x+'</b>').join(', ')+'. ':'')+q.explain);
-  };
-  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
-  no.onclick=()=>solve(true);
-  el.append(f,fb);
-}
-const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
-const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
-const $=id=>document.getElementById(id);
-
-const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
-const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
-const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
-
 // A — einordnen
 [
  ['<b>durch</b>','akk','„durch“ steht immer mit dem Akkusativ (DOGFU).'],
@@ -308,7 +200,7 @@ mc('partE',[
 ]);
 tally();
 </script>
-<script src="../fortschritt.js?v=4"></script>
-<script src="merken.js?v=5"></script>
+<script src="../assets/fortschritt.js?v=5"></script>
+<script src="../assets/merken.js?v=6"></script>
 </body>
 </html>
