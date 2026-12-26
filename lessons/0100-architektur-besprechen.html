@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 100 — Architektur besprechen: entscheiden, begründen, abwägen</title>
+<link rel="stylesheet" href="../assets/schrift.css">
+<link rel="stylesheet" href="../assets/farben.css">
+<link rel="stylesheet" href="../assets/lektion.css?v=1">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 100 · Sprechen im Beruf</div>
+  <h1>Eine Architektur auf Deutsch erklären</h1>
+  <p class="lead">Die Technik kennst du schon. Heute geht es um die Sätze dafür: Wofür habt ihr euch entschieden, <span class="de">warum</span>, und <span class="de">was kostet euch das</span>?</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> In der Architekturrunde fragt jemand: „Warum habt ihr das so gebaut?“ Du antwortest in vier Sätzen, nennst auch den Nachteil und
+    erklärst danach alles noch einmal für eine Person, die nicht aus der IT kommt. Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Jede Entscheidung hat zwei Seiten</h2>
+    <p>Fast nie ist eine Lösung nur gut. Wer das offen sagt, wirkt sicher. Tippe die Knöpfe der Reihe nach an und schau, was die Waage macht.</p>
+    <div class="trip" id="trip" role="group" aria-label="Schritt wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Wir haben <b>uns für</b> A <b>entschieden</b>, <b>weil&nbsp;…</b><br><b>Dadurch</b> gewinnen wir … <b>Dafür</b> nehmen wir … <b>in Kauf</b>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Stellen, an denen es klemmt</h2>
+
+    <h3>1. dadurch oder dafür?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">DADURCH: DIE FOLGE</span><p class="s">Wir haben einen Cache. <mark>Dadurch</mark> lädt die Seite schneller.</p><p class="en">Das eine führt zum anderen.</p></div>
+      <div class="c4"><span class="pill">DAFÜR: DER PREIS</span><p class="s">Die Seite lädt schneller. <mark>Dafür</mark> sind manche Daten eine Minute alt.</p><p class="en">Man bekommt etwas und gibt etwas anderes auf.</p></div>
+    </div>
+
+    <h3>2. sich entscheiden für, eine Entscheidung treffen</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">VERB</span><p class="s">Wir haben <mark>uns für</mark> die zweite Variante <mark>entschieden</mark>.</p><p class="en">Immer mit „uns, mich, sich“. Das Gegenteil: <b>gegen</b> die erste Variante.</p></div>
+      <div class="c3"><span class="pill">NOMEN</span><p class="s">Wir haben gestern <mark>eine Entscheidung getroffen</mark>.</p><p class="en">Hier ohne „uns“, und nicht „eine Entscheidung gemacht“.</p></div>
+    </div>
+
+    <h3>3. abhängen von, voneinander abhängig</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">EINE RICHTUNG</span><p class="s">Das Bezahlen <mark>hängt vom</mark> Login <mark>ab</mark>.</p><p class="en">Ohne Login kein Bezahlen.</p></div>
+      <div class="c6"><span class="pill">BEIDE RICHTUNGEN</span><p class="s">Die Teile sind <mark>voneinander abhängig</mark>.</p><p class="en">A braucht B, und B braucht A. Das Gegenteil: unabhängig.</p></div>
+    </div>
+
+    <h3>4. Englisches Wort, deutsche Grammatik</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">NOMEN</span><p class="s">Nach <mark>dem Deployment</mark> lief <mark>ein Service</mark> nicht mehr.</p><p class="en">Großschreiben, mit Artikel und Fall. Üblich sind <b>der</b> Service, <b>das</b> Deployment und meistens <b>die</b> API.</p></div>
+      <div class="c3"><span class="pill">VERB</span><p class="s">Wir <mark>deployen</mark> heute. Gestern haben wir nicht <mark>deployt</mark>.</p><p class="en">Endungen wie bei „machen“: ich deploye, sie deployt. Im Perfekt: hat deployt. Viele sagen auch „gedeployt“.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Acht Wörter für jede Architekturrunde</h2>
+    <table>
+      <tr><th>Wort</th><th>Einfach gesagt</th><th>Im Satz</th></tr>
+      <tr class="c1"><td><mark>die Anforderung</mark></td><td>Das muss es können.</td><td>Diese Anforderung erfüllen wir noch nicht.</td></tr>
+      <tr class="c2"><td><mark>die Schnittstelle</mark></td><td>Hier reden zwei Systeme miteinander.</td><td>Das andere Team stellt eine Schnittstelle bereit.</td></tr>
+      <tr class="c3"><td><mark>die Abhängigkeit</mark></td><td>A geht nicht ohne B.</td><td>Diese Abhängigkeit müssen wir auflösen.</td></tr>
+      <tr class="c4"><td><mark>der Ausfall</mark></td><td>Es geht plötzlich nicht mehr.</td><td>Gestern ist der Server ausgefallen.</td></tr>
+      <tr class="c5"><td><mark>die Verfügbarkeit</mark></td><td>Es ist da, wenn man es braucht.</td><td>Nachts reicht eine niedrigere Verfügbarkeit.</td></tr>
+      <tr class="c1"><td><mark>skalieren</mark></td><td>Es kann mitwachsen.</td><td>Die Suche skaliert gut.</td></tr>
+      <tr class="c6"><td><mark>technische Schulden</mark></td><td>Früher schnell gebaut, heute mühsam.</td><td>Im Herbst bauen wir technische Schulden ab.</td></tr>
+      <tr class="c2"><td><mark>die Abwägung</mark></td><td>Vorteile und Nachteile vergleichen</td><td>Am Ende war es eine Abwägung.</td></tr>
+    </table>
+    <div class="tip"><b>Für Leute, die nicht aus der IT kommen:</b> Sag nicht, was ihr gebaut habt, sondern <b>was sich für sie ändert</b>. Nicht „Wir haben jetzt einen Cache“, sondern „Die Seite lädt schneller“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Alle Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt jedes Mal genau ein Wort.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Es geht um das Deutsch, nicht um die Technik. Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Die Ticket-App vom Zoo</h2>
+    <p>Am ersten sonnigen Sonntag im April wollten 5000 Leute gleichzeitig ein Ticket kaufen. Die App war drei Stunden lang nicht erreichbar. Heute erklärst du in der Runde, was ihr ändert.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Ich erkläre dir in vier Sätzen eine Entscheidung aus meinem Projekt. Korrigiere mein Deutsch.“</li>
+      <li>„Spiel eine Chefin, die nicht aus der IT kommt, und frag nach: Was heißt das für uns?“</li>
+      <li>„Welche englischen Wörter in meinem Text würde man auf Deutsch anders sagen?“</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div class="prac">
+    <b>Jetzt vertiefen</b>
+    <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=architektur" class="los">🎯 Software-Architektur →</a>
+    <p class="auch">Passt auch: <a href="../games/codereview.html">Code-Review auf Deutsch</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0099-zahlen-und-trends.html">← Zahlen &amp; Trends</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0101-englisch-weitergeben.html">Englisches weitergeben →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0100-architektur-besprechen-cheatsheet.html">Spickzettel: Architektur besprechen</a> ·
+    <a href="../games/codereview.html">Spiel: Code-Review auf Deutsch</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/dafuer">Duden — dafür</a> ·
+    <a href="https://www.duden.de/rechtschreibung/dadurch">Duden — dadurch</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Kauf">Duden — in Kauf nehmen</a> ·
+    <a href="https://www.computerwoche.de/article/2807072/was-sind-technische-schulden.html">Computerwoche — technische Schulden</a> ·
+    <a href="https://docs.arc42.org/home/">arc42 — Architektur dokumentieren (Englisch)</a>.
+    <br>Lektion 0100 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/lektion.js?v=1"></script>
+<script>
+Aufwaermen('fehler','ausreisser');
+
+
+// Die Waage: links die Gründe dafür, rechts die Gründe dagegen; w = Neigung (positiv: links schwerer)
+const waage=(l,r,w)=>{ const s=84*Math.sin(w*Math.PI/180), c=84*Math.cos(w*Math.PI/180), t='stroke:var(--muted);stroke-width:2.5;fill:none',
+  schale=(x,y,n,farbe,name)=>'<path d="M'+x+' '+y+'l-24 24h48z" style="'+t+';stroke-width:1.5"/><path d="M'+(x-28)+' '+(y+24)+'h56" style="'+t+'"/>'+Array.from({length:n},(_,i)=>'<rect x="'+(x-9*n+i*18+1)+'" y="'+(y+8)+'" width="16" height="15" rx="3" style="fill:var('+farbe+')"/>').join('')+'<text x="'+x+'" y="'+(y+39)+'" text-anchor="middle" font-size="11" style="fill:var(--muted)">'+name+'</text>';
+  return '<svg viewBox="0 0 260 98" style="display:block;width:100%;max-width:330px;margin-bottom:6px" aria-hidden="true"><path d="M130 30V92M108 92H152M'+(130-c)+' '+(30+s)+'L'+(130+c)+' '+(30-s)+'" style="'+t+'"/><circle cx="130" cy="30" r="4" style="fill:var(--muted)"/>'+schale(130-c,30+s,l,'--good','dafür')+schale(130+c,30-s,r,'--warm','dagegen')+'</svg>'; };
+steps('trip','stage',[
+ ['c1','1 · Anforderung',waage(0,0,0)+'<p class="s">{Wir brauchen} ein System, das wir jede Woche ändern können.</p><p class="job">Was muss es können?</p><p>Fang nie mit der Lösung an. Sonst fragt jemand: Und wozu das alles?</p>'],
+ ['c2','2 · Auswahl',waage(0,0,0)+'<p class="s">{Zur Auswahl standen} ein großer Service und drei kleine.</p><p class="job">Was habt ihr verglichen?</p>'],
+ ['c5','3 · dafür',waage(1,0,9)+'<p class="s">{Für} die drei kleinen {spricht}, dass man jeden Teil einzeln ändern kann.</p><p class="job">Ein Grund dafür. Die Waage bewegt sich.</p>'],
+ ['c4','4 · dagegen',waage(1,1,0)+'<p class="s">{Dagegen spricht}, dass wir drei Services überwachen müssen.</p><p class="job">Ein Grund dagegen. Sag ihn selbst, bevor es jemand anders tut.</p>'],
+ ['c3','5 · Entscheidung',waage(2,1,9)+'<p class="s">{Wir haben uns für} die drei kleinen {entschieden}, weil wir jede Woche etwas ändern.</p><p class="job">Der wichtigste Grund kommt aus der Anforderung.</p>'],
+ ['c6','6 · Preis',waage(2,1,9)+'<p class="s">{Dafür nehmen wir} mehr Arbeit im Betrieb {in Kauf}.</p><p class="job">Der Nachteil liegt noch auf der Waage. Ihr akzeptiert ihn.</p>']
+]);
+
+mc('partA',[
+ ['Ihr habt ein großes System in drei kleine Services aufgeteilt. Jemand fragt nach dem Nachteil.',['Dadurch können wir jeden Teil einzeln ändern.','Dafür müssen wir jetzt drei Services überwachen.','Deshalb haben wir jetzt drei Services.'],1,'Gefragt ist der <b>Preis</b> → <b>dafür</b>. „Dadurch können wir …“ ist ein Vorteil.'],
+ ['Ihr könnt den Kalender nicht ändern, ohne auch die Suche zu ändern. Das stört euch.',['Die Verfügbarkeit ist zu hoch.','Die Anforderung ist erfüllt.','Die Abhängigkeit ist zu stark.'],2,'Das eine geht nicht ohne das andere → <b>die Abhängigkeit</b>.'],
+ ['Vor drei Jahren musste alles schnell gehen. Heute dauert deshalb jede kleine Änderung eine Woche.',['Wir müssen technische Schulden abbauen.','Wir müssen Geld zurückzahlen.','Wir müssen mehr Anforderungen sammeln.'],0,'Schnell gebaut und später mühsam: Das nennt man <b>technische Schulden</b>. Mit Geld bei der Bank hat das nichts zu tun.'],
+ ['Eure Chefin kommt nicht aus der IT. Sie fragt, was der neue Cache bringt.',['Wir speichern die Responses jetzt für sechzig Sekunden im Memory.','Die Seite lädt schneller, aber neue Preise sieht man erst nach einer Minute.','Der Cache ist eine Abwägung zwischen Latenz und Konsistenz.'],1,'Sag, <b>was sich für sie ändert</b>, und nenne auch den Nachteil. Die Technik dahinter braucht sie nicht.']
+]);
+
+wr('partB',[
+ ['Wir haben zwei Varianten verglichen und uns am Ende ___ die einfache entschieden, weil wir wenig Zeit haben.','für','sich entscheiden <b>für</b> + Akkusativ. Die andere Richtung: gegen.'],
+ ['Ohne den Login-Service kann niemand bezahlen. Das Bezahlen hängt also direkt ___ diesem Service ab.','von','abhängen <b>von</b> + Dativ.'],
+ ['Am Freitag haben wir die neue Version ___. <span class="ctx">(deployen, im Partizip · mit deutscher Endung)</span>','deployt|gedeployt','Am Ende steht <b>-t</b>, wie bei „gemacht“. Das „ge-“ fehlt, weil die Betonung nicht vorn liegt, wie bei „bezahlt“. Viele sagen aber auch „gedeployt“, das zählt hier genauso.'],
+ ['Die neue Lösung ist viel schneller. ___ ist sie etwas teurer. <span class="ctx">(im Tausch · ein Wort)</span>','Dafür','Der Preis für den Vorteil → <b>dafür</b>.'],
+ ['Die höheren Kosten nehmen wir bewusst in ___. <span class="ctx">(= wir akzeptieren sie · ein Wort)</span>','Kauf','Fest: etwas <b>in Kauf nehmen</b> = einen Nachteil akzeptieren, weil der Vorteil größer ist.']
+]);
+
+rf('partC',[
+ ['Wir haben entschieden für die zweite Variante.',false,'<b>Falsch.</b> sich entscheiden für, und das Partizip ans Ende: Wir haben <b>uns für</b> die zweite Variante <b>entschieden</b>.'],
+ ['Der Vorteil ist, dass wir können jeden Teil einzeln ändern.',false,'<b>Falsch.</b> Nach „dass“ geht das Verb ans Ende: …, dass wir jeden Teil einzeln <b>ändern können</b>.'],
+ ['Die beiden Services sind voneinander abhängig.',true,'<b>Richtig.</b> <b>Voneinander</b> = A von B und B von A.'],
+ ['Am Samstag ist die Suche komplett ausgefallen.',true,'<b>Richtig.</b> Etwas <b>ist ausgefallen</b> = Es hat plötzlich nicht mehr funktioniert. Perfekt mit „sein“.']
+]);
+
+mc('partD',[['Du beginnst mit dem Problem, in einem Satz.',['„Unter hoher Last fällt der Ticket-Service aus.“','„Der Ticket-Service hat eine hohe Verfügbarkeit.“','„Der Ticket-Service erfüllt alle Anforderungen.“'],0,'Bei vielen Anfragen gleichzeitig (= <b>unter hoher Last</b>) ging nichts mehr. Die anderen Sätze wären ein Lob.']]);
+wr('partD',[['Dann die Entscheidung: „Wir haben ___ für eine Warteschlange entschieden.“ <span class="ctx">(ein Wort)</span>','uns','<b>sich</b> entscheiden → wir haben <b>uns</b> entschieden.']]);
+mc('partD',[
+ ['Der Grund: „Der Service muss nicht mehr alles sofort erledigen. ___ bleibt er auch bei 5000 Anfragen stabil.“',['Sonst','Trotzdem','Dadurch'],2,'Die Warteschlange ist die Ursache, die Stabilität ist die Folge → <b>dadurch</b>.'],
+ ['Milena fragt: „Und was ist der Preis?“',['„Dadurch fällt die App nicht mehr so schnell aus.“','„Dafür warten manche Leute eine Minute auf ihr Ticket.“','„Deshalb haben wir zwei Wochen lang diskutiert.“'],1,'Der Preis = der Nachteil, den ihr <b>im Tausch</b> akzeptiert → <b>dafür</b>.']
+]);
+wr('partD',[['Du nennst auch das Risiko: „Wenn die Warteschlange selbst ___, bekommt niemand mehr ein Ticket.“ <span class="ctx">(das Verb zu „der Ausfall“)</span>','ausfällt|ausfaellt','<b>ausfallen</b> ist trennbar. Im Nebensatz steht es zusammen am Ende: wenn sie <b>ausfällt</b>.']]);
+mc('partD',[['Am Nachmittag fragt die Zoodirektorin: „Und was habe ich davon?“ Sie kommt nicht aus der IT.',['„Wir haben jetzt eine Queue zwischen den Services.“','„Die Abhängigkeiten sind aufgelöst.“','„Auch an einem sonnigen Sonntag bekommt jeder sein Ticket.“'],2,'Sie will nicht wissen, <b>was</b> ihr gebaut habt, sondern <b>was sich ändert</b>.']]);
+tally();
+</script>
+<script src="../assets/fortschritt.js?v=6"></script>
+<script src="../assets/merken.js?v=7"></script>
+</body>
+</html>

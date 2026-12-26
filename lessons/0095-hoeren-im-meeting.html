@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 95 — Hören im Meeting: Wer macht was bis wann?</title>
+<link rel="stylesheet" href="../assets/schrift.css">
+<link rel="stylesheet" href="../assets/farben.css">
+<link rel="stylesheet" href="../assets/lektion.css?v=1">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 95 · Hören</div>
+  <h1>Ganz Ohr im Meeting</h1>
+  <p class="lead">Fünf Leute reden, und du verstehst nicht alles. Das musst du auch nicht. Heute lernst du, auf <span class="de">Signale</span> zu hören: Nach ihnen kommt das Wichtige.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Montag, neun Uhr, Videokonferenz. Am Ende weißt du drei Dinge: Was ist beschlossen? Was ist noch offen? Und was ist deine
+    Aufgabe, bis wann? Etwa 25 Minuten. Am besten mit Kopfhörern, aber es geht auch ganz ohne Ton.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Hör auf das Signal</h2>
+    <p>Du kannst nicht eine Stunde lang gleich gut zuhören. Das macht nichts: Kurz vor dem Wichtigen kommt oft ein Signal. Tippe die Knöpfe der Reihe nach an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Signal wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Signal gehört? <b>Jetzt genau zuhören.</b><br>Auf den Zettel kommt nur: <b>Wer? Was? Bis wann?</b></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Stellen, an denen man sich verhört</h2>
+
+    <h3>1. Gesprochen ist kürzer als geschrieben</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">DU HÖRST</span> <span data-ton="Ich hab noch ne Frage."></span><p class="s">Ich <mark>hab</mark> noch <mark>’ne</mark> Frage.</p><p class="en">Kleine Wörter verlieren ein Stück.</p></div>
+      <div class="c2"><span class="pill">DU SCHREIBST</span><p class="s">Ich <mark>habe</mark> noch <mark>eine</mark> Frage.</p><p class="en">In Mails und Dokumenten immer die ganze Form.</p></div>
+    </div>
+    <p class="en">Genauso: <b>is</b> = ist · <b>nich</b> = nicht · <b>’ne</b> = eine · <b>’nen</b> = einen. Das hörst du oft, vor allem in Deutschland.</p>
+
+    <h3>2. bis oder ab?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">BIS</span> <span data-ton="Schickt mir das bitte bis Freitag."></span><p class="s">Schickt mir das bitte <mark>bis</mark> Freitag.</p><p class="en">Spätestens am Freitag. Danach ist es zu spät.</p></div>
+      <div class="c1"><span class="pill">AB</span> <span data-ton="Ab Freitag bin ich wieder im Büro."></span><p class="s"><mark>Ab</mark> Freitag bin ich wieder im Büro.</p><p class="en">Am Freitag fängt es an. Vorher nicht.</p></div>
+    </div>
+
+    <h3>3. Zahlen und Uhrzeiten</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">ERST DIE LETZTE ZIFFER</span> <span data-ton="siebenundfünfzig. fünfundsiebzig."></span><p class="s">57 = <mark>sieben</mark>undfünfzig · 75 = <mark>fünf</mark>undsiebzig</p><p class="en">Warte mit dem Schreiben, bis die ganze Zahl da ist.</p></div>
+      <div class="c6"><span class="pill">HALB = VOR DER STUNDE</span> <span data-ton="Wir treffen uns um halb vier."></span><p class="s"><mark>halb vier</mark> = 3.30 Uhr</p><p class="en">Die halbe Stunde vor vier. Und <b>Viertel vor vier</b> = 3.45 Uhr.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Signale auf einen Blick</h2>
+    <table>
+      <tr><th>Du hörst …</th><th>Das heißt …</th><th>Auf den Zettel</th></tr>
+      <tr class="c1"><td><mark>Als Nächstes geht es um …</mark></td><td>ein neues Thema</td><td>Thema</td></tr>
+      <tr class="c2"><td><mark>Kurz gesagt: …</mark><br><mark>Unterm Strich …</mark></td><td>alles in einem Satz</td><td>diesen Satz</td></tr>
+      <tr class="c3"><td><mark>Wir halten fest: …</mark></td><td>Das ist beschlossen.</td><td>Beschluss</td></tr>
+      <tr class="c4"><td><mark>Kannst du bis …?</mark><br><mark>Du übernimmst …</mark></td><td>eine Aufgabe</td><td>Wer? Was? Bis wann?</td></tr>
+      <tr class="c5"><td><mark>Nein, Moment, …</mark><br><mark>Ach nein, …</mark></td><td>eine Korrektur</td><td>das Alte streichen</td></tr>
+      <tr class="c6"><td><mark>Das klären wir offline.</mark></td><td>nicht jetzt, sondern später in kleiner Runde</td><td>„offen“</td></tr>
+    </table>
+    <div class="tip"><b>Etwas verpasst?</b> Wiederhole den Teil, den du verstanden hast, und frag nur nach dem Rest: „Ich mache die Liste, gern. <b>Bis wann genau?</b>“ Das klingt aufmerksam und nicht unsicher.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was heißt das Signal?</h2>
+    <p>Lies zuerst die Frage. Hör dann zu. Der Text erscheint, sobald du geantwortet hast.</p>
+    <div class="tip" id="stimme"></div>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Hör zu und schreib</h2>
+    <p>Schreib nur das, was fehlt. Bei den Kurzformen schreibst du die ganze Form.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Stimmt das?</h2>
+    <p>Hör zu und vergleiche: Ist der Satz darunter richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Der Umzug in den dritten Stock</h2>
+    <p>Dein Team zieht im Mai in neue Räume. Mirjam leitet das Meeting, Jonas und Elif sind dabei. Du hörst es in vier Teilen. Nimm Papier und Stift: Wer? Was? Bis wann?</p>
+    <div id="partD"></div>
+    <div id="protokoll"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Schreib mir ein kurzes Meeting mit drei Aufgaben. Ich mache daraus ein Protokoll.“</li>
+      <li>„In meinem Meeting hat jemand ___ gesagt. Was hat er damit gemeint?“</li>
+      <li>„Wie frage ich höflich nach, wenn ich den Termin nicht verstanden habe?“</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div class="prac">
+    <b>Jetzt vertiefen</b>
+    <p>Mach gleich weiter, solange alles noch frisch ist.</p>
+    <a href="../games/diktat.html" class="los">🎯 Ganz Ohr →</a>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0094-schweizerdeutsch-verstehen.html">← Schweizerdeutsch verstehen</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0096-sitzung-leiten.html">Eine Sitzung leiten →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0095-hoeren-im-meeting-cheatsheet.html">Spickzettel: Hören im Meeting</a> ·
+    <a href="../games/diktat.html">Spiel: Ganz Ohr (Zahlen, Sätze, Durchsagen)</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://www.klett.de/inhalt/media_fast_path/32/DO01521025_strat_8.pdf">Klett — Hörtexte verstehen (PDF)</a> ·
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-moderation-kurz.pdf">Forum Wirtschaftsdeutsch — Redemittel zur Moderation (PDF)</a> ·
+    <a href="https://www.duden.de/rechtschreibregeln/apostroph">Duden — Apostroph („’ne“ für „eine“)</a> ·
+    <a href="https://larksuite.com/en_us/topics/meeting-glossary/take-it-offline">Lark — „take it offline“ (Englisch)</a> ·
+    <a href="https://ecampusontario.pressbooks.pub/germanthroughstories/chapter/2-2-10-telling-time-in-german-die-uhrzeit/">German Through Stories — die Uhrzeit (Englisch)</a>.
+    <br>Lektion 0095 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/lektion.js?v=1"></script>
+<script>
+Aufwaermen('detektiv','ausreisser');
+
+
+/* Die Stimme des Browsers, gleiche Regeln wie im Spiel „Ganz Ohr“: Stimmen laden manchmal spät, iOS braucht einen Tipp,
+   lange Texte brechen ab (deshalb ein Satz nach dem anderen), und nach cancel() braucht es eine kleine Pause. */
+const Ton=(()=>{
+  const syn=window.speechSynthesis, ok=!!(syn&&window.SpeechSynthesisUtterance), kaputt=new Set();
+  let alle=[], stimmen=[], warten=ok, nr=0, uhr=0, ab=-1e9, jetzt=null;
+  const wert=v=>(v.localService?4:0)+(/^de[-_](ch|de)/i.test(v.lang)?3:0)+(/premium|enhanced|erweitert|natural|neural/i.test(v.name)?2:0)-(/^(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley)\b/i.test(v.name)?9:0);
+  const T={stumm:false, probe:false, onchange(){},
+    stimme:()=>stimmen.find(v=>!kaputt.has(v.voiceURI))||null,
+    // da · warten · andere (nur andere Sprachen) · leer (keine Liste) · nie (der Browser kann es nicht)
+    stand:()=>!ok?'nie':T.stimme()?'da':warten?'warten':alle.length?'andere':'leer',
+    kann:()=>['da','warten'].includes(T.stand())||T.probe,
+    geht:()=>!T.stumm&&T.kann(),
+    stopp(){ nr++; clearTimeout(uhr); if(ok&&(syn.speaking||syn.pending)){ syn.cancel(); ab=Date.now(); } },
+    // saetze = [[Satz, Tonhöhe], …]
+    sprich(saetze,tempo,ende,fehler){
+      if(!ok) return fehler(); T.stopp(); const id=nr, st=T.stimme();
+      const schief=w=>{ T.stopp(); if(st&&!['not-allowed','interrupted','canceled'].includes(w)){ kaputt.add(st.voiceURI); if(T.stimme()) return T.sprich(saetze,tempo,ende,fehler); kaputt.clear(); } fehler(); };
+      const sag=i=>{
+        if(id!==nr) return; const u=jetzt=new SpeechSynthesisUtterance(saetze[i][0]); u.lang=st?st.lang.replace('_','-'):'de-DE'; if(st) u.voice=st; u.rate=tempo; u.pitch=saetze[i][1]||1;
+        const weiter=()=>{ if(id!==nr||u!==jetzt) return; jetzt=null; clearTimeout(uhr); if(i+1<saetze.length) uhr=setTimeout(()=>sag(i+1),300); else ende(); };
+        u.onstart=()=>{ if(id!==nr||u!==jetzt) return; clearTimeout(uhr); uhr=setTimeout(()=>{ syn.cancel(); weiter(); },4000+saetze[i][0].length*200/tempo); };
+        u.onend=weiter; u.onerror=e=>{ if(id===nr&&u===jetzt) schief(e.error||'error'); };
+        if(syn.paused) syn.resume(); syn.speak(u); uhr=setTimeout(()=>syn.speaking?u.onstart():schief('silent'),5000);
+      };
+      const pause=ab+150-Date.now(); if(pause>0) uhr=setTimeout(()=>sag(0),pause); else sag(0);
+    }};
+  const lies=()=>{ const vor=T.stand(); alle=syn.getVoices()||[]; stimmen=alle.filter(v=>/^de/i.test(v.lang)).sort((a,b)=>wert(b)-wert(a)); if(alle.length) warten=false; if(vor!==T.stand()) T.onchange(); };
+  if(ok){ lies(); if(syn.addEventListener) syn.addEventListener('voiceschanged',lies); let n=0; const t=setInterval(()=>{ lies(); if(!warten||++n>11){ clearInterval(t); if(warten){ warten=false; T.onchange(); } } },250); addEventListener('pagehide',()=>T.stopp()); }
+  return T;
+})();
+const laut=s=>s.replace(/\{([^|}]*)\|[^}]*\}/g,'$1'), lesbar=s=>s.replace(/\{[^|}]*\|([^}]*)\}/g,'$1'), HOCH={Jonas:.75};
+const saetze=runden=>runden.flatMap(([wer,t])=>laut(t).match(/[^.!?]+[.!?]+/g).map(x=>[x.trim(),HOCH[wer]||1]));
+
+// Ein Hörstück: Der Text steht erst da, wenn alle Fragen darunter beantwortet sind. Ohne Stimme erscheint er nur kurz.
+const stuecke=[];
+function ohr(id,runden,titel){
+  const el=document.createElement('div'); el.className='stage c5'; el.style='min-height:0;margin-top:16px';
+  el.innerHTML='<span class="when">'+(titel||'Hörstück '+(stuecke.length+1))+'</span><div class="opts" style="margin-top:6px"></div><div class="fl" role="status"></div>';
+  const [,knoepfe,feld]=el.children, text=runden.map(([w,t])=>'<p>'+(w?'<b>'+w+':</b> ':'')+lesbar(t)+'</p>').join(''), lang=text.replace(/<[^>]+>/g,'').length;
+  const me={el,offen:false,panne:false,uhr:0,n:0};
+  const zeig=h=>{ clearTimeout(me.uhr); feld.innerHTML=me.offen?text:h||''; };
+  const knopf=(t,f)=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=t; b.onclick=f; knoepfe.append(b); };
+  const hoer=tempo=>{ stuecke.forEach(s=>s!==me&&s.zeig()); me.n++; zeig('<p class="en">Hör gut zu …</p>');
+    Ton.sprich(saetze(runden),tempo,()=>zeig('<p class="en">'+me.n+'× gehört</p>'),()=>{ me.panne=true; me.malen(); zeig('<p class="en">Die Stimme hat nicht funktioniert. Tippe noch einmal oder lies den Text.</p>'); }); };
+  const lies=mal=>{ Ton.stopp(); stuecke.forEach(s=>s!==me&&s.zeig()); zeig(text); if(!me.offen) me.uhr=setTimeout(()=>zeig('<p class="en">Der Text ist wieder weg. Was hast du behalten?</p>'),Math.max(3000,lang*60)*mal); };
+  me.zeig=zeig;
+  me.malen=()=>{ knoepfe.innerHTML=''; if(Ton.geht()){ knopf('🔊 Anhören',()=>hoer(.95)); knopf('🐢 Langsam',()=>hoer(.7)); } if(!me.offen&&(!Ton.geht()||me.panne)){ knopf('👁 Text zeigen',()=>lies(1)); knopf('👁 Länger zeigen',()=>lies(2)); } };
+  me.fertig=()=>{ if(me.offen) return; for(let x=el.nextElementSibling,k=0;;x=x.nextElementSibling,k++){ if(!x||!x.classList.contains('q-block')){ if(!k) return; break; } if(!x.querySelector('.fb.show')) return; } me.offen=true; me.malen(); zeig(); };
+  $(id).append(el); stuecke.push(me); me.malen();
+}
+// Kleine Lautsprecher bei den Beispielen, und die Zeile über Teil A
+const extra=()=>document.querySelectorAll('[data-ton]').forEach(s=>s.innerHTML=Ton.geht()?'<button type="button" class="opt" style="padding:1px 9px" aria-label="Anhören">🔊</button>':'');
+function stimme(){
+  const s=$('stimme'), w=(id,t)=>'<button type="button" class="opt" id="'+id+'" style="margin-top:8px">'+t+'</button> ';
+  s.innerHTML=Ton.geht()?'<b>Du übst mit Ton.</b> Du hörst nichts? Prüf die Lautstärke und am iPhone den Stummschalter.<br>'+w('test','🔊 Stimme testen')+w('ohne','👁 Lieber ohne Ton')
+    :(Ton.kann()?'<b>Du übst ohne Ton.</b> ':'<b>Dieses Gerät hat keine deutsche Stimme.</b> Du kannst trotzdem üben. ')+'Der Text erscheint nur kurz, danach antwortest du aus dem Kopf.'+
+      (Ton.kann()?'<br>'+w('mit','🔊 Mit Ton üben'):Ton.stand()==='leer'?'<br>'+w('probe','🔊 Trotzdem probieren'):'');
+  const an=(id,f)=>{ if($(id)) $(id).onclick=f; }, sag=()=>Ton.sprich([['Guten Morgen zusammen! So klingt die Stimme.']],.95,()=>{},()=>{ Ton.probe=false; neu(); });
+  an('test',sag); an('ohne',()=>{ Ton.stopp(); Ton.stumm=true; neu(); }); an('mit',()=>{ Ton.stumm=false; neu(); }); an('probe',()=>{ Ton.probe=true; neu(); sag(); });
+}
+const neu=()=>{ stimme(); extra(); stuecke.forEach(s=>s.malen()); };
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-ton]'); if(t) Ton.sprich([[t.dataset.ton]],.9,()=>{},()=>{}); if(e.target.closest('.trip')) extra(); nachsehen(); });
+document.addEventListener('submit',()=>nachsehen());
+document.addEventListener('input',()=>{ if(!Ton.geht()) stuecke.forEach(s=>s.zeig()); });   // ohne Ton: beim Schreiben verschwindet der Text
+function nachsehen(){ stuecke.forEach(s=>s.fertig());
+  if(!$('protokoll').innerHTML&&![...$('partD').querySelectorAll('.q-block')].some(q=>!q.querySelector('.fb.show')))
+    $('protokoll').innerHTML='<div class="tip" style="margin-top:14px"><b>So könnte dein Zettel aussehen:</b><br>Beschluss: Umzug am 19. Mai (nicht am 12.)<br>Offen: alte Küche als Sitzungszimmer?<br>Elif: Umzugsfirma anrufen, heute<br>Jonas: Liste mit Geräten, bis Donnerstag<br>Ich: Mail an die Kunden, <b>Entwurf zuerst an Mirjam</b><br>Nächstes Meeting: Montag, 9.30 Uhr</div>'; }
+
+// Die Idee: Im Gespräch gibt es ruhige Stellen und Signale
+const welle=(a,b)=>'<svg viewBox="0 0 288 56" style="display:block;width:100%;max-width:420px;margin-bottom:8px" aria-hidden="true">'+Array.from({length:48},(_,i)=>{ const s=i>=a&&i<=b, h=s?34+(i*7)%5*4:6+(i*5)%7*1.7+(i>b?6:0); return '<rect x="'+(i*6+1)+'" y="'+(28-h/2)+'" width="3.6" height="'+h+'" rx="1.8" style="fill:var('+(i<a?'--line':'--c')+');opacity:'+(s||i<a?1:.45)+'"/>'; }).join('')+'</svg>';
+const signal=(a,b,satz,ton,job,zettel)=>welle(a,b)+'<p class="s">'+satz+' <span data-ton="'+ton+'"></span></p><p class="job">'+job+'</p><p>✏️ Auf deinen Zettel: <b>'+zettel+'</b></p>';
+steps('trip','stage',[
+ ['c1','neues Thema',signal(14,21,'{Als Nächstes geht es um} die Weihnachtsfeier.','Als Nächstes geht es um die Weihnachtsfeier.','Das alte Thema ist fertig. Ein guter Moment, um wieder einzusteigen.','Weihnachtsfeier')],
+ ['c2','Kern',signal(26,31,'… und so weiter. {Kurz gesagt:} Uns fehlt das Geld.','Kurz gesagt: Uns fehlt das Geld.','Du hast den langen Teil davor nicht verstanden? Dieser eine Satz reicht.','zu wenig Geld')],
+ ['c3','Beschluss',signal(18,25,'{Wir halten fest:} Die Feier ist am 4. Dezember.','Wir halten fest: Die Feier ist am vierten Dezember.','Jetzt ist es entschieden. Vorher waren es nur Ideen.','Feier: 4. Dezember')],
+ ['c4','Aufgabe',signal(22,30,'Elif, {kannst du bis Freitag} einen Raum suchen?','Elif, kannst du bis Freitag einen Raum suchen?','Ein Name, eine Bitte, ein Termin. Alle drei gehören zusammen.','Elif: Raum, bis Freitag')],
+ ['c5','Korrektur',signal(24,30,'Die Feier beginnt um sechs. {Nein, Moment,} um sieben.','Die Feier beginnt um sechs. Nein, Moment, um sieben.','Was davor stand, gilt nicht mehr. Streich es durch.','<s>18 Uhr</s> 19 Uhr')],
+ ['c6','später',signal(20,28,'Gute Frage. {Das klären wir offline.}','Gute Frage. Das klären wir offline.','„Offline“ heißt hier nicht „ohne Internet“, sondern: nach dem Meeting, ohne die ganze Gruppe.','offen')]
+]);
+
+ohr('partA',[['','Also, darüber könnten wir jetzt noch lange diskutieren. Kurz gesagt: Die Lösung ist gut, aber zu teuer.']]);
+mc('partA',[['Was ist die wichtigste Aussage?',['Man muss noch lange diskutieren.','Die Lösung kostet zu viel.','Die Lösung ist schlecht.'],1,'Nach „<b>kurz gesagt</b>“ kommt der Kern: gut, <b>aber zu teuer</b>. Nach „aber“ steht oft das, was zählt.']]);
+ohr('partA',[['','Spannender Punkt, aber dafür haben wir heute keine Zeit. Das klären wir offline.']]);
+mc('partA',[['Was passiert mit diesem Punkt?',['Alle schalten kurz das Internet aus.','Er wird jetzt gleich entschieden.','Er wird später in kleiner Runde besprochen.'],2,'„<b>Offline klären</b>“ = nach dem Meeting besprechen, nur mit den Leuten, die es angeht.']]);
+ohr('partA',[['','Dann halten wir fest: Die Testphase dauert zwei Wochen länger. Ist jemand dagegen? Nein? Gut.']]);
+mc('partA',[['Was hast du gerade gehört?',['einen Beschluss','nur eine Idee','eine offene Frage'],0,'„<b>Wir halten fest</b>“, und niemand ist dagegen: Jetzt gilt es.']]);
+ohr('partA',[['','Der Workshop ist am Dienstag. Ach nein, Entschuldigung, da ist der Raum besetzt. Wir nehmen den Mittwoch.']]);
+mc('partA',[['Wann ist der Workshop?',['am Dienstag','am Mittwoch','Der Tag ist noch offen.'],1,'„<b>Ach nein</b>“ ist eine Korrektur. Der Dienstag gilt nicht mehr.']]);
+
+ohr('partB',[['','Kleine Änderung: Wir sitzen heute in Raum {zweihundertvierunddreißig|234}.']]);
+wr('partB',[['In welchem Raum ist das Meeting? <span class="ctx">(eine Zahl)</span>','234|zweihundertvierunddreißig|Raum 234','zweihundert-<b>vier</b>-und-<b>dreißig</b>: Die letzte Ziffer (4) hörst du vor der 30.']]);
+ohr('partB',[['','Das Gespräch mit der Kundin ist heute Nachmittag um Viertel vor drei.']]);
+wr('partB',[['Um wie viel Uhr ist das Gespräch? <span class="ctx">(in Zahlen, z. B. 8.20)</span>','14.45|2.45|14.45 Uhr|2.45 Uhr|1445|14 Uhr 45|Viertel vor drei|Viertel vor 3|15 vor 3','Viertel <b>vor</b> drei = 15 Minuten vor drei → <b>14.45</b> oder 2.45 Uhr.']]);
+ohr('partB',[['','Ich hab leider keine Zeit. Ich muss heute noch {ne|’ne} Präsentation vorbereiten.']]);
+wr('partB',[['Schreib die ganze Form: „Ich muss heute noch ___ Präsentation vorbereiten.“ <span class="ctx">(ein Wort)</span>','eine','<b>’ne</b> = eine. „Die Präsentation“ ist feminin.']]);
+ohr('partB',[['','Fangt schon mal an. Ich hol mir nur schnell {nen|’nen} Kaffee.']]);
+wr('partB',[['Schreib die ganze Form: „Ich hole mir nur schnell ___ Kaffee.“ <span class="ctx">(ein Wort)</span>','einen','<b>’nen</b> = einen. „Der Kaffee“ steht hier im Akkusativ.']]);
+
+ohr('partC',[['','Elif kümmert sich um die Einladung, und ich schreibe danach das Protokoll.']]);
+rf('partC',[['Elif schreibt das Protokoll.',false,'<b>Falsch.</b> Elif macht die <b>Einladung</b>. Das Protokoll schreibt die Person, die spricht: „und <b>ich</b> …“.']]);
+ohr('partC',[['','Die neue Regel gilt ab dem ersten Juni. Bis dahin bleibt alles, wie es ist.']]);
+rf('partC',[['Im Mai gilt noch die alte Regel.',true,'<b>Richtig.</b> <b>Ab</b> dem 1. Juni = Der Juni ist der Anfang. „Bis dahin“ = in der Zeit davor.']]);
+ohr('partC',[['','Das Geld ist gar nicht das Problem. Uns fehlen einfach die Leute.']]);
+rf('partC',[['Das Team hat zu wenig Geld.',false,'<b>Falsch.</b> Geld ist <b>nicht</b> das Problem. Es gibt zu wenig <b>Leute</b>.']]);
+
+ohr('partD',[['Mirjam','So, guten Morgen zusammen. Heute geht es nur um ein Thema, nämlich um unseren Umzug in den dritten Stock. Eigentlich wollten wir am {zwölften|12.} Mai umziehen. Der Maler braucht aber länger. Deshalb ziehen wir erst am {neunzehnten|19.} Mai um.']],'Teil 1 · Mirjam');
+wr('partD',[['An welchem Tag zieht das Team um? Am ___ Mai. <span class="ctx">(eine Zahl)</span>','19|19.|neunzehnten|19ten','„<b>Eigentlich</b>“ sagt schon: Der erste Termin gilt nicht mehr. Der neue Termin ist der 19. Mai.']]);
+mc('partD',[['Warum ist der Umzug später als geplant?',['Die Möbel sind noch nicht da.','Die Umzugsfirma hat keine Zeit.','Die Räume sind noch nicht fertig.'],2,'„Der <b>Maler</b> braucht länger. <b>Deshalb</b> …“ Die Räume werden also noch gestrichen.']]);
+ohr('partD',[['Jonas','Ich hab mir die Räume gestern angeschaut. Sie sind schön hell, aber es gibt nur ein Sitzungszimmer. Das reicht nicht! Können wir auch die alte Küche benutzen?'],['Mirjam','Gute Frage, Jonas. Das kann ich nicht allein entscheiden. Das klären wir offline.']],'Teil 2 · Jonas und Mirjam');
+mc('partD',[
+ ['Was stört Jonas an den neuen Räumen?',['Es gibt zu wenige Sitzungszimmer.','Es ist zu dunkel.','Die Küche ist zu alt.'],0,'„Schön hell, <b>aber</b> es gibt nur <b>ein</b> Sitzungszimmer.“ Die alte Küche ist seine Lösung, nicht das Problem.'],
+ ['Was ist mit der alten Küche?',['Das Team darf sie benutzen.','Das ist noch nicht entschieden.','Das Team darf sie nicht benutzen.'],1,'„Das klären wir <b>offline</b>“ → Auf den Zettel kommt: offen.']
+]);
+ohr('partD',[['Mirjam','Gut, dann zu den Aufgaben. Elif, du rufst bitte die Umzugsfirma an, am besten noch heute. Jonas, du machst eine Liste mit allen Geräten, bis Mittwoch. Nein, Moment, am Mittwoch bist du ja gar nicht da. Sagen wir bis Donnerstag.']],'Teil 3 · Mirjam');
+wr('partD',[['Bis wann braucht Mirjam die Liste von Jonas? Bis ___. <span class="ctx">(ein Tag)</span>','Donnerstag|Donnerstag Abend|Donnerstagabend|zum Donnerstag|diesen Donnerstag|nächsten Donnerstag','„<b>Nein, Moment</b>“ ist eine Korrektur: nicht Mittwoch, sondern <b>Donnerstag</b>.']]);
+ohr('partD',[['Mirjam','Und dann noch du: Könntest du unsere Kunden informieren? Eine kurze Mail reicht. Schick mir den Text aber bitte zuerst, bevor er rausgeht. Also, wir halten fest: Umzug am {neunzehnten|19.} Mai. Und wir sehen uns nächsten Montag um halb zehn wieder.']],'Teil 4 · Mirjam spricht mit dir');
+mc('partD',[['Du hast die Mail geschrieben. Was machst du jetzt zuerst?',['Ich rufe die Kunden an.','Ich schicke die Mail an die Kunden.','Ich schicke den Text an Mirjam.'],2,'„Schick <b>mir</b> den Text zuerst, <b>bevor</b> er rausgeht.“ Erst Mirjam, dann die Kunden.']]);
+wr('partD',[['Um wie viel Uhr ist das nächste Meeting? <span class="ctx">(in Zahlen, z. B. 8.20)</span>','9.30|09.30|9.30 Uhr|09.30 Uhr|930|0930|9 Uhr 30|halb zehn|halb 10','<b>Halb zehn</b> = eine halbe Stunde <b>vor</b> zehn → 9.30 Uhr.']]);
+Ton.onchange=neu; neu();
+tally();
+</script>
+<script src="../assets/fortschritt.js?v=6"></script>
+<script src="../assets/merken.js?v=7"></script>
+</body>
+</html>

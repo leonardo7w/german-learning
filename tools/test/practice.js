@@ -1,5 +1,5 @@
 // Plays every exercise of every practice pack twice, once right and once wrong: verdict, stars, width. The clock is moved instead of waiting.
-const {course}=require('./lib');
+const {course,NUR}=require('./lib');
 const play=async good=>{ const out=[], no=m=>out.push(m), D=Date.now, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], html=s=>{ const d=document.createElement('div'); d.innerHTML=s; return d.innerHTML; }; let shift=0, n=0; Date.now=()=>D()+shift;
   const click=e=>{ shift+=1000; if(!e) throw Error('nothing to tap'); e.click(); }, t=new URLSearchParams(location.search).get('t'), word=e=>e.innerHTML.replace(/<kbd>.*?<\/kbd>/,'');
   const {packs}=DG.training;
@@ -23,6 +23,6 @@ const play=async good=>{ const out=[], no=m=>out.push(m), D=Date.now, $=s=>docum
   return {out,n}; };
 module.exports=async(t,T)=>{
   const {stops,packs}=course(); let n=0;
-  await t.each(stops.filter(s=>s.t).flatMap(s=>[true,false].map(good=>({name:'practice '+s.t,t:s.t,good}))),T,async(p,x)=>{
+  await t.each(stops.filter(s=>s.t&&(!NUR.length||NUR.includes(s.f.slice(5)))).flatMap(s=>[true,false].map(good=>({name:'practice '+s.t,t:s.t,good}))),T,async(p,x)=>{
     await p.goto(t.url+'games/training.html?t='+x.t); await p.waitForSelector('[data-l]'); const r=await p.evaluate(play,x.good); r.out.forEach(m=>T(false,x.name+': '+m)); n+=r.n; T(r.n>=packs[x.t].levels.flat().length,x.name+': only '+r.n+' answers'); });
 };

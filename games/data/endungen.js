@@ -115,10 +115,10 @@ DECK({
           return '<td title="Stufe '+b+' von 5" style="border:1px solid var(--line2,#dfe3ef);padding:7px;font-weight:800;background:'+color[b]+'">-'+ADJ[p][c][gi(g)]+'</td>'; }).join('')+'</tr>').join('')+'</table></div>').join('');
   },
   browseNote:'<b>Die Regel dahinter:</b> Das Kasus-Signal steht genau einmal — am Artikelwort oder am Adjektiv. Nachlesen: '+
-    '<a href="../lessons/0003-adjective-endings.html">Lektion 03</a> · <a href="../lessons/0004-determiners-der-ein-words.html">Lektion 04</a> · '+
+    '<a href="../lessons/0003-adjective-endings.html">Lektion „Adjektivendungen“</a> · <a href="../lessons/0004-determiners-der-ein-words.html">Lektion „Artikelwörter“</a> · '+
     '<a href="../reference/0003-adjective-endings-cheatsheet.html">Spickzettel</a>',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="perfekt.html">Perfekt &amp; Präteritum →</a></nav>'+
-    '<footer>Zu Lektion 01, Lektion 03 und Lektion 04. Die Sätze werden jedes Mal neu gebaut — inhaltlich manchmal komisch, grammatisch immer richtig.</footer>'
+    '<footer>Die Sätze werden jedes Mal neu gebaut — inhaltlich manchmal komisch, grammatisch immer richtig.</footer>'
 });
 })();

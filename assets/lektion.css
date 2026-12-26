@@ -50,7 +50,7 @@ button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--
 .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
   margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
 .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
-.lessonnav .none{color:var(--faint,#6d748a);}
+.lessonnav .none{color:var(--muted);}
 .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
 .related a{color:var(--accent);}
 footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
@@ -83,3 +83,8 @@ mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px
 .prac>b{font-size:1.05rem;} .prac p{margin:2px 0 0; font-size:.92rem; color:var(--muted,#5b6172);}
 .prac .los{display:block; background:var(--cta,#b8501a); color:var(--on,#fff); border-radius:10px; padding:12px 14px; margin:8px 0; text-align:center; font-weight:700; text-decoration:none;}
 .prac .auch{margin:6px 0 0; font-size:.9rem; color:inherit;} .prac .auch a{color:var(--cta-ink,#a4470f); font-weight:700;}
+/* a longer text of your own, see schreib() */
+.schreib textarea{font:inherit; font-size:1rem; display:block; width:100%; margin-top:10px; padding:10px 12px; color:inherit; background:var(--field,#fff); border:1.5px solid var(--edge,#cfd5e6); border-radius:10px; resize:vertical;}
+.schreib .en{font-size:.88rem; margin:.4em 0;} .schreib summary{cursor:pointer; font-weight:700; color:var(--accent); min-height:32px;} .schreib details ul{margin:.3em 0; padding-left:1.2em;}
+.schreib .check{margin:10px 0; font-size:.95rem;} .schreib .check label{display:flex; gap:9px; align-items:flex-start; min-height:36px; padding:5px 0; cursor:pointer;} .schreib .check input{width:20px; height:20px; margin:1px 0 0; flex:none; accent-color:var(--accent);}
+.schreib .muster{margin:12px 0 0; padding:12px 14px; border-radius:10px; background:var(--good-bg); color:var(--good-ink,#155e34);} .schreib .muster p{margin:.5em 0;}

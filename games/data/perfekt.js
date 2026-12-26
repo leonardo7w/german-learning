@@ -16,7 +16,7 @@ DECK({
     'Beides ist Standarddeutsch; im Quiz fragen wir diese drei deshalb nicht ab.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="verbs.html">Verb-Labor →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0023-perfekt-praeteritum.html">Lektion 23</a>. Quelle: '+
+    '<footer>Zur <a href="../lessons/0033-perfekt-praeteritum.html">Lektion „Perfekt &amp; Präteritum“</a>. Quelle: '+
     '<a href="https://www.lingoda.com/blog/en/past-participle-german/">Lingoda — Partizip II</a>. Formen maschinell gegen ein Konjugationswörterbuch geprüft.</footer>',
   items:[
     ...F('sein · Bewegung',[

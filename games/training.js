@@ -8,7 +8,7 @@
    Every exercise is an array [number, type, …]. The number is permanent (progress is stored as "<topic>.<number>"),
    so an exercise may move to another level, but never gets a new number, and new ones get unused numbers.
      w  choose       [n,'w', prompt, [right, wrong, …], why, picture?]
-     l  write        [n,'l', prompt with ___, 'answer|also right' (or one per gap in an array), why, picture?]
+     l  write        [n,'l', prompt with ___, 'answer|also right' (or one per gap in an array), why, picture?]   '=Answer' = only written exactly so (capitals, ß, commas)
      s  sort         [n,'s', question, {basket:[…], …}, why]
      b  build        [n,'b', situation, 'first part / part / part.', why, [other right orders]?]   the first part is given
      f  find errors  [n,'f', title, 'text with [wrong>right>why]']
@@ -65,7 +65,7 @@ const CSS=`
   .wie{text-align:center;margin:16px 0 0;} .wie .say{margin:4px 2px;min-height:40px;} .wie .say[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
   @media (max-width:400px){.panel{padding:14px 12px;} .bask button{font-size:.92rem;}}
 `;
-const V=(document.currentScript.src.split('?')[1]||''), {shuffle,load,store,norm}=DG, {teile,stops}=DG.kurs;
+const V=(document.currentScript.src.split('?')[1]||''), {shuffle,load,store,norm}=DG, {teile,stops}=DG.kurs, platz=z=>teile.findIndex(x=>x[0]===z)+1;   // z = permanent id of a part, platz(z) = its place now
 const SIZE=8, MIX=12, STAR=75, BEST='deutschgame:training:best', q=new URLSearchParams(location.search), P=DG.progress('training');
 const WIE=['zu leicht','genau richtig','zu schwer'], LEVEL=[['Erkennen','Auswählen und zuordnen'],['Anwenden','Selbst schreiben und bauen'],['Profi','Ganze Texte und feine Unterschiede']];
 const best=()=>{const b=load(BEST,{});return b&&typeof b==='object'?b:{};};
@@ -77,7 +77,8 @@ const style=document.createElement('style'); style.textContent=CSS; document.hea
 
 // ---- loading ----
 const packs={};
-window.TRAINING=(id,p)=>{ packs[id]=p; p.levels.forEach((l,i)=>l.forEach(x=>{ x.id=id+'.'+x[0]; x.lv=i; })); };
+window.TRAINING=(id,p)=>{ packs[id]=p; p.levels.forEach((l,i)=>l.forEach(x=>{ x.id=id+'.'+x[0]; x.lv=i;
+  if(x[1]==='l'){ const a=[].concat(x[3]); x.streng=a.map(y=>y[0]==='='); x[3]=a.map(y=>y.replace(/^=/,'')); } })); };
 const need=ids=>Promise.all(ids.filter(i=>!packs[i]).map(i=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='data/training/'+i+'.js?'+V; s.onload=ok; s.onerror=no; document.head.appendChild(s); })));
 const all=ids=>ids.flatMap(i=>packs[i].levels.flat());
 // What waits today: {faellig:[ids], alt:[ids of refreshers], n: size of the portion}
@@ -117,11 +118,11 @@ function overview(){
   const w=lage(), next=topics.find(s=>[0,1,2].some(i=>!star(s.t+':'+i))&&Object.keys(load('deutschgame:training',{})||{}).some(k=>k.startsWith(s.t+'.')))||topics.find(s=>!star(s.t+':0'));
   draw((w.n?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+dauer(w.n)+'</small></a>':w.alt.length>=4?'<a class="go leise" href="?t=heute">🔁 Altes auffrischen<small>Heute ist nichts fällig. Wenn du magst: '+Math.min(MIX,w.alt.length)+' Aufgaben von früher.</small></a>':'')+
     teile.map(([z,name])=>{ const eig=topics.filter(s=>s.z===z), hat=eig.reduce((n,s)=>n+[0,1,2].filter(i=>star(s.t+':'+i)).length,0);
-      return '<details class="teil"'+(z===(next||topics[0]).z?' open':'')+'><summary><h2 class="teil">Teil '+z+' · '+name+'</h2><small>'+(hat?hat+' von '+eig.length*3+' Sternen':eig.length+' Übungen')+'</small></summary>'+stops.filter(s=>s.z===z).map(s=>
+      return '<details class="teil"'+(z===(next||topics[0]).z?' open':'')+'><summary><h2 class="teil">Teil '+platz(z)+' · '+name+'</h2><small>'+(hat?hat+' von '+eig.length*3+' Sternen':eig.length+' Übungen')+'</small></summary>'+stops.filter(s=>s.z===z).map(s=>
       (s.t?'<a class="stop'+(s===next?' next':'')+'" href="?t='+s.t+'"><span class="ic" aria-hidden="true">'+s.ic+'</span><span class="in"><b>'+s.name+'</b><small>Zu Lektion '+nr(s.n)+' · '+s.d+'</small></span>'+say3(s.t)+'</a>'
           :'<div class="hint" style="margin:10px 0 6px">Zu Lektion '+nr(s.n)+': '+s.name+'</div>')+
       (s.more?'<div class="more">'+s.more.map(([h,n])=>'<a href="'+h+'">'+n+'</a>').join('')+'</div>':'')).join('')+
-      '<a class="stop zw" href="?z='+z+'"><span class="ic" aria-hidden="true">🏁</span><span class="in"><b>Zwischenstopp Teil '+z+'</b><small>Zwölf Aufgaben quer durch alle Themen</small></span><span class="st">'+(star('z'+z)?'<i>★</i>':'★')+'</span></a></details>'; }).join(''));
+      '<a class="stop zw" href="?z='+z+'"><span class="ic" aria-hidden="true">🏁</span><span class="in"><b>Zwischenstopp Teil '+platz(z)+'</b><small>Zwölf Aufgaben quer durch alle Themen</small></span><span class="st">'+(star('z'+z)?'<i>★</i>':'★')+'</span></a></details>'; }).join(''));
 }
 
 // ---- one topic ----
@@ -191,9 +192,9 @@ const TYPES={
     el.innerHTML=pic(x,5)+(ctx?'<p class="ctx">'+ctx+'</p>':'')+'<form id="f"><div class="q-prompt long" style="line-height:2.1">'+main.replace(/___/g,()=>{ const i=n++; return '<input style="--w:'+Math.max(6,Math.min(20,sol[i][0].length+3))+'ch" aria-label="Lücke '+(i+1)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" enterkeyhint="'+(i<sol.length-1?'next':'done')+'">'; })+
       '</div><div class="btns"><button type="button" id="dunno">Weiß ich nicht</button><button class="main">Prüfen</button></div></form>';
     const ins=[...el.querySelectorAll('input')]; ins[0].focus({preventScroll:true});
-    const solve=give=>{ if(ins[0].disabled) return; const hit=ins.map((b,i)=>!give&&sol[i].some(a=>norm(a)===norm(b.value))), ok=hit.every(Boolean), seen=sol.map((a,i)=>hit[i]?a.find(y=>norm(y)===norm(ins[i].value)):a[0]);
+    const solve=give=>{ if(ins[0].disabled) return; const form=i=>x.streng[i]?s=>s.trim().replace(/\s+/g,' '):norm, hit=ins.map((b,i)=>!give&&sol[i].some(a=>form(i)(a)===form(i)(b.value))), ok=hit.every(Boolean), seen=sol.map((a,i)=>hit[i]?a.find(y=>form(i)(y)===form(i)(ins[i].value)):a[0]);
       ins.forEach((b,i)=>{ b.disabled=true; b.classList.add(hit[i]?'ok':'no'); }); el.querySelector('.btns').remove();
-      const vor=main.replace(/<[^>]+>/g,'').split('___'), klein=ok?ins.flatMap((b,i)=>gross(vor[i]||'',seen[i],b.value,!i)):[];
+      const vor=main.replace(/<[^>]+>/g,'').split('___'), klein=ok?ins.flatMap((b,i)=>x.streng[i]?[]:gross(vor[i]||'',seen[i],b.value,!i)):[];
       result(card,ok,'<p class="full">'+gapped(main.replace(/<small>.*?<\/small>/g,''),seen)+'</p>'+(klein.length?'<p>Achte auf '+(klein.length>1?'die großen':'den großen')+' Anfangsbuchstaben: '+klein.map(y=>'<b>'+y+'</b>').join(', ')+'.</p>':'')+'<p>'+x[4]+'</p>',gapped(main.replace(/<small>.*?<\/small>/g,''),seen),give?'':ins.map(b=>DG.esc(b.value)).join(' · '),sol.map(a=>a[0]).join(' · ')); };
     $('dunno').onclick=()=>solve(true);
     $('f').onsubmit=e=>{ e.preventDefault(); const empty=ins.find(b=>!b.value.trim()); empty?empty.focus():solve(false); };
@@ -315,7 +316,7 @@ else if(teile.some(x=>x[0]===z)){
   const ids=(teil?kennt:alle).map(s=>s.t), go=()=>need(ids).then(()=>{
     // one exercise per topic in turn, weak and due ones first, the easy level only when nothing else is left
     const per=shuffle(ids).map(i=>shuffle(packs[i].levels.flat()).sort((a,b)=>(P.isDue(b.id)-P.isDue(a.id))||((b.lv>0)-(a.lv>0)))), items=[]; for(let k=0;items.length<MIX;k++) per.forEach(l=>{ if(items.length<MIX&&l[k]) items.push(l[k]); });
-    mixed('Zwischenstopp Teil '+z+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,again:go,back:home,weiter:teil?null:stops.find(s=>s.z===z+1)}); }).catch(fail); go(); }
+    mixed('Zwischenstopp Teil '+platz(z)+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,again:go,back:home,weiter:teil?null:stops.find(s=>s.z===z+1)}); }).catch(fail); go(); }
 else if(byId[t]) need([t]).then(()=>{ document.title='Üben — '+DG.plain(byId[t].name); topic(byId[t]); }).catch(fail);
 else overview();
 addEventListener('pageshow',e=>{ if(e.persisted&&!round) location.reload(); });

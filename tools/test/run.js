@@ -1,11 +1,13 @@
 // All checks with one command:  node tools/test/run.js            (about a minute)
 // Only some of them:            node tools/test/run.js files pages lessons practice cards
+// Only some lessons:            node tools/test/run.js --nur=passiv,relativsaetze   (lesson, cheat sheet and practice pack; the names after the number)
 // Needs Playwright with Chromium (npm install --no-save playwright && npx playwright install chromium).
 // Runs on every push, see .github/workflows/test.yml. Exit code 1 = something is wrong; every line says what and where.
 const {start}=require('./lib');
 const ALL=['files','pages','lessons','practice','cards'];
 (async()=>{
-  const want=process.argv.slice(2), names=want.length?want:ALL, unknown=names.filter(n=>!ALL.includes(n));
+  const nur=process.argv.find(a=>a.startsWith('--nur=')); if(nur) process.env.NUR=nur.slice(6);
+  const want=process.argv.slice(2).filter(a=>a!==nur), names=want.length?want:nur?['files','pages','lessons','practice']:ALL, unknown=names.filter(n=>!ALL.includes(n));
   if(unknown.length){ console.error('Unknown check: '+unknown.join(', ')+'. There are: '+ALL.join(', ')); process.exit(2); }
   const t=await start(names.some(n=>n!=='files')); let bad=0;
   for(const n of names){

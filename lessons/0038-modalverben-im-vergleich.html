@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 38 — Modalverben im Vergleich</title>
+<link rel="stylesheet" href="../assets/schrift.css">
+<link rel="stylesheet" href="../assets/farben.css">
+<link rel="stylesheet" href="../assets/lektion.css?v=1">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{--ko:#1d7a46; --du:#0b6b74; --mu:#a3264f; --so:#a8480f; --wo:#7a3aa6; --mo:#1f5fb0;}
+  .ko{--c:var(--ko)}
+  .du{--c:var(--du)}
+  .mu{--c:var(--mu)}
+  .so{--c:var(--so)}
+  .wo{--c:var(--wo)}
+  .mo{--c:var(--mo)}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 38 · Modalverben</div>
+  <h1>Ein Satz, sechs Modalverben</h1>
+  <p class="lead">Können, dürfen, müssen, sollen, wollen, möchten: Ein kleines Wort verändert den ganzen Satz.
+  Heute lernst du, was es <span class="de">jetzt</span>, <span class="de">gestern</span> und <span class="de">im Rückblick</span> bedeutet.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Im Büro geht es ständig darum, was möglich, erlaubt oder nötig ist. Und in der Retrospektive darum, was besser
+    gewesen wäre. Dafür brauchst du nur drei Fragen: Welches Modalverb? Mit „nicht“ oder ohne? Und ist es wirklich passiert?
+    Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <!-- WISSEN -->
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Das Modalverb zeigt, wie du es meinst</h2>
+    <p>Nina arbeitet an einem Release. Tippe die Modalverben der Reihe nach an und achte darauf, was sich ändert.</p>
+    <div class="trip" id="trip" role="group" aria-label="Modalverb wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>konnte</b> = Vergangenheit, wirklich<br><b>könnte</b> = nur eine Idee<br><b>hätte … können</b> = möglich, aber nicht passiert</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Verboten oder nicht nötig?</h3>
+    <div class="duo">
+      <div class="du"><span class="pill">NICHT DÜRFEN</span><p class="s">Du <mark>darfst</mark> das nicht <mark>löschen</mark>.</p><p class="en">Es ist verboten. Finger weg!</p></div>
+      <div class="mu"><span class="pill">NICHT MÜSSEN</span><p class="s">Du <mark>musst</mark> das nicht <mark>löschen</mark>.</p><p class="en">Es ist nicht nötig. Du entscheidest.</p></div>
+    </div>
+    <p class="en">Das englische „must not“ ist ein Verbot, also „nicht dürfen“. Statt „nicht müssen“ hörst du auch oft:
+      „Du <b>brauchst</b> das nicht <b>zu</b> löschen.“</p>
+
+    <h3>2. Auftrag oder Rat?</h3>
+    <div class="duo">
+      <div class="so"><span class="pill">SOLL</span><p class="s">Du <mark>sollst</mark> Lena <mark>anrufen</mark>.</p><p class="en">Lena will das. Ich gebe es nur weiter.</p></div>
+      <div class="so"><span class="pill">SOLLTE</span><p class="s">Du <mark>solltest</mark> Lena <mark>anrufen</mark>.</p><p class="en">Das ist mein Rat: Es wäre besser.</p></div>
+    </div>
+
+    <h3>3. Passiert oder nicht passiert?</h3>
+    <div class="duo">
+      <div class="ko"><span class="pill">KONNTE</span><p class="s">Wir <mark>konnten</mark> den Fehler <mark>finden</mark>.</p><p class="en">Gut gemacht! Wir haben ihn gefunden.</p></div>
+      <div class="ko"><span class="pill">HÄTTE … KÖNNEN</span><p class="s">Wir <mark>hätten</mark> den Fehler <mark>finden können</mark>.</p><p class="en">Es war möglich, aber wir haben ihn nicht gefunden.</p></div>
+    </div>
+    <p class="en">Der Bau ist immer gleich: <b>hätte + Infinitiv + Modalverb</b>. Mit „sollen“ klingt es wie Bedauern oder Kritik:
+      „Wir <b>hätten</b> mehr <b>testen sollen</b>.“</p>
+
+    <h3>4. Pflicht oder Vermutung?</h3>
+    <div class="duo">
+      <div class="mu"><span class="pill">MUSSTE</span><p class="s">Tom <mark>musste</mark> zu Hause <mark>sein</mark>.</p><p class="en">Es ging nicht anders, denn ein Handwerker kam.</p></div>
+      <div class="mu"><span class="pill">MUSS … GEWESEN SEIN</span><p class="s">Tom <mark>muss</mark> zu Hause <mark>gewesen sein</mark>.</p><p class="en">Ich bin fast sicher, denn sein Auto stand dort.</p></div>
+    </div>
+    <p class="en">Genauso mit „soll“, wenn du etwas nur gehört hast: „Tom <b>soll</b> gekündigt <b>haben</b>.“</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Alle Formen auf einen Blick</h2>
+    <table>
+      <tr><th>Form</th><th>Beispiel</th><th>Gut zu wissen</th></tr>
+      <tr class="ko"><td><mark>Präsens</mark></td><td>ich muss gehen</td><td>auch für morgen</td></tr>
+      <tr class="wo"><td><mark>Präteritum</mark></td><td>ich musste gehen</td><td>die normale Vergangenheit, ohne Umlaut</td></tr>
+      <tr class="mo"><td><mark>Perfekt</mark></td><td>ich habe gehen müssen</td><td>zwei Infinitive am Ende, immer mit „haben“</td></tr>
+      <tr class="so"><td><mark>Futur I</mark></td><td>ich werde gehen müssen</td><td>oft reicht das Präsens</td></tr>
+      <tr class="du"><td><mark>Konjunktiv II</mark></td><td>ich müsste gehen</td><td>mit Umlaut, außer „sollte“ und „wollte“</td></tr>
+      <tr class="mu"><td><mark>K II Ver&shy;gangenheit</mark></td><td>ich hätte gehen müssen</td><td>Es ist anders gekommen.</td></tr>
+    </table>
+    <div class="tip"><b>Zwei Ausnahmen:</b> „Möchte“ hat keine Vergangenheit. Gestern <b>wollte</b> ich einen Kaffee.
+      Und ohne zweites Verb gibt es ein normales Partizip: „Das habe ich nicht <b>gewollt</b>.“</div>
+    <div class="tip" style="border-left-color:var(--bad,#c0392b); margin-top:10px"><b>🇨🇭 In Zürich:</b> Der Dialekt hat kein Präteritum. Deshalb kannst du
+      statt „Ich musste gehen“ auch oft „Ich habe gehen müssen“ hören. Beides ist richtig.</div>
+    <p>Alle Modalverben in allen Formen kannst du im <a href="../games/modalverben.html">Modal-Mischpult</a> vergleichen.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Was heißt das?</h2>
+    <p>Vier Sätze über Tom. Was will die Person damit sagen?</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Die Retrospektive</h2>
+    <p>Das Release am Donnerstag ist schiefgegangen. Am Montag sitzt ihr zusammen und sprecht darüber.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Gib mir einen Satz, und ich setze ihn mit allen Modalverben ins Präteritum.“</li>
+      <li>„Ich erzähle, was in meinem letzten Projekt schiefging. Korrigiere mein <i>hätte … sollen</i>.“</li>
+      <li>„Wann sage ich <i>muss</i>, wann <i>soll</i> und wann <i>sollte</i>?“</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div class="prac">
+    <b>Jetzt vertiefen</b>
+    <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=Modalverben" class="los">🎯 Modalverben im Vergleich →</a>
+    <p class="auch">Passt auch: <a href="../games/modalverben.html">Modal-Mischpult</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0037-zeitformen-im-vergleich.html">← Zeitformen</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0039-verben-mit-praeposition.html">Verben mit Präposition →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0038-modalverben-cheatsheet.html">Spickzettel: Modalverben</a> ·
+    <a href="../games/modalverben.html">Spiel: Modal-Mischpult</a> ·
+    <a href="../games/zeitmaschine.html">Spiel: Zeitmaschine</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/modalverben">Duden — Modalverben</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/modalverben">Deutsche Grammatik 2.0 — Modalverben</a> ·
+    <a href="https://quillbot.com/de/blog/verben/modalverben/">QuillBot — Modalverben im Deutschen</a> ·
+    <a href="https://www.lingoda.com/blog/de/modalverben-deutsch/">Lingoda — Modalverben</a> ·
+    <a href="https://is.muni.cz/el/phil/podzim2012/NJI_01/Subjektive_Bedeutung_der_Modalverben.pdf">Masaryk-Universität — Subjektive Bedeutung der Modalverben (PDF)</a>.
+    <br>Lektion 0038 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/lektion.js?v=1"></script>
+<script>
+Aufwaermen('detektiv','kiste');
+
+
+// Ein Satz, sechs Modalverben
+const SAETZE=[
+ ['ko','können','Nina {kann} das Release {verschieben}.','Es ist möglich.','Nina {konnte} das Release {verschieben}.','Nina {hätte} das Release {verschieben können}.'],
+ ['du','dürfen','Nina {darf} das Release {verschieben}.','Es ist erlaubt.','Nina {durfte} das Release {verschieben}.','Nina {hätte} das Release {verschieben dürfen}.'],
+ ['mu','müssen','Nina {muss} das Release {verschieben}.','Es geht nicht anders.','Nina {musste} das Release {verschieben}.','Nina {hätte} das Release {verschieben müssen}.'],
+ ['so','sollen','Nina {soll} das Release {verschieben}.','Jemand anders will es, zum Beispiel ihr Chef.','Nina {sollte} das Release {verschieben}.','Nina {hätte} das Release {verschieben sollen}.'],
+ ['wo','wollen','Nina {will} das Release {verschieben}.','Es ist ihr eigener Plan.','Nina {wollte} das Release {verschieben}.','Nina {hätte} das Release gern {verschoben}.'],
+ ['mo','möchten','Nina {möchte} das Release {verschieben}.','Es ist ihr Wunsch, höflich gesagt.','Nina {wollte} das Release {verschieben}.','Nina {hätte} das Release gern {verschoben}.']
+];
+steps('trip','stage',SAETZE.map(([k,n,s,job,past,unreal])=>[k,n,'<p class="s">'+s+'</p><p class="job">'+job+'</p><p><span class="when">Gestern</span> '+past+'</p><p><span class="when">Nicht passiert</span> '+unreal+'</p>']));
+
+mc('partA',[
+ ['In den Serverraum kommen nur die Techniker. Für alle anderen ist er verboten.',['Besucher müssen hier nicht hinein.','Besucher dürfen hier nicht hinein.'],1,'Verboten → <b>nicht dürfen</b>. „Nicht müssen“ heißt nur: Es ist nicht nötig.'],
+ ['Das Meeting ist freiwillig. Dein Kollege darf selbst entscheiden.',['Du musst nicht mitkommen.','Du darfst nicht mitkommen.'],0,'Keine Pflicht → <b>nicht müssen</b>. „Du darfst nicht“ wäre ein Verbot.'],
+ ['Deine Kollegin schläft fast nie genug. Du gibst ihr einen Rat.',['Du solltest früher ins Bett gehen.','Du sollst früher ins Bett gehen.'],0,'Ein Rat → <b>sollte</b>. „Du sollst“ heißt: Jemand anders verlangt es von dir.'],
+ ['Am Samstag war das Wetter perfekt zum Wandern, aber du bist zu Hause geblieben.',['Ich konnte wandern.','Ich hätte wandern können.'],1,'Möglich, aber nicht passiert → <b>hätte … können</b>. „Ich konnte wandern“ klingt so, als wärst du wirklich unterwegs gewesen.']
+]);
+
+// B — Was heißt das?
+const JOBS=['Es ging nicht anders','Ich bin fast sicher','Man erzählt es','Es wäre besser gewesen'];
+mc('partB',[
+ ['„Tom muss den Zug verpasst haben.“',JOBS,1,'<b>muss</b> … verpasst <b>haben</b>: eine Vermutung über früher. Du hast es nicht gesehen, aber alles spricht dafür.'],
+ ['„Tom musste den letzten Zug nehmen.“',JOBS,0,'<b>musste</b> + Infinitiv: Es gab keine andere Möglichkeit.'],
+ ['„Tom hätte früher losfahren sollen.“',JOBS,3,'<b>hätte … sollen</b>: Er ist zu spät losgefahren, und das war nicht gut.'],
+ ['„Tom soll nach Basel gezogen sein.“',JOBS,2,'<b>soll</b> … gezogen <b>sein</b>: Du hast es gehört, weißt es aber nicht sicher.']
+]);
+
+rf('partC',[
+ ['Ich habe gestern länger arbeiten gemusst.',false,'<b>Falsch.</b> Mit einem zweiten Verb stehen am Ende zwei Infinitive: Ich habe gestern länger <b>arbeiten müssen</b>. Einfacher: Ich <b>musste</b> länger arbeiten.'],
+ ['Das habe ich wirklich nicht gewollt.',true,'<b>Richtig.</b> Ohne zweites Verb steht das normale Partizip: gewollt.'],
+ ['Den Fehler hätten wir früher merken müssen.',true,'<b>Richtig.</b> hätte + Infinitiv + Modalverb: Es wäre nötig gewesen, ist aber nicht passiert.'],
+ ['Gestern möchte ich dich anrufen, aber mein Akku war leer.',false,'<b>Falsch.</b> „Möchte“ hat keine Vergangenheit: Gestern <b>wollte</b> ich dich anrufen.']
+]);
+
+// D — Szene: Die Retrospektive
+wr('partD',[
+ ['<span class="ctx">Ihr habt fast nichts getestet, und das war ein Fehler. Du sagst:</span> „Wir hätten mehr ___.“ <span class="ctx">(testen, sollen · zwei Wörter)</span>','testen sollen','Kritik im Rückblick → <b>hätte … sollen</b>. Am Ende stehen zwei Infinitive, das Modalverb zuletzt: <b>testen sollen</b>.'],
+ ['„Warum warst du am Donnerstag nicht dabei?“ – „Ich ___ leider nicht kommen, ich war krank.“ <span class="ctx">(können)</span>','konnte','Wirklich und vergangen → Präteritum ohne Umlaut: <b>konnte</b>.']
+]);
+mc('partD',[['<span class="ctx">Ein Kunde hat zwei Wochen lang auf keine E-Mail geantwortet. Du bist fast sicher, warum.</span>',['Er musste in den Ferien sein.','Er soll in den Ferien gewesen sein.','Er muss in den Ferien gewesen sein.'],2,'Fast sicher, über früher → <b>muss … gewesen sein</b>. „Soll“ passt, wenn dir jemand davon erzählt hat.']]);
+wr('partD',[['„Müssen jetzt alle am Wochenende arbeiten?“ – „Nein, ihr ___ nicht. Es ist freiwillig.“ <span class="ctx">(müssen oder dürfen?)</span>','müsst','Freiwillig → <b>nicht müssen</b>. „Ihr dürft nicht“ wäre ein Verbot.']]);
+mc('partD',[['<span class="ctx">Deine Chefin will bis Mittwoch eine Zusammenfassung. Du sagst es dem Team:</span> „Wir ___ bis Mittwoch eine Zusammenfassung schreiben.“',['möchten','dürfen','sollen'],2,'Der Auftrag kommt von einer anderen Person → <b>sollen</b>.']]);
+tally();
+</script>
+<script src="../assets/fortschritt.js?v=6"></script>
+<script src="../assets/merken.js?v=7"></script>
+</body>
+</html>

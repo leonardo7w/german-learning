@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 103 — Lange Texte lesen: suchen statt übersetzen</title>
+<link rel="stylesheet" href="../assets/schrift.css">
+<link rel="stylesheet" href="../assets/farben.css">
+<link rel="stylesheet" href="../assets/lektion.css?v=1">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 103 · Lesen</div>
+  <h1>Lange Texte lesen, ohne müde zu werden</h1>
+  <p class="lead">Du musst nicht jedes Wort kennen. Heute liest du einen Zeitungstext in vier kurzen Runden, und jede Runde hat nur <span class="de">eine</span> Aufgabe.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> In der Quartierzeitung steht ein langer Artikel. Nach zehn Minuten weißt du, worum es geht, was die Regeln sind und was die
+    Autorin wirklich will, auch wenn dir fünf Wörter fehlen. Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: ein Text, sechs Blicke</h2>
+    <p>Dieser Zettel hängt im Treppenhaus. Tippe die Knöpfe der Reihe nach an: Du siehst immer denselben Text, aber du suchst jedes Mal etwas anderes.</p>
+    <div class="trip" id="trip" role="group" aria-label="Blick wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Nicht jedes Wort übersetzen, sondern <b>Antworten suchen</b>.<br>Überblick → Frage → Stelle → <b>nur dort genau lesen</b></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Entscheidungen beim Lesen</h2>
+
+    <h3>1. Überfliegen oder genau lesen?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">ÜBERFLIEGEN</span><p class="s">Worum geht es?</p><p class="en">Titel und Anfang von jedem Absatz. Der Rest darf warten.</p></div>
+      <div class="c2"><span class="pill">GENAU LESEN</span><p class="s">Bis wann muss ich mich anmelden?</p><p class="en">Zuerst die Stelle finden, dann nur diese Sätze langsam lesen.</p></div>
+    </div>
+
+    <h3>2. Raten oder nachschlagen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">RATEN</span><p class="s">Der Weg war <mark>spiegelglatt</mark>, und ich bin ausgerutscht.</p><p class="en">Ein Teil (glatt) und der Satz danach helfen. Das reicht.</p></div>
+      <div class="c4"><span class="pill">NACHSCHLAGEN</span><p class="s">Der Vertrag verlängert sich <mark>stillschweigend</mark>.</p><p class="en">Hier geht es um dein Geld, und Raten ist gefährlich. (= automatisch, ohne neue Unterschrift)</p></div>
+    </div>
+
+    <h3>3. Fakt oder Meinung?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">FAKT</span><p class="s">Der Eintritt kostet 18 Franken.</p><p class="en">Das kann man prüfen.</p></div>
+      <div class="c6"><span class="pill">MEINUNG</span><p class="s">Der Eintritt ist <mark>leider</mark> <mark>viel zu</mark> teuer.</p><p class="en">Hier spricht die Person, die den Text geschrieben hat.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Signalwörter: Was kommt jetzt?</h2>
+    <table>
+      <tr><th>Du liest …</th><th>Dann kommt …</th><th>Beispiel</th></tr>
+      <tr class="c4"><td><mark>allerdings, jedoch, doch</mark></td><td>eine Einschränkung oder ein Gegensatz</td><td>Das ist schön, allerdings teuer.</td></tr>
+      <tr class="c2"><td><mark>dagegen</mark></td><td>ein Vergleich: hier so, dort anders</td><td>Oben ist es warm, unten dagegen kalt.</td></tr>
+      <tr class="c3"><td><mark>deshalb, daraufhin</mark></td><td>die Folge</td><td>Es gab Streit. Daraufhin ging er.</td></tr>
+      <tr class="c1"><td><mark>seither, inzwischen</mark></td><td>So ist es jetzt.</td><td>Inzwischen klappt es gut.</td></tr>
+      <tr class="c5"><td><mark>natürlich …, doch …</mark></td><td>erst der Einwand, dann das, was wichtiger ist</td><td>Natürlich kostet das, doch es lohnt sich.</td></tr>
+      <tr class="c6"><td><mark>sollte, endlich</mark></td><td>oft ein Wunsch oder eine Forderung</td><td>Man sollte das endlich ändern.</td></tr>
+    </table>
+    <div class="tip"><b>Kleine Wörter zeigen zurück:</b> er, sie, es, das, ihnen, davon, dort. Frag jedes Mal: <b>Wer oder was ist das?</b> Die Antwort steht meistens im Satz davor.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Runde 1: der Überblick</h2>
+    <p>Du siehst nur den Titel und den ersten Satz von jedem Absatz. Mehr brauchst du noch nicht.</p>
+    <div class="stage c1" id="kurz" style="min-height:0; margin-bottom:14px"></div>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Runde 2: Finde die Stelle</h2>
+    <p>Jetzt kommt der ganze Text. Lies ihn <b>einmal</b> durch, ohne Wörterbuch. Lies danach die Frage und suche die Stelle.</p>
+    <div class="stage c2" id="ganz" style="min-height:0; margin-bottom:14px"></div>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Runde 3: Zeigewörter und neue Wörter</h2>
+    <p>Schau dir für jede Frage nur den Absatz an, der genannt wird.</p>
+    <details class="tip" data-text style="margin-bottom:14px"></details>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Runde 4: Was will die Autorin?</h2>
+    <p>Der letzte Absatz ist anders als die ersten drei: Hier berichtet sie nicht nur, hier sagt sie ihre Meinung. Lies ihn noch einmal.</p>
+    <details class="tip" data-text style="margin-bottom:14px"></details>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Hier ist ein Artikel, den ich lesen muss. Stell mir drei Fragen dazu, bevor ich ihn lese.“</li>
+      <li>„Ich habe dieses Wort geraten: ___. Stimmt meine Idee?“</li>
+      <li>„Gib mir einen Text mit Signalwörtern, und ich sage, was nach jedem Wort kommt.“</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div class="prac">
+    <b>Jetzt vertiefen</b>
+    <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=lesen" class="los">🎯 Texte knacken →</a>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0102-neue-leute-im-team.html">← Neue Leute im Team</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0104-amtsbrief-und-mietvertrag.html">Amtsbrief &amp; Mietvertrag →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0103-texte-lesen-cheatsheet.html">Spickzettel: Lange Texte lesen</a> ·
+    <a href="0067-wortbildung.html">Wortbildung</a> ·
+    <a href="0079-formelle-konnektoren.html">Formelle Konnektoren</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/haufig-gestellte-fragen/welche-lesestrategien-gibt-es/">QuillBot — Welche Lesestrategien gibt es?</a> ·
+    <a href="https://dl1.cuni.cz/pluginfile.php/739623/mod_glossary/attachment/68396/Worterschliessung.pdf">Karls-Universität Prag — Worterschließung (PDF)</a> ·
+    <a href="https://www.goethe.de/prj/dlp/de/magazin-sprache/20997418.html">Goethe-Institut — Lernstrategien</a> ·
+    <a href="https://www.uni-muenster.de/imperia/md/content/Textverstehen-im-Fach/entscheidungsbaum.pdf">Universität Münster — Welche Strategie passt? (PDF)</a> ·
+    <a href="https://de.wiktionary.org/wiki/allerdings">Wiktionary — allerdings</a>.
+    Der Artikel über den Leihladen ist erfunden.
+    <br>Lektion 0103 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/lektion.js?v=1"></script>
+<script>
+Aufwaermen('kette','rueckwaerts');
+
+
+// Die Idee: derselbe Zettel, jedes Mal sind andere Stellen hell
+const zettel=(...hell)=>'<p class="s" style="font-size:1.05rem;font-weight:400;color:var(--muted)">'+hell.reduce((t,w)=>t.replace(w,'{'+w+'}'),'Liebe Mieterinnen und Mieter, am Dienstag wird eine Leitung im Keller ersetzt. Deshalb gibt es zwischen 8 und 12 Uhr kein Wasser. Bitte füllen Sie sich vorher einen Vorrat ab. Das Erdgeschoss ist allerdings nicht betroffen: Es hat eine eigene Leitung.')+'</p>';
+steps('trip','stage',[
+ ['c1','1 · Überblick',zettel('Liebe Mieterinnen und Mieter, am Dienstag wird eine Leitung im Keller ersetzt.')+'<p class="job">Worum geht es?</p><p>Du liest nur den Anfang: Im Haus wird etwas repariert. Jetzt weißt du, ob der Text für dich wichtig ist.</p>'],
+ ['c2','2 · Frage',zettel('zwischen 8 und 12 Uhr')+'<p class="job">Wann habe ich kein Wasser?</p><p>Du suchst nur eine Uhrzeit. Der Rest darf grau bleiben.</p>'],
+ ['c3','3 · Signalwörter',zettel('Deshalb','allerdings')+'<p class="job">Was kommt jetzt?</p><p>Nach „deshalb“ kommt eine Folge. „Allerdings“ sagt: Achtung, jetzt kommt eine Ausnahme.</p>'],
+ ['c4','4 · Zeigewörter',zettel('vorher','Es')+'<p class="job">Wer oder was ist das?</p><p>vorher = vor 8 Uhr · Es = das Erdgeschoss. Beides steht schon weiter vorn.</p>'],
+ ['c5','5 · Neues Wort',zettel('Vorrat')+'<p class="job">Brauche ich das Wort? Kann ich es raten?</p><p>Man füllt ihn ab, <b>bevor</b> es kein Wasser mehr gibt. Also: Wasser für später.</p>'],
+ ['c6','6 · Absicht',zettel('Bitte füllen Sie sich vorher einen Vorrat ab.')+'<p class="job">Was will der Text von mir?</p><p>Ich soll am Dienstag vor 8 Uhr Wasser abfüllen. Alles andere kann ich vergessen.</p>']
+]);
+
+// Der Text: [erster Satz, Rest]
+const artikel=[
+ ['Die meisten Bohrmaschinen liegen fast ihr ganzes Leben im Keller.','Eine Gruppe von Nachbarn aus dem Brunnenquartier fand das unsinnig. Vor einem Jahr hat sie in einer leeren Bäckerei einen Leihladen eröffnet. Wer Mitglied ist, kann dort Werkzeug, Zelte oder ein Raclettegerät ausleihen, und zwar für höchstens eine Woche.'],
+ ['Der Anfang war allerdings mühsam.','In den ersten Monaten wusste kaum jemand von dem Laden. Außerdem gingen mehrere Geräte kaputt, andere tauchten nie wieder auf. Daraufhin führte das Team eine einfache Regel ein: Beim Ausleihen hinterlegt man 20 Franken. Dieses Geld bekommt man zurück, sobald der Gegenstand unbeschädigt wieder im Regal steht. Seither verschwindet kaum noch etwas.'],
+ ['Inzwischen hat der Laden 200 Mitglieder.','Jedes Mitglied zahlt 60 Franken im Jahr. Davon werden die Miete und die Reparaturen bezahlt. Die Arbeit an der Theke ist dagegen unbezahlt: Elf Freiwillige wechseln sich ab. Genau hier liegt der wunde Punkt. Vier von ihnen ziehen im Sommer weg, und Ersatz ist nicht in Sicht. Findet sich niemand, muss der Laden seine Öffnungszeiten kürzen.'],
+ ['Ist der Leihladen also nur eine nette Idee für ein paar Idealisten?','Das habe ich am Anfang auch gedacht. Natürlich rettet eine geteilte Bohrmaschine nicht das Klima. Doch wer an einem Samstag vorbeischaut, sieht noch etwas anderes: Leute, die jahrelang grußlos aneinander vorbeigegangen sind, erklären einander, wie man einen Teppich reinigt. Allein dafür lohnt sich der Aufwand. Die Stadt lobt das Projekt bei jeder Gelegenheit. Sie sollte sich endlich auch an den Kosten beteiligen, am besten an der Miete.']
+];
+const zeige=f=>'<p class="s">Eine Bohrmaschine für alle</p>'+artikel.map(([a,b],i)=>'<p><span class="when">Absatz '+(i+1)+'</span>'+f(a,b)+'</p>').join('');
+$('kurz').innerHTML=zeige(a=>a+' …');
+$('ganz').innerHTML=zeige((a,b)=>a+' '+b);
+document.querySelectorAll('[data-text]').forEach(d=>d.innerHTML='<summary style="cursor:pointer;font-weight:700">Den Text hier noch einmal öffnen</summary>'+zeige((a,b)=>a+' '+b));
+
+mc('partA',[
+ ['Worum geht es in dem Artikel wahrscheinlich?',['um einen Test: Welche Bohrmaschine ist die beste?','um ein Projekt, bei dem Nachbarn Geräte teilen','um den Lärm, wenn jemand am Sonntag bohrt'],1,'„Für alle“ im Titel, „Laden“, „Mitglieder“ und „Leihladen“: Hier teilen Leute etwas.'],
+ ['Du willst wissen: Welche Probleme gab es zu Beginn? Wo suchst du?',['in Absatz 1','in Absatz 2','in Absatz 3','in Absatz 4'],1,'„Der <b>Anfang</b> war allerdings <b>mühsam</b>“ = Am Anfang war es schwierig. Die Probleme stehen gleich danach.'],
+ ['Du willst wissen: Was denkt die Autorin selbst? Wo suchst du zuerst?',['in Absatz 1','in Absatz 2','in Absatz 3','in Absatz 4'],3,'„Ist das <b>nur eine nette Idee</b>?“ Diese Frage kann man nicht mit einer Zahl beantworten. Jetzt kommt eine Meinung.']
+]);
+
+wr('partB',[
+ ['Wie lange darf man ein Zelt höchstens behalten? <span class="ctx">(zwei Wörter)</span>','eine Woche|1 Woche|sieben Tage|7 Tage|maximal eine Woche|für eine Woche|höchstens eine Woche|für höchstens eine Woche','Absatz 1: „für <b>höchstens</b> eine Woche“, also nicht länger.'],
+ ['Wie viele Franken gibst du ab, wenn du etwas ausleihst? <span class="ctx">(eine Zahl)</span>','20|zwanzig|20 Franken|zwanzig Franken|20 CHF','Absatz 2: „<b>Beim Ausleihen</b> hinterlegt man 20 Franken.“ Die 60 Franken zahlt man einmal im Jahr als Mitglied.']
+]);
+mc('partB',[
+ ['Jemand bringt ein Zelt mit einem großen Loch zurück. Bekommt er sein Geld sofort wieder?',['Ja, denn das Zelt ist wieder da.','Nein, denn mit dem Geld wird die Miete bezahlt.','Nein, denn das Zelt ist beschädigt.'],2,'Absatz 2: Das Geld gibt es zurück, „sobald der Gegenstand <b>unbeschädigt</b> wieder im Regal steht“.']
+]);
+rf('partB',[
+ ['Wer an der Theke arbeitet, bekommt dafür keinen Lohn.',true,'<b>Richtig.</b> Absatz 3: „Die Arbeit an der Theke ist dagegen <b>unbezahlt</b>.“'],
+ ['Es ist sicher, dass der Laden ab Sommer kürzer offen ist.',false,'<b>Falsch.</b> „<b>Findet sich niemand</b>, muss der Laden …“ heißt: <b>Wenn</b> sich niemand findet. Es ist also nur möglich.']
+]);
+
+wr('partC',[
+ ['Absatz 2: „<b>Daraufhin</b> führte das Team eine einfache Regel ein.“ Was war der Grund? Mehrere Geräte gingen ___, andere kamen nicht zurück. <span class="ctx">(ein Wort aus dem Text)</span>','kaputt','„Daraufhin“ zeigt zurück: Zuerst gab es das Problem, <b>danach und deshalb</b> kam die Regel.'],
+ ['Absatz 3: „Vier von <b>ihnen</b> ziehen im Sommer weg.“ Wer ist das? Das sind vier ___. <span class="ctx">(ein Wort aus dem Text)</span>','Freiwillige|vier Freiwillige','Kurz davor steht: „Elf <b>Freiwillige</b> wechseln sich ab.“ Es sind nicht die 200 Mitglieder.']
+]);
+mc('partC',[
+ ['Absatz 3: „<b>Davon</b> werden die Miete und die Reparaturen bezahlt.“ Wovon?',['von den 60 Franken, die jedes Mitglied zahlt','von den 20 Franken beim Ausleihen','vom Geld der Stadt'],0,'„Davon“ zeigt auf den Satz davor: „Jedes Mitglied zahlt <b>60 Franken</b> im Jahr.“'],
+ ['Absatz 2: Beim Ausleihen <b>hinterlegt</b> man 20 Franken. Was bedeutet das wohl?',['Man bezahlt den Preis für eine Woche.','Man legt das Geld hinter die Theke.','Man gibt das Geld als Sicherheit ab.'],2,'Der nächste Satz hilft: Man bekommt das Geld <b>zurück</b>. Es ist also kein Preis, sondern eine Sicherheit.'],
+ ['Absatz 2: Andere Geräte <b>tauchten nie wieder auf</b>. Was ist passiert?',['Niemand hat sie zurückgebracht.','Niemand wollte sie ausleihen.','Niemand konnte sie reparieren.'],0,'Am Ende von Absatz 2 steht: „Seither <b>verschwindet</b> kaum noch etwas.“ Vorher sind also Dinge verschwunden.'],
+ ['Absatz 3: Genau hier liegt <b>der wunde Punkt</b>. Was ist gemeint?',['ein Unfall an der Theke','der Grund für den Erfolg','die schwache Stelle vom Projekt'],2,'Danach kommen nur Sorgen: Leute ziehen weg, Ersatz fehlt. Eine wunde Stelle ist eine Stelle, die <b>wehtut</b>.']
+]);
+wr('partC',[['Absatz 4: Leute sind <b>grußlos</b> aneinander vorbeigegangen. Sie haben sich also nicht ___. <span class="ctx">(das Verb zu „Gruß“, im Partizip)</span>','gegrüßt|begrüßt|gegrüsst','Zwei Teile: <b>Gruß</b> + <b>-los</b> = ohne Gruß. Genauso: arbeitslos, kostenlos, schlaflos.']]);
+
+mc('partD',[
+ ['Wie hat sich die Meinung der Autorin verändert?',['Zuerst hatte sie Zweifel, heute ist sie überzeugt.','Zuerst war sie überzeugt, heute hat sie Zweifel.','Sie war von Anfang an begeistert.'],0,'„Nur eine nette Idee? Das habe ich <b>am Anfang</b> auch gedacht.“ Und später: „Allein dafür <b>lohnt sich</b> der Aufwand.“'],
+ ['„<b>Natürlich</b> rettet eine geteilte Bohrmaschine nicht das Klima. <b>Doch</b> …“ Was ist der Autorin wichtiger?',['dass die Teppiche sauber werden','dass Nachbarn miteinander reden','dass die Leute Geld sparen'],1,'Nach „natürlich“ kommt der Einwand, nach „doch“ das Wichtige: Leute, die sich nie gegrüßt haben, <b>erklären einander</b> etwas.']
+]);
+wr('partD',[['Was fordert die Autorin? Die Stadt soll einen Teil der ___ bezahlen. <span class="ctx">(ein Wort aus dem letzten Satz)</span>','Miete|Kosten','„Sie <b>sollte</b> sich <b>endlich</b> auch an den Kosten beteiligen, am besten an der Miete.“ Lob allein reicht ihr nicht.']]);
+mc('partD',[['Welcher Satz fasst den ganzen Artikel am besten zusammen?',['Der Leihladen hatte zu viele Verluste und musste deshalb schließen.','Man sollte keine Bohrmaschine kaufen, weil das schlecht für das Klima ist.','Der Leihladen läuft gut, aber er braucht neue Helfer und Unterstützung von der Stadt.'],2,'Dieser Satz passt zu Absatz 3 (Es fehlen Helfer) und Absatz 4 (Die Stadt soll mitzahlen). Der Laden ist <b>nicht</b> geschlossen, und gegen das Kaufen sagt die Autorin nichts.']]);
+tally();
+</script>
+<script src="../assets/fortschritt.js?v=6"></script>
+<script src="../assets/merken.js?v=7"></script>
+</body>
+</html>

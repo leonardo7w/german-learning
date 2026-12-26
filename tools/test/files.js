@@ -1,27 +1,23 @@
-// Without a browser: numbers, script versions, order of the course, build of every practice exercise.
-const fs=require('fs'), {ROOT,LESSONS,SHEETS,PAGES,read,course}=require('./lib');
+// Without a browser: order and numbers of the course, script versions, build of every practice exercise.
+const fs=require('fs'), {execFileSync}=require('child_process'), {ROOT,LESSONS,SHEETS,PAGES,NUR,only,read,course}=require('./lib');
 module.exports=async(t,T)=>{
-  // Number on the page = number in the file name = position in the course
-  LESSONS.forEach((f,i)=>{ const n=f.slice(8,12), s=read(f); T(+n===i+1,f+': the numbers of the lessons have a gap or a double');
-    T(new RegExp('class="eyebrow">\\s*Lektion '+n.slice(2)+'\\b').test(s),f+': the line above the title does not say „Lektion '+n.slice(2)+'“');
-    const foot=(s.match(/Lektion (\d{4}) ·/)||[])[1]; T(!foot||foot===n,f+': the last line says Lektion '+foot); });
+  // File names, labels, neighbours, hub and 404.html follow the order in index.js
+  const probe=NUR.length?'Would change 0 files,':execFileSync('node',[ROOT+'tools/kurs.js','--probe'],{encoding:'utf8'}); T(/^Would change 0 files,/.test(probe),'the course is out of order, run node tools/kurs.js: '+probe.trim());
+  // Texts use the names of the lessons (numbers change), and no skeleton is left unfinished
+  const {stops,packs}=course(), mine=only([...LESSONS,...SHEETS]), games=['games/','games/data/'].flatMap(d=>fs.readdirSync(ROOT+d).filter(f=>/\.(js|html)$/.test(f)).map(f=>d+f)), chosen=stops.filter(s=>s.t&&(!NUR.length||NUR.includes(s.f.slice(5))));
+  [...mine,...chosen.map(s=>'games/data/training/'+s.t+'.js'),...(NUR.length?[]:[...games,'index.html'])].forEach(f=>{ const s=read(f), n=(s.match(/TODO/g)||[]).length; T(!n,f+': '+n+' × TODO');
+    if(f==='index.html') return; const m=s.replace(/<title>[^<]*|class="eyebrow">[^<]*|Lektion \d{4} ·|\(zu Lektion \d+\)/g,'').match(/(Lektion(en)?|Spickzettel) \d+[^<\n]{0,20}/); T(!m,f+': says „'+(m&&m[0])+'“. Use the name of the lesson, its number changes'); });
   // Shared code lives in assets/, a lesson holds only its own content
-  LESSONS.forEach(f=>{ const s=read(f); ['lektion.css','lektion.js','merken.js'].forEach(x=>T(s.includes('"../assets/'+x+'?v='),f+': does not load assets/'+x));
+  only(LESSONS).forEach(f=>{ const s=read(f); ['lektion.css','lektion.js','merken.js'].forEach(x=>T(s.includes('"../assets/'+x+'?v='),f+': does not load assets/'+x));
     const own=['function makeMC','function makeGap','function steps','function tally','const mark=','const mc=','const wr=','const rf='].filter(x=>s.includes(x)); T(!own.length,f+': has its own copy of '+own.join(', ')+' (assets/lektion.js)'); });
-  SHEETS.forEach(f=>{ const n=f.slice(12,14), m=read(f).match(/Referenz 00(\d\d) \(zu Lektion (\d\d)\)/); T(m&&m[1]===n&&m[2]===n,f+': label is „'+(m&&m[0])+'“'); });
+  only(SHEETS).forEach(f=>T(read(f).includes('"../assets/blatt.css?v='),f+': does not load assets/blatt.css'));
   // Every page asks for the same version of a shared script, otherwise the phone keeps an old one
   const v={}; [...PAGES,...fs.readdirSync(ROOT+'games').filter(f=>f.endsWith('.js')).map(f=>'games/'+f)].forEach(f=>{ for(const m of read(f).matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?(v=\d+))?"/g)){
     const name=m[1].split('/').pop(); ((v[name]=v[name]||{})[m[2]||'no version']=v[name][m[2]||'no version']||[]).push(f); } });
   for(const [name,x] of Object.entries(v)) T(Object.keys(x).length===1,name+' is asked for in different versions: '+Object.entries(x).map(([k,l])=>k+' ('+l.length+'×, '+l[0]+')').join(', '));
-  // Course list, hub and files name the same lessons
-  const {stops,packs}=course(), hub=read('index.html');
-  T(stops.filter(s=>s.f).length===LESSONS.length,'games/data/training/index.js has '+stops.filter(s=>s.f).length+' lessons, the folder '+LESSONS.length);
-  stops.filter(s=>s.f).forEach(s=>{ T(+s.f.slice(0,4)===s.n&&fs.existsSync(ROOT+'lessons/'+s.f+'.html'),'index.js, lesson '+s.n+': „'+s.f+'“ is not its file'); });
-  const inHub=(re,list,what)=>{ const l=[...new Set([...hub.matchAll(re)].map(m=>m[1]))]; T(l.join()===list.join(),'hub: '+what+' missing or in another order: '+(list.filter(x=>!l.includes(x)).concat(l.filter(x=>!list.includes(x))).join(', ')||'order')); };
-  inHub(/href="(lessons\/\d{4}-[^"]+)"/g,LESSONS,'lessons'); inHub(/href="(reference\/\d{4}-[^"]+)"/g,SHEETS,'cheat sheets');
   // Practice packs
   const norm=s=>s.toLowerCase().replace(/[.!?,…]+$/,'').trim(), twice=l=>new Set(l).size!==l.length;
-  for(const s of stops.filter(s=>s.t)){ const p=packs[s.t], nums=[], seen=new Set(); if(!T(p,s.t+': no pack')) continue;
+  for(const s of chosen){ const p=packs[s.t], nums=[], seen=new Set(); if(!T(p,s.t+': no pack')) continue;
     T(p.levels.map(l=>l.length).join()===s.c.join(),s.t+': has '+p.levels.map(l=>l.length)+' exercises, index.js says '+s.c);
     p.levels.flat().forEach(x=>{ const id=s.t+' '+x[0], no=m=>T(false,id+': '+m), all=JSON.stringify(x), gaps=(String(x[2]).match(/___/g)||[]).length, same=x[2]+JSON.stringify(x[3]);
       T(!nums.includes(x[0]),id+': number used twice'); nums.push(x[0]); if(seen.has(same)) no('same exercise twice'); seen.add(same);

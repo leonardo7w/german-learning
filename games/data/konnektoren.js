@@ -48,8 +48,8 @@ DECK({
     '<b>Position 1</b> (deshalb, trotzdem, außerdem …): … deshalb <b>bleibe</b> ich zu Hause.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="redemittel.html">Redemittel →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0019-weil-dass-ob.html">Lektion 19</a>, <a href="../lessons/0020-zeitsaetze.html">Lektion 20</a>, <a href="../lessons/0021-deshalb-und-trotzdem.html">Lektion 21</a>, '+
-      '<a href="../lessons/0039-indem-sodass-damit.html">Lektion 39</a>, <a href="../lessons/0040-zweiteilige-konnektoren.html">Lektion 40</a>, <a href="../lessons/0047-formelle-konnektoren.html">Lektion 47</a>. Regeln zum Nachlesen: '+
+    '<footer>Zur <a href="../lessons/0028-weil-dass-ob.html">Lektion „weil, dass, ob“</a>, <a href="../lessons/0029-zeitsaetze.html">Lektion „als, wenn, bevor“</a>, <a href="../lessons/0030-deshalb-und-trotzdem.html">Lektion „deshalb &amp; trotzdem“</a>, '+
+      '<a href="../lessons/0058-indem-sodass-damit.html">Lektion „indem, sodass, damit“</a>, <a href="../lessons/0059-zweiteilige-konnektoren.html">Lektion „zwar … aber“</a>, <a href="../lessons/0079-formelle-konnektoren.html">Lektion „Formelle Konnektoren“</a>. Regeln zum Nachlesen: '+
     '<a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>',
   items:[
     ...C('Grund & Folge',[

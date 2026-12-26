@@ -184,7 +184,7 @@ function kurzbericht(get,keys,kurs){
   const s=summe(get,keys), z=['Lernstand Deutsch, '+jetzt(),s.antworten+' Antworten an '+s.tage+(s.tage===1?' Tag':' Tagen')+', '+s.richtig+' richtig, zuletzt am '+(datum(s.zuletzt)||'?')], l=[];
   kurs.forEach(k=>{ const x=lektion(get,k.slug); if(!x) return; const u=x.um||{}, a=x.alt[x.alt.length-1], teil=[];
     if(x.fertig) teil.push(x.richtig+' von '+x.fertig+' richtig'+(x.fertig<x.n?' ('+(x.n-x.fertig)+' offen)':'')); if(a) teil.push('früher '+a.r+' von '+a.g+(x.alt.length>1?' ('+x.alt.length+' Durchgänge)':'')); if(x.s>59) teil.push(Math.round(x.s/60)+' Min.');
-    [['schwer','Schwierigkeit'],['klar','Erklärungen klar'],['lang','Länge']].forEach(([f,n])=>{ if(u[f]) teil.push(n+': '+u[f]); }); if(u.text) teil.push('Unklar: „'+u.text+'“'); if(u.satz) teil.push('Eigene Sätze: „'+u.satz+'“');
+    [['schwer','Schwierigkeit'],['klar','Erklärungen klar'],['lang','Länge']].forEach(([f,n])=>{ if(u[f]) teil.push(n+': '+u[f]); }); if(u.text) teil.push('Unklar: „'+u.text+'“'); if(u.satz) teil.push('Eigene Sätze: „'+u.satz+'“'); if(u.brief) teil.push('Eigener Text: „'+u.brief+'“'); if(u.sprich) teil.push('Sprechen: '+(u.sprich==='gut'?'ging gut':'nochmal üben'));
     if(teil.length) l.push('- '+k.nr+' '+k.name+': '+teil.join(', ')); });
   if(l.length) z.push('','Lektionen',...l);
   const e=empfehlung(get,kurs); if(e.alle.length) z.push('','Das wackelt',...e.alle.map(x=>'- '+x.name+': '+x.r+' von '+x.n+' richtig ('+quellenName(x.q,kurs)+', '+datum(x.zu)+')'));

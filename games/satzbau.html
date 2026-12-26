@@ -47,9 +47,9 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../assets/fortschritt.js?v=5"></script>
-<script src="engine.js?v=17"></script>
-<script src="data/satzbau.js?v=17"></script>
+<script src="../assets/fortschritt.js?v=6"></script>
+<script src="engine.js?v=18"></script>
+<script src="data/satzbau.js?v=18"></script>
 <script>
 (()=>{
 'use strict';
@@ -59,7 +59,7 @@ const ALL=topics.flatMap(t=>t.items), P=DG.progress('satzbau');
 const {panel,$}=DG.page({title:'Satzbau 🧱',tag:'Wortstellung',
   subtitle:'Bring die Teile in die richtige Reihenfolge. Achte auf die <b>Satzklammer</b>: Sie zeigt dir, wo die Verben stehen.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="konnektoren.html">Konnektoren →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0017-satzmitte.html">Lektion 17</a> und <a href="../lessons/0050-betonung-und-wortstellung.html">Lektion 50</a>. Regeln zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
+    '<footer>Zur <a href="../lessons/0025-satzmitte.html">Lektion „Verb &amp; Satzmitte“</a> und <a href="../lessons/0084-betonung-und-wortstellung.html">Lektion „Betonung“</a>. Regeln zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
 store(KEY+':n',ALL.length);
 
 let best=load(KEY+':best',{}); if(!best||typeof best!=='object') best={}; best.stars=best.stars||{};

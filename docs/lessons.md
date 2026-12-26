@@ -3,28 +3,35 @@
 Read before writing a lesson or a cheat sheet, or moving one. A finished lesson is read by someone else with `docs/review-checklist.md`.
 
 ## Order of the course
-Increasing difficulty; prepositions before the verbs; all verb lessons in one row. File number = position = label on the page = number of the cheat sheet. The list with
-names, parts and practice topics is `games/data/training/index.js`; the core idea of each lesson is the teaser on its tile on the hub.
+Increasing difficulty; prepositions before the verbs; all verb lessons in one row. The order is written in one place, `games/data/training/index.js`: one line per lesson
+with its part, name and practice topic. File number = position = label = number of the cheat sheet, and all of that is made by `node tools/kurs.js`:
+
+- **Move a lesson:** move its line, run the tool. It renames the files and corrects labels, links, neighbours, the hub and `404.html`.
+- **New lesson:** add a line with `f:'0000-<slug>'` (no digits in the slug), run the tool. It creates lesson, cheat sheet, practice pack and hub tile as skeletons full of `TODO`;
+  `tools/test` finds every one that is left. Teaser and search words (`data-w`) are on the tile in `index.html`.
+- **Texts use the names of lessons, never the numbers** („das kennst du aus der Lektion „Bedingungen““), because numbers change. The id of a part in `index.js` stays the same for ever.
 
 Learning records up to 0006 use older numbers: 0001 Die vier Fälle, 0002 Adjektivendungen, 0003 review (removed), 0004 Präpositionen, 0005 Artikelwörter, 0006 Perfekt und
-Präteritum. `404.html` sends every old address to the page with the same name after the number.
-
-**Inserting a lesson:** renumber the files behind it, or add it as a new part at the end. Also change: links of both neighbours, label, cheat sheet, hub tile (with
-search words in `data-w="…"`), links in `games/`, `index.js`, `404.html`. `tools/test` finds what was forgotten.
+Präteritum.
 
 ## Build
-- **Model:** `lessons/0031-bedingungen.html`. Goal, warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one table, then A choose, B write (`makeGap`,
-  accepts ae/oe/ue/ss), C find the mistake, D scene. 15–20 questions besides the warm-up.
-- **Shared parts:** look and question types are in `assets/lektion.css` and `assets/lektion.js` (its head lists them: `mc`, `wr`, `rf`, `makeMC`, `makeGap`, `steps`). A lesson
-  has its own `<style>` only for what no other lesson needs. Something a second lesson could use goes into `assets/`. After changing a shared file raise its `?v=` in **all**
-  pages (a test compares them), otherwise phones keep the old one.
+- **Model:** `lessons/0042-bedingungen.html`. Goal, warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one table, then A choose, B write (accepts ae/oe/ue/ss), C find the mistake,
+  D scene, E speak. 15–20 questions besides the warm-up. The learner knows only the lessons before this one.
+- **Shared parts:** look and question types are in `assets/lektion.css` and `assets/lektion.js` (its head lists them: `mc`, `wr`, `rf`, `steps`, `schreib` …), cheat sheets use
+  `assets/blatt.css`. A lesson has its own `<style>` only for what no other lesson needs. Something a second lesson could use goes into `assets/`. After changing a shared
+  file raise its `?v=` in **all** pages (a test compares them), otherwise phones keep the old one.
+- **Produce language:** every new lesson ends with a speaking task, `sprich(…)` in `assets/sprechen.js`: a real situation, 30–60 seconds, a model answer the learner could really say.
+  Lessons about a kind of text also have `schreib(…)`, a longer text with points to check and a model. Neither is graded; the teacher sees the text and the learner's verdict.
+- **Options:** about equally long, the right one not always in the same place, and it must not stand out. In a question about spelling write the typed answer as `'=Montag'`: only exactly
+  this spelling counts.
 - **Warm-up:** `<div id="aufwaermen"></div>`, `assets/warmup.js`, then `Aufwaermen('kette','fehler');`. Eight formats, a different pair than the neighbours
   (`grep -o "Aufwaermen('[^)]*" lessons/*.html`). New tasks go into the lists at the top of `warmup.js`; the first field of a task is its permanent id. The first three
   lessons teach exactly this and have none.
-- **End:** box „Jetzt vertiefen“ with the practice stop (its first 🎯 link becomes the button in „Dein Rückblick“), links to the neighbours and the hub, sources, then
-  `fortschritt.js` and `merken.js`.
+- **End:** box „Jetzt vertiefen“ with the practice stop (its first 🎯 link becomes the button in „Dein Rückblick“), cheat sheet and related lessons, „Zum Weiterlesen“ with the
+  one best source, all sources, then `fortschritt.js` and `merken.js`.
 - **Practice pack** with three levels in `games/data/training/` and new words in the card decks (`docs/games.md`).
 - **Cheat sheet** in German, at most two A4 pages.
+- **Check one lesson:** `node tools/test/run.js --nur=<slug>` (lesson, cheat sheet and pack in a few seconds).
 
 ## Look
 - **Text size:** `assets/schrift.css` sets it for the whole site (13 px on phones, 14.5 px on larger screens; the learner asked for „a bit larger than WhatsApp“). Every page links it

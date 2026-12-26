@@ -1,5 +1,5 @@
 // Every page on a phone (360 px) and a computer, light and dark: fits, is readable, every link leads somewhere, cheat sheets print on two pages.
-const fs=require('fs'), {ROOT,PAGES}=require('./lib');
+const fs=require('fs'), {ROOT,PAGES,NUR,only}=require('./lib');
 const look=()=>{ // runs on the page: too wide? text too small? too little contrast?
   const root=parseFloat(getComputedStyle(document.documentElement).fontSize), out=new Set(), rgb=s=>{ const m=(s.match(/[\d.]+/g)||[0,0,0,0]).map(Number); return m.length<4?[...m,1]:m; };
   const lum=c=>{ const f=c.slice(0,3).map(v=>{ v/=255; return v<=.03928?v/12.92:((v+.055)/1.055)**2.4; }); return .2126*f[0]+.7152*f[1]+.0722*f[2]; };
@@ -16,7 +16,7 @@ const look=()=>{ // runs on the page: too wide? text too small? too little contr
 };
 module.exports=async(t,T)=>{
   const ids={}, has=(f,id)=>(ids[f]=ids[f]||new Set([...fs.readFileSync(ROOT+f,'utf8').matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))).has(id);
-  await t.each([...PAGES,'games/training.html?t=wohin','games/training.html?z=2','games/training.html?t=heute'],T,async(p,f)=>{
+  await t.each(NUR.length?only(PAGES):[...PAGES,'games/training.html?t=wohin','games/training.html?z=2','games/training.html?t=heute'],T,async(p,f)=>{
     const see=async w=>{ const l=await p.evaluate(look); T(!l.length,f+' '+w+': '+l.join(' · ')); };
     await p.goto(t.url+f); await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important}'}); await p.waitForTimeout(150); await see('(phone, light)');
     if(f==='404.html') return; // its links are made for the address that was asked for
@@ -27,7 +27,7 @@ module.exports=async(t,T)=>{
       const [,to,,id]=href.slice(t.url.length).match(/^([^?#]*)(\?[^#]*)?(?:#(.*))?$/), g=!to||to.endsWith('/')?to+'index.html':to;
       if(!T(fs.existsSync(ROOT+g),f+': dead link „'+text+'“ → '+g)) continue;
       if(id&&!g.startsWith('games/')) T(has(g,decodeURIComponent(id)),f+': „'+text+'“ jumps to #'+id+', which is not on '+g);
-      const n=g.match(/^(?:lessons|reference)\/00(\d\d)-/), says=text.match(/(?:Lektion|Spickzettel) (\d\d)\b/); if(n&&says) T(n[1]===says[1],f+': the link says „'+says[0]+'“ and leads to '+g); }
+    }
     await p.emulateMedia({colorScheme:'dark'}); await see('(phone, dark)');
     await p.setViewportSize({width:1280,height:800}); await see('(computer, dark)'); await p.emulateMedia({colorScheme:'light'});
     if(f.startsWith('reference/')){ const m='10mm', pdf=await p.pdf({format:'A4',margin:{top:m,bottom:m,left:m,right:m}}), n=(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length; T(n<=2,f+': prints on '+n+' pages, at most two'); }

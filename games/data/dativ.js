@@ -148,7 +148,7 @@ DECK({
   browseNote:'<b>Ein Trick:</b> Die Vorsilbe be- macht aus vielen Dativ-Verben ein Akkusativ-Verb: dem Kunden antworten, aber den Brief <b>be</b>antworten; '+
     'dem Rat folgen, aber den Rat <b>be</b>folgen. Eine Ausnahme ist „begegnen“ (Dativ).',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="endungen.html">Endungs-Trainer →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0001-the-four-cases.html">Lektion 01</a> und <a href="../lessons/0005-pronomen-und-objekte.html">Lektion 05</a>. '+
+    '<footer>Zur <a href="../lessons/0001-the-four-cases.html">Lektion „Die vier Fälle“</a> und <a href="../lessons/0005-pronomen-und-objekte.html">Lektion „Pronomen &amp; Objekte“</a>. '+
     'Quellen: <a href="https://www.duden.de/">Duden</a> · <a href="https://www.dwds.de/">DWDS</a></footer>'
 });
 })();

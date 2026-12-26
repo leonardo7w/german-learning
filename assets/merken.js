@@ -6,7 +6,9 @@
      a:{question id:{k 1 right 0 wrong, z when, p part, t question, a answer}}   answers of the current run
      alt:[[von,zu,right,answered,n,s],…]                                          finished or restarted runs
      um:{schwer,klar,lang,text,zu,                                                rating
-         satz, satzZu}}                                                          two sentences of the learner's own for the teacher, and when they were changed
+         satz, satzZu,                                                           two sentences of the learner's own for the teacher, and when they were changed
+         brief, briefZu,                                                         a longer text from schreib() in lektion.js
+         sprich}}                                                                own verdict after a speaking task (sprechen.js): gut | nochmal
    The question id is a hash of the prompt without punctuation. If a prompt was corrected, the most similar one is used, see zuordnen(). */
 (()=>{
 'use strict';
@@ -99,15 +101,18 @@ function zeige(){
   erg.append(el('span','',offen.length?'Noch '+offen.length+(offen.length===1?' Frage ist':' Fragen sind')+' offen, '+r+' von '+f.length+' waren richtig. ':r+' von '+l.length+' Fragen waren richtig. '));
   if(falsch.length&&falsch.length<=12){ erg.append(document.createTextNode('Deine Fehler:')); falsch.forEach((b,i)=>{ const a=el('a','',String(i+1)); a.href='#'; a.setAttribute('aria-label','Zu Fehler '+(i+1)); a.onclick=e=>{ e.preventDefault(); hin(b); }; erg.append(' ',a); }); }
 }
-function chips(){ const u=(lies()||{}).um||{}; box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',u[b.dataset.f]===b.textContent)); felder.forEach(([f,k])=>{ if(document.activeElement!==f) f.value=typeof u[k]==='string'?u[k]:''; }); }
+function chips(){ const u=(lies()||{}).um||{}; box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',u[b.dataset.f]===b.textContent)); felder.forEach(([f,k])=>{ if(document.activeElement!==f){ f.value=typeof u[k]==='string'?u[k]:''; if(k==='brief') f.dispatchEvent(new Event('input')); } }); }
 const gemerkt=()=>{ info.textContent='✓ Gemerkt. Du kannst es jederzeit ändern.'; };
 function umfrage(fn){ aender(v=>{ const u=v.um||{}; fn(u); u.zu=S.jetzt(); if(Object.keys(u).length>1) v.um=u; else delete v.um; v.n=v.n||bloecke().length; }); }
 
 // A free text, saved while typing. k = its name in the rating
 function schreibfeld(k,titel,hilfe){
   const lab=el('label','mk-reihe'), f=el('textarea'); lab.append(el('b','',titel)); if(hilfe) lab.append(el('span','mk-klein',hilfe)); f.maxLength=600; f.rows=2; f.dataset.t=k; lab.append(f); felder.push([f,k]);
-  let t; const sichern=()=>{ clearTimeout(t); const w=f.value.trim(), u=(lies()||{}).um||{}; if((u[k]||'')===w) return; umfrage(u=>{ if(w) u[k]=w; else delete u[k]; if(k==='satz'){ if(w) u.satzZu=S.jetzt(); else delete u.satzZu; } }); gemerkt(); };
-  f.oninput=()=>{ clearTimeout(t); t=setTimeout(sichern,600); }; f.onblur=sichern; addEventListener('pagehide',sichern); return lab;
+  merke(f,k); return lab;
+}
+function merke(f,k){
+  let t; const sichern=()=>{ clearTimeout(t); const w=f.value.trim(), u=(lies()||{}).um||{}; if((u[k]||'')===w) return; umfrage(u=>{ if(w) u[k]=w; else delete u[k]; if(k!=='text'){ if(w) u[k+'Zu']=S.jetzt(); else delete u[k+'Zu']; } }); gemerkt(); };
+  f.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(sichern,600); }); f.onblur=sichern; addEventListener('pagehide',sichern);
 }
 function bauen(){
   felder=[];
@@ -133,6 +138,8 @@ function bauen(){
   info=el('p','mk-klein','Wähle in jeder Zeile eine Antwort. Damit passt dein Lehrer die nächsten Lektionen an.'); info.setAttribute('role','status');
   const mehr=el('p','mk-klein'), a=el('a','','Lernstand speichern'); a.href='../index.html#stand'; mehr.append('Alles bleibt in diesem Browser, bis du es selbst weitergibst: ',a,'.'); box.append(info,mehr);
   const ask=document.querySelector('.ask'); if(ask) ask.before(box); else document.querySelector('.wrap').append(box);
+  document.querySelectorAll('.schreib textarea').forEach(f=>{ felder.push([f,'brief']); merke(f,'brief'); });
+  document.addEventListener('gesprochen',e=>{ umfrage(u=>{ u.sprich=e.detail; }); gemerkt(); });
   chips(); zeige();
 }
 try{ lerne(); zurueck(); bauen(); }catch(e){}

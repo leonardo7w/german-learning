@@ -6,41 +6,23 @@
 <title>Spickzettel — Artikelwörter</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
+<link rel="stylesheet" href="../assets/blatt.css?v=1">
 <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
-  :root{
-    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
-    --dw:#1d7a46; --ein:#1f5fb0; --dw-bg:#e7f5ec; --ein-bg:#e7f0fb; --accent:#1f5fb0;
-  }
-  *{box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
-  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
-    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
-  h1{font-size:1.6rem; margin:0 0 2px;}
-  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
-  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  :root{--dw:#1d7a46; --ein:#1f5fb0; --dw-bg:#e7f5ec; --ein-bg:#e7f0fb;}
   .pill{display:inline-block; padding:2px 10px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff);}
-  .pill.der{background:var(--dw)} .pill.ein{background:var(--ein)}
+  .pill.der{background:var(--dw)}
+  .pill.ein{background:var(--ein)}
   .grp{border-radius:10px; padding:11px 14px; margin:8px 0; border:1px solid var(--line);}
-  .grp.der{background:var(--dw-bg)} .grp.ein{background:var(--ein-bg)}
+  .grp.der{background:var(--dw-bg)}
+  .grp.ein{background:var(--ein-bg)}
   .grp .w{font-weight:800; font-size:1.05rem; margin-top:4px;}
   .grp .n{color:var(--muted); font-size:.86rem;}
-  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info3,#eafaf0));
-    border-radius:10px; border:1px solid var(--info-line,#cdeedd); margin:8px 0;}
-  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.86rem;}
-  th,td{border:1px solid var(--line); padding:5px 6px; text-align:center;}
-  th{background:var(--head,#f0f2f8); font-weight:700;} td.c{text-align:left; font-weight:700;}
-  .ex{color:var(--muted); font-size:.86rem;}
+  th,td{text-align:center;}
+  th{background:var(--head,#f0f2f8); font-weight:700;}
+  td.c{text-align:left; font-weight:700;}
   code{background:var(--head,#eef0f7); padding:1px 5px; border-radius:4px;}
-  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
-  a{color:var(--accent);}
-  @media print{ body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} }
-  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
-  /* phones: tighter tables, and scroll inside the table rather than the page */
-  @media screen and (max-width:480px){.sheet{margin:10px auto;padding:22px 14px} table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px} td.z{white-space:normal}}
 </style>
 </head>
 <body>
@@ -89,10 +71,10 @@
     <tr><td>dieser neu<b>e</b> Kollege · jeden neu<b>en</b> Vorschlag · alle neu<b>en</b> Kollegen</td>
         <td>mein neu<b>er</b> Laptop · kein gut<b>es</b> Argument · in meinem eigen<b>en</b> Büro</td></tr>
   </table>
-  <p class="ex">Das sind dieselben Tabellen wie auf <a href="0003-adjective-endings-cheatsheet.html">Spickzettel 03</a>. Das Artikelwort sagt dir nur, welche du brauchst.</p>
+  <p class="ex">Das sind dieselben Tabellen wie auf <a href="0003-adjective-endings-cheatsheet.html">Spickzettel „Adjektivendungen“</a>. Das Artikelwort sagt dir nur, welche du brauchst.</p>
 
   <footer>
-    Üben: <a href="../lessons/0004-determiners-der-ein-words.html">Lektion 04</a> ·
+    Üben: <a href="../lessons/0004-determiners-der-ein-words.html">Lektion „Artikelwörter“</a> ·
     <a href="0001-case-system-cheatsheet.html">Spickzettel Die vier Fälle</a><br>
     Quellen: <a href="https://learngerman.dw.com/en/overview">Deutsche Welle</a> ·
     <a href="https://deutsch.lingolia.com/de/grammatik/nomen/artikel">Lingolia</a>.

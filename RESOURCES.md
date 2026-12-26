@@ -20,65 +20,65 @@ lessons is drawn from here, not from memory.
   on the case system between lessons.
 - [Deutsche Grammatik 2.0 — Gebrauch der Tempora](https://deutschegrammatik20.de/verbformen/der-gebrauch-der-tempora-zeiten/gebrauch-futur/)
   Explains, in German, what each tense is used for, e.g. Futur I for assumptions about the present.
-  Use for: the function of a tense, not just its form (Lektion 27).
+  Use for: the function of a tense, not just its form.
 - [QuillBot — Zeitformen](https://quillbot.com/de/blog/category/zeitformen/)
   Overview tables, examples and exercises for all six tenses, in German. Use for: extra tense practice.
 - [Duden — Modalverben](https://www.duden.de/sprachwissen/sprachratgeber/modalverben)
-  Short German overview from the standard dictionary. Use for: checking meaning and usage of a modal verb (Lektion 28).
+  Short German overview from the standard dictionary. Use for: checking meaning and usage of a modal verb.
 - [Masaryk University — Subjektive Bedeutung der Modalverben (PDF)](https://is.muni.cz/el/phil/podzim2012/NJI_01/Subjektive_Bedeutung_der_Modalverben.pdf)
   University handout, in German: modal verbs for assumptions, hearsay and claims, with rough percentages.
   Use for: „muss gewesen sein“, „soll“, „will“ (B2/C1).
 - [Deutsche Grammatik 2.0 — whole site](https://deutschegrammatik20.de/)
   German-language grammar by topic, from B1 to C1, with many tables: separable verbs, da-words, infinitive clauses, „als ob“, noun-verb combinations, reported speech.
-  Use for: the verb lessons and sentence structure (Lektion 17, 20, 24, 29, 30, 32, 35, 37, 48).
+  Use for: the verb lessons and sentence structure.
 - [University of Michigan — Grammatik](https://sites.lsa.umich.edu/german-resources/grammatik/)
   Clear university grammar pages with explanations in English.
-  Use for: a second explanation when the German one doesn't click: reflexive verbs, imperative, Konjunktiv II, passive, extended adjectives, relative clauses (Lektion 22, 25, 26, 29, 31, 33, 34, 36, 41, 49).
+  Use for: a second explanation when the German one doesn't click: reflexive verbs, imperative, Konjunktiv II, passive, extended adjectives, relative clauses.
 - [Studyflix — Deutsch](https://studyflix.de/deutsch/imperativ-3682)
   Short German explanations with videos, made for schools in Germany.
-  Use for: listening and grammar at once: imperative, conditionals, participles, Zustandspassiv, letters and statements (Lektion 19, 22, 25, 26, 30, 31, 33, 36, 40, 54, 55).
+  Use for: listening and grammar at once: imperative, conditionals, participles, Zustandspassiv, letters and statements.
 - [Lingoda — Grammatik auf Deutsch](https://www.lingoda.com/blog/de/passiv-deutsch/)
   Short articles in easy German with many examples.
-  Use for: a quick recap: separable verbs, conditionals, passive, „lassen“, reported speech (Lektion 24, 26, 31, 33, 34, 37).
+  Use for: a quick recap: separable verbs, conditionals, passive, „lassen“, reported speech.
 - [QuillBot — Verben](https://quillbot.com/de/blog/verben/konjunktiv-2/)
   Overview tables and examples in German for reflexive verbs, imperative, Konjunktiv I and II, participles.
-  Use for: looking up forms (Lektion 24–26, 29, 31, 34, 36, 37); its other pages on comparison, clauses and connectors fit Lektion 05, 07, 19–22, 39–41.
+  Use for: looking up forms; its other pages on comparison, clauses and connectors fit those lessons.
 - [Duden — Sprachratgeber](https://www.duden.de/sprachwissen/sprachratgeber/konjunktiv-1-oder-2)
   Short answers from the standard dictionary on tricky points: Konjunktiv I or II, „als ob“, infinitive with „zu“, da-words.
-  Use for: settling a doubt (Lektion 29, 30, 32, 37).
+  Use for: settling a doubt.
 - [Forum Wirtschaftsdeutsch — Passiversatzformen (PDF)](https://www.wirtschaftsdeutsch.de/lehrmaterialien/grammatik-passiversatzformen-A.pdf)
   Worksheet on „lässt sich“, „ist zu“ and „-bar“ in business German.
-  Use for: extra practice for Lektion 34 (B2/C1); the same site has sheets for Lektion 06, 20–22, 39–41, 47, 48.
+  Use for: extra practice for ways to avoid the passive (B2/C1); the same site has sheets on the n-Deklination, clauses, connectors and Nominalstil.
 - [Deutsche Grammatik 2.0 — Lokale Ergänzungen](https://deutschegrammatik20.de/der-einfache-satz/lokale-ergaenzungen-praepositionen/)
   Tables, in German, for *wo, wohin, woher* with every kind of place, plus pages on countries and cities, *entlang*, *vor* and *außen/draußen*.
-  Use for: the preposition lessons (Lektion 09–12, 14).
+  Use for: the preposition lessons.
 - [QuillBot — Präpositionen](https://quillbot.com/de/blog/praepositionen/lokale-praepositionen/)
   Lists, examples and short exercises in German: place, time, reason, accusative, genitive.
-  Use for: looking up which preposition takes which case (Lektion 09, 12–14, 16).
+  Use for: looking up which preposition takes which case.
 - [Goethe-Institut — Sprachkolumne: Präpositionen](https://www.goethe.de/prj/ger/de/kre/spk/22145858.html)
   An entertaining column about why German prepositions are so hard to predict.
-  Use for: reading practice at B2, and some comfort (Lektion 09, 15).
+  Use for: reading practice at B2, and some comfort.
 - [Duden — aus, auf, hin, rein](https://www.duden.de/rechtschreibung/aus_Praeposition)
   Dictionary entries with all meanings and typical phrases.
-  Use for: settling a doubt about one preposition (Lektion 10, 11, 15).
+  Use for: settling a doubt about one preposition.
 - [grammis (IDS Mannheim)](https://grammis.ids-mannheim.de/systematische-grammatik/2425)
   The reference grammar of the Leibniz Institute for the German Language, in German. Demanding.
-  Use for: fine points: *entlang*, expressing reasons (Lektion 12, 14).
+  Use for: fine points: *entlang*, expressing reasons.
 - [Forum Wirtschaftsdeutsch — Präpositionen nach Kasus (PDF)](https://www.wirtschaftsdeutsch.de/lehrmaterialien/grammatik-praepositionen-nach-kasus.pdf)
   One-page overviews for business German; the same site has sheets on time, reasons and purpose.
-  Use for: formal prepositions at work (Lektion 13, 14, 16; B2/C1).
+  Use for: formal prepositions at work (B2/C1).
 - [University of Michigan — Additional Prepositions](https://resources.german.lsa.umich.edu/grammatik/prepositions2)
   Less common and formal prepositions, explained in English.
-  Use for: a second explanation for Lektion 16.
+  Use for: a second explanation of the formal prepositions.
 - [Redensarten-Index](https://www.redensarten-index.de/)
   Search engine for German idioms with meaning, examples and origin.
-  Use for: checking whether an idiom exists in exactly this form (Lektion 46).
+  Use for: checking whether an idiom exists in exactly this form.
 - [Beobachter — Der Ton macht die Reklamation](https://www.beobachter.ch/dienstleistungen/der-ton-macht-die-reklamation)
   Swiss consumer magazine on how to complain with success.
-  Use for: the tone of a complaint in Switzerland (Lektion 54).
+  Use for: the tone of a complaint in Switzerland.
 - [SRF — Merkblatt zürichdeutsche Schreibung (PDF)](https://www.srf.ch/static/radio/modules/data/attachments/Merkblatt_zuerichdeutsche_Schreibung.pdf)
   Swiss public radio on one way to write Zurich German. Spelling is not standardised.
-  Use for: recognising dialect sounds in chats (Lektion 58).
+  Use for: recognising dialect sounds in chats.
 
 ### Vocabulary & games (spaced repetition)
 - In-workspace **practice** (`games/training.html`): for every lesson exercises in three levels, with drawings for prepositions.
@@ -116,13 +116,13 @@ lessons is drawn from here, not from memory.
   Official portal explaining Swiss administrative processes (permits, insurance, taxes). Use for:
   real Behörden vocabulary and understanding the bureaucracy you'll handle in German.
 - Note on Swiss German: in Zurich the spoken dialect is Züritüütsch, but Hochdeutsch is the
-  written/formal standard and the basis of B2/C1. We target Hochdeutsch; Lektion 58 trains
+  written/formal standard and the basis of B2/C1. We target Hochdeutsch; „Schweizerdeutsch verstehen“ trains
   *understanding* Swiss German, never speaking or writing it.
 
 ## Gaps
 
 - A trusted, structured source for **IT/software German vocabulary** (architecture, code review,
-  agile/meeting language) — still missing. Lektion 57 uses arc42 and Computerwoche for the terms, the German around them
+  agile/meeting language) — still missing. „Architektur besprechen“ uses arc42 and Computerwoche for the terms, the German around them
   comes from real scenarios.
 - A Zurich-local speaking community (VHS-equivalent, tech meetups in German, Stammtisch) — to add.
 - A specific exam-prep track (Goethe/telc/TestDaF) — out of scope until an exam date exists.

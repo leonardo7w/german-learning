@@ -1,9 +1,9 @@
 // Plays every lesson: number and build of the questions, saved answers come back, the record fits, „Von vorn anfangen“, own sentences, report for the teacher.
-const fs=require('fs'), os=require('os'), path=require('path'), {execFileSync}=require('child_process'), {ROOT,LESSONS}=require('./lib');
+const fs=require('fs'), os=require('os'), path=require('path'), {execFileSync}=require('child_process'), {ROOT,LESSONS,only}=require('./lib');
 const MAX=20, own=()=>{ window.own=()=>[...document.querySelectorAll('.q-block')].filter(b=>!b.closest('#aufwaermen')); };
 module.exports=async(t,T)=>{
   const record={};
-  await t.each(LESSONS,T,async(p,f)=>{
+  await t.each(only(LESSONS),T,async(p,f)=>{
     const slug=f.slice(13,-5), is=(c,m)=>T(c,f+': '+m); await p.addInitScript(own); await p.goto(t.url+f); await p.waitForTimeout(100);
     const keys=()=>p.evaluate(()=>Object.keys(localStorage).filter(k=>/lektion|verlauf/.test(k))); is(!(await keys()).length,'only opening the page already saves something');
     const Q=await p.evaluate(()=>window.own().map(b=>({q:b.querySelector('.q-prompt').textContent.trim(),typed:!!b.querySelector('form.gap'),opts:[...b.querySelectorAll('.opts .opt')].map(o=>[o.textContent.trim(),!!(o.dataset.c||o.dataset.correct)])}))), n=Q.length;
@@ -23,6 +23,7 @@ module.exports=async(t,T)=>{
     Object.assign(record,await p.evaluate(()=>({...localStorage})));
     await p.reload(); await p.click('.mk-da button:text-is("Von vorn anfangen")'); await p.waitForTimeout(250); const z=await saved(); is(!Object.keys(z.a).length&&z.alt.length===1&&await p.textContent('#sc')==='0','„Von vorn anfangen“ does not start again'); is(z.um.satz,'„Von vorn anfangen“ loses the own sentences');
   });
+  await require('./eigenes')(t,T);
   // The export of all these answers can be read by the report
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'deutsch-')), file=dir+'/stand.json';
   fs.writeFileSync(file,JSON.stringify({format:'deutsch-lernstand',version:1,gespeichert:new Date().toISOString(),daten:Object.fromEntries(Object.entries(record).map(([k,v])=>{ try{ return [k,JSON.parse(v)]; }catch(e){ return [k,v]; } }))}));
