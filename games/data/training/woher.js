@@ -1,4 +1,4 @@
-/* Practice for lesson 07. Exercise types and rules: see training.js. */
+/* Practice for lesson 11. Exercise types and rules: see training.js. */
 TRAINING('woher',{explore:['Orte-Atlas: 30 Orte mit wohin, wo und woher',el=>DG.orte(el)],levels:[[
   [1,'w','Lea war im Büro. ¦ Sie kommt gerade ___.',['aus dem Büro','im Büro','ins Büro'],'im Büro → aus dem Büro.'],
   [2,'w','Tom war beim Friseur. ¦ Er kommt gerade ___.',['vom Friseur','aus dem Friseur','zum Friseur'],'beim Friseur → vom Friseur. Aus einer Person kann man nicht kommen.'],

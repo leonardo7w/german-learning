@@ -27,13 +27,22 @@ function zeigeKacheln(){
     else if(x) s=(x.g>=x.n?'✓ ':'')+x.r+' von '+x.g+' richtig';
     if(s) k.t.querySelector('.num').after(el('span','fs-tile',s)); });
 }
+// The ten parts of the course are closed; the one with the last lesson used is open (all done: the next one, none used yet: the first), or the one in the address (#teil3).
+function zeigeTeile(auf){
+  const teile=[...document.querySelectorAll('details.teil')]; let hier=teile[0], zuletzt='', voll=new Set();
+  teile.forEach(d=>{ const k=kurs.filter(k=>d.contains(k.t)), l=k.map(k=>S.lektion(S.lies,k.slug)), fertig=l.filter(l=>l&&(l.drill||l.alt.length||l.n&&l.fertig>=l.n)).length;
+    l.forEach(l=>{ if(l&&l.zu>zuletzt){ zuletzt=l.zu; hier=d; } }); const b=d.querySelector('summary b'); if(b) b.textContent=fertig?' · '+fertig+' von '+k.length+' geschafft':''; if(k.length&&fertig===k.length) voll.add(d); });
+  while(voll.has(hier)&&teile[teile.indexOf(hier)+1]) hier=teile[teile.indexOf(hier)+1];
+  if(auf&&hier) hier.open=true;
+}
+const ziel=()=>{ const d=/^#teil\d+$/.test(location.hash)&&document.querySelector(location.hash); if(d){ d.open=true; d.scrollIntoView(); } return d; };
 const liste=el('div'), msg=el('p','fs-klein'), mehr=el('details'); msg.setAttribute('role','status');
 function zeigeListe(){
   liste.textContent=''; const e=S.empfehlung(S.lies,kurs); if(!e.length) return;
   liste.append(el('h2','','Dein Stand')); const ul=el('ul'); liste.append(ul);
   e.forEach(x=>{ const li=el('li'), [a,b,c]=S.satz(x); li.append(a,el('b','',b),c||'',el('br')); x.links.forEach(([h,t])=>{ const l=el('a','',t+' →'); l.href=h; li.append(l); }); ul.append(li); });
 }
-const zeige=()=>{ try{ zeigeKacheln(); zeigeListe(); }catch(e){} };
+const zeige=()=>{ try{ zeigeKacheln(); zeigeTeile(); zeigeListe(); }catch(e){} };
 
 function bauen(){
   if(!S.geht()){ box.append(el('p','fs-klein','Dein Browser speichert hier nichts. Du kannst alles benutzen, aber dein Lernstand geht beim Schließen verloren.')); return; }
@@ -50,8 +59,8 @@ function bauen(){
   wahl.onchange=()=>{ const f=wahl.files[0]; wahl.value=''; if(f) S.laden(f,msg,()=>{ zeige(); dispatchEvent(new Event('stand')); }); };
   box.append(liste,mehr); if(location.hash==='#stand'){ mehr.open=true; box.scrollIntoView(); }
 }
-bauen(); zeige();
+bauen(); zeige(); if(!ziel()) try{ zeigeTeile(true); }catch(e){}
 addEventListener('pageshow',e=>{ if(e.persisted) zeige(); });
 addEventListener('storage',zeige);
-addEventListener('hashchange',()=>{ if(location.hash==='#stand') mehr.open=true; });
+addEventListener('hashchange',()=>{ ziel(); if(location.hash==='#stand') mehr.open=true; });
 })();

@@ -1,4 +1,4 @@
-/* Practice for lesson 09. Exercise types and rules: see training.js. */
+/* Practice for lesson 13. Exercise types and rules: see training.js. */
 TRAINING('weg',{levels:[[
   [1,'w','Was macht die Linie? ¦ Ich gehe ___.',['durch den Park','um den Park herum','am Park vorbei'],'Hinein und wieder hinaus → durch.','weg:durch'],
   [2,'w','Was macht die Linie? ¦ Ich gehe ___.',['um den Park herum','durch den Park','bis zum Park'],'Außen herum → um … herum.','weg:um'],

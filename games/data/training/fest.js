@@ -1,4 +1,4 @@
-/* Practice for lesson 12. Exercise types and rules: see training.js. */
+/* Practice for lesson 16. Exercise types and rules: see training.js. */
 TRAINING('fest',{levels:[[
   [1,'w','Wo hast du das gelesen? ¦ ___ Internet.',['Im','Am','Auf dem'],'Medien → in: im Internet.'],
   [2,'w','Wo steht die Adresse? ¦ ___ Website.',['Auf der','In der','An der'],'Was man anschaut → auf: auf der Website.'],

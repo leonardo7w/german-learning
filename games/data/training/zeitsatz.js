@@ -1,0 +1,29 @@
+/* Practice for lesson 21. Exercise types and rules: see training.js. */
+TRAINING('zeitsatz',{levels:[[
+  [1,'w','Einmal, vor vielen Jahren. ¦ ___ ich zum ersten Mal geflogen bin, hatte ich große Angst.',['Als','Wenn','Wann'],'Früher und nur einmal → als.'],
+  [2,'w','Jedes Jahr das Gleiche. ¦ ___ der Frühling kommt, muss ich ständig niesen.',['Wenn','Als','Wann'],'Jedes Mal → wenn.'],
+  [3,'w','Zuerst Zähne putzen, dann ins Bett. ¦ Er putzt sich die Zähne, ___ er ins Bett geht.',['bevor','nachdem','vor'],'Das Bett kommt später, und es folgt ein Satz mit Verb → bevor.'],
+  [4,'w','Zwei Dinge zur gleichen Zeit. ¦ ___ ich bügle, höre ich einen Krimi.',['Während','Bevor','Seit'],'Gleichzeitig → während.'],
+  [5,'w','Draußen regnet es noch. ¦ Wir bleiben im Café, ___ der Regen aufhört.',['bis','seit','während'],'Dann ist das Warten zu Ende → bis.'],
+  [6,'s','Was macht er zuerst?',{'zuerst duschen':['Er duscht, bevor er isst.','Er isst, nachdem er geduscht hat.','Er duscht. Danach isst er.'],'zuerst essen':['Er duscht, nachdem er gegessen hat.','Bevor er duscht, isst er.','Er duscht. Vorher isst er.']},'Nach „bevor“ steht das Spätere, nach „nachdem“ das Frühere.'],
+  [7,'s','als oder wenn?',{'als':['… ich fünf wurde','… ich gestern nach Hause kam','… ich 2010 nach Wien zog'],'wenn':['immer, … ich lese','jedes Mal, … er anruft','… ich morgen nach Hause komme']},'Früher und einmal → als. Jedes Mal oder erst später → wenn.'],
+  [8,'p','Was bedeutet das Gleiche?',[['bevor wir essen','vor dem Essen'],['nachdem wir gegessen haben','nach dem Essen'],['während wir essen','beim Essen'],['seit wir umgezogen sind','seit dem Umzug'],['bis wir umziehen','bis zum Umzug']],'Links ein Satz mit Verb, rechts eine Präposition mit Nomen.']
+],[
+  [101,'l','Erst das Konzert, dann die Bar: ¦ ___ dem Konzert waren wir noch in einer Bar. <small>(ein Wort)</small>','Nach','Es folgt ein Nomen im Dativ → nach.'],
+  [102,'l','Das Konzert war um elf zu Ende. ¦ ___ waren wir noch in einer Bar. <small>(zuerst das Konzert, dann die Bar · ein Wort)</small>','Danach|Anschließend|Dann|Später|Nachher|Hinterher','Hier steht ein eigener Hauptsatz, und das Verb folgt sofort → danach.'],
+  [103,'l','Nachdem sie den Brief ___, hat sie geweint. <small>(lesen · Plusquamperfekt · zwei Wörter)</small>','gelesen hatte','Der Hauptsatz steht im Perfekt. Das Lesen war noch früher → gelesen hatte.'],
+  [104,'l','___ ich den neuen Job habe, stehe ich um sechs auf. <small>(von da an bis heute · ein Wort)</small>','Seit|Seitdem','Es hat früher begonnen und ist heute noch so → seit oder seitdem.'],
+  [105,'b','','Als / ich / aus dem Haus / ging, / schien / noch / die Sonne.','„Ging“ steht am Ende vom Nebensatz. Nach dem Komma kommt sofort „schien“.',['Als / ich / aus dem Haus / ging, / schien / die Sonne / noch.']],
+  [106,'b','Vor der Abreise','Ruf / mich bitte / an, / sobald / du / angekommen / bist!','„Sobald“ heißt: sofort danach. Das Verb „bist“ steht ganz am Ende.'],
+  [107,'b','','Bevor / du / die E-Mail / abschickst, / lies / sie / noch einmal / durch.','„Abschickst“ steht am Ende vom Nebensatz. Nach dem Komma kommt sofort „lies“.',['Bevor / du / sie / abschickst, / lies / die E-Mail / noch einmal / durch.','Bevor / du / sie / abschickst, / lies / noch einmal / die E-Mail / durch.']],
+  [108,'f','Drei Fehler in einem Reisetagebuch','[Wann>Als>früher und nur einmal → als] ich in Lissabon ankam, regnete es stark. Ich war müde, denn ich hatte im Flugzeug nicht geschlafen. [Bevor>Vor>es folgt ein Nomen → vor] dem Abendessen habe ich mich kurz hingelegt. [Danach>Nachdem>hier beginnt ein Nebensatz → nachdem] ich gegessen hatte, ging ich ans Meer.']
+],[
+  [201,'t','Ein neues Leben auf dem Land','{Als/Wenn/Wann|früher und nur einmal → als} wir vor drei Jahren aufs Land zogen, kannten wir dort niemanden. {Bevor/Vor/Vorher|es folgt ein Satz mit Verb, und er liegt später → bevor} wir das Haus kauften, waren wir nur zweimal im Dorf gewesen. {Nach/Nachdem/Danach|es folgt ein Nomen → nach} dem Umzug war uns alles fremd. Aber jetzt haben wir einen Hund. {Seit/Bis/Als|der Anfang, und es ist heute noch so → seit} wir ihn haben, kennen wir alle Nachbarn. Und immer {wenn/als/wann|jedes Mal → wenn} die Nachbarin Kuchen backt, klingelt sie bei uns.'],
+  [202,'f','Drei Fehler in einer Nachricht','Liebe Tante Rosa, [als>wenn>es kommt erst noch → wenn] ich nächste Woche in Köln bin, möchte ich dich besuchen. Ich rufe dich noch an, [vorher>bevor>hier beginnt ein Nebensatz → bevor] ich losfahre. [Nachdem>Nach>es folgt ein Nomen → nach] dem Besuch bei dir fahre ich weiter nach Bonn.'],
+  [203,'w','„Bevor Lena kündigte, hatte sie schon einen neuen Vertrag.“ ¦ Was war zuerst?',['der neue Vertrag','die Kündigung','beides war gleichzeitig'],'Nach „bevor“ steht das Spätere: die Kündigung.'],
+  [204,'w','„Seit sie nicht mehr raucht, schläft sie besser.“ ¦ Was stimmt?',['Sie schläft auch heute noch besser.','Sie hat nur eine Nacht besser geschlafen.','Sie schläft erst besser, wenn sie aufhört.'],'„Seit“ und Präsens: Es hat früher begonnen und ist heute noch so.'],
+  [205,'w','Eine E-Mail an einen Kunden: ¦ Sobald ich mehr ___, melde ich mich bei Ihnen.',['weiß','wusste','gewusst'],'Es geht um später. Bei „sobald“ stehen dann oft beide Verben im Präsens.'],
+  [206,'l','Sie wäscht ab, und er trocknet in dieser Zeit ab. ¦ ___ sie abwäscht, trocknet er ab. <small>(gleichzeitig · sieben Buchstaben)</small>','Während|Solange','Zwei Dinge laufen gleichzeitig → während.'],
+  [207,'l','Zweimal „when“ auf Englisch: ¦ ___ kommst du zurück? Ich koche etwas für dich, ___ du wieder da bist. <small>(zwei Wörter mit W)</small>',['Wann','wenn'],'Die Frage beginnt mit „wann“. Es kommt erst noch → wenn.'],
+  [208,'b','Zeitform beachten: Was war früher?','Nachdem / wir / das Haus / verkauft / hatten, / zog / mein Vater / zu uns.','Der Verkauf war zuerst → Plusquamperfekt. Nach dem Komma kommt sofort „zog“.']
+]]});

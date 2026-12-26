@@ -1,4 +1,4 @@
-/* Practice for lesson 26. Exercise types and rules: see training.js. */
+/* Practice for lesson 36. Exercise types and rules: see training.js. */
 TRAINING('nomenverb',{levels:[[
   [1,'p','Welches Verb gehört dazu?',[['eine Entscheidung','treffen'],['eine Frage','stellen'],['Bescheid','sagen'],['Abschied','nehmen'],['Mühe','sich geben']],'Lern Nomen und Verb zusammen.'],
   [2,'p','Dasselbe in einem Verb',[['eine Frage stellen','fragen'],['Kritik üben','kritisieren'],['einen Antrag stellen','beantragen'],['Hilfe leisten','helfen'],['in Betracht ziehen','überlegen']],'Die lange Form klingt formeller.'],

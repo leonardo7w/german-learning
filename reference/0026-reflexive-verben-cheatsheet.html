@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Reflexive Verben</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Reflexive Verben</h1>
+  <p class="sub">„Mich“ oder „mir“, wo „sich“ steht und welche Verben es brauchen. Referenz 0026 (zu Lektion 26).</p>
+
+  <div class="rule">Der Akkusativ ist frei → Ich wasche <b>mich</b>. · Der Akkusativ ist besetzt → Ich wasche <b>mir</b> die Hände.</div>
+
+  <table>
+    <tr><th></th><th>ich</th><th>du</th><th>er, sie, es, man</th><th>wir</th><th>ihr</th><th>sie, Sie</th></tr>
+    <tr class="c1"><td class="z">Akkusativ</td><td><b>mich</b></td><td><b>dich</b></td><td>sich</td><td>uns</td><td>euch</td><td>sich</td></tr>
+    <tr class="c2"><td class="z">Dativ</td><td><b>mir</b></td><td><b>dir</b></td><td>sich</td><td>uns</td><td>euch</td><td>sich</td></tr>
+  </table>
+
+  <h2>Akkusativ oder Dativ?</h2>
+  <table>
+    <tr><th>Im Satz steht …</th><th>Beispiel</th><th>Genauso</th></tr>
+    <tr class="c1"><td class="z">kein anderes Objekt</td><td>Ich beeile <b>mich</b>.</td><td>sich setzen, sich verlaufen, sich verändern, sich wohlfühlen</td></tr>
+    <tr class="c1"><td class="z">etwas mit Präposition</td><td>Ich erinnere <b>mich</b> an ihn.</td><td>sich verlassen auf, sich kümmern um, sich freuen über</td></tr>
+    <tr class="c2"><td class="z">etwas im Akkusativ</td><td>Ich merke <b>mir</b> den Namen.</td><td>sich etwas überlegen, sich etwas ansehen, sich etwas kaufen</td></tr>
+    <tr class="c2"><td class="z">ein Dativ-Verb</td><td>Ich habe <b>mir</b> wehgetan.</td><td>sich helfen, sich schaden</td></tr>
+  </table>
+
+  <h2>Mit oder ohne „sich“?</h2>
+  <table>
+    <tr><th>ohne „sich“</th><th>mit „sich“</th></tr>
+    <tr><td>Ich <b>stelle</b> dir Lena <b>vor</b>. Ich sage dir, wer sie ist.</td><td>Ich <b>stelle mich vor</b>. / Ich <b>stelle mir</b> etwas <b>vor</b>, im Kopf.</td></tr>
+    <tr><td>Wir <b>ändern</b> den Plan. Wir machen ihn anders.</td><td>Der Plan <b>ändert sich</b>. Er wird anders.</td></tr>
+    <tr><td>Ich <b>erinnere</b> dich an den Termin. Ich sage es dir.</td><td>Ich <b>erinnere mich</b> an den Termin. Ich weiß es noch.</td></tr>
+    <tr><td>Er <b>verlässt</b> das Team. Er geht weg.</td><td>Er <b>verlässt sich</b> auf das Team. Er vertraut ihm.</td></tr>
+    <tr><td>Sie wäscht <b>ihn</b>. Eine andere Person.</td><td>Sie wäscht <b>sich</b>. Sie selbst.</td></tr>
+  </table>
+  <p class="ex">Immer mit „sich“: sich beeilen, sich auskennen, sich erkälten, sich bedanken, sich verspäten.</p>
+
+  <h2>Wo steht „sich“?</h2>
+  <table>
+    <tr><th>Satz</th><th>Beispiel</th><th>Platz</th></tr>
+    <tr><td>Hauptsatz</td><td>Er hat <b>sich</b> gestern vorgestellt.</td><td>hinter dem Verb</td></tr>
+    <tr><td>„er“ hinter dem Verb</td><td>Gestern hat er <b>sich</b> vorgestellt. · Hat er <b>sich</b> vorgestellt?</td><td>hinter „er“</td></tr>
+    <tr><td>Nebensatz</td><td>…, weil er <b>sich</b> vorgestellt hat.</td><td>hinter „er“</td></tr>
+    <tr><td>… mit Nomen</td><td>…, weil <b>sich</b> der Plan geändert hat. / …, weil der Plan <b>sich</b> geändert hat.</td><td>beides richtig</td></tr>
+    <tr><td>mit „zu“</td><td>Er hat vergessen, <b>sich</b> vorzustellen.</td><td>am Anfang der Gruppe</td></tr>
+  </table>
+
+  <div class="warn"><b>Perfekt mit „haben“:</b> Ich <b>bin</b> gelaufen, aber ich <b>habe</b> mich verlaufen. Selten mit „sein“: Wir <b>sind</b> uns begegnet.</div>
+
+  <footer>
+    Üben: <a href="../lessons/0026-reflexive-verben.html">Lektion 26</a> ·
+    <a href="../games/verb-prepositions.html">Spiel: Verben + Präpositionen</a> ·
+    <a href="0001-case-system-cheatsheet.html">Spickzettel Fälle</a><br>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/verben/reflexive-verben/">QuillBot — Reflexive Verben</a> ·
+    <a href="https://studyflix.de/deutsch/reflexive-verben-4935">Studyflix — Reflexive Verben</a> ·
+    <a href="https://www.hueber.de/media/36/ziel-ab-gram.pdf">Hueber — Grammatik (PDF)</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

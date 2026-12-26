@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Zweiteilige Konnektoren</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Zweiteilige Konnektoren</h1>
+  <p class="sub">Wörter, die zu zweit arbeiten. Referenz 0041 (zu Lektion 41).</p>
+
+  <div class="rule"><b>Teil 1 verspricht, Teil 2 liefert.</b><br>Nach „je“ steht das Verb am Ende. Nach „desto + Komparativ“ kommt sofort das Verb.</div>
+
+  <h2>Was bedeutet das Paar?</h2>
+  <table>
+    <tr><th>Paar</th><th>Bedeutung</th><th>Beispiel</th></tr>
+    <tr class="c1"><td class="z">sowohl … als auch</td><td>beides</td><td>Er isst <b>sowohl</b> Fleisch <b>als auch</b> Fisch.</td></tr>
+    <tr class="c5"><td class="z">nicht nur … sondern auch</td><td>beides, Teil 2 überrascht</td><td>Sie spielt <b>nicht nur</b> Klavier, <b>sondern auch</b> Geige.</td></tr>
+    <tr class="c4"><td class="z">weder … noch</td><td>keins von beiden</td><td>Er hat <b>weder</b> angerufen <b>noch</b> geschrieben.</td></tr>
+    <tr class="c2"><td class="z">entweder … oder</td><td>nur eins von beiden</td><td>Wir nehmen <b>entweder</b> den Bus <b>oder</b> das Auto.</td></tr>
+    <tr class="c6"><td class="z">zwar … aber</td><td>ja, das stimmt, aber …</td><td>Das Zimmer ist <b>zwar</b> klein, <b>aber</b> ruhig.</td></tr>
+    <tr class="c3"><td class="z">einerseits … andererseits</td><td>zwei Seiten, oft noch offen</td><td><b>Einerseits</b> ist es ruhig, <b>andererseits</b> ist es klein.</td></tr>
+    <tr class="c2"><td class="z">je … desto (= umso)</td><td>eins ändert sich, das andere auch</td><td><b>Je</b> länger ich warte, <b>desto</b> nervöser werde ich.</td></tr>
+  </table>
+
+  <h2>Wo steht das Verb?</h2>
+  <table>
+    <tr class="c6"><td class="z">aber, oder</td><td>normal weiter</td><td>Es regnet zwar, aber wir <b>gehen</b> raus.</td></tr>
+    <tr class="c3"><td class="z">andererseits</td><td>sofort danach</td><td>…, andererseits <b>brauche</b> ich Luft.</td></tr>
+    <tr class="c3"><td class="z">je + Komparativ</td><td>am Ende</td><td>Je mehr es <b>regnet</b>, …</td></tr>
+    <tr class="c2"><td class="z">desto + Komparativ</td><td>sofort danach</td><td>…, desto nasser <b>werden</b> wir.</td></tr>
+    <tr class="c2"><td class="z">entweder</td><td>beides geht</td><td>Entweder <b>rufst</b> du an, … = Entweder du <b>rufst</b> an, …</td></tr>
+  </table>
+  <p class="ex">Komma vor: aber, sondern auch, andererseits, desto. Kein Komma zwischen einzelnen Wörtern: weder Tee noch Kaffee.</p>
+
+  <div class="warn"><b>Drei typische Fehler:</b> „weder keine Zeit noch keine Lust“ → weder Zeit noch Lust · „desto es wird lauter“ → desto <b>lauter wird es</b> · „sowohl … und“ → sowohl … <b>als auch</b></div>
+
+  <footer>
+    Üben: <a href="../lessons/0041-zweiteilige-konnektoren.html">Lektion 41</a> ·
+    <a href="0022-deshalb-und-trotzdem-cheatsheet.html">Spickzettel deshalb &amp; trotzdem</a><br>
+    Quellen:
+    <a href="https://edisciplinas.usp.br/pluginfile.php/4672895/mod_resource/content/1/Zweigliedrige%20Konnektoren%20Info.pdf">Universidade de São Paulo — Zweigliedrige Konnektoren (PDF)</a> ·
+    <a href="https://studyflix.de/deutsch/je-desto-7197">Studyflix — je … desto</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

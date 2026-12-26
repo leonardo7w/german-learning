@@ -59,7 +59,9 @@ DECK({
       ['scheitern','scheitern','to fail','ist gescheitert · Prät. scheiterte · +an (Dat)','Das Projekt ist am Budget gescheitert.'],
       ['abbiegen','abbiegen','to turn (left or right)','ist abgebogen · Prät. bog ab','Biegen Sie an der Kreuzung nach links ab.'],
       ['dazwischenkommen','dazwischenkommen','to come up (unexpectedly)','ist dazwischengekommen · Prät. kam dazwischen','Mir ist leider etwas dazwischengekommen.'],
-      ['aufwachsen','aufwachsen','to grow up','ist aufgewachsen · Prät. wuchs auf','Ich bin in Porto aufgewachsen.']
+      ['aufwachsen','aufwachsen','to grow up','ist aufgewachsen · Prät. wuchs auf','Ich bin in Porto aufgewachsen.'],
+      ['umkehren','umkehren','to turn back','ist umgekehrt','Es wurde so dunkel, dass wir umkehrten.'],
+      ['mitkommen','mitkommen','to keep up, come along','ist mitgekommen','Du sprichst zu schnell, ich komme nicht mit.']
     ]),
     ...V('Dativ-Verben',[
       ['helfen','helfen','to help','hat geholfen · +Dat'],
@@ -98,7 +100,8 @@ DECK({
       ['bitten','bitten','to ask, request','hat gebeten · Prät. bat · +Akk der Person · um + Akk','Ich bitte dich, etwas früher zu kommen.'],
       ['warnen','warnen','to warn','hat gewarnt','Ich habe euch vor dem Ausfall gewarnt.'],
       ['sich-vorstellen','sich vorstellen','to introduce oneself','hat sich vorgestellt · „sich etwas vorstellen“ = to imagine sth.','Ich möchte mich kurz vorstellen.'],
-      ['sich-einigen','sich einigen','to agree, reach an agreement','hat sich geeinigt · auf + Akk','Wir haben uns auf einen Termin geeinigt.']
+      ['sich-einigen','sich einigen','to agree, reach an agreement','hat sich geeinigt · auf + Akk','Wir haben uns auf einen Termin geeinigt.'],
+      ['sich-beschweren','sich beschweren','to complain','hat sich beschwert · über + Akk','Sie hat sich über den Lärm beschwert.']
     ]),
     ...V('Meinung & Diskussion',[
       ['meinen','meinen','to mean, be of the opinion','hat gemeint','Was meinst du dazu?'],
@@ -130,7 +133,10 @@ DECK({
       ['unterbrechen','unterbrechen','to interrupt','hat unterbrochen · Prät. unterbrach','Darf ich kurz unterbrechen?'],
       ['klären','klären','to clarify, sort out','hat geklärt','Das klären wir nach der Sitzung.'],
       ['ausdrücken','ausdrücken','to express','hat ausgedrückt','Wie drückt man das auf Deutsch aus?'],
-      ['hinweisen','hinweisen','to point out','hat hingewiesen · Prät. wies hin · auf + Akk','Ich möchte noch auf einen Fehler hinweisen.']
+      ['hinweisen','hinweisen','to point out','hat hingewiesen · Prät. wies hin · auf + Akk','Ich möchte noch auf einen Fehler hinweisen.'],
+      ['zweifeln','zweifeln','to doubt','hat gezweifelt · an + Dat','Er sagt es selbst, aber ich zweifle daran.'],
+      ['überwiegen','überwiegen','to outweigh, predominate','hat überwogen · Prät. überwog','Insgesamt überwiegen die Vorteile.'],
+      ['fordern','fordern','to demand','hat gefordert','Der Kunde fordert eine Änderung.']
     ]),
     ...V('Positions-Paare',[
       ['legen','legen','to lay, put down','hat gelegt · Wohin?→Akk'],
@@ -175,7 +181,25 @@ DECK({
       ['nicken','nicken','to nod','hat genickt','Die Frau am Schalter nickt.'],
       ['klatschen','klatschen','to clap','hat geklatscht','Am Ende klatschen alle.'],
       ['zittern','zittern','to tremble, shiver','hat gezittert','Er zittert vor Kälte.'],
-      ['übernachten','übernachten','to stay overnight','hat übernachtet','Ich habe bei Selmas Eltern übernachtet.']
+      ['übernachten','übernachten','to stay overnight','hat übernachtet','Ich habe bei Selmas Eltern übernachtet.'],
+      ['aufhängen','aufhängen','to hang up','hat aufgehängt','Ich möchte ein Regal aufhängen.'],
+      ['zurückbringen','zurückbringen','to bring back, return','hat zurückgebracht · Prät. brachte zurück','Ich bringe dir den Schirm morgen zurück.'],
+      ['auspacken','auspacken','to unpack','hat ausgepackt','Sie packt die Kisten aus.'],
+      ['nachschauen','nachschauen','to check, to look up','hat nachgeschaut','Ich schaue kurz nach, ob er offen ist.'],
+      ['umdrehen','umdrehen','to turn around, turn over','hat umgedreht','Wir haben das Sofa umgedreht.'],
+      ['verreisen','verreisen','to go away (on a trip)','ist verreist','Ich verreise im Mai mit einer Freundin.'],
+      ['schenken','schenken','to give (as a present)','hat geschenkt','Ich schenke ihr Blumen.'],
+      ['fotografieren','fotografieren','to photograph','hat fotografiert','Ich habe den Schaden fotografiert.'],
+      ['backen','backen','to bake','hat gebacken','Sie kann wunderbar backen.'],
+      ['anfassen','anfassen','to touch','hat angefasst','Fass den Topf bloß nicht an!'],
+      ['aufhalten','aufhalten','to hold open; to delay','hat aufgehalten · Prät. hielt auf','Kannst du mal kurz die Tür aufhalten?'],
+      ['zudrücken','zudrücken','to press shut','hat zugedrückt','Der Kontrolleur drückt ein Auge zu.'],
+      ['graben','graben','to dig','hat gegraben','Er gräbt ein Loch im Garten.'],
+      ['merken','merken','to notice','hat gemerkt','Niemand hat etwas gemerkt.'],
+      ['aufrufen','aufrufen','to call (a name)','hat aufgerufen','Bitte warten Sie, bis Ihr Name aufgerufen wird.'],
+      ['aufbauen','aufbauen','to assemble, set up','hat aufgebaut','Julia hat das Regal aufgebaut.'],
+      ['auftauchen','auftauchen','to turn up, appear','ist aufgetaucht','Der Schlüssel ist wieder aufgetaucht.'],
+      ['betreten','betreten','to enter, step on','hat betreten · Prät. betrat','Bitte betreten Sie den Rasen nicht.']
     ]),
     ...V('Haushalt & Alltag',[
       ['aufräumen','aufräumen','to tidy up','hat aufgeräumt','Am Samstag räume ich die Wohnung auf.'],
@@ -196,7 +220,9 @@ DECK({
       ['streichen','streichen','to paint; to cross out, cancel','hat gestrichen · Prät. strich','Wir lassen die Wände neu streichen.'],
       ['klemmen','klemmen','to be stuck, jam','hat geklemmt','Die Schublade klemmt schon wieder.'],
       ['platzen','platzen','to burst','ist geplatzt · Prät. platzte','In der Nacht ist ein Rohr geplatzt.'],
-      ['abstellen','abstellen','to turn off (water); to park, put down','hat abgestellt','Am Montag wird das Wasser abgestellt.']
+      ['abstellen','abstellen','to turn off (water); to park, put down','hat abgestellt','Am Montag wird das Wasser abgestellt.'],
+      ['regnen','regnen','to rain','hat geregnet','Es regnet schon den ganzen Tag.'],
+      ['brummen','brummen','to hum, buzz; to growl','hat gebrummt','Das Paket vor meiner Tür brummt.']
     ]),
     ...V('Gefühle & Beziehungen',[
       ['überraschen','überraschen','to surprise','hat überrascht','Ihre Absage hat uns überrascht.'],
@@ -212,7 +238,12 @@ DECK({
       ['verlassen','verlassen','to leave (a place, a person)','hat verlassen · Prät. verließ','Sie verlässt das Team im Juni.'],
       ['enttäuschen','enttäuschen','to disappoint','hat enttäuscht · Prät. enttäuschte','Das Spiel hat die Fans enttäuscht.'],
       ['wünschen','wünschen','to wish','hat gewünscht · Prät. wünschte','Ich wünschte, die Küche wäre größer.'],
-      ['sich-wohlfuehlen','sich wohlfühlen','to feel comfortable, at ease','hat sich wohlgefühlt','Er fühlt sich in Zürich wohl.']
+      ['sich-wohlfuehlen','sich wohlfühlen','to feel comfortable, at ease','hat sich wohlgefühlt','Er fühlt sich in Zürich wohl.'],
+      ['heiraten','heiraten','to marry, get married','hat geheiratet','Meine Cousine heiratet im Mai.'],
+      ['sich-aergern','sich ärgern','to be annoyed','hat sich geärgert','Ich ärgere mich über den Lärm.'],
+      ['begeistern','begeistern','to thrill, fill with enthusiasm','hat begeistert · sich begeistern für + Akk','Sie kann sich schnell für etwas Neues begeistern.'],
+      ['seufzen','seufzen','to sigh','hat geseufzt','Sie seufzt und nimmt die Treppe.'],
+      ['flüstern','flüstern','to whisper','hat geflüstert','Sie flüstert mir etwas ins Ohr.']
     ]),
     ...V('Veränderung',[
       ['zunehmen','zunehmen','to increase, gain weight','hat zugenommen · Prät. nahm zu','Der Verkehr nimmt zu.'],
@@ -222,7 +253,8 @@ DECK({
       ['vermeiden','vermeiden','to avoid','hat vermieden · Prät. vermied','So vermeiden wir doppelte Arbeit.'],
       ['verhindern','verhindern','to prevent','hat verhindert','Tests verhindern viele Fehler.'],
       ['fördern','fördern','to promote, foster','hat gefördert','Die Firma fördert Weiterbildungen.'],
-      ['beeinflussen','beeinflussen','to influence','hat beeinflusst','Das Wetter beeinflusst meine Laune.']
+      ['beeinflussen','beeinflussen','to influence','hat beeinflusst','Das Wetter beeinflusst meine Laune.'],
+      ['schrumpfen','schrumpfen','to shrink','ist geschrumpft','Das Dorf schrumpft seit Jahren.']
     ]),
     ...V('Arbeit & IT',[
       ['arbeiten','arbeiten','to work','hat gearbeitet'],
@@ -273,7 +305,13 @@ DECK({
       ['bestehen','bestehen','to consist (of); to insist (on); to pass (a test)','hat bestanden · Prät. bestand · aus + Dat / auf + Dat','Das Gespräch besteht aus zwei Teilen.'],
       ['senken','senken','to lower, reduce','hat gesenkt · Prät. senkte','Wir müssen die Kosten senken.'],
       ['sperren','sperren','to close off, block','hat gesperrt · Prät. sperrte','Die Polizei hat die Straße gesperrt.'],
-      ['verschicken','verschicken','to send out, ship','hat verschickt','Die Einladungen sind gestern verschickt worden.']
+      ['verschicken','verschicken','to send out, ship','hat verschickt','Die Einladungen sind gestern verschickt worden.'],
+      ['erhalten','erhalten','to receive (formal)','hat erhalten · Prät. erhielt · er erhält','Haben Sie meine E-Mail erhalten?'],
+      ['zusenden','zusenden','to send to sb. (formal)','hat zugesendet / zugesandt · +Dat','Könnten Sie mir die Unterlagen zusenden?'],
+      ['wahrnehmen','wahrnehmen','to keep (an appointment); to perceive','hat wahrgenommen · Prät. nahm wahr','Leider kann ich den Termin nicht wahrnehmen.'],
+      ['beschliessen','beschließen','to decide, resolve','hat beschlossen','Was haben wir beschlossen?'],
+      ['festhalten','festhalten','to put on record; to hold on to','hat festgehalten','Wir halten fest: Der Termin ist am Montag.'],
+      ['nachreichen','nachreichen','to hand in later, provide later','hat nachgereicht','Die genauen Zahlen reiche ich nach.']
     ]),
     ...V('IT & Technik',[
       ['bereitstellen','bereitstellen','to provide, deploy','hat bereitgestellt','Wir stellen die neue Version heute bereit.'],
@@ -302,7 +340,9 @@ DECK({
       ['nachvollziehen','nachvollziehen','to follow, comprehend','hat nachvollzogen · Prät. vollzog nach','Ich kann den Fehler nicht nachvollziehen.'],
       ['vereinfachen','vereinfachen','to simplify','hat vereinfacht','Das vereinfacht die Wartung.'],
       ['abschalten','abschalten','to switch off, shut down','hat abgeschaltet','Der alte Server wird am Freitag abgeschaltet.'],
-      ['austauschen','austauschen','to replace, exchange','hat ausgetauscht','Die alten Laptops müssen ausgetauscht werden.']
+      ['austauschen','austauschen','to replace, exchange','hat ausgetauscht','Die alten Laptops müssen ausgetauscht werden.'],
+      ['abhaengen','abhängen','to depend','hat abgehangen · von + Dat','Das hängt vom Wetter ab.'],
+      ['aufloesen','auflösen','to resolve, dissolve, remove','hat aufgelöst','Wir müssen diese Abhängigkeit auflösen.']
     ]),
     ...V('Behörden & Geld',[
       ['beantragen','beantragen','to apply for (officially)','hat beantragt','Ich möchte eine Bewilligung beantragen.'],

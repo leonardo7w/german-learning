@@ -9,7 +9,7 @@ DECK({
     '„to make a decision“ = eine Entscheidung <b>treffen</b>, nicht „machen“. Lern sie als ganzen Ausdruck.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="schweiz.html">Schweiz-Wortschatz →</a></nav>'+
-    '<footer>Die Gruppe „Nomen-Verb-Verbindungen“ gehört zu <a href="../lessons/0026-nomen-verb-verbindungen.html">Lektion 26</a>. Tipp: Such dir vor dem nächsten Meeting zwei Sätze aus — und benutz sie wirklich.</footer>',
+    '<footer>Die Gruppe „Nomen-Verb-Verbindungen“ gehört zu <a href="../lessons/0036-nomen-verb-verbindungen.html">Lektion 36</a>. Tipp: Such dir vor dem nächsten Meeting zwei Sätze aus — und benutz sie wirklich.</footer>',
   items:[
     ...R('Nomen-Verb-Verbindungen',[
       ['entscheidung','Wir müssen heute eine Entscheidung ___.','treffen',['nehmen','machen','geben'],'We have to make a decision today.'],

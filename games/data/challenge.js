@@ -105,7 +105,40 @@ DG.challenge={
       nicken zustimmen
       aufwachsen wohnen leben
       zittern befürchten
-      erstatten bezahlen überweisen`),
+      erstatten bezahlen überweisen
+      erhalten bekommen nehmen übernehmen
+      zusenden verschicken weiterleiten mitteilen beilegen nachreichen
+      nachreichen einreichen abgeben ergänzen
+      wahrnehmen einhalten merken sehen
+      merken sich-merken herausfinden sehen verstehen
+      beschliessen entscheiden vereinbaren sich-einigen abschließen
+      festhalten zusammenfassen aufhalten speichern sichern betonen
+      fordern verlangen fragen bitten wünschen fördern
+      schrumpfen sinken abnehmen senken
+      zurückbringen bringen umtauschen mitbringen
+      umkehren umdrehen
+      nachschauen sehen pruefen2 klären herausfinden
+      verreisen reisen fahren
+      schenken geben
+      aufbauen erstellen2 stellen einrichten aufhängen
+      aufhängen hängen
+      auftauchen auftreten verschwinden passieren2
+      zweifeln bezweifeln
+      überwiegen betonen
+      sich-beschweren sich-aergern sich-streiten
+      abhaengen hängen abstellen
+      aufloesen loesen2 beheben entfernen klären
+      zudrücken schließen klemmen
+      anfassen nehmen festhalten
+      aufrufen zurückrufen telefonieren2
+      mitkommen folgen nachvollziehen kommen verstehen
+      flüstern sagen sagen2 sprechen
+      betreten einsteigen
+      begeistern überzeugen genießen
+      aufhalten öffnen warten
+      heiraten sich-einigen
+      brummen klingeln
+      backen kochen`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig
       konsequent streng gründlich einheitlich

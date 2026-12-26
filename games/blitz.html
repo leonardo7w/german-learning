@@ -81,19 +81,20 @@
 <body>
 <div id="app"></div>
 <script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=12"></script>
-<script src="data/answers.js?v=12"></script>
-<script src="data/gender.js?v=12"></script>
+<script src="engine.js?v=13"></script>
+<script src="data/answers.js?v=13"></script>
+<script src="data/gender.js?v=13"></script>
 <script>
 (()=>{
 'use strict';
 // Nouns that also exist with another article are left out: here the word appears without its meaning,
-// so the "wrong" article could be right. Checked for all 479 nouns against Wiktionary data.
+// so the "wrong" article could be right. Checked for all nouns of the deck.
 const SKIP=new Set([
   // two words with different meanings
   'Mensch',   // das Mensch (abwertend, regional)
   'Kunde',    // die Kunde = Nachricht
   'Tag',      // das Tag (HTML)
+  'Ort',      // das Ort (Bergbau)
   'Moment',   // das Moment = Umstand, Drehmoment
   'Bus',      // seltenes zweites Wort, auch die
   'Reis',     // das Reis = Zweig

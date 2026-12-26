@@ -23,22 +23,38 @@
   <p><a id="hub" href="/">Zum Deutsch-Lernzentrum</a></p>
 </div>
 <script>
-// The lessons and cheat sheets were renumbered twice in December 2026. The name after the number never changed, so every old number leads to the new one.
+// The lessons and cheat sheets were renumbered several times in December 2026. The name after the number never changed, so every old number leads to the new one.
 const NOW={
   lessons:{'the-four-cases':1, 'prepositions-and-cases':2, 'adjective-endings':3, 'determiners-der-ein-words':4,
-    'mixed-review-cases-endings':5, 'wo-und-wohin':6, 'woher-aus-von':7, 'hin-und-her':8,
-    'weg-und-lage':9, 'zeit-praepositionen':10, 'grund-und-zweck':11, 'feste-ausdruecke':12,
-    'formelle-praepositionen':13, 'perfekt-praeteritum':14, 'trennbare-verben':15, 'reflexive-verben':16,
-    'imperativ':17, 'zeitformen-im-vergleich':18, 'modalverben-im-vergleich':19, 'verben-mit-praeposition':20,
-    'infinitiv-mit-zu':21, 'bedingungen':22, 'wuensche-und-als-ob':23, 'passiv':24,
-    'passiv-alternativen':25, 'nomen-verb-verbindungen':26, 'partizipien-als-adjektive':27, 'indirekte-rede':28},
+    'mixed-review-cases-endings':5, 'pronomen-und-objekte':6, 'n-deklination':7, 'komparativ-und-superlativ':8,
+    'adjektive-als-nomen':9, 'wo-und-wohin':10, 'woher-aus-von':11, 'hin-und-her':12,
+    'weg-und-lage':13, 'zeit-praepositionen':14, 'grund-und-zweck':15, 'feste-ausdruecke':16,
+    'formelle-praepositionen':17, 'satzmitte':18, 'nicht-und-kein':19, 'weil-dass-ob':20,
+    'zeitsaetze':21, 'deshalb-und-trotzdem':22, 'relativsaetze':23, 'perfekt-praeteritum':24,
+    'trennbare-verben':25, 'reflexive-verben':26, 'imperativ':27, 'zeitformen-im-vergleich':28,
+    'modalverben-im-vergleich':29, 'verben-mit-praeposition':30, 'infinitiv-mit-zu':31, 'bedingungen':32,
+    'wuensche-und-als-ob':33, 'passiv':34, 'passiv-alternativen':35, 'nomen-verb-verbindungen':36,
+    'partizipien-als-adjektive':37, 'indirekte-rede':38, 'vermutungen':39, 'indem-sodass-damit':40,
+    'zweiteilige-konnektoren':41, 'relativsaetze-mit-was-und-wo':42, 'das-wort-es':43, 'adjektive-und-nomen-mit-praeposition':44,
+    'wortbildung':45, 'modalpartikeln':46, 'redewendungen':47, 'formelle-konnektoren':48,
+    'nominalstil':49, 'lange-nomengruppen':50, 'betonung-und-wortstellung':51, 'locker-oder-formell':52,
+    'texte-lesen':53, 'hoeren-im-meeting':54, 'beschwerde-schreiben':55, 'stellungnahme-schreiben':56,
+    'praesentieren-und-diskutieren':57, 'architektur-besprechen':58, 'schweizerdeutsch-verstehen':59},
   reference:{'case-system-cheatsheet':1, 'prepositions-cheatsheet':2, 'adjective-endings-cheatsheet':3, 'determiners-cheatsheet':4,
-    'wo-und-wohin-cheatsheet':6, 'woher-aus-von-cheatsheet':7, 'hin-und-her-cheatsheet':8, 'weg-und-lage-cheatsheet':9,
-    'zeit-praepositionen-cheatsheet':10, 'grund-und-zweck-cheatsheet':11, 'feste-ausdruecke-cheatsheet':12, 'formelle-praepositionen-cheatsheet':13,
-    'perfekt-praeteritum-cheatsheet':14, 'trennbare-verben-cheatsheet':15, 'reflexive-verben-cheatsheet':16, 'imperativ-cheatsheet':17,
-    'zeitformen-cheatsheet':18, 'modalverben-cheatsheet':19, 'verben-mit-praeposition-cheatsheet':20, 'infinitiv-mit-zu-cheatsheet':21,
-    'bedingungen-cheatsheet':22, 'wuensche-und-als-ob-cheatsheet':23, 'passiv-cheatsheet':24, 'passiv-alternativen-cheatsheet':25,
-    'nomen-verb-verbindungen-cheatsheet':26, 'partizipien-als-adjektive-cheatsheet':27, 'indirekte-rede-cheatsheet':28}
+    'pronomen-und-objekte-cheatsheet':6, 'n-deklination-cheatsheet':7, 'komparativ-und-superlativ-cheatsheet':8, 'adjektive-als-nomen-cheatsheet':9,
+    'wo-und-wohin-cheatsheet':10, 'woher-aus-von-cheatsheet':11, 'hin-und-her-cheatsheet':12, 'weg-und-lage-cheatsheet':13,
+    'zeit-praepositionen-cheatsheet':14, 'grund-und-zweck-cheatsheet':15, 'feste-ausdruecke-cheatsheet':16, 'formelle-praepositionen-cheatsheet':17,
+    'satzmitte-cheatsheet':18, 'nicht-und-kein-cheatsheet':19, 'weil-dass-ob-cheatsheet':20, 'zeitsaetze-cheatsheet':21,
+    'deshalb-und-trotzdem-cheatsheet':22, 'relativsaetze-cheatsheet':23, 'perfekt-praeteritum-cheatsheet':24, 'trennbare-verben-cheatsheet':25,
+    'reflexive-verben-cheatsheet':26, 'imperativ-cheatsheet':27, 'zeitformen-cheatsheet':28, 'modalverben-cheatsheet':29,
+    'verben-mit-praeposition-cheatsheet':30, 'infinitiv-mit-zu-cheatsheet':31, 'bedingungen-cheatsheet':32, 'wuensche-und-als-ob-cheatsheet':33,
+    'passiv-cheatsheet':34, 'passiv-alternativen-cheatsheet':35, 'nomen-verb-verbindungen-cheatsheet':36, 'partizipien-als-adjektive-cheatsheet':37,
+    'indirekte-rede-cheatsheet':38, 'vermutungen-cheatsheet':39, 'indem-sodass-damit-cheatsheet':40, 'zweiteilige-konnektoren-cheatsheet':41,
+    'relativsaetze-mit-was-und-wo-cheatsheet':42, 'das-wort-es-cheatsheet':43, 'adjektive-und-nomen-mit-praeposition-cheatsheet':44, 'wortbildung-cheatsheet':45,
+    'modalpartikeln-cheatsheet':46, 'redewendungen-cheatsheet':47, 'formelle-konnektoren-cheatsheet':48, 'nominalstil-cheatsheet':49,
+    'lange-nomengruppen-cheatsheet':50, 'betonung-und-wortstellung-cheatsheet':51, 'locker-oder-formell-cheatsheet':52, 'texte-lesen-cheatsheet':53,
+    'hoeren-im-meeting-cheatsheet':54, 'beschwerde-schreiben-cheatsheet':55, 'stellungnahme-schreiben-cheatsheet':56, 'praesentieren-und-diskutieren-cheatsheet':57,
+    'architektur-besprechen-cheatsheet':58, 'schweizerdeutsch-verstehen-cheatsheet':59}
 };
 const m=location.pathname.match(/^(.*\/)(lessons|reference)\/(\d{4})-([a-z-]+?)(\.html)?$/), n=m&&NOW[m[2]][m[4]];
 if(n&&n!==+m[3]) location.replace(m[1]+m[2]+'/'+String(n).padStart(4,'0')+'-'+m[4]+'.html'+location.hash);

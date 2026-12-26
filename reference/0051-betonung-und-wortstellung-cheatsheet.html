@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Betonung und Wortstellung</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Betonung und Wortstellung</h1>
+  <p class="sub">Was steht vorn, was steht hinten? Referenz 0051 (zu Lektion 51).</p>
+
+  <div class="rule"><b>Vorn:</b> Davon rede ich jetzt, oft mit Gegensatz. · <b>Hinten:</b> Das ist neu.<br>Das Verb bleibt dabei auf Position 2.</div>
+
+  <h2>Ein Satz, viele Anfänge</h2>
+  <table>
+    <tr><th>Position 1</th><th>Satz</th><th>So geht es weiter</th></tr>
+    <tr class="c2"><td class="z">Subjekt: neutral</td><td><b>Ich</b> habe gestern den Vertrag gelesen.</td><td>Dann bin ich ins Bett gegangen.</td></tr>
+    <tr class="c1"><td class="z">Zeit</td><td><b>Gestern</b> habe ich den Vertrag gelesen.</td><td>Heute rufe ich die Bank an.</td></tr>
+    <tr class="c4"><td class="z">Objekt: Gegensatz</td><td><b>Den Vertrag</b> habe ich gestern gelesen.</td><td>Die Rechnung noch nicht.</td></tr>
+    <tr class="c6"><td class="z">Partizip: Gegensatz</td><td><b>Gelesen</b> habe ich den Vertrag.</td><td>Verstanden habe ich ihn nicht.</td></tr>
+  </table>
+
+  <h2>Etwas herausheben</h2>
+  <table>
+    <tr class="c5"><td class="z">Was …, ist …</td><td>Was mir fehlt, ist <b>Schlaf</b>.</td><td>Der wichtige Punkt kommt am Ende.</td></tr>
+    <tr class="c3"><td class="z">Es war …, der/die/das …</td><td>Es war <b>Anna</b>, die geholfen hat.</td><td>Genau sie und niemand anders.</td></tr>
+    <tr class="c6"><td class="z">nicht …, sondern …</td><td><b>Nicht Anna</b> hat angerufen, sondern Paul.</td><td>„Nicht“ steht vor dem falschen Teil.</td></tr>
+    <tr class="c6"><td class="z">nur, sogar</td><td><b>Nur Anna</b> hat es gelesen. / Anna hat <b>nur das</b> gelesen.</td><td>Sie zeigen meistens auf das Wort danach.</td></tr>
+  </table>
+
+  <h2>Sätze verbinden: vom Bekannten zum Neuen</h2>
+  <table>
+    <tr class="c5"><td class="z">Was ist da?</td><td>Auf dem Tisch liegt <b>ein Brief</b>.</td><td>Neu ist der Brief.</td></tr>
+    <tr class="c1"><td class="z">Wo ist er?</td><td>Der Brief liegt <b>auf dem Tisch</b>.</td><td>Neu ist der Ort.</td></tr>
+  </table>
+  <p class="ex">Im Text: Im Wohnzimmer ist ein Kamin. <b>Auf dem Kamin</b> stehen meine Pflanzen.</p>
+
+  <h2>Nach dem letzten Verb</h2>
+  <table>
+    <tr class="c2"><td class="z">Vergleich</td><td>Es hat länger gedauert <b>als geplant</b>. · Er hat so laut gelacht <b>wie immer</b>.</td></tr>
+    <tr class="c2"><td class="z">Nebensatz</td><td>Ich habe ihr gesagt, <b>dass wir später kommen</b>.</td></tr>
+  </table>
+  <p class="ex">Alles Tendenzen: Oft sind mehrere Reihenfolgen richtig, sie klingen nur anders. Beim Sprechen betont auch die Stimme.</p>
+
+  <div class="warn"><b>Drei typische Fehler:</b> „Den Film ich kenne schon“ → Den Film <b>kenne ich</b> schon · „Es war Anna, den …“ → Es war Anna, <b>die</b> … · „Was mich stört, der Lärm ist“ → Was mich stört, <b>ist</b> der Lärm</div>
+
+  <footer>
+    Üben: <a href="../lessons/0051-betonung-und-wortstellung.html">Lektion 51</a> ·
+    <a href="0018-satzmitte-cheatsheet.html">Spickzettel Verb &amp; Satzmitte</a><br>
+    Quellen:
+    <a href="https://www.pravos.unios.hr/pravo-arhiva/download/wortstellung.pdf">Universität Osijek — Wortstellung (PDF)</a> ·
+    <a href="https://www.duden.de/Fachausdr%C3%BCcke-Buchstabe-S">Duden — Spaltsatz und Sperrsatz</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

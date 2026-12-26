@@ -1,4 +1,4 @@
-/* Practice for lesson 22. Exercise types and rules: see training.js. */
+/* Practice for lesson 32. Exercise types and rules: see training.js. */
 TRAINING('wenn',{levels:[[
   [1,'s','Wie wirklich ist das?',{'möglich':['Wenn ich Zeit habe, …','Falls es regnet, …'],'nur gedacht (jetzt)':['Wenn ich Zeit hätte, …','Wenn ich du wäre, …'],'vorbei':['Wenn ich Zeit gehabt hätte, …','Wenn ich dort gewesen wäre, …']},'Präsens: möglich. Konjunktiv II: gedacht. Mit Partizip: zu spät.'],
   [2,'w','Vielleicht scheint morgen die Sonne. ¦ Wenn morgen die Sonne scheint, ___ wir schwimmen.',['gehen','gingen','wären gegangen'],'Das ist möglich → zweimal Präsens.'],

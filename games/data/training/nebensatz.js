@@ -1,0 +1,29 @@
+/* Practice for lesson 20. Exercise types and rules: see training.js. */
+TRAINING('nebensatz',{levels:[[
+  [1,'w','Warum lernst du Deutsch? ¦ Ich lerne Deutsch, ___ meine Kinder hier zur Schule gehen.',['weil','ob','dass'],'Das ist der Grund → weil.'],
+  [2,'w','Ja oder nein? Du weißt es nicht. ¦ Ich weiß nicht, ___ das Café montags offen hat.',['ob','dass','weil'],'Die Antwort ist offen: ja oder nein → ob.'],
+  [3,'w','Er hat keine Zeit. ¦ Welcher Satz ist richtig gebaut?',['Er sagt, dass er keine Zeit hat.','Er sagt, dass er hat keine Zeit.','Er sagt, dass hat er keine Zeit.'],'Nach „dass“ steht das Verb ganz am Ende.'],
+  [4,'w','Welcher Satz ist richtig gebaut?',['Weil es kalt ist, trage ich Handschuhe.','Weil es kalt ist, ich trage Handschuhe.','Weil ist es kalt, trage ich Handschuhe.'],'„Ist“ steht am Ende vom Nebensatz. Nach dem Komma kommt sofort das nächste Verb.'],
+  [5,'w','Es ist jedes Mal das Gleiche. ¦ ___ das Telefon klingelt, bellt der Hund.',['Wenn','Ob','Dass'],'Jedes Mal → wenn.'],
+  [6,'s','dass oder ob?',{'…, dass Leo kommt.':['Ich glaube','Ich hoffe','Ich freue mich'],'…, ob Leo kommt.':['Ich frage mich','Ich möchte fragen','Es ist noch offen']},'Etwas ist offen, ja oder nein → ob. Sonst folgt der Inhalt → dass.'],
+  [7,'s','Wo steht das Verb?',{'auf Position 2':['Heute regnet es.','Ich habe Hunger.','Das Bild gefällt mir.'],'am Ende':['…, weil es regnet.','…, dass ich Hunger habe.','…, ob dir das Bild gefällt.']},'Nach weil, dass und ob steht das Verb am Ende.'],
+  [8,'p','Welcher Grund passt?',[['Ich friere, …','weil das Fenster offen ist.'],['Ich gehe zum Arzt, …','weil mein Knie wehtut.'],['Ich rufe den Techniker an, …','weil der Drucker nicht druckt.'],['Ich gieße die Blumen, …','weil die Erde trocken ist.']],'In jedem Nebensatz steht das Verb am Ende.']
+],[
+  [101,'l','„Der Kurs ist ausgebucht.“ ¦ Auf der Webseite steht, dass der Kurs ___. <small>(zwei Wörter)</small>','ausgebucht ist','Nach „dass“ geht „ist“ ganz ans Ende.'],
+  [102,'l','„Ich kann nicht schwimmen.“ ¦ Ich bleibe am Strand, weil ich ___. <small>(drei Wörter)</small>','nicht schwimmen kann','Zwei Verben am Ende, und „kann“ kommt zuletzt.'],
+  [103,'l','„Kommt Enzo auch mit?“ ¦ Ich bin gespannt, ___ Enzo auch mitkommt. <small>(ein Wort)</small>','ob','Die Frage hat kein Fragewort: ja oder nein → ob.'],
+  [104,'l','„Ich nehme das Rad.“ ¦ Wenn die Sonne scheint, ___ das Rad. <small>(zwei Wörter)</small>','nehme ich','Der Nebensatz ist Position 1, danach kommt sofort das Verb.'],
+  [105,'b','','Weil / du / mir / geholfen / hast, / bin / ich / schon fertig.','„Hast“ steht am Ende vom Nebensatz. Nach dem Komma kommt sofort „bin“.'],
+  [106,'b','','Ich / glaube, / dass / der Laden / schon geschlossen / hat.','Nach „dass“ kommt das Subjekt, und „hat“ steht ganz am Ende.'],
+  [107,'b','Am Bahnhof herrscht Chaos.','Niemand / weiß, / ob / der Zug / heute / fährt.','Fährt der Zug, ja oder nein? → ob. Das Verb steht am Ende.',['Niemand / weiß, / ob / heute / der Zug / fährt.']],
+  [108,'f','Drei Fehler in einer E-Mail an die Musikschule','Liebe Frau Kaya, wir freuen uns, dass meine Tochter bei Ihnen [hat einen Platz>einen Platz hat>nach „dass“ steht das Verb am Ende]. Sie möchte wissen, [wenn>ob>ja oder nein → ob] die Stunde am Montag stattfindet. Weil am Montag Feiertag ist, [wir könnten>könnten wir>nach dem Komma kommt sofort das Verb] auch am Mittwoch kommen. Viele Grüße']
+],[
+  [201,'t','Ohne Schlüssel','Gestern war ich spät zu Hause, {weil/dass/ob|der Grund → weil} ich den letzten Zug verpasst hatte. An der Tür habe ich gemerkt, {dass/das/ob|der Inhalt, und das Verb steht am Ende → dass} mein Schlüssel noch im Büro lag. Ich habe mich gefragt, {ob/wenn/dass|ja oder nein → ob} meine Mitbewohnerin schon schlief. Weil sie abends immer lange liest, {war sie/sie war/war|Nebensatz auf Position 1, dann das Verb} zum Glück noch wach. {Wenn/Ob/Dass|jedes Mal → wenn} ich jetzt aus dem Büro gehe, {prüfe ich/ich prüfe/ich zu prüfen|nach dem Komma kommt sofort das Verb} zuerst meine Tasche.'],
+  [202,'f','Drei Fehler im Teamchat','Hallo zusammen, ich finde es gut, [das>dass>„dieses“ passt nicht → dass] wir jetzt flexibel arbeiten. Leider weiß ich noch nicht, ob ich am Freitag [kann kommen>kommen kann>zwei Verben: „kann“ kommt zuletzt]. Ich gebe euch morgen Bescheid. Wenn es nicht klappt, [ich schicke>schicke ich>nach dem Komma kommt sofort das Verb] euch meine Notizen.'],
+  [203,'w','Vor der langen Reise beruhigst du deine Mutter. ¦ Ich verspreche dir, ___ ich jeden Tag anrufe.',['dass','das','ob'],'„Dieses“ passt nicht, und das Verb steht am Ende → dass mit zwei s.'],
+  [204,'w','Welcher Satz ist richtig gebaut?',['Sie ist froh, dass sie den Kurs gemacht hat.','Sie ist froh, dass sie hat den Kurs gemacht.','Sie ist froh, dass hat sie den Kurs gemacht.'],'Zuerst das Partizip, ganz zuletzt „hat“.'],
+  [205,'w','Frau Kunz sagt: „Ich weiß schon, ob ich die Stelle bekomme.“ ¦ Was weißt du jetzt?',['Sie kennt die Antwort, aber du nicht.','Sie bekommt die Stelle sicher.','Sie bekommt die Stelle sicher nicht.'],'„Ob“ lässt offen, ob die Antwort Ja oder Nein ist. Mit „dass“ wäre es klar: Sie bekommt die Stelle.'],
+  [206,'l','„Haben Sie die Rechnung schon bezahlt?“ ¦ Der Kundendienst fragt, ob ich die Rechnung schon ___. <small>(bezahlen · Perfekt · zwei Wörter)</small>','bezahlt habe','Zuerst das Partizip, zuletzt „habe“. Aus „Sie“ wird „ich“.'],
+  [207,'l','Auf Englisch: „I don’t know if he is coming.“ ¦ Ich weiß nicht, ___. <small>(drei Wörter)</small>','ob er kommt|ob er mitkommt','Ja oder nein → ob. Das Verb steht am Ende.'],
+  [208,'b','','Wenn / mein Sohn / Krimis / sieht, / kann / er / nicht einschlafen.','„Sieht“ und „kann“ treffen sich am Komma.',['Wenn / er / Krimis / sieht, / kann / mein Sohn / nicht einschlafen.']]
+]]});

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 13 — Weg und Lage: durch, über, um, an … vorbei</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:var(--faint,#6d748a);}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:var(--field,#fff);
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:var(--on,#fff);}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:var(--soft,#fafbff); min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:var(--soft,#fafbff);}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 13 · Präpositionen: Weg</div>
+  <h1>Durch den Park, am Kiosk vorbei</h1>
+  <p class="lead">Bisher ging es um Start und Ziel. Jetzt kommt der Teil dazwischen: Die Präposition <span class="de">zeichnet den Weg</span>.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Eine Frau mit Koffer fragt dich auf der Straße nach dem Weg. Du sagst: „Gehen Sie über die Brücke, am Kiosk vorbei und dann durch den
+    Park.“ Und wenn dir jemand den Weg erklärt, siehst du ihn vor dir wie auf einer Karte. Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: ein Park, sechs Wege</h2>
+    <p>Der Park bleibt gleich, nur die Linie ändert sich. Tippe die Knöpfe der Reihe nach an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Weg wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Stell dir die Linie vor</b><br>hinein und wieder hinaus: durch · von Seite zu Seite: über<br>außen herum: um · daneben und weiter: an … vorbei · am Rand mit: entlang</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Auf die andere Seite oder am Rand mit?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">ÜBER</span><p class="s">Geh <mark>über die</mark> Straße.</p><p class="en">Danach bist du auf der anderen Seite.</p></div>
+      <div class="c5"><span class="pill">ENTLANG</span><p class="s">Geh die Straße <mark>entlang</mark>.</p><p class="en">Du folgst der Straße und bleibst auf deiner Seite.</p></div>
+    </div>
+
+    <h3>2. Weitergehen oder stehen bleiben?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">AN … VORBEI</span><p class="s">Geh <mark>am</mark> Kiosk <mark>vorbei</mark>.</p><p class="en">Der Kiosk ist nur ein Zeichen. Du gehst weiter.</p></div>
+      <div class="c6"><span class="pill">BIS ZU</span><p class="s">Geh <mark>bis zum</mark> Kiosk.</p><p class="en">Dort ist Schluss, oder dort passiert etwas Neues.</p></div>
+    </div>
+
+    <h3>3. Tunnel oder Brücke?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">DURCH</span><p class="s">Wir fahren <mark>durch den</mark> Tunnel.</p><p class="en">Rundherum ist etwas: ein Wald, eine Tür, eine Stadt.</p></div>
+      <div class="c3"><span class="pill">ÜBER</span><p class="s">Wir fahren <mark>über die</mark> Brücke.</p><p class="en">Oben ist es offen: ein Platz, eine Kreuzung, die Grenze.</p></div>
+    </div>
+
+    <h3>4. Mit Kontakt oder ohne?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">AUF</span><p class="s">Das Buch liegt <mark>auf dem</mark> Tisch.</p><p class="en">Es berührt den Tisch.</p></div>
+      <div class="c3"><span class="pill">ÜBER</span><p class="s">Die Lampe hängt <mark>über dem</mark> Tisch.</p><p class="en">Dazwischen ist Luft.</p></div>
+    </div>
+    <p class="en">Und an einer senkrechten Fläche: Das Bild hängt <b>an der</b> Wand. „Auf der Wand“ sagt man dafür nicht.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Fälle und Stellung</h2>
+    <table>
+      <tr><th>Präposition</th><th>Fall</th><th>Beispiel</th></tr>
+      <tr class="c1"><td><mark>durch</mark></td><td>Akkusativ</td><td>durch den Park</td></tr>
+      <tr class="c2"><td><mark>um … (herum)</mark></td><td>Akkusativ</td><td>um den Park herum, um die Ecke</td></tr>
+      <tr class="c3"><td><mark>über</mark> (Weg)</td><td>Akkusativ</td><td>über den Platz, über die Brücke</td></tr>
+      <tr class="c4"><td><mark>an … vorbei</mark></td><td>Dativ</td><td>am Park vorbei, an der Post vorbei</td></tr>
+      <tr class="c5"><td><mark>entlang</mark></td><td>Akkusativ, danach „entlang“</td><td>den Fluss entlang</td></tr>
+      <tr class="c5"><td><mark>an … entlang</mark></td><td>Dativ</td><td>am Fluss entlang</td></tr>
+      <tr class="c6"><td><mark>bis zu</mark></td><td>Dativ</td><td>bis zum Park, bis zur Kreuzung</td></tr>
+      <tr class="c2"><td><mark>gegenüber</mark></td><td>Dativ</td><td>gegenüber dem Bahnhof, dem Bahnhof gegenüber</td></tr>
+    </table>
+    <div class="tip"><b>„bis“ allein geht nur ohne Artikel:</b> bis Bern, bis hierher, bis Montag. Mit Artikel brauchst du eine zweite Präposition: bis <b>zum</b> Bahnhof, bis <b>an die</b> Tür.</div>
+    <div class="tip" style="margin-top:10px"><b>„entlang“ hat mehrere Muster:</b> „den Fluss entlang“ und „am Fluss entlang“ sind im Alltag am sichersten. In Texten steht es auch davor, mit Genitiv: entlang des Flusses.
+      🇨🇭 In der Schweiz liest du auch „dem Fluss entlang“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Stell dir zuerst die Linie vor. Es fehlt jedes Mal genau ein Wort.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Der Weg zum Café</h2>
+    <p>Du hast mit Freunden ein Café als Treffpunkt ausgemacht. Der Weg ist orange. Beschreib ihn mit der Karte.</p>
+    <div id="karte"></div>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Ich beschreibe dir meinen Arbeitsweg. Zeichne ihn in Worten nach, damit ich sehe, ob ich ihn richtig erklärt habe.“</li>
+      <li>„Spiel eine Touristin in Zürich und frag mich nach dem Weg.“</li>
+      <li>„Wann sage ich <i>über</i>, wann <i>auf</i> und wann <i>an</i>?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=weg" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Weg und Lage →</a>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0012-hin-und-her.html">← hin &amp; her</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0014-zeit-praepositionen.html">Zeit-Präpositionen →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0013-weg-und-lage-cheatsheet.html">Spickzettel: Weg &amp; Lage</a> ·
+    <a href="0012-hin-und-her.html">Lektion 12: hin &amp; her</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://deutschegrammatik20.de/praepositionen/die-bedeutung-der-prapositionen-ubersicht/die-bedeutung-der-prapositionen-entlang/">Deutsche Grammatik 2.0 — entlang</a> ·
+    <a href="https://grammis.ids-mannheim.de/praepositionen/299312">grammis — entlang</a> ·
+    <a href="https://mein-deutschbuch.de/lokale-praepositionen/">mein-deutschbuch.de — Lokale Präpositionen</a> ·
+    <a href="https://quillbot.com/de/blog/praepositionen/praepositionen-mit-akkusativ/">QuillBot — Präpositionen mit Akkusativ</a>.
+    <br>Lektion 0013 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=4"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+Aufwaermen('ausreisser','rueckwaerts');
+
+const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
+const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
+const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// ein Park und eine Linie; Pfeilspitze am Ende (Richtung dx, dy)
+const park=(d,x,y,dx,dy)=>{const n=Math.hypot(dx,dy),a=dx/n*9,b=dy/n*9;return '<svg viewBox="0 0 240 96" width="240" height="96" style="display:block;max-width:100%" aria-hidden="true"><rect x="80" y="26" width="80" height="44" rx="8" fill="var(--pic-park,#cfe8d3)" stroke="var(--good,#1d7a46)" stroke-width="2"/><text class="emo" x="120" y="53" text-anchor="middle" font-size="16">🌳</text>'+
+  `<path d="${d}" fill="none" stroke="var(--warm,#b8521a)" stroke-width="3.5" stroke-linejoin="round"/><path d="M${x+a} ${y+b}L${x-b*.7} ${y+a*.7}L${x+b*.7} ${y-a*.7}z" fill="var(--warm,#b8521a)"/></svg>`;};
+steps('trip','stage',[
+ ['c1','durch',park('M14 40H222',220,40,1,0)+'<p class="s">Ich gehe {durch} den Park.</p><p class="job">Hinein und auf der anderen Seite wieder hinaus.</p><p>durch die Stadt, durch den Tunnel, durch die Tür</p>'],
+ ['c2','um … herum',park('M14 48H66V14H174V84H70',72,84,-1,0)+'<p class="s">Ich gehe {um} den Park {herum}.</p><p class="job">Außen, ohne ihn zu betreten.</p><p>um das Haus herum, um den See, um die Ecke</p>'],
+ ['c3','über','<svg viewBox="0 0 240 96" width="240" height="96" style="display:block;max-width:100%" aria-hidden="true"><rect x="0" y="32" width="240" height="32" fill="var(--pic-road,#dfe3ee)"/><path d="M6 48H234" stroke="var(--pic-dash,#fff)" stroke-width="3" stroke-dasharray="14 10"/><path d="M120 92V12" stroke="var(--warm,#b8521a)" stroke-width="3.5"/><path d="M113 14l7-12 7 12z" fill="var(--warm,#b8521a)"/></svg><p class="s">Ich gehe {über} die Straße.</p><p class="job">Von einer Seite auf die andere, oben drüber.</p><p>über die Brücke, über den Platz, über die Grenze</p>'],
+ ['c4','an … vorbei',park('M14 84H222',220,84,1,0)+'<p class="s">Ich gehe {am} Park {vorbei}.</p><p class="job">Daneben und dann weiter.</p><p>am Kiosk vorbei, an der Schule vorbei</p>'],
+ ['c5','entlang',park('M78 78H164',162,78,1,0)+'<p class="s">Ich gehe {am} Park {entlang}.</p><p class="job">Am Rand mit, so lang wie der Park ist.</p><p>den Fluss entlang, am Ufer entlang, die Straße entlang</p>'],
+ ['c6','bis zu',park('M14 48H66',64,48,1,0)+'<p class="s">Ich gehe {bis zum} Park.</p><p class="job">Dort ist das Ende.</p><p>bis zur Kreuzung, bis zum Lift, bis nach Bern</p>']
+]);
+
+mc('partA',[
+ ['Auf dem Platz ist eine große Baustelle. Niemand darf hinein.',['Geh über den Platz.','Geh um den Platz herum.'],1,'Nur außen ist frei → <b>um</b> den Platz <b>herum</b>. „Über den Platz“ führt mitten durch die Baustelle.'],
+ ['Deine Freundin soll beim Kiosk nicht anhalten. Er zeigt ihr nur, dass sie richtig ist.',['Geh am Kiosk vorbei.','Geh bis zum Kiosk.'],0,'Sie geht weiter → <b>an</b> … <b>vorbei</b>. „Bis zum Kiosk“ hieße, dass dort das Ziel ist.'],
+ ['Zwischen dem Café und der Apotheke liegt die Straße. Wer im Café sitzt, sieht die Tür der Apotheke.',['Das Café ist neben der Apotheke.','Das Café ist gegenüber der Apotheke.'],1,'Andere Straßenseite → <b>gegenüber</b>. „Neben“ heißt: auf derselben Seite, Haus an Haus.'],
+ ['Du gehst eine Stunde spazieren, und das Wasser ist die ganze Zeit links von dir.',['Ich gehe den Fluss entlang.','Ich gehe über den Fluss.'],0,'Du folgst dem Wasser → den Fluss <b>entlang</b>. „Über den Fluss“ gehst du auf einer Brücke.']
+]);
+
+wr('partB',[
+ ['Der Zug fährt zwanzig Minuten lang ___ den Tunnel.','durch','Hinein und wieder hinaus → <b>durch</b> + Akkusativ.'],
+ ['Nimm die Brücke dort. Wenn du ___ die Brücke gehst, bist du schon in der Altstadt.','über|ueber','Von einer Seite auf die andere → <b>über</b> + Akkusativ.'],
+ ['Der Bäcker ist ganz nah, gleich ___ die Ecke.','um','Ein fester Ausdruck: <b>um</b> die Ecke.'],
+ ['Jeden Morgen joggen wir zwei Kilometer am Ufer ___. <span class="ctx">(immer am Rand mit)</span>','entlang','An + Dativ … <b>entlang</b>: am Ufer entlang.'],
+ ['Das Hotel ist gegenüber ___ Rathaus. <span class="ctx">(das Rathaus)</span>','dem|vom|von dem','Gegenüber + Dativ → gegenüber <b>dem</b> Rathaus. Im Gespräch hörst du auch „gegenüber vom Rathaus“.']
+]);
+
+rf('partC',[
+ ['Gehen Sie bis den Bahnhof und dann nach links.',false,'<b>Falsch.</b> Vor einem Artikel braucht „bis“ eine zweite Präposition: <b>bis zum</b> Bahnhof.'],
+ ['Der Bus fährt direkt an der Schule vorbei.',true,'<b>Richtig.</b> <b>An</b> + Dativ … <b>vorbei</b>.'],
+ ['Das neue Bild hängt schon auf der Wand.',false,'<b>Falsch.</b> Eine Wand ist senkrecht → <b>an der</b> Wand.'],
+ ['Über dem Sofa hängt eine alte Uhr.',true,'<b>Richtig.</b> Zwischen Uhr und Sofa ist Luft, und die Frage ist „wo?“ → über + Dativ.']
+]);
+
+$('karte').innerHTML='<svg viewBox="0 0 360 250" style="display:block;width:100%;max-width:520px;margin:10px auto" role="img" aria-label="Karte: Bahnhof links oben, dann Brücke, Kiosk, Park, Kirche und unten das Café">'+
+ '<rect width="360" height="250" rx="10" fill="var(--pic-land,#f6f3ea)"/><path d="M98 0c14 60-10 120 6 250" fill="none" stroke="var(--pic-water,#a9cdf0)" stroke-width="26"/><rect x="78" y="48" width="48" height="20" fill="var(--pic-box,#c9b79c)" stroke="var(--pic-wood,#8a7a5f)"/>'+
+ '<rect x="212" y="26" width="120" height="84" rx="10" fill="var(--pic-park,#cfe8d3)" stroke="var(--good,#1d7a46)"/><text class="emo" x="300" y="92" font-size="20">🌳</text><path d="M150 180V250" stroke="var(--pic-path,#dfd8c6)" stroke-width="22"/>'+
+ '<g font-size="22"><text class="emo" x="18" y="46">🚉</text><text class="emo" x="156" y="44">📰</text><text class="emo" x="258" y="184">⛪</text><text class="emo" x="172" y="236">☕</text><text class="emo" x="108" y="236">📚</text></g>'+
+ '<g font-size="11" font-weight="700" fill="var(--pic-ink,#3c4256)"><text x="8" y="86">Bahnhof</text><text x="82" y="42">Brücke</text><text x="152" y="82">Kiosk</text><text x="222" y="42">Park</text><text x="250" y="200">Kirche</text><text x="200" y="230">Café</text><text x="98" y="210">Bibliothek</text></g>'+
+ '<path d="M44 58H268V130H312V216H242" fill="none" stroke="var(--warm,#b8521a)" stroke-width="4" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M244 209l-13 7 13 7z" fill="var(--warm,#b8521a)"/></svg>';
+mc('partD',[
+ ['„Vom Bahnhof gehst du zuerst ___ Brücke.“',['um die','unter der','über die'],2,'Von einer Seite des Flusses auf die andere → <b>über die</b> Brücke.'],
+ ['„Danach gehst du ___.“',['am Kiosk vorbei','um den Kiosk herum','durch den Kiosk'],0,'Der Kiosk steht neben dem Weg, und du gehst weiter → <b>am</b> Kiosk <b>vorbei</b>.']
+]);
+wr('partD',[
+ ['„Dann führt der Weg ___ den Park.“ <span class="ctx">(hinein und wieder hinaus · ein Wort)</span>','durch','Auf einer Seite hinein, unten wieder hinaus → <b>durch</b> den Park.'],
+ ['„Die Kirche steht im Weg. Also gehst du ___ die Kirche herum.“ <span class="ctx">(ein Wort)</span>','um','Außen herum → <b>um</b> die Kirche <b>herum</b>.']
+]);
+mc('partD',[['„Das Café ist dann direkt ___ Bibliothek, nur die Straße liegt dazwischen.“',['neben der','gegenüber der','hinter der'],1,'Auf der anderen Straßenseite → <b>gegenüber</b> der Bibliothek.']]);
+tally();
+</script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="merken.js?v=1"></script>
+</body>
+</html>

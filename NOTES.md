@@ -113,13 +113,13 @@ The user reset the progress when this was introduced (December 2026), so there i
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=12`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=13`); boxes 1–5 come back after 0/1/3/7/21 days.
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
   | --- | --- | --- |
-  | `gender.html` | `gender` | 479 nouns with plural, 11 topics |
-  | `verbs.html` | `meaning` | 283 verbs with past forms |
+  | `gender.html` | `gender` | 612 nouns with plural, 11 topics |
+  | `verbs.html` | `meaning` | 323 verbs with past forms |
   | `verb-prepositions.html` | `prep` | 91 verb + preposition + case pairs |
   | `perfekt.html` | `aux` | 130 verbs: haben/sein, Partizip II, Präteritum |
   | `adjektive.html` | `meaning` | 97 adjectives |
@@ -145,10 +145,10 @@ The user reset the progress when this was introduced (December 2026), so there i
 
 ### Practice stops (`games/training.html`)
 - The user asked (December 2026) for practice **interleaved with the lessons**, to go deeper into each area. Every lesson is followed by a stop: the row
-  under its tile on the hub, the box „Jetzt vertiefen“ at the end of the lesson, and the overview `training.html`. 23 lessons have an own pack; the
-  others (03, 05, 14, 18, 19) lead to the game made for them. Each part of the course ends with a „Zwischenstopp“ (12 mixed exercises).
+  under its tile on the hub, the box „Jetzt vertiefen“ at the end of the lesson, and the overview `training.html`. 53 lessons have an own pack; the
+  others (03, 05, 24, 28, 29, 54) lead to the game made for them. Each part of the course ends with a „Zwischenstopp“ (12 mixed exercises).
 - Three levels per pack: **Erkennen** (choose, sort, match), **Anwenden** (type, build sentences, find a mistake), **Profi** (whole texts, fine
-  differences). Rounds of 8, star from 6 right. Preposition packs hold 33–34 exercises, the others 24; 626 in total.
+  differences). Rounds of 8, star from 6 right. Preposition packs hold 33–34 exercises, the others 24; 1,346 in total.
 - **The user will ask to adjust the difficulty after trying the lessons.** Where to turn: add or move exercises in `games/data/training/<topic>.js`
   (levels are three plain lists); round length, star threshold and level names are constants at the top of `games/training.js`.
 - Files: `training.js` (engine; the comment at the top explains the seven exercise types `w l s b f p t`), `training-bilder.js` (drawings, the place
@@ -175,20 +175,21 @@ comparison game needs a data file, its own views and `DG.compare({…})`.
 
 ## Teaching sequence
 The user asked (December 2026) for lessons in increasing complexity with everything about verbs in one row, and later for a whole part on prepositions
-**before** the verbs („always confusing in/aus/hin-her-aus“). File number = position = label on the page = number of the cheat sheet.
+**before** the verbs („always confusing in/aus/hin-her-aus“), then for all topics still missing for B1, B2 and C1. All verb lessons stay in one row. File number = position = label on the page = number of the cheat sheet.
 
 The learning records and the score log above use the **first** numbers. How they moved:
 
-| Lesson | first | after the verbs were added | now |
-| --- | --- | --- | --- |
-| adjective endings | 0002 | 0003 | 0003 |
-| review | 0003 | 0005 | 0005 |
-| prepositions | 0004 | 0002 | 0002 |
-| determiners | 0005 | 0004 | 0004 |
-| Perfekt & Präteritum | 0006 | 0006 | 0014 |
-| tenses | 0007 | 0010 | 0018 |
-| modal verbs | 0008 | 0011 | 0019 |
-| all other verb lessons | – | 0007–0020 | + 8 |
+| Lesson | first | with the verbs | with the prepositions | now (59 lessons) |
+| --- | --- | --- | --- | --- |
+| adjective endings | 0002 | 0003 | 0003 | 0003 |
+| review | 0003 | 0005 | 0005 | 0005 |
+| prepositions | 0004 | 0002 | 0002 | 0002 |
+| determiners | 0005 | 0004 | 0004 | 0004 |
+| Perfekt & Präteritum | 0006 | 0006 | 0014 | 0024 |
+| tenses | 0007 | 0010 | 0018 | 0028 |
+| modal verbs | 0008 | 0011 | 0019 | 0029 |
+| all other verb lessons | – | 0007–0020 | 0015–0028 | 0025–0038 |
+| preposition lessons | – | – | 0006–0013 | 0010–0017 |
 
 `404.html` sends every old address to the page with the same name after the number.
 
@@ -200,54 +201,88 @@ The learning records and the score log above use the **first** numbers. How they
 | 03 | Adjektivendungen | the signal appears exactly once | – | endungen | done, 38/40 |
 | 04 | Artikelwörter | der-words, ein-words | kette + ausreisser | `artikel` | done, 19/26 |
 | 05 | Gemischte Wiederholung | repeatable drill, 8 random questions | – | challenge | repeat often |
+| 06 | Pronomen & Objekte | person before thing, but a short pronoun jumps forward | ausreisser + kiste | `pronomen` | new |
+| 07 | n-Deklination | some masculine nouns take -(e)n everywhere except in the nominative singular | detektiv + bild | `ndekl` | new |
+| 08 | Vergleiche | so … wie, -er als, am -sten | fehler + tempo | `vergleich` | new |
+| 09 | Adjektive als Nomen | a noun by spelling, an adjective by ending | ausreisser + rueckwaerts | `adjnomen` | new |
 | | **Teil 2: Präpositionen (about A2–B2)** | | | | |
-| 06 | Wo & wohin | the kind of place decides: in, nach, zu, an, auf | detektiv + kette | `wohin` | new |
-| 07 | Woher: aus & von | in → aus, an/bei/auf → von | fehler + bild | `woher` | new |
-| 08 | hin & her | where do you stand? hinaus, heraus, raus, draußen | tempo + kiste | `hinher` | new |
-| 09 | Weg & Lage | the preposition draws the way: durch, um, an … vorbei | ausreisser + rueckwaerts | `weg` | new |
-| 10 | Zeit-Präpositionen | point or stretch: vor, seit, ab, bis | detektiv + tempo | `zeit` | new |
-| 11 | Grund & Zweck | aus Angst (I decide) or vor Angst (it happens) | kette + kiste | `grund`, konnektoren | new |
-| 12 | Feste Ausdrücke | six families: im Internet, auf Deutsch | rueckwaerts + bild | `fest` | new |
-| 13 | Formelle Präpositionen | aufgrund, laut, gemäß: letters from offices (B2–C1) | fehler + ausreisser | `formell` | new |
-| | **Teil 3: Verben, Grundlagen (about B1)** | | | | |
-| 14 | Perfekt & Präteritum | spoken vs. written | tempo + bild | perfekt, tresor |  |
-| 15 | Trennbare Verben | the stress decides | fehler + detektiv | `trennbar` | new |
-| 16 | Reflexive Verben | mich or mir | rueckwaerts + kiste | `reflexiv` | new |
-| 17 | Imperativ | three forms, six tones | bild + ausreisser | `imperativ` | new |
-| | **Teil 4: Verben, Aufbau (about B1–B2)** | | | | |
-| 18 | Zeitformen | tense ≠ time | kette + fehler | zeitmaschine |  |
-| 19 | Modalverben | four contrast pairs | detektiv + kiste | modalverben |  |
-| 20 | Verben mit Präposition | thing: darauf, person: auf ihn | tempo + rueckwaerts | `darauf`, verb-prepositions | new |
-| 21 | Infinitiv mit „zu“ | same person: zu, other person: dass | bild + kette | `zu`, satzbau | new |
-| 22 | Bedingungen | haben / hätten / gehabt hätten | fehler + kiste | `wenn`, tresor | new |
-| 23 | Wünsche & „als ob“ | Konjunktiv II = distance from reality | ausreisser + tempo | `wunsch` | new |
-| 24 | Passiv | what happens, not who does it | detektiv + ausreisser | `passiv` | new |
-| | **Teil 5: Verben, Richtung C1 (about B2–C1)** | | | | |
-| 25 | Passiv-Alternativen | one meaning, five ways | kiste + bild | `passiv2` | new |
-| 26 | Nomen-Verb-Verbindungen | the noun carries the meaning | rueckwaerts + fehler | `nomenverb`, redemittel | new |
-| 27 | Partizipien als Adjektive | steigend = now, gestiegen = done | kette + tempo | `partizip` | new |
-| 28 | Indirekte Rede | „I only pass it on“: Konjunktiv I | detektiv + rueckwaerts | `indirekt`, story | new |
+| 10 | Wo & wohin | the kind of place decides: in, nach, zu, an, auf | detektiv + kette | `wohin` | new |
+| 11 | Woher: aus & von | in → aus, an/bei/auf → von | fehler + bild | `woher` | new |
+| 12 | hin & her | where do you stand? hinaus, heraus, raus, draußen | tempo + kiste | `hinher` | new |
+| 13 | Weg & Lage | the preposition draws the way: durch, um, an … vorbei | ausreisser + rueckwaerts | `weg` | new |
+| 14 | Zeit-Präpositionen | point or stretch: vor, seit, ab, bis | detektiv + tempo | `zeit` | new |
+| 15 | Grund & Zweck | aus Angst (I decide) or vor Angst (it happens) | kette + kiste | `grund`, konnektoren | new |
+| 16 | Feste Ausdrücke | six families: im Internet, auf Deutsch | rueckwaerts + bild | `fest` | new |
+| 17 | Formelle Präpositionen | aufgrund, laut, gemäß: letters from offices (B2–C1) | fehler + ausreisser | `formell` | new |
+| | **Teil 3: Satzbau, Grundlagen (about B1)** | | | | |
+| 18 | Verb & Satzmitte | the verb stays on position 2, everything else moves around it | kette + rueckwaerts | `satzmitte`, satzbau | new |
+| 19 | nicht & kein | kein for nouns with ein or without article, nicht for the rest | detektiv + bild | `nicht` | new |
+| 20 | weil, dass, ob | the conjunction sends the verb to the end | fehler + kette | `nebensatz`, satzbau | new |
+| 21 | als, wenn, bevor | a timeline shows what comes first | tempo + kiste | `zeitsatz`, konnektoren | new |
+| 22 | deshalb & trotzdem | one pair of facts, three kinds of linking | ausreisser + bild | `deshalb`, konnektoren | new |
+| 23 | Relativsätze | gender from the noun before, case from the job inside the clause | detektiv + fehler | `relativ`, satzbau | new |
+| | **Teil 4: Verben, Grundlagen (about B1)** | | | | |
+| 24 | Perfekt & Präteritum | spoken vs. written | tempo + bild | perfekt, tresor |  |
+| 25 | Trennbare Verben | the stress decides | fehler + detektiv | `trennbar` | new |
+| 26 | Reflexive Verben | mich or mir | rueckwaerts + kiste | `reflexiv` | new |
+| 27 | Imperativ | three forms, six tones | bild + ausreisser | `imperativ` | new |
+| | **Teil 5: Verben, Aufbau (about B1–B2)** | | | | |
+| 28 | Zeitformen | tense ≠ time | kette + fehler | zeitmaschine |  |
+| 29 | Modalverben | four contrast pairs | detektiv + kiste | modalverben |  |
+| 30 | Verben mit Präposition | thing: darauf, person: auf ihn | tempo + rueckwaerts | `darauf`, verb-prepositions | new |
+| 31 | Infinitiv mit „zu“ | same person: zu, other person: dass | bild + kette | `zu`, satzbau | new |
+| 32 | Bedingungen | haben / hätten / gehabt hätten | fehler + kiste | `wenn`, tresor | new |
+| 33 | Wünsche & „als ob“ | Konjunktiv II = distance from reality | ausreisser + tempo | `wunsch` | new |
+| 34 | Passiv | what happens, not who does it | detektiv + ausreisser | `passiv` | new |
+| | **Teil 6: Verben, Richtung C1 (about B2–C1)** | | | | |
+| 35 | Passiv-Alternativen | one meaning, five ways | kiste + bild | `passiv2` | new |
+| 36 | Nomen-Verb-Verbindungen | the noun carries the meaning | rueckwaerts + fehler | `nomenverb`, redemittel | new |
+| 37 | Partizipien als Adjektive | steigend = now, gestiegen = done | kette + tempo | `partizip` | new |
+| 38 | Indirekte Rede | „I only pass it on“: Konjunktiv I | detektiv + rueckwaerts | `indirekt`, story | new |
+| 39 | Vermutungen | how sure are you, and who says so? | kette + kiste | `vermutung`, modalverben | new |
+| | **Teil 7: Satzbau, Aufbau (about B2)** | | | | |
+| 40 | indem, sodass, damit | means, result or aim | tempo + rueckwaerts | `indem`, konnektoren | new |
+| 41 | zwar … aber | the first part announces the second | ausreisser + kiste | `zweiteilig`, konnektoren | new |
+| 42 | Relativsätze: was, wo | no ordinary noun before the clause: was, wo, wer | detektiv + kette | `relativ2` | new |
+| 43 | Das Wort „es“ | when es must stay and when it disappears | fehler + bild | `es` | new |
+| | **Teil 8: Wortschatz & Ton (about B2)** | | | | |
+| 44 | stolz auf, Lust auf | word families keep or change the preposition | ausreisser + tempo | `adjpraep`, verb-prepositions | new |
+| 45 | Wortbildung | the last part decides article and meaning | detektiv + rueckwaerts | `wortbildung`, gender | new |
+| 46 | doch, mal, ja | they carry the tone, not the content | fehler + kiste | `partikel` | new |
+| 47 | Redewendungen | 17 idioms by situation, fixed form, register | kette + bild | `idiom` | new |
+| | **Teil 9: Stil, Richtung C1 (about C1)** | | | | |
+| 48 | Formelle Konnektoren | every formal connector has an everyday partner | detektiv + tempo | `konnektor`, konnektoren | new |
+| 49 | Nominalstil | clause ↔ noun phrase | fehler + rueckwaerts | `nominal` | new |
+| 50 | Lange Nomengruppen | find article and noun, unpack from the back | kette + ausreisser | `nomengruppe` | new |
+| 51 | Betonung | what stands first gets weight | kiste + bild | `betonung`, satzbau | new |
+| 52 | Locker oder formell? | one message, three tones | fehler + tempo | `register`, codereview | new |
+| | **Teil 10: Lesen, Hören, Schreiben, Sprechen (about B2–C1)** | | | | |
+| 53 | Lange Texte lesen | five steps for one text | kette + rueckwaerts | `lesen` | new |
+| 54 | Hören im Meeting | who does what until when (browser voice) | detektiv + ausreisser | diktat | new |
+| 55 | Eine Beschwerde schreiben | facts, demand, date, politely | rueckwaerts + bild | `beschwerde`, redemittel | new |
+| 56 | Stellung nehmen | opinion, reasons, counter-argument, conclusion | detektiv + kiste | `stellungnahme`, redemittel | new |
+| 57 | Präsentieren & diskutieren | lead through a talk, buy time, disagree politely | kette + tempo | `vortrag`, redemittel | new |
+| 58 | Architektur besprechen | explain and defend a decision | fehler + ausreisser | `architektur`, codereview | new |
+| 59 | Schweizerdeutsch verstehen | recognise sounds and words, never write dialect | rueckwaerts + kiste | `mundart`, schweiz | new |
 
 - "new" = written in one go in December 2026, not yet tried by the user. Ask for scores and adjust: maybe too much at once, so
   suggest one lesson per session, then its practice stop (first star), and the review drill (05) or „Heute wiederholen“ in between.
-- **Model for new lessons:** `lessons/0022-bedingungen.html`: goal, shared warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one
+- **Model for new lessons:** `lessons/0032-bedingungen.html`: goal, shared warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one
   table, then A choose, B write (`makeGap`, accepts ae/oe/ue/ss), C find the mistake, D scene; about 17 questions besides the warm-up, 5+ to write.
+- The hub shows the ten parts closed; the part with the lesson used last is open (`stand.js`).
 - To insert a lesson later, renumber the files behind it, or add it as a new part at the end. Also change: the navigation of both neighbours, the
   label, the cheat sheet number, the hub, links in `games/`, `games/data/training/index.js`, and `404.html`.
-- **Next part, not started: Teil 6, Satzbau.** a) Nebensätze & Wortstellung (weil/dass/obwohl, TeKaMoLo), b) Relativsätze (recycles the cases), c) Konnektoren
-  (deshalb, trotzdem, allerdings), d) Fachwortschatz: Architektur, Meetings, Schweizer Behörden. Games that prepare it: `satzbau`, `konnektoren`, `redemittel`, `schweiz`.
-- **Still missing for B1, B2, C1** (the user asked for an overview in December 2026; levels follow the grammar overviews of common textbooks, they are not official):
-  - B1: Nebensätze and verb position (weil, dass, ob), order in the sentence and place of „nicht“, temporal clauses (als/wenn, bevor, nachdem, während, seit, bis),
-    Relativsätze, deshalb/trotzdem/denn, Komparativ & Superlativ, pronouns and object order (ich gebe es ihm), n-Deklination.
-  - B2: two-part connectors (zwar … aber, je … desto), sodass/indem/damit/obwohl, relative clauses with was, wo, wer, dessen, adjectives as nouns (der Angestellte,
-    etwas Gutes), adjectives and nouns with prepositions (stolz auf, Interesse an), uses of „es“, modal particles, word formation.
-  - C1: Nominalstil ↔ Verbalstil, subjective modal verbs as a lesson (so far only in the game), formal connectors (infolgedessen, hingegen, sofern), long extended
-    attributes, emphasis through word order, zu … als dass, idioms and register.
-  - Skills: longer reading and listening, writing (complaint, statement, report), speaking (presenting, discussing), IT and office vocabulary, Swiss German listening.
+- **The grammar of B1, B2 and C1 is covered since December 2026** (the user asked for the missing topics; levels follow common textbooks, they are not official). Written by
+  several authors, then every exercise was checked by a second reader who looked for a second right answer. Still thin: longer listening with real voices, free writing with
+  feedback in the chat, more texts to read, exam training. Ideas for later: Behörden and Mietrecht vocabulary, phone calls, small talk, a second reading and listening lesson.
+- Someone from Zurich should read lesson 59 once: the dialect forms were checked against search results only, and spelling is not standardised.
+- From own knowledge, no source found: accusative „es“ never first in the sentence, the verb directly after „andererseits“, a participle in first place implying a contrast,
+  which idioms are too casual for work, „deployt“ (next to „gedeployt“), „offline klären“, „erhalten“ as more formal than „bekommen“ (a tendency), Swiss mails without a comma
+  after the greeting (common, no official norm found).
 - Points that rest on general knowledge rather than a found source: Futur II of modal verbs; "state verbs + Futur = usually an assumption"; infinitives on
-  signs (Lektion 17). Prepositions: „am Computer“ next to „auf dem Computer“, „auf der Website“ (common usage, no rule found), „nach Mallorca“ but
+  signs (Lektion 27). Prepositions: „am Computer“ next to „auf dem Computer“, „auf der Website“ (common usage, no rule found), „nach Mallorca“ but
   „auf Mallorca“ (therefore not asked in the exercises), and the modal sense of durch and ohne. The percentages in the game „Vermuten“ come from one university handout and are marked as rough there.
-- Page fetches are blocked in the cloud session, so facts in Lektion 06–28 (without 14) were confirmed through search results, not by opening the cited pages.
+- Page fetches are blocked in the cloud session, so facts in all lessons since December 2026 (06–59 without 24, 28, 29) were confirmed through search results, not by opening the cited pages.
 
 ## Lesson UX conventions (added per user request)
 - **Text size:** the user found 16px too big on the phone and asked for a size "a bit larger than the one on WhatsApp messages" (about 11px there,

@@ -1,4 +1,4 @@
-/* Practice for lesson 08. Exercise types and rules: see training.js. */
+/* Practice for lesson 12. Exercise types and rules: see training.js. */
 TRAINING('hinher',{explore:['Das Haus: Wer geht wohin, und wo stehst du?',el=>DG.hinher(el)],levels:[[
   [1,'w','Du siehst Tim gehen. ¦ Tim geht ___.',['hinaus','heraus','hinein'],'Er geht weg von dir → hin. Nach draußen → hinaus.','haus:innen>aussen@innen'],
   [2,'w','Du siehst Tim kommen. ¦ Tim kommt ___.',['heraus','hinaus','herein'],'Er kommt zu dir → her. Nach draußen → heraus.','haus:innen>aussen@aussen'],

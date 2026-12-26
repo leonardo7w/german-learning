@@ -1,4 +1,4 @@
-/* Practice for lesson 24. Exercise types and rules: see training.js. */
+/* Practice for lesson 34. Exercise types and rules: see training.js. */
 TRAINING('passiv',{levels:[[
   [1,'s','Aktiv oder Passiv?',{'Aktiv':['Er wird Arzt.','Sie wird morgen kommen.','Wir prüfen das.'],'Passiv':['Das wird geprüft.','Er wird angerufen.','Wir werden abgeholt.']},'Passiv = werden + Partizip II.'],
   [2,'w','Jemand repariert das Auto. ¦ Das Auto ___.',['wird repariert','ist reparieren','wird reparieren'],'werden + Partizip II.'],

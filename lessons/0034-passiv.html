@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 34 — Passiv: Was passiert hier?</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:var(--faint,#6d748a);}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:var(--field,#fff);
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:var(--on,#fff);}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:var(--soft,#fafbff); min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:var(--soft,#fafbff);}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 34 · Passiv</div>
+  <h1>Was passiert hier?</h1>
+  <p class="lead">Das Aktiv sagt, <span class="de">wer etwas macht</span>. Das Passiv sagt, <span class="de">was passiert</span>.
+  Heute lernst du, wann du welches brauchst und warum es „ist verschickt worden“ heißt und nicht „geworden“.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Der Server wird abgeschaltet, das Meeting wurde verschoben, das Paket ist verschickt worden: Bei solchen Abläufen
+    zählt, was passiert. Wer es macht, ist egal oder schon klar. Danach kannst du jeden Ablauf beschreiben, ohne eine Person zu nennen.
+    Etwa 25 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <!-- WISSEN -->
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Wer macht es, oder was passiert?</h2>
+    <p>Tippe die drei Knöpfe der Reihe nach an. Es passiert immer dasselbe, aber der Satz stellt etwas anderes in den Mittelpunkt.</p>
+    <div class="trip" id="trip" role="group" aria-label="Aktiv oder Passiv wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Aktiv:</b> Wer macht es?<br><b>Passiv:</b> Was passiert?<br>Bau: <b>werden</b> + <b>Partizip II</b> am Ende</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Passiert es gerade, oder ist es fertig?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">VORGANG: WERDEN</span><p class="s">Der Tisch <mark>wird gedeckt</mark>.</p><p class="en">Jemand stellt gerade Teller und Gläser hin.</p></div>
+      <div class="c1"><span class="pill">ZUSTAND: SEIN</span><p class="s">Der Tisch <mark>ist gedeckt</mark>.</p><p class="en">Alles steht schon da. Ihr könnt euch setzen.</p></div>
+    </div>
+    <p class="en">Im Perfekt zeigt nur das letzte Wort den Unterschied: Der Tisch ist gedeckt <b>worden</b> (das ist passiert),
+      der Tisch ist gedeckt (so sieht er jetzt aus).</p>
+
+    <h3>2. Passiv oder Futur?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">WIRD + PARTIZIP II</span><p class="s">Lena <mark>wird gefragt</mark>.</p><p class="en">Passiv: Jemand stellt Lena eine Frage.</p></div>
+      <div class="c3"><span class="pill">WIRD + INFINITIV</span><p class="s">Lena <mark>wird fragen</mark>.</p><p class="en">Futur: Lena stellt später selbst eine Frage.</p></div>
+    </div>
+
+    <h3>3. „worden“ oder „geworden“?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">WORDEN</span><p class="s">Der Kaffee ist serviert <mark>worden</mark>.</p><p class="en">Passiv: Jemand hat ihn serviert. „Werden“ hilft hier nur und verliert das ge-.</p></div>
+      <div class="c4"><span class="pill">GEWORDEN</span><p class="s">Der Kaffee ist kalt <mark>geworden</mark>.</p><p class="en">Kein Passiv: Der Kaffee hat sich verändert.</p></div>
+    </div>
+
+    <h3>4. „ich“ oder „mir“?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">AKKUSATIV → NOMINATIV</span><p class="s"><mark>Ich</mark> wurde gefragt.</p><p class="en">Aktiv: Jemand hat <b>mich</b> gefragt.</p></div>
+      <div class="c6"><span class="pill">DATIV BLEIBT DATIV</span><p class="s"><mark>Mir</mark> wurde geholfen.</p><p class="en">Aktiv: Jemand hat <b>mir</b> geholfen.</p></div>
+    </div>
+    <p class="en">Nur der Akkusativ wird zum Subjekt. Bei Verben wie helfen, antworten, danken und gratulieren hat der Passivsatz deshalb kein Subjekt.
+      Dann steht das Verb immer im Singular: Den Gästen <b>wurde</b> geholfen.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>So baust du das Passiv</h2>
+    <table>
+      <tr><th>Form</th><th>Beispiel</th><th>Gut zu wissen</th></tr>
+      <tr class="c2"><td><mark>Präsens</mark></td><td>Das Paket wird verschickt.</td><td>jetzt, regelmäßig oder bald</td></tr>
+      <tr class="c4"><td><mark>Präteritum</mark></td><td>Das Paket wurde verschickt.</td><td>in Texten, im Passiv oft auch im Gespräch</td></tr>
+      <tr class="c1"><td><mark>Perfekt</mark></td><td>Das Paket ist verschickt worden.</td><td>immer mit „sein“ und „worden“</td></tr>
+      <tr class="c3"><td><mark>Futur I</mark></td><td>Das Paket wird verschickt werden.</td><td>formell, meistens reicht das Präsens</td></tr>
+      <tr class="c5"><td><mark>Nebensatz</mark></td><td>…, weil das Paket verschickt wurde.</td><td>das konjugierte Verb ganz am Ende</td></tr>
+    </table>
+    <div class="tip"><b>„von“ oder „durch“?</b> Personen stehen meistens mit „von“ + Dativ: „Das Fenster wird <b>von einer Firma</b> repariert.“
+      Bei Ursachen steht oft „durch“ + Akkusativ: „Das Fenster wurde <b>durch den Sturm</b> beschädigt.“ „Vom Sturm“ ist hier auch möglich.</div>
+    <div class="tip" style="margin-top:10px"><b>Ganz ohne Subjekt:</b> „Hier <b>wird</b> nicht geraucht.“ „Am Samstag <b>wird</b> gefeiert.“ Nur die Aktivität zählt.
+      Ein „es“ brauchst du nur, wenn sonst nichts auf Position 1 steht: „<b>Es</b> wird gefeiert.“</div>
+    <p>Einen Passivsatz in allen sechs Zeitformen findest du in der <a href="../games/zeitmaschine.html#passiv">Zeitmaschine</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib, was fehlt</h2>
+    <p>Jede Lücke gehört zu einem Passivsatz. Achte auf die Zeitform und auf den Fall.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Wo ist das Paket?</h2>
+    <p>Am Montag hast du eine Kaffeemaschine bestellt. Heute ist Freitag, und in der App steht „Zugestellt“. Aber vor deiner Tür liegt nichts.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Nenn mir fünf Arbeitsschritte im Aktiv. Ich mache daraus Passivsätze, und du korrigierst sie.“</li>
+      <li>„Ich beschreibe, wie bei uns eine neue Version veröffentlicht wird. Prüfe mein Passiv.“</li>
+      <li>„Warum heißt es <i>mir wurde geholfen</i>, aber <i>ich wurde gefragt</i>?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=passiv" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Passiv →</a>
+    <p style="margin:6px 0 0;font-size:.9rem;">🏁 Teil 5 ist geschafft: <a href="../games/training.html?z=5" style="color:var(--cta-ink,#a4470f);font-weight:700;">Zwischenstopp mit zwölf gemischten Aufgaben</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0033-wuensche-und-als-ob.html">← Wünsche &amp; „als ob“</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0035-passiv-alternativen.html">Passiv-Alternativen →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0034-passiv-cheatsheet.html">Spickzettel: Passiv</a> ·
+    <a href="../games/zeitmaschine.html#passiv">Spiel: Zeitmaschine (Passiv)</a> ·
+    <a href="0028-zeitformen-im-vergleich.html">Lektion 28: Zeitformen</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://www.lingoda.com/blog/de/passiv-deutsch/">Lingoda — Passiv auf Deutsch</a> ·
+    <a href="https://studyflix.de/deutsch/zustandspassiv-8377">Studyflix — Zustandspassiv</a> ·
+    <a href="https://studyflix.de/deutsch/wurden-oder-worden-7696">Studyflix — wurden oder worden</a> ·
+    <a href="https://quillbot.com/de/blog/haufig-gestellte-fragen/wie-formuliert-man-das-passiv-mit-agens/">QuillBot — Passiv mit „von“ und „durch“</a> ·
+    <a href="https://sites.lsa.umich.edu/german-resources/grammatik/passiv/">University of Michigan — Passiv</a>.
+    <br>Lektion 0034 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=4"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+// Eine Handlung, drei Blickwinkel
+steps('trip','stage',[
+ ['c1','Aktiv','<p class="s">Das Team in Bern {schaltet} den alten Server {ab}.</p><p class="job">Wer macht es? Das Team in Bern.</p><p>„Den alten Server“ ist das Objekt, also Akkusativ.</p>'],
+ ['c2','Passiv','<p class="s">Der alte Server {wird abgeschaltet}.</p><p class="job">Was passiert? Wer es macht, ist nicht wichtig.</p><p>Aus „den alten Server“ wird „der alte Server“: Das Objekt ist jetzt Subjekt, also Nominativ.</p>'],
+ ['c3','Passiv mit „von“','<p class="s">Der alte Server {wird} vom Team in Bern {abgeschaltet}.</p><p class="job">Was passiert? Und wer macht es?</p><p>Ist das doch wichtig, sagst du es mit „von“ + Dativ: vom Team. „Abgeschaltet“ bleibt am Ende.</p>']
+]);
+
+Aufwaermen('detektiv','ausreisser');
+
+// A — Welcher Satz passt?
+const A=$('partA');
+[
+ ['Du willst den Lift nehmen. Davor kniet eine Technikerin mit einem Schraubenzieher.',['Der Lift wird repariert.','Der Lift ist repariert.'],0,'Die Arbeit läuft noch → <b>wird</b> repariert. „Ist repariert“ heißt: Er fährt wieder.'],
+ ['Dein Kollege will Getränke für das Fest bestellen. Das hast du gestern schon erledigt.',['Die Getränke werden bestellt.','Die Getränke sind bestellt.'],1,'Die Arbeit ist fertig, und es zählt das Ergebnis → <b>sind</b> bestellt. „Werden bestellt“ heißt: Jemand macht es erst noch.'],
+ ['Samira hat sich auf eine Stelle beworben. Die Firma hat ihre Nummer und meldet sich bis 17 Uhr.',['Samira wird anrufen.','Samira wird angerufen.'],1,'Die Firma ruft an, nicht Samira → Passiv mit Partizip II: wird <b>angerufen</b>. „Wird anrufen“ ist Futur: Samira ruft selbst an.'],
+ ['Dein Laptop hatte kein WLAN mehr. Zum Glück kam sofort jemand vom Support vorbei.',['Mir wurde schnell geholfen.','Ich habe schnell geholfen.'],0,'Du hast Hilfe bekommen → Passiv: <b>Mir wurde</b> geholfen. Im anderen Satz hilfst du selbst jemandem.']
+].forEach(([p,ch,c,e])=>makeMC(A,{prompt:p,options:pick(ch,ch[c]),explain:e}));
+
+// B — Schreiben
+const B=$('partB');
+[
+ ['Das Meeting ___ gestern kurzfristig abgesagt. <span class="ctx">(werden)</span>',['wurde'],'„Gestern“ + Passiv → <b>wurde</b> … abgesagt. Mit Umlaut („würde“) wäre es Konjunktiv II.'],
+ ['Mein Velo ist letzte Nacht gestohlen ___. <span class="ctx">(werden)</span>',['worden'],'Passiv im Perfekt: ist + Partizip II + <b>worden</b>. Das ge- fällt weg, weil „werden“ hier nur hilft.'],
+ ['Jemand informiert den Kunden. → ___ wird informiert. <span class="ctx">(zwei Wörter)</span>',['Der Kunde'],'Das Objekt wird zum Subjekt: den Kunden (Akkusativ) → <b>der Kunde</b> (Nominativ).'],
+ ['Frau Keller wartet seit Wochen auf eine Antwort. Warum wurde ___ nicht geantwortet? <span class="ctx">(Pronomen für Frau Keller)</span>',['ihr'],'„Antworten“ braucht den Dativ, und der bleibt im Passiv: <b>ihr</b>. „Sie“ wäre Nominativ, aber dieser Satz hat kein Subjekt.']
+].forEach(([p,a,e])=>makeGap(B,{prompt:p,answers:a,explain:e}));
+
+// C — Finde den Fehler
+const C=$('partC');
+[
+ ['Das Mittagessen in der Kantine ist schon wieder teurer worden.',false,'<b>Falsch.</b> Das ist kein Passiv. Der Preis verändert sich, also: … ist schon wieder teurer <b>geworden</b>.'],
+ ['Weißt du, ob die Einladungen schon verschickt worden sind?',true,'<b>Richtig.</b> Im Nebensatz steht das konjugierte Verb ganz am Ende: … verschickt worden <b>sind</b>.'],
+ ['Er wurde von allen zum Geburtstag gratuliert.',false,'<b>Falsch.</b> „Gratulieren“ braucht den Dativ, und der bleibt im Passiv: <b>Ihm</b> wurde von allen zum Geburtstag gratuliert.'],
+ ['Am Samstag wird bei uns im Hof gegrillt.',true,'<b>Richtig.</b> Ein Passiv ohne Subjekt: Das Verb steht im Singular. „Es“ fehlt, weil „am Samstag“ schon auf Position 1 steht.']
+].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// D — Szene: Paket
+const D=$('partD');
+makeMC(D,{prompt:'<span class="ctx">Du rufst beim Kundendienst an. Welche Frage ist richtig?</span>',options:pick(['Wo hat mein Paket abgegeben?','Wo wurde mein Paket abgegeben?','Wo ist mein Paket abgegeben geworden?'],'Wo wurde mein Paket abgegeben?'),explain:'Dich interessiert, was mit dem Paket passiert ist → <b>wurde</b> abgegeben. „Hat abgegeben“ klingt, als hätte das Paket selbst etwas gemacht. Und im Perfekt heißt es „worden“.'});
+makeGap(D,{prompt:'<span class="ctx">Der Kundendienst antwortet:</span> „Das Paket wurde gestern von ___ angenommen.“ <span class="ctx">(Ihre Nachbarin)</span>',answers:['Ihrer Nachbarin'],explain:'Wer hat es gemacht? → <b>von</b> + Dativ, hier feminin: von Ihr<b>er</b> Nachbarin.'});
+makeMC(D,{prompt:'<span class="ctx">Du holst das Paket ab und packst es aus. Der Wassertank hat einen Riss. Du schreibst dem Shop:</span> „Die Maschine wurde ___ den Transport beschädigt.“',options:pick(['von','aus','durch'],'durch'),explain:'Der Transport ist die Ursache, keine Person → <b>durch</b> + Akkusativ. „Von“ braucht den Dativ und passt nicht zu „den Transport“.'});
+makeGap(D,{prompt:'„Ich vermute, dass sie nicht richtig ___.“ <span class="ctx">(verpacken + werden · Präteritum · zwei Wörter)</span>',answers:['verpackt wurde'],explain:'Im Nebensatz steht das konjugierte Verb am Ende: verpackt <b>wurde</b>. „Verpacken“ bekommt im Partizip kein ge-.'});
+makeMC(D,{prompt:'<span class="ctx">Der Shop entschuldigt sich. Welcher Satz ist richtig?</span>',options:pick(['Ihnen wird der Kaufpreis erstattet.','Sie werden den Kaufpreis erstattet.','Ihnen wird den Kaufpreis erstattet.'],'Ihnen wird der Kaufpreis erstattet.'),explain:'Aktiv: Wir erstatten <b>Ihnen</b> (Dativ) <b>den</b> Kaufpreis (Akkusativ). Im Passiv bleibt der Dativ, und der Akkusativ wird Nominativ: <b>der</b> Kaufpreis.'});
+tally();
+</script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="merken.js?v=1"></script>
+</body>
+</html>

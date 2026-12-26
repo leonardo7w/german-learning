@@ -24,6 +24,8 @@
 const CSS=`
   .hint{margin:0 0 10px;font-size:.9rem;color:var(--muted);}
   h2.teil{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 8px;} h2.teil:first-child{margin-top:4px;}
+  details.teil{border-bottom:1px solid var(--line);} details.teil summary{cursor:pointer;list-style:none;position:relative;padding:12px 30px 12px 0;} details.teil summary::-webkit-details-marker{display:none;} details.teil summary::after{content:'▾';position:absolute;right:6px;top:12px;color:var(--accent);font-weight:800;} details.teil[open] summary::after{content:'▴';}
+  details.teil summary h2.teil{margin:0;} details.teil summary small{color:var(--muted);font-size:.86rem;font-weight:700;} details.teil[open]{padding-bottom:12px;}
   .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--on,#fff);font-weight:800;font-size:1.06rem;padding:13px;cursor:pointer;margin:0 0 14px;text-align:center;text-decoration:none;} .go small{display:block;font-weight:600;font-size:.86rem;}
   .stop{display:flex;gap:12px;align-items:center;width:100%;text-align:left;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:12px;background:var(--field,#fff);padding:10px 13px;margin:0 0 8px;cursor:pointer;}
   .stop:hover{border-color:var(--accent);} .stop .ic{font-size:1.45rem;} .stop .in{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto;} .stop b{display:block;line-height:1.35;} .stop small{color:var(--muted);display:block;line-height:1.4;}
@@ -90,11 +92,12 @@ function overview(){
     footer:foot(['<a href="index.html">← Alle Spiele</a>','<a href="../index.html">⌂ Alle Lektionen</a>'])});
   const d=dueIds().length, next=topics.find(s=>[0,1,2].some(i=>!star(s.t+':'+i))&&Object.keys(load('deutschgame:training',{})||{}).some(k=>k.startsWith(s.t+'.')))||topics.find(s=>!star(s.t+':0'));
   draw((d?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+(d===1?'Eine Aufgabe ist':d+' Aufgaben sind')+' fällig</small></a>':'')+
-    teile.map(([z,name])=>'<h2 class="teil">Teil '+z+' · '+name+'</h2>'+stops.filter(s=>s.z===z).map(s=>
+    teile.map(([z,name])=>{ const eig=topics.filter(s=>s.z===z), hat=eig.reduce((n,s)=>n+[0,1,2].filter(i=>star(s.t+':'+i)).length,0);
+      return '<details class="teil"'+(z===(next||topics[0]).z?' open':'')+'><summary><h2 class="teil">Teil '+z+' · '+name+'</h2><small>'+(hat?hat+' von '+eig.length*3+' Sternen':eig.length+' Übungen')+'</small></summary>'+stops.filter(s=>s.z===z).map(s=>
       (s.t?'<a class="stop'+(s===next?' next':'')+'" href="?t='+s.t+'"><span class="ic" aria-hidden="true">'+s.ic+'</span><span class="in"><b>'+s.name+'</b><small>Zu Lektion '+nr(s.n)+' · '+s.d+'</small></span>'+say3(s.t)+'</a>'
           :'<div class="hint" style="margin:10px 0 6px">Zu Lektion '+nr(s.n)+': '+s.name+'</div>')+
       (s.more?'<div class="more">'+s.more.map(([h,n])=>'<a href="'+h+'">'+n+'</a>').join('')+'</div>':'')).join('')+
-      '<a class="stop zw" href="?z='+z+'"><span class="ic" aria-hidden="true">🏁</span><span class="in"><b>Zwischenstopp Teil '+z+'</b><small>Zwölf Aufgaben quer durch alle Themen</small></span><span class="st">'+(star('z'+z)?'<i>★</i>':'★')+'</span></a>').join(''));
+      '<a class="stop zw" href="?z='+z+'"><span class="ic" aria-hidden="true">🏁</span><span class="in"><b>Zwischenstopp Teil '+z+'</b><small>Zwölf Aufgaben quer durch alle Themen</small></span><span class="st">'+(star('z'+z)?'<i>★</i>':'★')+'</span></a></details>'; }).join(''));
 }
 
 // ---- one topic ----

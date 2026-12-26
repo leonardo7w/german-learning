@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 45 — Wortbildung: Haustürschlüssel, missverständlich, haltbar</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:var(--faint,#6d748a);}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:var(--field,#fff);
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:var(--on,#fff);}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:var(--soft,#fafbff); min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:var(--soft,#fafbff);}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 45 · Wortschatz & Ton</div>
+  <h1>Lies das Wort von hinten!</h1>
+  <p class="lead">Deutsche Wörter können sehr lang sein. Sie sind aber aus kleinen Teilen gebaut, die immer wieder vorkommen. Wer die <span class="de">Teile</span> kennt, versteht auch Wörter, die er noch nie gesehen hat.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Du wanderst mit Freunden in den Bergen. Auf den Schildern stehen „Steinschlaggefahr“ und „Trittsicherheit“, und ein Wörterbuch hast du nicht dabei.
+    Du verstehst die Wörter trotzdem, weil du sie in Teile zerlegst. Etwa 20 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Hinten sitzt der Chef</h2>
+    <p>Ein Wort wird umgebaut. Tippe die Knöpfe der Reihe nach an und achte auf den farbigen Teil: Wann ändert sich der Artikel?</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Der letzte Teil bestimmt:</b> Was ist es? Und: der, die oder das?<br><b>Die Teile davor beschreiben nur:</b> Welcher? Wofür? Woraus?</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Dieselben Teile, andere Reihenfolge</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">DIE SUPPE</span><p class="s">die Fleisch<mark>suppe</mark></p><p class="en">Eine Suppe mit Fleisch.</p></div>
+      <div class="c1"><span class="pill">DAS FLEISCH</span><p class="s">das Suppen<mark>fleisch</mark></p><p class="en">Fleisch, das man für eine Suppe kauft.</p></div>
+    </div>
+
+    <h3>2. gar nicht oder falsch?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">UN- = NICHT</span><p class="s">Der Satz ist <mark>un</mark>verständlich.</p><p class="en">Man versteht ihn nicht.</p></div>
+      <div class="c4"><span class="pill">MISS- = FALSCH</span><p class="s">Der Satz ist <mark>miss</mark>verständlich.</p><p class="en">Man versteht ihn leicht falsch.</p></div>
+    </div>
+
+    <h3>3. ohne oder viel?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">-LOS = OHNE</span><p class="s">Er steht hilf<mark>los</mark> vor dem Automaten.</p><p class="en">Er weiß nicht weiter, und niemand hilft ihm.</p></div>
+      <div class="c5"><span class="pill">-REICH = VIEL</span><p class="s">Dein Tipp war sehr hilf<mark>reich</mark>.</p><p class="en">Er hat viel geholfen.</p></div>
+    </div>
+
+    <h3>4. neutral oder kritisch?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">-LICH</span><p class="s">Sie hat eine kind<mark>lich</mark>e Stimme.</p><p class="en">So, wie Kinder sprechen. Neutral.</p></div>
+      <div class="c6"><span class="pill">-ISCH</span><p class="s">Sein Verhalten ist kind<mark>isch</mark>.</p><p class="en">Er ist erwachsen und benimmt sich albern. Kritik!</p></div>
+    </div>
+    <p class="en">Das gilt für dieses Paar. Viele andere Wörter auf -isch sind ganz neutral: europäisch, elektrisch, praktisch.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Die wichtigsten Endungen</h2>
+    <table>
+      <tr><th>Endung</th><th>Das Wort wird …</th><th>Beispiele</th></tr>
+      <tr class="c6"><td><mark>-ung</mark></td><td>die: eine Handlung oder ihr Ergebnis</td><td>warnen → die Warnung</td></tr>
+      <tr class="c6"><td><mark>-heit,<br>-keit</mark></td><td>die: eine Eigenschaft</td><td>sicher → die Sicherheit</td></tr>
+      <tr class="c6"><td><mark>-schaft</mark></td><td>die: eine Gruppe, eine Beziehung</td><td>Nachbar → die Nachbarschaft</td></tr>
+      <tr class="c2"><td><mark>-er</mark></td><td>der: eine Person oder ein Gerät</td><td>wandern → der Wanderer</td></tr>
+      <tr class="c1"><td><mark>-chen</mark></td><td>das: etwas Kleines, oft mit Umlaut</td><td>Brot → das Brötchen</td></tr>
+      <tr class="c4"><td><mark>-bar</mark></td><td>Adjektiv: Man kann es tun.</td><td>essen → essbar</td></tr>
+      <tr class="c3"><td><mark>-los,<br>-reich</mark></td><td>Adjektiv: ohne, viel</td><td>kostenlos, erfolgreich</td></tr>
+      <tr class="c5"><td><mark>-lich,<br>-isch</mark></td><td>Adjektiv: wie …, zu … passend</td><td>freundlich, städtisch</td></tr>
+    </table>
+    <div class="tip"><b>Ein s dazwischen?</b> Nach -ung, -heit, -keit, -schaft, -ion und -tät steht fast immer ein <b>s</b>: Wohnung<b>s</b>tür, Sicherheit<b>s</b>gurt, Qualität<b>s</b>kontrolle.
+      Bei anderen Wörtern gibt es keine sichere Regel: Arbeit<b>s</b>platz, aber Haustür. Lern das Wort als Ganzes.</div>
+    <div class="tip" style="margin-top:10px"><b>Drei kleine Teile vorn:</b> <b>un-</b> = nicht (unklar), <b>miss-</b> = falsch oder schlecht (Missverständnis), <b>ur-</b> = sehr oder sehr früh (uralt, Urgroßvater).
+      Manchmal heißt „Un-“ aber „schlimm“: Ein <b>Unwetter</b> ist ein sehr schlechtes, gefährliches Wetter.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was ist gemeint?</h2>
+    <p>Nur eine Antwort passt zum Wort oder zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Bau das Wort</h2>
+    <p>Schreib genau ein Wort. Die Teile findest du im Satz oder in der Klammer.</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Schilder am Berg</h2>
+    <p>Samstag, neun Uhr, Bergstation. Milena hat die Karte, Jan hat die Brötchen, und du liest die Schilder.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Gib mir jeden Tag ein langes Wort aus der Zeitung. Ich zerlege es und sage, was es heißt.“</li>
+      <li>„Ich nenne dir ein Verb, und du fragst mich nach dem Nomen und nach dem Adjektiv mit <i>-bar</i>.“</li>
+      <li>„Welche Wörter mit <i>miss-</i> brauche ich im Büro?“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=wortbildung" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Wörter bauen →</a>
+    <p style="margin:6px 0 0;font-size:.9rem;">Passt auch: <a href="../games/gender.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Der · Die · Das</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0044-adjektive-und-nomen-mit-praeposition.html">← stolz auf, Lust auf</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0046-modalpartikeln.html">doch, mal, ja →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0045-wortbildung-cheatsheet.html">Spickzettel: Wortbildung</a> ·
+    <a href="../games/gender.html">Spiel: Der · Die · Das</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/substantive/komposita/">QuillBot — Komposita</a> ·
+    <a href="https://quillbot.com/de/blog/vokale-und-konsonanten/fugen-s/">QuillBot — Fugen-s</a> ·
+    <a href="https://www.lingoda.com/blog/de/suffixe-deutsch/">Lingoda — Suffixe</a> ·
+    <a href="https://www.duden.de/rechtschreibung/miss_">Duden — miss-</a> ·
+    <a href="https://www.duden.de/rechtschreibung/kindisch">Duden — kindisch</a>.
+    <br>Lektion 0045 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=4"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+Aufwaermen('detektiv','rueckwaerts');
+
+const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
+const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
+const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// das Wort als Zug: der letzte Wagen ist farbig
+const zug=(art,...t)=>{let x=1,s='';t.forEach((w,i)=>{const b=w.length*8.6+18,l=i===t.length-1;
+  s+=`<rect x="${x}" y="22" width="${b}" height="34" rx="8" fill="${l?'var(--c)':'var(--bg)'}" stroke="${l?'var(--c)':'var(--muted)'}" stroke-width="1.5"/><text x="${x+b/2}" y="44" font-size="14.5" font-weight="800" text-anchor="middle" fill="${l?'var(--bg)':'var(--ink)'}">${w}</text>`+
+  (l?`<text x="${x+b/2}" y="14" font-size="13" font-weight="800" text-anchor="middle" fill="var(--c)">${art}</text>`:'');x+=b+4;});
+  return `<svg viewBox="0 0 240 60" width="320" style="display:block;max-width:100%;margin-bottom:6px" role="img" aria-label="${t.join(' + ')}">${s}</svg>`;};
+steps('trip','stage',[
+ ['c2','Schlüssel',zug('der','Schlüssel')+'<p class="s">der {Schlüssel}</p><p class="job">Ein Wort, ein Artikel.</p><p>Das ist die Sache, um die es geht.</p>'],
+ ['c2','+ Haustür',zug('der','Haus','tür','schlüssel')+'<p class="s">der Haustür{schlüssel}</p><p class="job">Vorn ist viel dazugekommen, aber es bleibt ein Schlüssel.</p><p>Deshalb bleibt es auch „der“, obwohl es „die Tür“ und „das Haus“ heißt.</p>'],
+ ['c1','+ Loch',zug('das','Schlüssel','loch')+'<p class="s">das Schlüssel{loch}</p><p class="job">Hinten steht ein neues Wort: Jetzt ist es ein Loch.</p><p>Neuer Chef, neuer Artikel: das Loch → das Schlüsselloch.</p>'],
+ ['c6','-ung',zug('die','Schließ','ung')+'<p class="s">die Schließ{ung}</p><p class="job">Auch eine Endung kann der Chef sein.</p><p>Alle Nomen mit der Endung -ung sind „die“: die Schließung der Filiale.</p>'],
+ ['c1','-chen',zug('das','Schlüssel','chen')+'<p class="s">das Schlüssel{chen}</p><p class="job">-chen macht alles klein, und immer „das“.</p><p>Zum Beispiel für ein Tagebuch.</p>'],
+ ['c4','-bar',zug('Adjektiv','ab','schließ','bar')+'<p class="s">abschließ{bar}</p><p class="job">Mit -bar wird es ein Adjektiv: Man kann es tun.</p><p>Der Schrank ist abschließbar. = Man kann ihn abschließen.</p>']
+]);
+
+mc('partA',[
+ ['Auf dem Einkaufszettel steht „Blumenerde“. Was kaufst du?',['Erde für Blumen','Blumen in einem Topf mit Erde'],0,'Hinten steht „Erde“, also ist es <b>Erde</b>. Die Blumen sagen nur, wofür.'],
+ ['Deine Kollegin hat einen Vertrag gelesen und sagt: „Dieser Satz ist missverständlich.“',['Niemand kann ihn verstehen.','Man kann ihn leicht falsch verstehen.'],1,'<b>Miss-</b> heißt hier „falsch“. Wenn ihn niemand versteht, ist er <b>un</b>verständlich.'],
+ ['Dein Onkel verliert beim Kartenspiel und wirft die Karten auf den Boden. Was sagt deine Tante?',['„Sei nicht so kindisch!“','„Sei nicht so kindlich!“'],0,'Das ist Kritik an einem Erwachsenen → kind<b>isch</b>. „Kindlich“ beschreibt neutral, was zu Kindern passt.'],
+ ['Dank Noras Erklärung hast du den Fehler in fünf Minuten gefunden.',['Ihre Erklärung war hilflos.','Ihre Erklärung war hilfreich.'],1,'Sie hat viel geholfen → hilf<b>reich</b>. „Hilflos“ ist jemand, der selbst nicht weiterweiß.']
+]);
+
+wr('partB',[
+ ['Ein Schrank für Bücher ist ein ___.','Bücherschrank','Was ist es? Ein Schrank. Das steht hinten → der Bücher<b>schrank</b>.'],
+ ['Diesen Pullover kann man bei 30 Grad waschen. Er ist ___. <span class="ctx">(waschen + Endung)</span>','waschbar','„Man kann es tun“ → -<b>bar</b>.'],
+ ['Vielen Dank für Ihre ___! <span class="ctx">(freundlich → Nomen)</span>','Freundlichkeit','Aus dem Adjektiv wird ein Nomen: freundlich → die Freundlich<b>keit</b>. Nach -lich und -ig steht immer -keit.'],
+ ['Wo ist denn ___ Kellerschlüssel? <span class="ctx">(der, die oder das?)</span>','der','Der Chef steht hinten: der Schlüssel → <b>der</b> Kellerschlüssel.'],
+ ['Die Tür einer Wohnung ist eine ___.','Wohnungstür|Wohnungstüre','Nach -ung steht fast immer ein s: Wohnung<b>s</b>tür.']
+]);
+
+rf('partC',[
+ ['Ich habe das Haustürschlüssel verloren.',false,'<b>Falsch.</b> Hinten steht „Schlüssel“, und der ist maskulin → <b>den</b> Haustürschlüssel. Das Haus zählt nicht.'],
+ ['Das Kätzchen ist erst drei Wochen alt.',true,'<b>Richtig.</b> Es heißt „die Katze“, aber mit -chen wird jedes Nomen neutral → <b>das</b> Kätzchen.'],
+ ['Bitte schnallen Sie sich an, der Sicherheitgurt ist Pflicht.',false,'<b>Falsch.</b> Nach -heit fehlt das s → Sicherheit<b>s</b>gurt.'],
+ ['Das Wasser aus dem Brunnen ist trinkbar.',true,'<b>Richtig.</b> Man kann es trinken → trink<b>bar</b>.']
+]);
+
+mc('partD',[
+ ['Am Start steht: „Achtung, Steinschlaggefahr!“ Was bedeutet das?',['Hier darf man keine Steine werfen.','Hier können Steine von oben herunterfallen.','Hier ist der Weg aus Stein.'],1,'Hinten steht „Gefahr“. Welche? Dass Steine auf den Weg <b>schlagen</b>, also herunterfallen.'],
+ ['Darunter steht: „Nur mit Trittsicherheit!“ Was brauchst du?',['eine Unfallversicherung','eine Leiter mit festen Tritten','einen sicheren Schritt'],2,'Sicherheit beim Treten: Du gehst sicher, auch wenn der Weg schmal oder steinig ist. Mit „Versicherung“ hat das nichts zu tun.']
+]);
+wr('partD',[
+ ['Auf dem nächsten Schild steht: „Bei Regen ist die Brücke nicht begehbar.“ Man ___ dann also nicht über die Brücke gehen. <span class="ctx">(was -bar bedeutet · vier Buchstaben)</span>','kann|darf','<b>-bar</b> heißt: Man kann es tun. Mit „nicht“: Man <b>kann</b> es nicht tun.'],
+ ['Am Mittag sitzt ihr vor der Hütte, und der Himmel ist wolken___. <span class="ctx">(= ohne Wolken · nur die Endung)</span>','los|frei','Ohne Wolken → wolken<b>los</b>.']
+]);
+mc('partD',[['Plötzlich zeigt dein Handy eine Unwetterwarnung für den Nachmittag. Was macht ihr?',['Wir gehen zurück, denn es wird gefährlich.','Wir bleiben, denn das Wetter ändert sich nicht.','Wir bleiben, denn das Unwetter ist schon vorbei.'],0,'Hinten steht „Warnung“. Wovor? Vor einem <b>Unwetter</b>, also vor Sturm, viel Regen und Gewitter.']]);
+tally();
+</script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="merken.js?v=1"></script>
+</body>
+</html>

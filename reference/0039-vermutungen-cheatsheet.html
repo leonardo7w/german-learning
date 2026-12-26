@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Vermutungen: muss, dürfte, könnte, soll, will</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Vermutungen: muss, dürfte, könnte, soll, will</h1>
+  <p class="sub">Wie sicher bin ich, und woher weiß ich es? Referenz 0039 (zu Lektion 39).</p>
+
+  <div class="rule"><b>muss, dürfte, könnte, kann nicht</b> = So sicher bin ich.<br><b>soll</b> = Andere erzählen es. · <b>will</b> = Er sagt es über sich selbst.</div>
+
+  <h2>So sicher bin ich</h2>
+  <table>
+    <tr><th></th><th>Verb</th><th>jetzt</th><th>früher</th><th>im Gespräch auch</th></tr>
+    <tr class="c1"><td class="z">fast sicher</td><td>muss, müsste</td><td>Sie <b>muss</b> krank <b>sein</b>.</td><td>Sie <b>muss</b> krank <b>gewesen sein</b>.</td><td>bestimmt, ganz sicher</td></tr>
+    <tr class="c2"><td class="z">wahrscheinlich</td><td>dürfte</td><td>Es <b>dürfte</b> reichen.</td><td>Es <b>dürfte gereicht haben</b>.</td><td>wahrscheinlich, wohl</td></tr>
+    <tr class="c5"><td class="z">möglich</td><td>könnte, kann</td><td>Er <b>könnte</b> im Stau stehen.</td><td>Er <b>könnte</b> im Stau <b>gestanden haben</b>.</td><td>vielleicht</td></tr>
+    <tr class="c6"><td class="z">unmöglich</td><td>kann nicht</td><td>Das <b>kann nicht</b> sein.</td><td>Das <b>kann nicht passiert sein</b>.</td><td>auf keinen Fall</td></tr>
+  </table>
+  <p class="ex">Die Stufen sind nicht genau: Oft passen „muss“, „müsste“ und „dürfte“ nebeneinander.</p>
+
+  <h2>Daher weiß ich es</h2>
+  <table>
+    <tr class="c3"><td class="z">soll</td><td>Man erzählt es.</td><td>Das Restaurant <b>soll</b> gut <b>sein</b>.</td><td>Er <b>soll</b> gekündigt <b>haben</b>.</td></tr>
+    <tr class="c4"><td class="z">will</td><td>Er sagt es über sich, ich zweifle.</td><td>Er <b>will</b> ein Experte <b>sein</b>.</td><td>Er <b>will</b> nichts <b>gehört haben</b>.</td></tr>
+  </table>
+
+  <h2>Die Vergangenheit bauen</h2>
+  <table>
+    <tr class="c1"><td class="z">Partizip + haben</td><td>Sie hat es vergessen.</td><td>Sie muss es <b>vergessen haben</b>.</td></tr>
+    <tr class="c1"><td class="z">Partizip + sein</td><td>Der Bus ist weggefahren.</td><td>Der Bus muss <b>weggefahren sein</b>.</td></tr>
+  </table>
+  <p class="ex">Im Nebensatz steht das Modalverb ganz am Ende: …, weil sie es vergessen haben <b>muss</b>.</p>
+
+  <h2>Leicht zu verwechseln</h2>
+  <table>
+    <tr class="c6"><td>Das <b>kann nicht</b> stimmen.</td><td>unmöglich</td><td>Das <b>muss nicht</b> stimmen.</td><td>vielleicht, vielleicht nicht</td></tr>
+    <tr class="c1"><td>Er <b>muss gewartet haben</b>.</td><td>Ich vermute es.</td><td>Er <b>musste warten</b>.</td><td>Es ging nicht anders.</td></tr>
+    <tr class="c5"><td>Sie <b>könnte</b> ihn <b>verpasst haben</b>.</td><td>Ich weiß es nicht.</td><td>Sie <b>hätte</b> ihn <b>verpassen können</b>.</td><td>Es ist nicht passiert.</td></tr>
+  </table>
+
+  <div class="warn"><b>Drei typische Fehler:</b> „Er muss es vergessen sein“ → vergessen <b>haben</b> · „Sie kann es nicht verlieren haben“ → nicht <b>verloren</b> haben · „Das muss nicht wahr sein“ (= unmöglich) → Das <b>kann</b> nicht wahr sein</div>
+
+  <footer>
+    Üben: <a href="../lessons/0039-vermutungen.html">Lektion 39</a> ·
+    <a href="0029-modalverben-cheatsheet.html">Spickzettel Modalverben</a><br>
+    Quellen:
+    <a href="https://www.hueber.de/media/36/Sicher_C1_Grammatikuebersicht.pdf">Hueber — Sicher! C1, Grammatikübersicht (PDF)</a> ·
+    <a href="https://www.goethe.de/resources/files/pdf218/grammatik3.pdf">Goethe-Institut — sollen und wollen (PDF)</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

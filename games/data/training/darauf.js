@@ -1,4 +1,4 @@
-/* Practice for lesson 20. Exercise types and rules: see training.js. */
+/* Practice for lesson 30. Exercise types and rules: see training.js. */
 TRAINING('darauf',{levels:[[
   [1,'w','Ich warte auf den Bus. ¦ Ich warte ___.',['darauf','auf ihn drauf','daran'],'Eine Sache → da + r + auf.'],
   [2,'w','Ich warte auf meinen Bruder. ¦ Ich warte ___.',['auf ihn','darauf','auf ihm'],'Eine Person → Präposition + Pronomen.'],

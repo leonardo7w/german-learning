@@ -1,4 +1,4 @@
-/* Practice for lesson 27. Exercise types and rules: see training.js. */
+/* Practice for lesson 37. Exercise types and rules: see training.js. */
 TRAINING('partizip',{levels:[[
   [1,'s','gerade dabei oder schon fertig?',{'gerade dabei (Partizip I)':['das schlafende Kind','die steigenden Preise','der kommende Montag'],'schon fertig (Partizip II)':['das gekochte Ei','die gestiegenen Preise','der vergangene Montag']},'Partizip I = Infinitiv + d. Partizip II = gemacht, gestiegen.'],
   [2,'w','Ein Kind lacht. Das ist ein ___ Kind.',['lachendes','gelachtes','lachende'],'Es lacht gerade → Partizip I mit Endung: ein lachendes Kind.'],

@@ -50,7 +50,33 @@ DECK({
       ['Friseur','der','Friseure','hairdresser'],
       ['Höflichkeit','die','Höflichkeiten','politeness','-keit → die'],
       ['Neugier','die',null,'curiosity'],
-      ['Scham','die',null,'shame']
+      ['Scham','die',null,'shame'],
+      ['Hausmeister','der','Hausmeister','caretaker, janitor','-er → der'],
+      ['Neffe','der','Neffen','nephew','n-Deklination: den Neffen'],
+      ['Mitbewohnerin','die','Mitbewohnerinnen','flatmate (f)','-in → die'],
+      ['Mitbewohner','der','Mitbewohner','flatmate'],
+      ['Hochzeit','die','Hochzeiten','wedding'],
+      ['Braut','die','Bräute','bride'],
+      ['Überraschung','die','Überraschungen','surprise','-ung → die'],
+      ['Ausrede','die','Ausreden','excuse','-e → die'],
+      ['Lust','die',null,'desire; to feel like something','Lust auf + Akk'],
+      ['Begeisterung','die',null,'enthusiasm','-ung → die'],
+      ['Interesse','das','Interessen','interest','-e, aber das · Interesse an + Dat'],
+      ['Nachbarschaft','die','Nachbarschaften','neighbourhood','-schaft → die'],
+      ['Buchstabe','der','Buchstaben','letter (of the alphabet)','den Buchstaben, des Buchstabens'],
+      ['Schirm','der','Schirme','umbrella'],
+      ['Rucksack','der','Rucksäcke','backpack'],
+      ['Reißverschluss','der','Reißverschlüsse','zip, zipper'],
+      ['Zahnbürste','die','Zahnbürsten','toothbrush','-e → die'],
+      ['Föhn','der','Föhne','hairdryer (also: a warm Alpine wind)'],
+      ['Gruß','der','Grüße','greeting, regards'],
+      ['Anrede','die','Anreden','form of address, salutation'],
+      ['Nachricht','die','Nachrichten','message; news'],
+      ['Brief','der','Briefe','letter'],
+      ['Faden','der','Fäden','thread'],
+      ['Geräusch','das','Geräusche','noise, sound'],
+      ['Laut','der','Laute','sound'],
+      ['Mundart','die','Mundarten','dialect']
     ]),
     ...N('Zeit',[
       ['Tag','der','Tage','day'],
@@ -79,7 +105,9 @@ DECK({
       ['Frühling','der','Frühlinge','spring','-ling → der'],
       ['Zeitpunkt','der','Zeitpunkte','point in time'],
       ['Mitternacht','die',null,'midnight'],
-      ['Jahreszeit','die','Jahreszeiten','season']
+      ['Jahreszeit','die','Jahreszeiten','season'],
+      ['Kalender','der','Kalender','calendar','-er → der'],
+      ['Reihenfolge','die','Reihenfolgen','order, sequence','-e → die']
     ]),
     ...N('Wohnen & Stadt',[
       ['Haus','das','Häuser','house'],
@@ -136,7 +164,44 @@ DECK({
       ['Spielplatz','der','Spielplätze','playground'],
       ['Briefkasten','der','Briefkästen','letterbox'],
       ['Leine','die','Leinen','leash; line','-e → die'],
-      ['Sanierung','die','Sanierungen','renovation, refurbishment','-ung → die']
+      ['Sanierung','die','Sanierungen','renovation, refurbishment','-ung → die'],
+      ['Akkuschrauber','der','Akkuschrauber','cordless screwdriver','-er → der'],
+      ['Bohrmaschine','die','Bohrmaschinen','drill','-e → die'],
+      ['Stadtrand','der','Stadtränder','outskirts, edge of town'],
+      ['Quadratmeter','der','Quadratmeter','square metre','-er → der'],
+      ['Arbeitszimmer','das','Arbeitszimmer','study, home office','wie das Zimmer'],
+      ['Wohngemeinschaft','die','Wohngemeinschaften','shared flat','-schaft → die · kurz: WG'],
+      ['Saal','der','Säle','hall, large room'],
+      ['Klingel','die','Klingeln','doorbell'],
+      ['Kiste','die','Kisten','box, crate','-e → die'],
+      ['Kühlschrank','der','Kühlschränke','fridge'],
+      ['Boden','der','Böden','floor, ground'],
+      ['Waschmaschine','die','Waschmaschinen','washing machine','-e → die'],
+      ['Baumarkt','der','Baumärkte','DIY store'],
+      ['Rohr','das','Rohre','pipe'],
+      ['Schaden','der','Schäden','damage'],
+      ['Strom','der',null,'electricity'],
+      ['Sofa','das','Sofas','sofa'],
+      ['Sessel','der','Sessel','armchair'],
+      ['Werkstatt','die','Werkstätten','garage, workshop'],
+      ['Feuerwehr','die','Feuerwehren','fire brigade'],
+      ['Rauchmelder','der','Rauchmelder','smoke detector','-er → der (Gerät)'],
+      ['Rauch','der',null,'smoke'],
+      ['Steckdose','die','Steckdosen','socket, power outlet','-e → die'],
+      ['Genossenschaft','die','Genossenschaften','cooperative','-schaft → die'],
+      ['Waschküche','die','Waschküchen','laundry room','-e → die'],
+      ['Schraube','die','Schrauben','screw','-e → die'],
+      ['Nagel','der','Nägel','nail'],
+      ['Dachterrasse','die','Dachterrassen','roof terrace','-e → die'],
+      ['Geländer','das','Geländer','railing, banister'],
+      ['Schloss','das','Schlösser','lock (also: castle)'],
+      ['Werkzeug','das','Werkzeuge','tool'],
+      ['Schlauch','der','Schläuche','hose, tube'],
+      ['Kratzer','der','Kratzer','scratch','-er → der'],
+      ['Anwohner','der','Anwohner','resident','-er → der'],
+      ['Sperrung','die','Sperrungen','closure, blocking','-ung → die'],
+      ['Maler','der','Maler','painter'],
+      ['Hütte','die','Hütten','hut, cabin','-e → die']
     ]),
     ...N('Reisen & Verkehr',[
       ['Auto','das','Autos','car'],
@@ -172,7 +237,14 @@ DECK({
       ['Ampel','die','Ampeln','traffic light'],
       ['Treffpunkt','der','Treffpunkte','meeting point'],
       ['Strecke','die','Strecken','route, distance','-e → die'],
-      ['Reihe','die','Reihen','row; turn','-e → die']
+      ['Reihe','die','Reihen','row; turn','-e → die'],
+      ['Durchsage','die','Durchsagen','announcement (over loudspeakers)','-e → die'],
+      ['Streik','der','Streiks','strike'],
+      ['Fundbüro','das','Fundbüros','lost property office'],
+      ['Parkhaus','das','Parkhäuser','multi-storey car park'],
+      ['Tiefgarage','die','Tiefgaragen','underground car park','-e → die'],
+      ['Fahrplan','der','Fahrpläne','timetable'],
+      ['Ort','der','Orte','place']
     ]),
     ...N('Essen & Trinken',[
       ['Wasser','das',null,'water','-er, aber das'],
@@ -204,7 +276,14 @@ DECK({
       ['Flasche','die','Flaschen','bottle','-e → die'],
       ['Rezept','das','Rezepte','recipe, prescription'],
       ['Frühstück','das','Frühstücke','breakfast'],
-      ['Kürbis','der','Kürbisse','pumpkin']
+      ['Kürbis','der','Kürbisse','pumpkin'],
+      ['Schüssel','die','Schüsseln','bowl'],
+      ['Topf','der','Töpfe','pot, saucepan'],
+      ['Torte','die','Torten','(layer) cake, gateau','-e → die'],
+      ['Bäckerei','die','Bäckereien','bakery','-ei → die'],
+      ['Brötchen','das','Brötchen','bread roll','-chen → das'],
+      ['Nachtisch','der','Nachtische','dessert'],
+      ['Vorrat','der','Vorräte','supply, stock']
     ]),
     ...N('Körper & Gesundheit',[
       ['Hand','die','Hände','hand'],
@@ -238,7 +317,8 @@ DECK({
       ['Untersuchung','die','Untersuchungen','examination','-ung → die'],
       ['Verletzung','die','Verletzungen','injury','-ung → die'],
       ['Apotheke','die','Apotheken','pharmacy','-e → die'],
-      ['Praxis','die','Praxen','(doctor\'s) practice; practical experience']
+      ['Praxis','die','Praxen','(doctor\'s) practice; practical experience'],
+      ['Daumen','der','Daumen','thumb']
     ]),
     ...N('Natur & Wetter',[
       ['Wetter','das',null,'weather','-er, aber das'],
@@ -264,7 +344,13 @@ DECK({
       ['Umwelt','die',null,'environment'],
       ['Klima','das',null,'climate','-ma → das'],
       ['Ufer','das','Ufer','shore, bank'],
-      ['Kälte','die',null,'cold','-e → die']
+      ['Kälte','die',null,'cold','-e → die'],
+      ['Affe','der','Affen','monkey, ape','n-Deklination: den Affen'],
+      ['Gefahr','die','Gefahren','danger'],
+      ['Unwetter','das','Unwetter','severe storm'],
+      ['Warnung','die','Warnungen','warning','-ung → die'],
+      ['Mücke','die','Mücken','mosquito','-e → die'],
+      ['Schildkröte','die','Schildkröten','tortoise, turtle','-e → die']
     ]),
     ...N('Abstrakt (B1–B2)',[
       ['Arbeit','die','Arbeiten','work'],
@@ -354,7 +440,27 @@ DECK({
       ['Vorsilbe','die','Vorsilben','prefix','-e → die'],
       ['Absicht','die','Absichten','intention'],
       ['Ausnahme','die','Ausnahmen','exception','-e → die'],
-      ['Zufall','der','Zufälle','coincidence, chance']
+      ['Zufall','der','Zufälle','coincidence, chance'],
+      ['Hinweis','der','Hinweise','hint, clue; note'],
+      ['Beweis','der','Beweise','proof, evidence'],
+      ['Mittel','das','Mittel','means, way (of doing something)'],
+      ['Gegensatz','der','Gegensätze','contrast, opposite'],
+      ['Ansicht','die','Ansichten','view, opinion'],
+      ['Vergleich','der','Vergleiche','comparison'],
+      ['Überblick','der','Überblicke','overview'],
+      ['Auswahl','die',null,'choice, selection'],
+      ['Variante','die','Varianten','variant, option','-e → die'],
+      ['Muster','das','Muster','pattern'],
+      ['Gegenstand','der','Gegenstände','object, item'],
+      ['Ersatz','der',null,'replacement'],
+      ['Klammer','die','Klammern','bracket; clip'],
+      ['Rechtschreibung','die',null,'spelling','-ung → die'],
+      ['Anstieg','der','Anstiege','rise, increase'],
+      ['Rückgang','der','Rückgänge','decline, decrease'],
+      ['Teilnahme','die',null,'participation','teilnehmen an → die Teilnahme an'],
+      ['Abschluss','der','Abschlüsse','completion; degree'],
+      ['Beschreibung','die','Beschreibungen','description','-ung → die'],
+      ['Bewertung','die','Bewertungen','review, rating','-ung → die']
     ]),
     ...N('Arbeit & Büro',[
       ['Stelle','die','Stellen','job, position','-e → die'],
@@ -404,7 +510,23 @@ DECK({
       ['Schulung','die','Schulungen','training course','-ung → die'],
       ['Workshop','der','Workshops','workshop'],
       ['Kundendienst','der','Kundendienste','customer service'],
-      ['Ablauf','der','Abläufe','process, sequence of events','von „ablaufen“']
+      ['Ablauf','der','Abläufe','process, sequence of events','von „ablaufen“'],
+      ['Praktikant','der','Praktikanten','intern (m)','n-Deklination: den Praktikanten'],
+      ['Anbieter','der','Anbieter','provider, supplier'],
+      ['Konkurrenz','die',null,'competition, competitors'],
+      ['Folie','die','Folien','slide'],
+      ['Zuhörer','der','Zuhörer','listener'],
+      ['Beschluss','der','Beschlüsse','decision, resolution'],
+      ['Korrektur','die','Korrekturen','correction'],
+      ['Änderung','die','Änderungen','change, modification','-ung → die'],
+      ['Lieferant','der','Lieferanten','supplier','n-Deklination: den Lieferanten'],
+      ['Lieferung','die','Lieferungen','delivery','-ung → die'],
+      ['Filiale','die','Filialen','branch (of a shop or bank)','-e → die'],
+      ['Maschine','die','Maschinen','machine','-e → die'],
+      ['Reinigung','die','Reinigungen','cleaning; dry cleaner’s','-ung → die'],
+      ['Mitglied','das','Mitglieder','member'],
+      ['Paket','das','Pakete','parcel, package'],
+      ['Rückfrage','die','Rückfragen','query, question back','-e → die']
     ]),
     ...N('Behörden & Geld',[
       ['Geld','das','Gelder','money'],
@@ -436,7 +558,12 @@ DECK({
       ['Bescheid','der','Bescheide','official notice, decision'],
       ['Vorschrift','die','Vorschriften','regulation, rule','-schrift → die'],
       ['Verwaltung','die','Verwaltungen','property management; administration','-ung → die'],
-      ['Kasse','die','Kassen','till, checkout','-e → die']
+      ['Kasse','die','Kassen','till, checkout','-e → die'],
+      ['Absender','der','Absender','sender'],
+      ['Betrug','der',null,'fraud, scam'],
+      ['Diebstahl','der','Diebstähle','theft'],
+      ['Beschwerde','die','Beschwerden','complaint','-e → die'],
+      ['Anzeige','die','Anzeigen','advert; report (to the police)','-e → die']
     ]),
     ...N('IT & Software',[
       ['Computer','der','Computer','computer','-er → der'],
@@ -515,7 +642,13 @@ DECK({
       ['Kabel','das','Kabel','cable'],
       ['Website','die','Websites','website'],
       ['Seite','die','Seiten','page; side','-e → die'],
-      ['Defekt','der','Defekte','fault, defect']
+      ['Defekt','der','Defekte','fault, defect'],
+      ['Akku','der','Akkus','(rechargeable) battery'],
+      ['Einstellung','die','Einstellungen','setting; attitude','-ung → die'],
+      ['Signal','das','Signale','signal, cue'],
+      ['Drucker','der','Drucker','printer'],
+      ['Last','die','Lasten','load'],
+      ['Abwägung','die','Abwägungen','trade-off, weighing up','-ung → die']
     ])
   ]
 });
