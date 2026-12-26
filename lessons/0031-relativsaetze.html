@@ -102,6 +102,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -140,8 +145,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','fehler');
 
@@ -189,9 +195,16 @@ mc('partD',[
 ]);
 wr('partD',[['„Es ist auch ein Buch drin, ___ einer Kollegin gehört.“','das|welches','<b>Es</b> gehört einer Kollegin → Nominativ neutral: <b>das</b>.']]);
 mc('partD',[['Er stellt deinen Rucksack auf den Tisch. „Und wo sind die Brötchen, ___ ich dabeihatte?“ – „Welche Brötchen?“, fragt er und wischt sich den Mund ab.',['den','denen','die'],2,'Du hattest <b>sie</b> dabei → Akkusativ Plural: <b>die</b>.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Deine Mutter schaut sich ein Foto vom letzten Teamausflug an und fragt: „Wer sind denn die alle?“ <b>Erklär ihr drei oder vier Personen.</b> Sag bei jeder etwas Genaues, nicht nur den Namen.</p>',
+ zeit:45,
+ hilfe:['Das ist der Kollege, der …','Die Frau, die neben ihm steht, …','Der Große ist der Kollege, dem ich …','Und das ist Priya, mit der ich …'],
+ muster:'Also, der Mann mit der Brille ist der Kollege, der mir am Anfang alles gezeigt hat. Die Frau, die neben ihm steht, ist unsere Chefin. Und das hier ist Priya, mit der ich jeden Tag zu Mittag esse. Siehst du den Großen hinten? Das ist der Kollege, dem ich beim Umzug geholfen habe. Der Hund, den alle streicheln, gehört unserer Assistentin. Und die Torte, die du vorne siehst, habe ich selbst gebacken. Na ja, fast selbst.',
+ achte:'„Der“, „den“ oder „dem“? Das kleine Wort schaut nach vorn zur Person und nach hinten zum Verb.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

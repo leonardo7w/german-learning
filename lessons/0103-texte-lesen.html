@@ -97,6 +97,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -135,8 +140,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','rueckwaerts');
 
@@ -200,9 +206,16 @@ mc('partD',[
 ]);
 wr('partD',[['Was fordert die Autorin? Die Stadt soll einen Teil der ___ bezahlen. <span class="ctx">(ein Wort aus dem letzten Satz)</span>','Miete|Kosten','„Sie <b>sollte</b> sich <b>endlich</b> auch an den Kosten beteiligen, am besten an der Miete.“ Lob allein reicht ihr nicht.']]);
 mc('partD',[['Welcher Satz fasst den ganzen Artikel am besten zusammen?',['Der Leihladen hatte zu viele Verluste und musste deshalb schließen.','Man sollte keine Bohrmaschine kaufen, weil das schlecht für das Klima ist.','Der Leihladen läuft gut, aber er braucht neue Helfer und Unterstützung von der Stadt.'],2,'Dieser Satz passt zu Absatz 3 (Es fehlen Helfer) und Absatz 4 (Die Stadt soll mitzahlen). Der Laden ist <b>nicht</b> geschlossen, und gegen das Kaufen sagt die Autorin nichts.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Eine Nachbarin sieht den Artikel über den Leihladen in deiner Hand: „Steht da etwas Interessantes?“ Erzähl es ihr, ohne in den Text zu schauen: <b>Worum geht es? Wie funktioniert der Laden? Welches Problem hat er? Und was will die Autorin?</b></p>',
+ zeit:45,
+ hilfe:['Es geht um einen Laden, in dem …','Wer Mitglied ist, …','Das Problem ist, dass …','Die Autorin findet, …'],
+ muster:'Ja, es geht um einen Laden, in dem man Sachen ausleihen kann, zum Beispiel Werkzeug oder ein Zelt. Nachbarn haben ihn vor einem Jahr eröffnet. Wer Mitglied ist, darf ein Gerät eine Woche behalten. Man lässt zwanzig Franken da und bekommt sie zurück, wenn alles noch ganz ist. Das Problem ist, dass im Sommer vier Freiwillige wegziehen. Dann ist der Laden vielleicht weniger oft offen. Die Autorin findet, die Stadt soll nicht nur loben, sondern auch etwas bezahlen.',
+ achte:'Hast du die Sätze der Zeitung wiederholt oder deine eigenen gebaut? Die eigenen sind besser.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

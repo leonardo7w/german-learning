@@ -11,6 +11,10 @@ module.exports=async(t,T)=>{
   only(LESSONS).forEach(f=>{ const s=read(f); ['lektion.css','lektion.js','merken.js'].forEach(x=>T(s.includes('"../assets/'+x+'?v='),f+': does not load assets/'+x));
     const own=['function makeMC','function makeGap','function steps','function gespraech','function sprich','function tally','const mark=','const mc=','const wr=','const rf='].filter(x=>s.includes(x)); T(!own.length,f+': has its own copy of '+own.join(', ')+' (assets/lektion.js)'); });
   only(SHEETS).forEach(f=>T(read(f).includes('"../assets/blatt.css?v='),f+': does not load assets/blatt.css'));
+  // The home-screen icon: the hub names the manifest, the manifest starts at the hub with addresses that also work under /german-learning/, and its icons exist
+  if(!NUR.length){ let m=null; try{ m=JSON.parse(read('manifest.webmanifest')); }catch(e){} T(!!m&&/<link rel="manifest" href="manifest\.webmanifest">/.test(read('index.html')),'manifest.webmanifest cannot be read, or index.html does not link it');
+    if(m){ T(m.start_url==='./index.html'&&m.scope==='./'&&m.display==='standalone'&&m.name&&m.short_name,'manifest.webmanifest: name, short_name, start_url ./index.html, scope ./ and display standalone are needed');
+      T(Array.isArray(m.icons)&&['192x192','512x512'].every(g=>m.icons.some(i=>i.sizes===g&&i.type==='image/png'))&&m.icons.every(i=>!/^[/]|:/.test(i.src)&&fs.existsSync(ROOT+i.src)),'manifest.webmanifest: icons with 192 and 512 px as PNG, all of them relative and present'); } }
   // Every page asks for the same version of a shared script, otherwise the phone keeps an old one
   const v={}; [...PAGES,...fs.readdirSync(ROOT+'games').filter(f=>f.endsWith('.js')).map(f=>'games/'+f)].forEach(f=>{ for(const m of read(f).matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?(v=\d+))?"/g)){
     const name=m[1].split('/').pop(); ((v[name]=v[name]||{})[m[2]||'no version']=v[name][m[2]||'no version']||[]).push(f); } });

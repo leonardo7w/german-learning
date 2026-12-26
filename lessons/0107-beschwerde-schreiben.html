@@ -127,8 +127,8 @@
       <p>Für Ihre Antwort danke ich Ihnen im Voraus.</p>
       <p>Mit freundlichen Grüßen<br>(dein Name)</p>
     </details>
-    <p style="margin-top:14px"><b>Wenn du magst:</b> Worüber hast du dich in letzter Zeit geärgert? Ein Paket, ein Kurs, ein Handwerker? Schreib eine Mail mit sechs bis acht Sätzen. Prüfe danach: Steht ein Datum drin?
-      Steht drin, was du willst? Ist jedes „Sie“ und „Ihnen“ groß? Dann schick es deinem Lehrer im Chat.</p>
+    <h3 style="margin-top:18px">Jetzt du: ein neuer Fall</h3>
+    <div id="schreiben"></div>
   </div>
 
   <div class="ask">
@@ -168,7 +168,7 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
 <script>
 Aufwaermen('rueckwaerts','bild');
@@ -225,9 +225,13 @@ wr('partD',[
 mc('partD',[
  ['Der Schluss:',['Mit freundlichen Grüßen','Mit wütenden Grüßen','Ganz liebe Grüße'],0,'Auch wenn du dich ärgerst, bleibt der <b>Schluss neutral</b>. „Liebe Grüße“ schreibst du Freunden und netten Kollegen.']
 ]);
+schreib('schreiben',{auftrag:'<p>Worüber hast du dich in letzter Zeit geärgert: ein Paket, ein Kurs, ein Handwerker? Oder nimm diesen Fall: Am 3. März hast du im Internet einen Bürostuhl bestellt (Bestellung 48213). In der Bestätigung stand: „Lieferung in fünf Tagen“. Heute ist der 24. März. Du hast zweimal angerufen, und niemand hat sich gemeldet. <b>Schreib eine Mail mit sechs bis acht Sätzen.</b></p>',ziel:100,
+ anfang:['Ich wende mich an Sie, weil …','Am … habe ich … bestellt.','Leider musste ich feststellen, dass …','Ich bitte Sie, mir bis zum … zu …','Sollte das nicht möglich sein, …'],
+ pruefe:['Der Betreff nennt die Sache und eine Nummer oder ein Datum.','Die Fakten sind genau: was, wann, wie oft. Kein Satz beschreibt nur ein Gefühl.','Der Wunsch ist ein Auftrag: Was soll die Firma tun, und bis wann?','Es steht drin, was sonst passiert: ruhig und ohne Drohung.','Jedes „Sie“, „Ihnen“ und „Ihr“ ist groß.'],
+ muster:'<p><b>Bestellung 48213: Bürostuhl nicht geliefert</b></p><p>Sehr geehrte Damen und Herren,</p><p>ich wende mich an Sie, weil mein Bürostuhl noch nicht angekommen ist. Am 3. März habe ich ihn in Ihrem Onlineshop bestellt, und in der Bestätigung stand: „Lieferung in fünf Tagen“.</p><p>Leider musste ich feststellen, dass der Stuhl nach drei Wochen immer noch fehlt. Ich habe Sie bereits zweimal angerufen. Beide Male wurde mir ein Rückruf versprochen, aber es hat sich niemand gemeldet.</p><p>Ich bitte Sie, mir den Stuhl bis zum 7. April zu liefern. Sollte das nicht möglich sein, storniere ich die Bestellung und bitte Sie, mir den Betrag zurückzuzahlen.</p><p>Für Ihre Antwort danke ich Ihnen im Voraus.</p><p>Mit freundlichen Grüßen<br>(dein Name)</p>'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

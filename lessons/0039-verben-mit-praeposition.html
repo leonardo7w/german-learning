@@ -109,6 +109,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -146,8 +151,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // warten auf: oben die Sache, unten die Person
 steps('trip','stage',[
@@ -199,9 +205,16 @@ makeGap(D,{prompt:'„Und ___ waren Sie nicht zufrieden?“ – „Mit den viele
  ['„In Präsentationen sprechen Sie oft sehr schnell. Achten Sie bitte ___, Pausen zu machen.“',['auf','darauf','daran'],'darauf','Nach dem Komma geht es mit „zu“ + Infinitiv weiter → <b>darauf</b> kündigt das an. „Auf“ allein braucht ein Nomen: Achten Sie auf Pausen.'],
  ['<span class="ctx">Auch dein Gehalt war ein Thema, aber es gibt noch kein Ergebnis. Was schreibst du danach in deine Notizen?</span>',['Wir haben uns darauf geeinigt.','Wir haben darüber gesprochen.','Wir haben darauf verzichtet.'],'Wir haben darüber gesprochen.','Sprechen <b>über</b> + Sache → <b>darüber</b>. „Darauf geeinigt“ hieße, dass es schon ein Ergebnis gibt. „Darauf verzichtet“ hieße, dass ihr das Thema weggelassen habt.']
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ein alter Freund ruft an: „Und, was ist bei dir gerade los?“ Erzähl ihm, <b>worauf du dich freust</b>, <b>worüber du dich ärgerst</b> und <b>auf wen oder worauf du wartest</b>. Dann frag zurück.</p>',
+ zeit:45,
+ hilfe:['Ich freue mich auf …','Darauf warte ich schon …','Ich ärgere mich über …','Ich habe gestern an … gedacht.','Und du, worauf …?'],
+ muster:'Im Moment ist viel los! Ich freue mich riesig auf die Ferien, wir fahren im Juli nach Schweden. Darauf warte ich schon seit Januar. Im Büro ärgere ich mich gerade über ein neues Programm, aber darüber will ich jetzt nicht reden. Übrigens, ich habe gestern an Paul gedacht. Hast du mal mit ihm gesprochen? Ich warte immer noch auf eine Antwort von ihm. Und du, womit beschäftigst du dich gerade? Erzähl mal von der neuen Stelle!',
+ achte:'Eine Sache: „darauf warte ich“. Eine Person: „auf ihn warte ich“. Hast du beides getrennt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

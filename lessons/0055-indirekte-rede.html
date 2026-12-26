@@ -116,6 +116,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -154,8 +159,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Ein Satz, sechsmal wiedergegeben
 steps('trip','stage',[
@@ -205,9 +211,16 @@ const D=$('partD');
  ['<span class="ctx">Ein Leser ruft an:</span> „Wann kommt der Strom wieder?“ <span class="ctx">In der Meldung:</span> Ein Leser wollte wissen, …',['ob der Strom wiederkomme.','wann der Strom wiederkomme.','wann komme der Strom wieder.'],'wann der Strom wiederkomme.','Das W-Wort bleibt, und das Verb geht ans Ende → <b>wann</b> der Strom <b>wiederkomme</b>. „Ob“ passt nur zu einer Ja/Nein-Frage.']
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'<span class="ctx">Frau Brunner:</span> „Um 22 Uhr wird alles wieder funktionieren.“ <span class="ctx">In der Meldung:</span> Um 22 Uhr ___ alles wieder funktionieren. <span class="ctx">(werden)</span>',answers:['werde'],explain:'Der Konjunktiv I von „wird“ ist <b>werde</b>. So ist klar: Das hat Frau Brunner gesagt, nicht du. Ob es stimmt, sehen wir um 22 Uhr.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du warst als Einzige oder Einziger aus dem Haus beim Treffen mit der Verwaltung. Dein Nachbar fragt: „Und, was haben sie gesagt?“ <b>Gib es weiter</b>, so wie man spricht. Lies ihm am Ende auch <b>zwei Sätze aus deinem Protokoll</b> vor. Dort steht der Konjunktiv I.</p>',
+ zeit:45,
+ hilfe:['Frau Huber hat gesagt, dass …','Ich habe gefragt, ob …','Sie meint, das …','Im Protokoll steht: Die Heizung sei …'],
+ muster:'Also, Frau Huber hat gesagt, dass die Heizung im Oktober ersetzt wird. Sie meint, das dauert höchstens drei Tage. Ich habe gefragt, ob dann die Miete steigt. Das weiß sie noch nicht, sagt sie. Im Protokoll klingt es ganz offiziell, hör mal: Die Heizung sei zwanzig Jahre alt und müsse ersetzt werden. Eine höhere Miete sei im Moment nicht geplant. „Im Moment“, hast du gehört? Das heißt nicht, dass sie nicht kommt!',
+ achte:'Im Gespräch reicht „dass die Heizung alt ist“. Im Protokoll zeigt „sei“: Das sind ihre Worte, nicht meine.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

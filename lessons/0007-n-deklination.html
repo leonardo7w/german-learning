@@ -102,6 +102,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -137,8 +142,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','bild');
 
@@ -185,9 +191,16 @@ wr('partD',[['Ein kleiner Junge zeigt nach oben. Du fragst den ___: „Wo ist er
 mc('partD',[['Da kommt ein Polizist mit einer Leiter. Der Affe wirft ___ eine Banane an den Kopf.',['dem Polizisten','der Polizist','dem Polizist'],0,'Wem wirft er sie an den Kopf? Dativ, Nomen auf ‑ist → dem <b>Polizisten</b>.']]);
 wr('partD',[['Zum Glück kommt jetzt auch der Tierpfleger, ___ Brandt. Er hat eine Schüssel mit Nüssen dabei. <span class="ctx">(der Herr)</span>','Herr','Wer kommt? Der Tierpfleger, <b>Herr</b> Brandt. Nominativ, also ohne ‑n.']]);
 mc('partD',[['Fünf Minuten später ist alles vorbei. Am Montag ist in der Zeitung ein Foto ___, mit einer Polizeimütze auf dem Kopf.',['des Affens','des Affen','des Affe'],1,'Wessen Foto? Genitiv → des <b>Affen</b>, ohne ‑s. Nur Wörter wie „Name“ bekommen ‑ns.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ab morgen hast du Ferien. Sag deiner Kollegin, <b>wen sie anrufen soll</b>, <b>wem sie helfen soll</b> und <b>wen sie bei Problemen fragen kann</b>. In deiner Antwort kommen ein Kunde, ein Praktikant und Herr Meier vor.</p>',
+ zeit:40,
+ hilfe:['Ruf bitte am Montag den … an.','Frag Herrn …','Hilf dem …','Wenn der Drucker streikt, …'],
+ muster:'Also, das Wichtigste zuerst: Ruf bitte am Montag den Kunden aus Bern an, er wartet auf unser Angebot. Die Zahlen hat Herr Meier. Frag Herrn Meier aber bitte vor zehn, danach ist er im Meeting. Dem Praktikanten musst du nur am Anfang helfen, dann macht er die Tests allein. Und wenn der Drucker streikt, ruf unseren Nachbarn im dritten Stock. Den Nachbarn kennst du, das ist der mit dem Hund. Sonst ist alles ruhig.',
+ achte:'Der Kunde wartet, aber: Ruf den Kunden an. Hört man das kleine „n“ am Ende?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

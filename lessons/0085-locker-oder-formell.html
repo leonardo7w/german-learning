@@ -102,6 +102,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -140,8 +145,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','tempo');
 
@@ -189,9 +195,16 @@ wr('partD',[
  ['Du erklärst alles und schlägst zehn Uhr vor. Am Ende schreibst du: „Vielen Dank für Ihr ___.“ <span class="ctx">(das Nomen zu „verstehen“)</span>','Verständnis','Fest in formellen Mails: Vielen Dank für Ihr <b>Verständnis</b>.']
 ]);
 mc('partD',[['Frau Winter antwortet: „Kein Problem, zehn Uhr passt! Wir können übrigens gern Du sagen. Viele Grüße, Sabine“ Wie schreibst du zurück?',['Sehr geehrte Frau Winter, ich danke Ihnen für Ihr Angebot.','Liebe Sabine, danke, das freut mich! Bis um zehn. Viele Grüße','Hey Sabi, mega! Bis dann!'],1,'Sie bietet dir das Du an, also übernimmst du ihren Ton. „Sehr geehrte“ klingt jetzt abweisend, und „Hey Sabi“ ist für eine Kundin zu locker.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du bist krank und musst zwei Termine absagen. <b>Sprich zwei Nachrichten auf</b>: zuerst eine für deinen Freund Tom, dann eine für Frau Doktor Huber, die du noch nicht kennst. Der Inhalt ist fast gleich, der Ton nicht.</p>',
+ zeit:45,
+ hilfe:['Hey Tom, ich bin’s!','Du, morgen klappt’s leider …','Guten Tag, Frau Doktor Huber, hier spricht …','Leider muss ich …','Wäre es möglich, …?'],
+ muster:'Hey Tom, ich bin’s! Du, morgen klappt’s leider nicht, ich bin total erkältet. Wollen wir nächste Woche? Meld dich einfach, ciao! Guten Tag, Frau Doktor Huber, hier spricht Alex Moreno. Ich habe morgen um zehn einen Termin bei Ihnen. Leider muss ich ihn absagen, weil ich krank geworden bin. Wäre es möglich, den Termin auf nächste Woche zu verschieben? Sie erreichen mich den ganzen Tag unter dieser Nummer. Vielen Dank und auf Wiederhören.',
+ achte:'Derselbe Inhalt, zwei Töne: Passt jedes Wort zu der Person, die es hört?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

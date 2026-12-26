@@ -22,4 +22,12 @@ module.exports=async(t,T)=>{
     await p.evaluate(([k,d])=>{ const x=JSON.parse(localStorage['deutschgame:reden:due']); x[k]=d; localStorage['deutschgame:reden:due']=JSON.stringify(x); },[back,day[0]]);
     await p.goto(t.url+'games/index.html'); is(/^1 fällig/.test(await p.innerText('a[href="reden.html"] .prog')),'the tile does not say „1 fällig“'); await p.goto(t.url+seite); is(/1 Karte kommt zurück/.test(await p.innerText('#go')),'the start page does not announce the card');
     await p.waitForTimeout(330); await p.click('#go'); is(/kommt zurück/.test(await p.locator('.karte').first().innerText()),'the card does not come first'); await p.waitForTimeout(330); await p.locator('.karte').first().click(); await p.waitForTimeout(330); await p.click('.sp .los'); await p.keyboard.press('Escape'); is(await p.locator('#go').count()===1,'Esc does not lead back'); });
+  // „Eine Minute sprechen“ on the hub: one easy card, another one on request, back to the hub, gone for today
+  await t.each([page],T,async p=>{
+    const is=(c,m)=>T(c,seite+'#karte: '+m), warte=()=>p.waitForTimeout(330), auf='#stand a[href="games/reden.html#karte"]';
+    await p.addInitScript(()=>{ Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>Promise.reject(Error('no microphone'))}}); localStorage['deutsch:lektion:the-four-cases']='{"v":1,"n":1,"zu":"2026-01-01 08:00","a":{"q":{"k":1}}}'; });
+    await p.goto(t.url+'index.html'); await p.click(auf); await warte(); const eins=await p.innerText('.sp-auf'); is(/^\S+ .+ · \d+ Sekunden/.test(eins),'no card at once: '+eins.slice(0,60));
+    await p.click('#tausch'); await warte(); is(await p.innerText('.sp-auf')!==eins,'„Andere Karte“ brings the same card');
+    await p.click('.sp .los'); await p.click('.sp button:text-is("Fertig")'); await p.click('button:has-text("Ging gut")'); const id=await p.evaluate(()=>Object.keys(JSON.parse(localStorage['deutschgame:reden']))[0]); is((karten.find(k=>k.id===id)||{}).lv===1,'the first card is not an easy one: '+id);
+    await p.click('#next'); await warte(); await p.click('#more'); await p.waitForSelector('#stand .fs-weg'); is(!await p.locator(auf).count(),'the hub still offers the minute of speaking'); });
 };

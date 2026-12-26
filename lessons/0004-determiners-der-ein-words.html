@@ -113,6 +113,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -148,8 +153,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','ausreisser');
 
@@ -186,9 +192,16 @@ rf('partD',[
  ['Jeden Tag nehme ich das Tram.',true,'<b>Richtig.</b> „jeden Tag“ ist eine Zeitangabe → Akkusativ maskulin.'],
  ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit“ → Dativ Plural: mit <b>meinen</b> Kollegen.']
 ]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Eine neue Kollegin fragt dich: „Wie läuft bei euch eine normale Woche?“ Erzähl, <b>was ihr jeden Tag macht</b>, <b>was diese Woche anders ist</b> und <b>was es bei euch nicht gibt</b>.</p>',
+ zeit:40,
+ hilfe:['Jeden Morgen …','Diese Woche …','Alle Kollegen …','Bei uns gibt es kein …','Unser …'],
+ muster:'Also, jeden Morgen um neun haben wir ein kurzes Standup, da kommen alle Kollegen. Diese Woche fällt es am Donnerstag aus, denn unser Teamleiter hat keine Zeit. Jeden zweiten Freitag zeigen wir unsere Arbeit dem ganzen Haus. Am Mittwochnachmittag gibt es keine Meetings, diese Regel ist mir heilig! Ach ja, morgen bekommst du deinen eigenen Schlüssel. Und welchen Platz möchtest du? Der am Fenster ist noch frei.',
+ achte:'Achte auf die kleinen Wörter vor dem Nomen: jeden Morgen, diese Woche, keine Zeit, unsere Arbeit.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

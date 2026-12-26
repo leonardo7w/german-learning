@@ -105,6 +105,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -143,8 +148,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('rueckwaerts','kiste');
 
@@ -197,9 +203,16 @@ mc('partD',[
  ['Jetzt erzählt sie schnell und lange, und du kommst nicht mehr mit. Was sagst du?',['„Sprechen Sie doch richtiges Deutsch!“','„Entschuldigung, könnten Sie bitte Hochdeutsch sprechen?“','„Ja, ja, genau.“'],1,'Freundlich und klar. Dialekt ist kein „falsches“ Deutsch, und wer nur nickt, verpasst vielleicht etwas Wichtiges.'],
  ['An der Tür sagt sie: „Merci vilmal! Uf Widerluege!“ Was tut sie?',['Sie bittet dich um Hilfe.','Sie lädt dich zum Essen ein.','Sie bedankt und verabschiedet sich.'],2,'<b>Merci vilmal</b> = vielen Dank. <b>Uf Widerluege</b> = auf Wiedersehen. „Luege“ heißt schauen.']
 ]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>In der Kaffeepause reden alle Züritüütsch, und du hast nur die Hälfte verstanden. Du bleibst freundlich und sagst auf Hochdeutsch: <b>Was hast du verstanden? Nach welchem Wort fragst du? Und worum bittest du?</b></p>',
+ zeit:40,
+ hilfe:['Darf ich kurz etwas fragen?','Ich habe verstanden, dass …','Was heißt denn „…“?','Könntet ihr vielleicht …?'],
+ muster:'Darf ich kurz etwas fragen? Ich habe verstanden, dass Reto am Samstag Hilfe braucht. Aber was heißt denn „zügle“? Ach so, umziehen! Das Wort merke ich mir. Könntet ihr vielleicht kurz auf Hochdeutsch wechseln, nur bis ich weiß, wann und wo? Danach dürft ihr ruhig wieder Züritüütsch reden, ich höre gern zu, und jedes Mal verstehe ich ein bisschen mehr. Und beim Umzug helfe ich natürlich mit!',
+ achte:'Hast du zuerst gesagt, was du schon verstanden hast? So wird aus der Bitte ein Kompliment.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

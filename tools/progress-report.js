@@ -13,7 +13,7 @@ let p; try{ p=S.pruefe(fs.readFileSync(file,'utf8')); }catch(e){ console.error('
 // ---- the course: order, names, practice ----
 global.DG={}; require(path.join(__dirname,'../games/data/training/index.js'));
 const plain=s=>s.replace(/&amp;/g,'&').replace(/<[^>]+>/g,'');
-const kurs=DG.kurs.stops.map(s=>({slug:s.f.slice(5),nr:String(s.n).padStart(2,'0'),name:plain(s.lt),href:'lessons/'+s.f+'.html',t:s.t,ueb:(s.t?[['games/training.html?t='+s.t,plain(s.name)]]:[]).concat((s.t?[]:s.more||[]).map(([h,n])=>['games/'+h,plain(n)]))}));
+const kurs=S.kursAus(DG.kurs);   // the same list as the hub uses: {slug,nr,z part,t practice topic,name,href,ueb}
 
 const keys=Object.keys(p.werte), get=k=>{ try{ const v=JSON.parse(p.werte[k]); return v&&typeof v==='object'&&!Array.isArray(v)?v:null; }catch(e){ return null; } };
 const today=(arg.includes('--today')?arg[arg.indexOf('--today')+1]:p.erstellt.slice(0,10))||S.tag(), num=d=>Date.UTC(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8,10))/864e5, ago=d=>/^\d{4}-\d\d-\d\d/.test(d||'')?num(today)-num(d):null;
@@ -42,6 +42,29 @@ P('# Learner report','','Export from '+(p.erstellt||'(unknown date)')+', days co
 P('','- Answers (first tries): **'+sum.antworten+'**, right: '+pct(sum.richtig,sum.antworten)+', on '+sum.tage+(sum.tage===1?' day':' days')+', last one '+since(sum.zuletzt),'- Lessons: '+lessons.filter(x=>x.l.fertig&&x.l.fertig>=x.l.n||x.l.alt.some(a=>a.g>=a.n)).length+' finished, '+lessons.filter(x=>x.l.fertig&&x.l.fertig<x.l.n).length+' in progress, of '+kurs.length,
   '- Recorded mistakes: '+mistakes.length+' questions, '+repeated.length+' of them missed twice or more and not yet fixed');
 
+/* ---- plan the next session: where the learner stands, how fast it goes, tapped against typed, last speaking and writing ----
+   The first lines repeat what the hub shows (empfehlung() in fortschritt.js), so that teacher and learner talk about the same next step. */
+const best=get('deutschgame:training:best')||{}, star=k=>(+best[k]||0)>=75, raw=k=>get('deutsch:lektion:'+k.slug)||{}, known=x=>x.l.fertig>0||x.l.alt.length>0, isDay=d=>/^\d{4}-\d\d-\d\d/.test(d||'');
+const finished=l=>[...l.alt.filter(a=>a.n&&a.g>=a.n).map(a=>a.zu),...(l.fertig&&l.fertig>=l.n?[l.zu]:[])].filter(isDay).sort()[0]||'';   // the day a lesson was finished first
+{ H('Plan the next session');
+  const first=hints.find(e=>e.weg), st=hints.stand||{}, ART={start:'start with lesson',offen:'finish lesson',ueben:'the practice for lesson',stopp:'the checkpoint (Zwischenstopp)',weiter:'lesson',wackelt:'weak, practise again:'};
+  P('- **First button on the hub:** '+(first?(ART[first.art]||first.art)+' '+[first.nr,plain(String(first.name||''))].filter(Boolean).join(' ')+(first.art==='offen'?' ('+first.n+' questions open)':'')+(first.ab?' (from the second way, for a change)':'')+'.':'none, every lesson is known.'));
+  [['erster','Main way (grammar, vocabulary, style)'],['zweiter','Second way (speaking, reading, writing)']].forEach(([w,name])=>{ const x=st[w]; if(x&&x.n) P('- '+name+': '+x.da+' of '+x.n+' lessons known'+(x.next?', next '+x.next.nr+' '+x.next.name:', finished')+'.'); });
+  // pace: lessons finished for the first time and active minutes in lessons, in the last four weeks of seven days, the newest last
+  const wk=d=>Math.floor((num(today)-num(d))/7), fin=[0,0,0,0], min=[0,0,0,0];
+  lessons.forEach(({l})=>{ const d=finished(l); if(d&&wk(d)>=0&&wk(d)<4) fin[3-wk(d)]++; [...l.alt.map(a=>[a.zu,a.s]),[l.zu,l.s]].forEach(([z,sec])=>{ if(isDay(z)&&wk(z)>=0&&wk(z)<4) min[3-wk(z)]+=(+sec||0)/60; }); });
+  if(lessons.length) P('- Pace, last four weeks (oldest first): '+fin.join(', ')+' lessons finished; '+min.map(m=>Math.round(m)).join(', ')+' active minutes in lessons.');
+  // recognised against produced: practice level ★ and quiz cards are tapped; levels ★★, ★★★ and typed cards are written or built
+  const tap=[0,0], typ=[0,0], add=(o,x)=>{ if(Array.isArray(x)){ o[0]+=+x[0]||0; o[1]+=(+x[0]||0)+(+x[1]||0); } };
+  quellen.forEach(q=>{ const u=hist(q).u||{}; if(q.startsWith('uebung:')){ add(tap,u[1]); add(typ,u[2]); add(typ,u[3]); } else if(q.startsWith('karten:')){ add(tap,u.quiz); add(typ,u.type); } });
+  if(tap[1]+typ[1]) P('- Recognised against produced (practice and cards): tapped '+pct(tap[0],tap[1])+' of '+tap[1]+', typed or built '+pct(typ[0],typ[1])+' of '+typ[1]+'.'+(tap[1]>=20&&typ[1]<tap[1]/4?' Little typed work: suggest the levels ★★ and ★★★.':'')+(typ[1]>=20&&tap[1]>=20&&tap[0]/tap[1]-typ[0]/typ[1]>=.2?' Knows it when seen, not yet when writing.':''));
+  // speaking and own texts: when last
+  const rz=get('deutschgame:reden:zeit')||{}, spoke=[...lessons.map(x=>String((x.l.um||{}).sprichZu||'')),String(rz.t||'')].filter(isDay).sort().pop();
+  const wrote=lessons.flatMap(x=>[String((x.l.um||{}).satzZu||''),String((x.l.um||{}).briefZu||'')]).filter(isDay).sort().pop();
+  if(lessons.length) P('- Last speaking task or Redezeit: '+(spoke?since(spoke):'not yet (or before the day was recorded)')+'. Last own sentences or text: '+(wrote?since(wrote):'not yet')+'.');
+  const packs=kurs.filter(k=>k.t), got=i=>packs.filter(k=>star(k.t+':'+i)).length, begun=packs.filter(k=>[0,1,2].some(i=>best[k.t+':'+i]!=null)).length;
+  if(begun) P('- Practice packs begun: '+begun+', with stars ★ '+got(0)+', ★★ '+got(1)+', ★★★ '+got(2)+'. Checkpoints passed: '+DG.kurs.teile.filter(([z])=>star('z'+z)).length+' of '+DG.kurs.teile.length+'.'); }
+
 // ---- suggestions: each line names its rule ----
 H('Suggestions');
 const sug=[];
@@ -55,15 +78,17 @@ ratings.filter(x=>x.u!=='genau richtig').forEach(x=>sug.push('**'+(x.u==='zu sch
 P(...(sug.length?sug.map(s=>'- '+s):['Nothing stands out'+(sum.antworten<30?': too little data yet':'')+'.']));
 
 if(lessons.length){ H('Lessons');
-  table(['Lesson','Right','Parts','Earlier','Min.','Difficulty','Clear?','Length','Last'],lessons.map(({k,l,v})=>{ const e=result(l), u=l.um||{}; return [k.nr+' '+k.name,e.n?e.r+'/'+e.n+(e.n<e.all?' ('+(e.all-e.n)+' open)':''):'–',subs(v),(l.fertig?l.alt:l.alt.slice(0,-1)).map(x=>x.r+'/'+x.g).join(', ')||'–',minutes(l)||'–',en(u.schwer),en(u.klar),en(u.lang),since(l.zu||(l.alt.length?l.alt[l.alt.length-1].zu:''))]; }));
+  table(['Lesson','Right','Parts','Earlier','Min.','Difficulty','Clear?','Length','Last'],lessons.map(({k,l,v})=>{ const e=result(l), u=l.um||{}; const w=+raw(k).wdh||0; return [k.nr+' '+k.name,e.n?e.r+'/'+e.n+(e.n<e.all?' ('+(e.all-e.n)+' open)':'')+(w&&l.fertig?', after a second try at '+w:''):'–',subs(v),(l.fertig?l.alt:l.alt.slice(0,-1)).map(x=>x.r+'/'+x.g).join(', ')||'–',minutes(l)||'–',en(u.schwer),en(u.klar),en(u.lang),since(l.zu||(l.alt.length?l.alt[l.alt.length-1].zu:''))]; }));
   const notes=lessons.filter(x=>x.l.um&&typeof x.l.um.text==='string'&&x.l.um.text); if(notes.length) P('','What was unclear, in the learner\'s words:','',...notes.map(({k,l})=>'- '+k.nr+' '+k.name+': „'+l.um.text.replace(/\s+/g,' ')+'“'));
   const own=lessons.filter(x=>x.l.um&&typeof x.l.um.satz==='string'&&x.l.um.satz).sort((a,b)=>String(b.l.um.satzZu||'').localeCompare(String(a.l.um.satzZu||'')));
   if(own.length) P('','Own sentences to correct with the learner, newest first (skip those written before the last session):','',...own.map(({k,l})=>'- '+String(l.um.satzZu||'?').slice(0,10)+', '+k.nr+' '+k.name+': „'+l.um.satz.replace(/\s+/g,' ')+'“'));
   const long=lessons.filter(x=>x.l.um&&typeof x.l.um.brief==='string'&&x.l.um.brief).sort((a,b)=>String(b.l.um.briefZu||'').localeCompare(String(a.l.um.briefZu||'')));
   if(long.length) P('','Longer texts to correct with the learner, newest first:','',...long.map(({k,l})=>'- '+String(l.um.briefZu||'?').slice(0,10)+', '+k.nr+' '+k.name+':\n\n  > '+l.um.brief.trim().replace(/\n/g,'\n  > ')+'\n'));
-  const spoken=lessons.filter(x=>x.l.um&&x.l.um.sprich); if(spoken.length) P('','Speaking tasks, own verdict: '+spoken.map(({k,l})=>k.name+(l.um.sprich==='gut'?' (went well)':' (wants to repeat)')).join(', ')+'.'); }
+  // speaking: one verdict per task (sprichJe: {box id: [verdict, title]}); older exports have one per lesson (sprich)
+  const verdict=v=>v==='gut'?'went well':'wants to repeat', tasks=u=>u.sprichJe&&typeof u.sprichJe==='object'?Object.values(u.sprichJe).filter(Array.isArray):[];
+  const spoken=lessons.filter(x=>x.l.um&&x.l.um.sprich); if(spoken.length) P('','Speaking tasks, own verdict (a talk about a task marked „wants to repeat“ is a good start of a session):','',...spoken.map(({k,l})=>'- '+k.nr+' '+k.name+': '+(tasks(l.um).length?tasks(l.um).map(([v,t])=>'„'+String(t||'task')+'“ '+verdict(v)).join('; '):verdict(l.um.sprich))+(l.um.sprichZu?', '+since(String(l.um.sprichZu)):''))); }
 
-const practice=quellen.filter(q=>q.startsWith('uebung:')); const best=get('deutschgame:training:best')||{};
+const practice=quellen.filter(q=>q.startsWith('uebung:'));
 if(practice.length){ H('Practice stops'); table(['Topic','Right','Last 12','Levels','Best round','Rating','Last'],practice.map(q=>{ const v=hist(q), t=totals(v), id=q.slice(7); return [where(q).replace(/^Practice /,''),t.r+'/'+t.n+' ('+pct(t.r,t.n)+')',last(v),subs(v,k=>'★'.repeat(+k||1)),[0,1,2].map(i=>best[id+':'+i]!=null?'★'.repeat(i+1)+' '+(+best[id+':'+i]||0)+' %':'').filter(Boolean).join(', ')||'–',ratings.filter(x=>x.q===q).map(x=>'★'.repeat(+x.lv||1)+' '+en(x.u)).join(', ')||'–',since(v.zu)]; })); }
 
 { // what waits in „Heute wiederholen“ (rule: games/training.js, counted by STAND.wiederholen)
@@ -130,7 +155,9 @@ const act={}; quellen.forEach(q=>Object.entries(hist(q).d||{}).forEach(([d,x])=>
 const ds=Object.keys(act).sort(); if(ds.length){ const weeks={}; ds.forEach(d=>{ const w=Math.floor((num(d)+3)/7); weeks[w]=weeks[w]||[0,0,0]; weeks[w][0]++; weeks[w][1]+=act[d][0]; weeks[w][2]+=act[d][0]+act[d][1]; });
   table(['Week from','Days','Answers','Right'],Object.keys(weeks).map(Number).sort((a,b)=>a-b).slice(-10).map(w=>[new Date((w*7-3)*864e5).toISOString().slice(0,10),weeks[w][0],weeks[w][2],pct(weeks[w][1],weeks[w][2])])); } else P('No dated answers.');
 const old=quellen.filter(q=>ago(hist(q).zu)>=21).sort((a,b)=>hist(a).zu<hist(b).zu?-1:1); if(old.length) P('','Not touched for three weeks or more:','',...old.map(q=>'- '+where(q)+', '+since(hist(q).zu)));
-const never=kurs.filter(k=>!lessons.some(x=>x.k===k)); if(lessons.length&&never.length) P('','Lessons not begun yet: '+never.map(k=>k.nr).join(', '));
+if(lessons.length){ P('','Position by part of the course (known = begun or finished; stars of the practice packs; the checkpoint is the mixed round at the end of a part):','');
+  table(['Part','Lessons known','★','★★','★★★','Checkpoint'],DG.kurs.teile.map(([z,name],i)=>{ const ks=kurs.filter(k=>k.z===z), ts=ks.filter(k=>k.t), n=ks.filter(k=>lessons.some(x=>x.k===k&&known(x))).length, c=best['z'+z];
+    return [(i+1)+' '+plain(name),n+' of '+ks.length,...[0,1,2].map(j=>ts.filter(k=>star(k.t+':'+j)).length||'–'),c==null?'–':star('z'+z)?'passed ('+c+' %)':c+' %']; })); }
 
 // ---- for the workspace files ----
 H('For the workspace files'); const log=lessons.map(x=>[x,result(x.l)]).filter(([,e])=>e.n>=S.GENUG&&e.n>=e.all);

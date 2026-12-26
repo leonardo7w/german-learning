@@ -2,7 +2,7 @@
      sprich(id,{auftrag,zeit,hilfe:[…],muster,achte})   a task to speak about, with a clock and an optional recording
         auftrag  situation and task (HTML) · zeit  seconds, default 45 · hilfe  words or first halves of sentences, closed at first
         muster   one good answer as plain text (it is also read aloud) · achte  one line: what to listen for in your own recording
-        nach     function(verdict), only for games; lessons store the verdict through merken.js („gut“ / „nochmal“)
+        nach     function(verdict), only for games; lessons store the verdict through merken.js („gut“ / „nochmal“): the box sends the event „gesprochen“, so it needs an id
         Also for games: kurz  seconds for a button „Dasselbe in … Sekunden“ after a full attempt (the same talk again, faster) ·
         ende  function(seconds, timeUp) after each attempt · urteil:false  no verdict
         → returns a function that ends the clock and the recording at once, for a page that leaves the task
@@ -59,7 +59,7 @@ function sprich(wo,o){
     if(url){ const a=el('audio'); a.controls=true; a.src=url; feld.append(el('p','sp-klein','Deine Aufnahme:'+(o.achte?' Hör dir zu und achte auf eines: '+o.achte:'')),a); } else if(o.achte) feld.append(el('p','sp-klein','Denk kurz zurück: '+o.achte));
     const m=el('div','sp-muster'); m.hidden=true; m.tabIndex=-1; m.append(el('p','','<b>So könnte es klingen:</b>'),el('p','',o.muster)); const s=el('button','','Vorlesen'); s.type='button'; s.dataset.sag=o.muster.replace(/<[^>]+>/g,''); m.append(s);
     const zeigen=knopf('Musterantwort zeigen',()=>{ const f=document.activeElement===zeigen; m.hidden=false; zeigen.remove(); if(f) m.focus({preventScroll:true}); },'los'), urteil=reihe();
-    [['gut','👍 Ging gut'],['nochmal','🔁 Nochmal üben']].forEach(([k,n])=>{ const b=knopf(n,()=>{ urteil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(o.nach) o.nach(k); else document.dispatchEvent(new CustomEvent('gesprochen',{detail:k})); }); urteil.append(b); });
+    [['gut','👍 Ging gut'],['nochmal','🔁 Nochmal üben']].forEach(([k,n])=>{ const b=knopf(n,()=>{ urteil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(o.nach) o.nach(k); else box.dispatchEvent(new CustomEvent('gesprochen',{detail:k,bubbles:true})); }); urteil.append(b); });
     feld.append(reihe(zeigen,knopf('Gleich noch einmal',nochmal(start)),...(o.kurz&&sek===zeit?[knopf('⏩ Dasselbe in '+dauer(o.kurz),nochmal(()=>los(mit,o.kurz)))]:[])),m,...(o.urteil===false?[]:[urteil])); fokus(zeigen); }
   start();
   return ()=>{ weg=true; if(laeuft) laeuft(); stumm(); };

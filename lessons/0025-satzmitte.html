@@ -102,6 +102,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -140,8 +145,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','rueckwaerts');
 
@@ -187,9 +193,16 @@ mc('partD',[
 wr('partD',[['Im Taxi fällt dir ein, dass das Geschenk noch zu Hause liegt. Du rufst deinen Bruder noch einmal an: „Kannst du bitte ___?“ <span class="ctx">(das Geschenk · mitbringen)</span>','das Geschenk mitbringen','„Kannst“ ist das erste Verb. Der Infinitiv steht ganz am Ende.']]);
 mc('partD',[['Du sagst zum Taxifahrer: „Es ist sehr wichtig! ___“',['Ich muss sein in Luzern um elf.','Um elf muss ich in Luzern sein.','Um elf ich muss in Luzern sein.'],1,'„Um elf“ ist Position 1, „muss“ Position 2, und „sein“ steht ganz am Ende.']]);
 wr('partD',[['Am Abend erzählst du allen: „Um fünf vor elf ___ angekommen. Fünf Minuten zu früh!“ <span class="ctx">(ich · Perfekt · zwei Wörter)</span>','bin ich','„Um fünf vor elf“ ist Position 1. Dann kommt das Verb „bin“, dann „ich“.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Sprich deinem Team am Morgen eine Nachricht auf: <b>Was machst du heute wann, und mit wem?</b> Fang jeden Satz mit einem anderen Wort an, zum Beispiel mit der Uhrzeit, mit „danach“ oder mit „leider“.</p>',
+ zeit:40,
+ hilfe:['Heute Morgen …','Um elf …','Danach …','Leider …','Den Bericht …'],
+ muster:'Guten Morgen zusammen! Heute arbeite ich zuerst von zu Hause aus. Um elf habe ich ein kurzes Gespräch mit der Kundin aus Genf. Danach fahre ich mit dem Zug ins Büro, so gegen eins bin ich dort. Leider kann ich deshalb nicht am Standup teilnehmen. Den Bericht schicke ich euch noch vor dem Mittag. Am Nachmittag teste ich mit Ines in Ruhe die neue Version. Und wenn etwas brennt, ruft mich einfach an!',
+ achte:'„Um elf habe ich“, „Danach fahre ich“: Kommt das Verb immer gleich nach dem ersten Teil?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

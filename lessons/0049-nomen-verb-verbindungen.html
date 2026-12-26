@@ -121,6 +121,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -159,8 +164,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Ein Rahmen, sechs Verben
 steps('trip','stage',[
@@ -210,9 +216,16 @@ makeGap(D,{prompt:'„Für ein Fest auf der Straße müssen wir bei der Stadt __
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'„Am Telefon sind wir mit der Stadt schnell zu einem guten Ergebnis ___: Wir feiern in der Gartenstraße.“ <span class="ctx">(Perfekt · ein Verb aus Teil B)</span>',answers:['gekommen','gelangt'],explain:'Zu einem Ergebnis <b>kommen</b>. „Kommen“ bildet das Perfekt mit „sein“: Wir sind zu einem Ergebnis gekommen.'});
 makeMC(D,{prompt:'<span class="ctx">Am Abend erzählst du deiner Nachbarin beim Kaffee davon. Was klingt natürlich?</span>',options:pick(['Wir haben uns für die Gartenstraße entschieden.','Bezüglich der Straße wurde eine Entscheidung getroffen.'],'Wir haben uns für die Gartenstraße entschieden.'),explain:'Beim Kaffee reicht das einfache Verb: <b>sich entscheiden für</b>. Der andere Satz ist auch richtiges Deutsch, aber er klingt nach Amt.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Deine Nachbarin war krank und fragt: „Was war gestern bei der Hausversammlung los?“ Fass zusammen: <b>eine Frage</b>, <b>ein Antrag</b>, <b>eine Entscheidung</b> und <b>etwas, was nicht möglich ist</b>.</p>',
+ zeit:45,
+ hilfe:['Herr Keller hat die Frage gestellt, …','Familie Brunner hat einen Antrag … gestellt.','Wir haben noch keine Entscheidung …','Das kommt nicht in Frage.'],
+ muster:'Du hast nicht viel verpasst! Zuerst hat Herr Keller das Thema Lärm zur Sprache gebracht. Er möchte, dass wir nach zehn mehr Rücksicht auf ihn nehmen. Dann hat Familie Brunner einen Antrag auf neue Veloplätze gestellt. Dafür stellt uns die Verwaltung den Platz hinter dem Haus zur Verfügung. Nur eine Entscheidung haben wir noch nicht getroffen: Wer bezahlt das? Eine höhere Miete kommt nämlich nicht in Frage. Und rate mal, wer Protokoll führen musste. Ich natürlich!',
+ achte:'Eine Entscheidung treffen, einen Antrag stellen: Kam das richtige Verb ohne Nachdenken?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

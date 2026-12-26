@@ -109,6 +109,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -146,8 +151,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Ein Satz, drei Partizipien
 steps('trip','stage',[
@@ -196,9 +202,16 @@ const D=$('partD');
  ['„Auch die vom Wasser ___ Keller müssen jetzt trocknen.“ <span class="ctx">(beschädigen · Partizip II · Plural)</span>',['beschädigten'],'Das Wasser hat die Keller beschädigt → beschädigt, ohne ge-. Nach „die“ im Plural kommt -en: die beschädigt<b>en</b> Keller.'],
  ['„Auch der Bus fuhr nicht. Deshalb haben viele ___ ihren Zug verpasst.“ <span class="ctx">(die Reisenden)</span>',['Reisende'],'Nach „viele“ steht -e, wie in „viele neue Züge“: viele Reisend<b>e</b>. Mit Artikel heißt es: die Reisend<b>en</b>.']
 ].forEach(([p,a,e])=>makeGap(D,{prompt:p,answers:a,explain:e}));
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du arbeitest heute für das Radio und stehst beim Stadtfest am See. <b>Beschreib, was du siehst</b>: Was läuft gerade? Was ist schon passiert? Mach aus den Verben Adjektive: lachen, tanzen, backen, vergessen …</p>',
+ zeit:45,
+ hilfe:['Ich stehe hier zwischen … Kindern.','Es riecht nach frisch …','Auf der Wiese liegt ein … Schuh.','Das angekündigte Gewitter …'],
+ muster:'Guten Abend aus Zürich! Ich stehe hier am See, zwischen lachenden Kindern und tanzenden Paaren. Es riecht nach frisch gebackenen Waffeln, und vor dem Stand wartet eine immer länger werdende Schlange. Auf der Wiese liegt ein vergessener Schuh. Vermisst ihn vielleicht jemand? Das angekündigte Gewitter ist zum Glück nicht gekommen, und die untergehende Sonne macht alles rot. In zehn Minuten beginnt das Feuerwerk. Die gesperrten Straßen sind erst ab Mitternacht wieder offen. Und damit zurück ins Studio!',
+ achte:'Es läuft noch: lachende Kinder. Es ist passiert: ein vergessener Schuh. Hast du beides benutzt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

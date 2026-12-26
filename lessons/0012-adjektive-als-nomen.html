@@ -100,6 +100,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -138,8 +143,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('ausreisser','rueckwaerts');
 
@@ -183,9 +189,16 @@ wr('partD',[['Dein Onkel schüttelt den Kopf: „Nein. Ich habe diesen ___ noch 
 mc('partD',[['Der Mann nimmt das dritte Stück Torte und sagt zu den Gästen: „Ich habe noch nie etwas so ___ gegessen!“',['Gutes','Gute','Guten'],0,'Nach „etwas“ steht ‑es. Das kleine „so“ dazwischen ändert nichts.']]);
 wr('partD',[['Du setzt dich zu ihm: „Woher kennen Sie die Braut?“ – „Ich bin ein ___ von ihr. Frau Winter ist meine Chefin!“ <span class="ctx">(angestellt · ein Mann)</span>','Angestellter','ein angestellt<b>er</b> Mann → ein <b>Angestellter</b>.']]);
 mc('partD',[['Frau Winter? Vera heißt doch Berger! Da lacht deine Tante laut: „Das ___ ist: Im Saal nebenan feiert heute noch ein Brautpaar.“',['komische','Komisches','Komische'],2,'Nach „das“ steht ‑e, und es wird groß geschrieben: <b>das Komische</b>. Der Mann sitzt auf der falschen Hochzeit.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du bist auf einem Fest, und jemand fragt dich: „Wen kennst du hier eigentlich?“ <b>Stell drei Leute vor</b>, zum Beispiel einen Bekannten, eine Verwandte und einen Angestellten. Sag auch, <b>was es Gutes zu essen gibt</b>.</p>',
+ zeit:40,
+ hilfe:['Der Große da drüben ist …','Das ist ein … / eine … von mir.','In der Küche gibt es etwas …','Ich habe noch nichts … gefunden.'],
+ muster:'Die meisten kenne ich auch nicht! Aber der Große da drüben ist ein Bekannter von mir, wir spielen zusammen Volleyball. Die Frau neben ihm ist eine Verwandte der Gastgeberin, ich glaube, eine Cousine. Und der Blonde am Fenster ist ein Angestellter der Gemeinde, sehr lustig übrigens. Hast du schon etwas gegessen? In der Küche gibt es etwas Warmes, und auf dem Balkon steht etwas Süßes. Nur etwas Alkoholfreies habe ich noch nicht gefunden.',
+ achte:'Ein Bekannter, aber der Bekannte. Und nach „etwas“: etwas Warmes, etwas Süßes. Stimmt deine Endung?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

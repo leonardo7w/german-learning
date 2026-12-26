@@ -105,6 +105,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -142,8 +147,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','rueckwaerts');
 
@@ -193,9 +199,16 @@ wr('partD',[
  ['Am Mittag sitzt ihr vor der Hütte, und der Himmel ist wolken___. <span class="ctx">(= ohne Wolken · nur die Endung)</span>','los|frei','Ohne Wolken → wolken<b>los</b>.']
 ]);
 mc('partD',[['Plötzlich zeigt dein Handy eine Unwetterwarnung für den Nachmittag. Was macht ihr?',['Wir gehen zurück, denn es wird gefährlich.','Wir bleiben, denn das Wetter ändert sich nicht.','Wir bleiben, denn das Unwetter ist schon vorbei.'],0,'Hinten steht „Warnung“. Wovor? Vor einem <b>Unwetter</b>, also vor Sturm, viel Regen und Gewitter.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ein Freund lernt erst seit ein paar Monaten Deutsch. In einem Brief findet er zwei lange Wörter: <b>„Wohnungsübergabe“</b> und <b>„Haltestellenanzeige“</b>. Erklär ihm, wie man solche Wörter liest: Womit fängt man an? Was sagen die Teile davor?</p>',
+ zeit:50,
+ hilfe:['Schau zuerst ganz nach hinten: …','Das kommt vom Verb …','Davor steht …, das sagt, …','Das kleine „s“ in der Mitte …'],
+ muster:'Keine Angst, das sieht nur schlimm aus! Schau zuerst ganz nach hinten: „Übergabe“. Das kommt von „übergeben“, also gibt jemand etwas weiter. Davor steht „Wohnung“, und das kleine „s“ ist nur der Klebstoff. Eine Wohnungsübergabe ist also der Termin, an dem du die Wohnung und die Schlüssel übergibst. Und das zweite Wort? Hinten steht „Anzeige“, die zeigt etwas an. Wo? An der Haltestelle. Dort siehst du, wann dein Tram kommt. So, jetzt bist du dran: Was ist ein Schlüsselkasten?',
+ achte:'Hast du mit dem letzten Teil angefangen? Er sagt, was es ist. Alles davor macht es genauer.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

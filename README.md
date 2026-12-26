@@ -22,10 +22,11 @@ thing at a time — and track your progress across sessions.
 | `MISSION.md` | Why you're learning German + what success looks like |
 | `RESOURCES.md` | Curated, high-trust learning sources |
 | `GLOSSARY.md` | Canonical German terms you've mastered |
-| `lessons/` | 111 HTML lessons in 14 parts, from the cases to C1 style, with pronunciation, speaking, reading and writing (`0001-…html`) |
+| `lessons/` | 111 HTML lessons in 14 parts, from the cases to C1 style, with pronunciation, speaking, reading and writing (`0001-…html`); each ends with a speaking or a writing task |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
 | `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, speaking against the clock, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus eleven spaced-repetition card decks |
 | `assets/` | What the pages share: `lektion.css` and `lektion.js` (look and question types of the lessons), `sprechen.js` and `gespraech.js` (speaking tasks and conversations), `blatt.css` (cheat sheets), `warmup.js`, `schrift.css` (text size), `farben.css` (dark theme, follows the system), and `fortschritt.js`, `stand.js`, `merken.js` (remember answers, mistakes and lesson ratings in the browser; save and load them as a file) |
+| `manifest.webmanifest`, `assets/icon*` | Name and icon for the phone's home screen (no offline copy) |
 | `tools/kurs.js` | Keeps the course in order: file numbers, links and the hub follow `games/data/training/index.js` |
 | `tools/progress-report.js` | Turns that file into a report for the teacher: `node tools/progress-report.js <file>` |
 | `tools/test/` | Checks for the whole site: `node tools/test/run.js`; they also run on every push |

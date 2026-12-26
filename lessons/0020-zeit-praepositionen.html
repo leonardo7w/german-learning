@@ -103,6 +103,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -138,8 +143,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','tempo');
 
@@ -185,9 +191,16 @@ mc('partD',[
 wr('partD',[['„Gut. Dann bitte ___ zehn Uhr, und bitte pünktlich.“','um','Eine genaue Uhrzeit → <b>um</b>.']]);
 mc('partD',[['„Essen Sie vorher nichts. ___ der Blutabnahme bekommen Sie bei uns ein kleines Frühstück.“',['Seit','In','Nach'],2,'Zuerst die Blutabnahme, dann das Frühstück → <b>nach</b> + Dativ.']]);
 wr('partD',[['„Und wenn Sie nicht können, rufen Sie uns bitte ___ spätestens heute Abend an.“ <span class="ctx">(die Frist · ein Wort)</span>','bis','Das Ende der Frist → <b>bis</b> spätestens heute Abend.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Deine neue Teamleiterin macht den Plan und fragt: „Wann können Sie arbeiten, und wann nicht?“ Sag, <b>seit wann du hier bist</b>, <b>an welchen Tagen und ab wie viel Uhr du kannst</b> und <b>wann du Ferien hast</b>.</p>',
+ zeit:45,
+ hilfe:['Ich arbeite seit … hier.','Am … kann ich erst ab …','Von … bis … habe ich Ferien.','Kann ich Ihnen das bis … schicken?'],
+ muster:'Ich wohne seit drei Jahren in Zürich, und seit Mai arbeite ich achtzig Prozent. Am Mittwoch bin ich nie im Büro, da ist meine Tochter bei mir. Am Montag kann ich erst ab neun Uhr, an den anderen Tagen fange ich um acht an. Im Sommer habe ich Ferien, und zwar vom fünfzehnten Juli bis zum zweiten August. Ach ja, und vor zwei Wochen habe ich einen Kurs angefangen, immer am Donnerstagabend. Kann ich Ihnen alle Daten bis Freitag schicken?',
+ achte:'Ein Punkt (am Montag, um neun) oder eine Strecke (seit Mai, bis Freitag)? Passt jedes Wort zum Bild?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

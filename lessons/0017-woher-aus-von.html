@@ -101,6 +101,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -136,8 +141,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','bild');
 
@@ -181,9 +187,16 @@ mc('partD',[
  ['„Ich habe schnell den Schirm ___ Tasche geholt.“ <span class="ctx">(die Tasche)</span>',['aus der','von der','in die'],0,'Der Schirm war <b>in</b> der Tasche → <b>aus der</b> Tasche.']
 ]);
 wr('partD',[['„Vielleicht ist mir dabei der Schlüssel ___ Hand gefallen!“ <span class="ctx">(die Hand · zwei Wörter)</span>','aus der','Etwas war <b>in der</b> Hand → <b>aus der</b> Hand gefallen. Und wirklich: Der Friseur hat ihn vor seiner Tür gefunden.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du kommst um elf Uhr abends nach Hause. Dein Mitbewohner fragt: „Wo warst du denn den ganzen Tag?“ Erzähl ihm den Tag <b>rückwärts</b>: Woher kommst du gerade? Und <b>woher bist du dorthin gekommen</b>?</p>',
+ zeit:40,
+ hilfe:['Ich komme gerade aus dem … / vom …','Davor war ich …','Vom … bin ich direkt …','Das hier ist frisch vom …'],
+ muster:'Frag nicht! Ich komme gerade aus dem Kino, der Film war viel zu lang. Ins Kino bin ich direkt vom Zahnarzt gegangen. Und zum Zahnarzt musste ich direkt aus dem Büro, ohne Mittagessen! Als ich vom Zahnarzt kam, hat auch noch meine Mutter angerufen. Sie ist gestern aus den Ferien zurückgekommen, aus Portugal, und hat eine Stunde lang erzählt. Ach ja, das Brot hier ist frisch vom Markt. So, und jetzt hole ich mir ein Glas aus der Küche.',
+ achte:'Im Kino, also aus dem Kino. Beim Zahnarzt, also vom Zahnarzt. Hat der Spiegel bei dir funktioniert?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

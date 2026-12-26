@@ -104,6 +104,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -142,8 +147,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','tempo');
 
@@ -187,9 +193,16 @@ mc('partD',[
  ['Der Vermieter muss noch zustimmen. Im Bericht steht: „Ein neues Geländer kommt im Mai, ___ der Vermieter zustimmt.“',['zumal','wohingegen','sofern'],2,'Seine Antwort fehlt noch, sie ist die Bedingung → <b>sofern</b>. „Zumal“ passt erst, wenn er schon Ja gesagt hat.']
 ]);
 wr('partD',[['Deine Kollegin fragt: „Und jetzt?“ Du sagst: „Im Mai geht sie wieder auf, ___ der Vermieter Ja sagt.“ <span class="ctx">(im Gespräch · ein Wort)</span>','wenn|falls|sofern|sobald','Dieselbe Bedingung im Gespräch → <b>wenn</b>. Auch „falls“ passt.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>In einer Mail an alle steht:</p><p><i>„Die Kantine wird renoviert und bleibt folglich im Juni geschlossen. Sofern das Wetter es erlaubt, steht im Hof ein Essenswagen bereit. Die Preise bleiben hingegen gleich. Dennoch bitten wir um Geduld.“</i></p><p><b>Erzähl es beim Kaffee einer Kollegin, die keine Mails liest.</b> In normalem Deutsch!</p>',
+ zeit:40,
+ hilfe:['Hast du schon gehört? …','…, deshalb …','Wenn das Wetter …','Aber die Preise …'],
+ muster:'Hast du schon gehört? Die Kantine wird renoviert, deshalb ist sie im ganzen Juni zu. Aber hungern müssen wir nicht: Wenn das Wetter mitmacht, steht im Hof ein Wagen mit Essen. Und das Beste ist, die Preise bleiben gleich. Bei Regen müssen wir halt selbst etwas mitbringen. Sie schreiben noch, wir sollen Geduld haben. Na gut, ein Monat geht ja vorbei. Kommst du am Montag mit mir in den Hof?',
+ achte:'Folglich heißt „deshalb“, sofern heißt „wenn“, hingegen heißt „aber“. Klingt es jetzt nach Kaffeepause?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

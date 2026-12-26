@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deutsch-Lernzentrum</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/schrift.css">
 <link rel="stylesheet" href="assets/farben.css">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
@@ -38,7 +41,7 @@
   .tile .go{color:var(--accent); font-weight:700; font-size:.9rem; margin-top:8px; display:inline-block;}
   h2.top{border:0; margin-bottom:0;} .hint{color:var(--muted); font-size:.9rem; margin:0 0 4px;}
   .jump{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0;}
-  .jump a{font-size:.88rem; font-weight:700; color:var(--accent); text-decoration:none; background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:8px 14px;}
+  .jump a{display:inline-flex; align-items:center; min-height:44px; font-size:.88rem; font-weight:700; color:var(--accent); text-decoration:none; background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:8px 14px;}
   details.teil{background:var(--bg); border:1px solid var(--line); border-radius:14px; margin:12px 0; scroll-margin-top:12px;} details.teil[open]{background:none; border-color:transparent;}
   details.teil>summary{cursor:pointer; list-style:none; position:relative; padding:14px 40px 12px 18px; border-radius:14px;} details.teil>summary::-webkit-details-marker{display:none;}
   details.teil>summary::after{content:"▾"; position:absolute; right:16px; top:14px; color:var(--accent); font-weight:800;} details.teil[open]>summary::after{content:"▴";}
@@ -74,9 +77,9 @@
   <section id="stand"></section>
 
   <h2 class="top" id="lektionen">Lektionen</h2>
-  <nav class="jump" aria-label="Direkt zu"><a href="games/index.html">🎮 Spiele</a><a href="#spickzettel">📎 Spickzettel</a></nav>
+  <nav class="jump" aria-label="Direkt zu"><a href="games/index.html">🎮 Spiele</a><a href="games/reden.html">🎙️ Sprechen</a><a href="#spickzettel">📎 Spickzettel</a></nav>
   <div class="suche"><input type="search" id="suche" placeholder="Suchen: trotzdem, Passiv, aufgrund …" aria-label="Lektionen und Spickzettel durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><p class="hint" id="suchinfo" role="status"></p></div>
-  <p class="hint">Vierzehn Teile, und die Reihenfolge ist auch der Weg: erst die Lektion, dann gleich die Übung darunter. Jede Übung hat drei Stufen und bis zu drei Sterne.</p>
+  <p class="hint">Zwei Wege führen durch den Kurs: Grammatik, Wortschatz und Stil in den ersten elf Teilen, Sprechen, Lesen und Schreiben in den letzten drei. „Dein Stand“ oben mischt beide für dich. Unter jeder Lektion steht ihre Übung mit drei Stufen und bis zu drei Sternen.</p>
 
 <!-- KURS: made by tools/kurs.js -->
   <details class="teil" id="teil1">
@@ -1165,7 +1168,7 @@ document.querySelectorAll('[data-k]').forEach(a=>{const k=a.dataset.k,i=a.queryS
   i.innerHTML=L.map(x=>(+b[x]||0)>=75?'<b>★</b>':'★').join('');});}catch(e){}};
 sterne();addEventListener('stand',sterne);   // stand.js fires it after an import
 </script>
-<script src="assets/fortschritt.js?v=6"></script>
-<script src="assets/stand.js?v=6"></script>
+<script src="assets/fortschritt.js?v=7"></script>
+<script src="assets/stand.js?v=7"></script>
 </body>
 </html>

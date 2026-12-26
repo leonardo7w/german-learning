@@ -110,6 +110,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -147,8 +152,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Eine Bedeutung, fünf Wege, und der sechste ist eine Pflicht
 steps('trip','stage',[
@@ -198,9 +204,16 @@ const D=$('partD');
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'<span class="ctx">Du erklärst:</span> „Ich wollte ihn gestern sperren. Aber er ___ sich nicht sperren.“ <span class="ctx">(lassen · Präteritum)</span>',answers:['ließ'],explain:'„Lässt sich“ wird im Präteritum zu <b>ließ sich</b>. Das heißt: Er konnte nicht gesperrt werden.'});
 makeMC(D,{prompt:'<span class="ctx">Zum Schluss schreibt ihr den Prüfern eine Antwort. Welcher Satz ist richtig?</span>',options:pick(['Die alten Laptops können bis Montag nicht austauschen werden.','Die alten Laptops können bis Montag nicht ausgetauscht werden.','Die alten Laptops lassen bis Montag nicht austauschen.'],'Die alten Laptops können bis Montag nicht ausgetauscht werden.'),explain:'Passiv mit Modalverb: <b>ausgetauscht werden</b>. Mit „lassen“ geht es auch, aber nur mit „sich“: Sie lassen <b>sich</b> bis Montag nicht austauschen.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Deine Nachbarin zeigt dir ihren alten Laptop: „Ist der noch zu retten?“ Sag ihr, <b>was sich reparieren oder ersetzen lässt</b>, <b>was nicht mehr geht</b> und <b>was zuerst zu tun ist</b>.</p>',
+ zeit:45,
+ hilfe:['Der Akku lässt sich …','Der Speicher ist …bar.','Die Tastatur ist nicht mehr zu …','Man könnte …','Zuerst sind … zu …'],
+ muster:'Zeig mal. Also, der Bildschirm ist in Ordnung, und der Akku lässt sich leicht ersetzen. Das kostet etwa sechzig Franken. Auch der Speicher ist erweiterbar, dann wird der Laptop wieder schneller. Aber die Tastatur ist nicht mehr zu retten, da ist Kaffee drin, oder? Man könnte eine andere anschließen, die gibt es schon für zwanzig Franken. Das Wichtigste kommt aber zuerst: Deine Fotos sind noch nicht gesichert. Das lässt sich heute Abend machen. Bringst du einen Kuchen mit?',
+ achte:'Lässt sich ersetzen, ist erweiterbar, ist zu retten: Hast du mindestens zwei von den Wegen benutzt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

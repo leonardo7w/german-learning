@@ -101,6 +101,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -137,8 +142,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','bild');
 
@@ -184,9 +190,16 @@ mc('partD',[
  ['„Hast du denn keinen Hunger?“, fragt Jonas. Dein Magen ist seit Stunden leer. – „___“',['Nein, riesigen Hunger!','Ja, riesigen Hunger!','Doch, riesigen Hunger!'],2,'In der Frage steht „keinen“, und das stimmt nicht → <b>doch</b>.']
 ]);
 wr('partD',[['Um neun sitzt ihr mit zwei Pizzas auf dem Teppich. Jonas lacht: „Schön hier! Aber das nächste Mal essen wir ___ auf dem Boden, sondern am Tisch.“ <span class="ctx">(ein Wort)</span>','nicht','Nur „auf dem Boden“ soll anders werden → <b>nicht</b> vor der Präposition, dann „sondern“.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ein Freund ruft an: „Du kommst doch am Samstag mit dem Auto, bringst deinen Grill mit und machst wieder deinen Fleischsalat, oder?“ Nichts davon stimmt! <b>Sag ihm freundlich, was alles nicht stimmt</b> und <b>was du stattdessen anbietest</b>.</p>',
+ zeit:40,
+ hilfe:['Moment, da stimmt fast nichts!','Ich habe doch kein … mehr.','Nicht am …, sondern am …','Dafür bringe ich … mit.'],
+ muster:'Moment, Luca, da stimmt fast nichts! Ich habe doch kein Auto mehr, ich komme mit dem Velo. Und einen Grill habe ich auch nicht, der gehört meinem Nachbarn. Fleischsalat mache ich nicht mehr, ich esse seit einem Jahr kein Fleisch. Und am Samstag kann ich leider nicht, da arbeite ich. Können wir uns nicht am Samstag, sondern am Sonntag treffen? Dafür bringe ich einen Kartoffelsalat und Getränke mit. Du musst also fast nichts kaufen.',
+ achte:'Kein Auto, aber nicht am Samstag: Passt das Wort zu dem Teil, der nicht stimmt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

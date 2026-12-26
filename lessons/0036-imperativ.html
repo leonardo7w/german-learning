@@ -103,6 +103,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -141,8 +146,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Eine Bitte, sechs Töne
 steps('trip','stage',[
@@ -192,9 +198,16 @@ const D=$('partD');
  ['An der Balkontür klebt ein Zettel: „Bitte nicht rauchen!“ <span class="ctx">Wen meint der Zettel?</span>',['nur Tom','nur Leute, die man siezt','alle'],'alle','Der Infinitiv hat keine Person. Deshalb passt er auf Schilder: Er gilt für <b>alle</b>.'],
  ['<span class="ctx">Herr Frei von nebenan steht vor der Tür, ihr siezt euch. Es riecht so gut! Du lädst ihn ein:</span>',['Komm doch rein und iss mit uns!','Kommen Sie doch rein und essen Sie mit uns!','Kommt doch rein und esst mit uns!'],'Kommen Sie doch rein und essen Sie mit uns!','Eine Person, und ihr siezt euch → <b>Sie</b>-Form bei beiden Verben. „Doch“ macht die Einladung herzlich.']
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du bist zwei Wochen weg, und zwei Freunde wohnen so lange in deiner Wohnung. Sprich ihnen eine Nachricht auf: <b>Was sollen sie machen? Was bitte nicht? Und was dürfen sie gern benutzen?</b></p>',
+ zeit:45,
+ hilfe:['Nehmt euch ruhig …','Gießt bitte …','Vergesst nicht, …','Könntet ihr vielleicht …?','Seid bitte …'],
+ muster:'Hallo ihr zwei, schön, dass ihr da seid! Nehmt euch ruhig alles aus dem Kühlschrank, sonst wird es schlecht. Gießt bitte zweimal in der Woche die Blumen auf dem Balkon. Und macht das Küchenfenster zu, wenn ihr geht, sonst kommt die Katze vom Nachbarn herein. Könntet ihr am Dienstag noch den Müll hinausstellen? Seid nach zehn bitte ein bisschen leise, Frau Huber hat gute Ohren. Vergesst nicht, mir ein Foto zu schicken. Und jetzt genießt Zürich!',
+ achte:'Klingt es nett? „Bitte“, „ruhig“ und „könntet ihr“ machen aus einem Befehl eine Bitte.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Deutsch-Lernzentrum">
+  <rect width="512" height="512" fill="#1f5fb0"/>
+  <path fill="#fff" d="M140 118h232a44 44 0 0 1 44 44v144a44 44 0 0 1-44 44H262l-78 62v-62h-44a44 44 0 0 1-44-44V162a44 44 0 0 1 44-44z"/>
+  <rect x="160" y="166" width="192" height="36" rx="10" fill="#1a1a2e"/>
+  <rect x="160" y="216" width="192" height="36" rx="10" fill="#c0392b"/>
+  <rect x="160" y="266" width="192" height="36" rx="10" fill="#e0a72e"/>
+</svg>

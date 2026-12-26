@@ -124,6 +124,11 @@
     <div id="partE"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">F</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -161,6 +166,7 @@
 </div>
 
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // A — einordnen
 [
@@ -198,9 +204,16 @@ mc('partE',[
  ['Sie nimmt an ___ Besprechung teil. <span class="ctx">(feminin)</span>',['die','der'],1,'„teilnehmen an“ ist fest <b>Dativ</b> → der Besprechung.'],
  ['Der Termin gehört zu ___ Workshop. <span class="ctx">(maskulin)</span>',['einen','einem'],1,'„gehören zu“ ist fest <b>Dativ</b> → einem Workshop.']
 ]);
+
+// F — Sprechen
+sprich('sprechen',{auftrag:'<p>Du bist zu Hause, und deine Mappe liegt noch im Büro. Mia sucht sie für dich. Sag ihr am Telefon, <b>wo die Mappe sein könnte</b> und <b>wohin Mia sie danach legen oder stellen soll</b>. Denk dabei an dein echtes Büro.</p>',
+ zeit:45,
+ hilfe:['Schau mal auf dem …','Vielleicht liegt sie neben / unter …','Leg sie bitte auf …','Stell sie bitte in …'],
+ muster:'Hallo Mia, danke, dass du schaust! Die Mappe liegt wahrscheinlich auf dem Schreibtisch, neben dem Bildschirm. Nein? Dann schau mal im Regal, sie steht oft zwischen den Büchern. Auch nicht? Dann ist sie vielleicht in der Schublade unter dem Drucker. Ja, genau die! Leg sie bitte auf den Stuhl am Fenster, oder steck sie in mein Fach an der Tür. Und wenn du schon dort bist: Häng bitte meine Jacke in den Schrank. Tausend Dank!',
+ achte:'Sie liegt auf dem Tisch, aber leg sie auf den Stuhl: Hört man bei dir den Unterschied?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

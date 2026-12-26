@@ -115,6 +115,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -151,8 +156,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','bild');
 
@@ -198,9 +204,16 @@ mc('partD',[
 ]);
 wr('partD',[['Der Vortrag ist gut gelaufen! Auf deinem Handy steht eine Nachricht von Carla: „Ich habe dir vom Bett aus die ___ gedrückt.“','Daumen','Sie hat dir Glück gewünscht → die <b>Daumen</b> drücken.']]);
 mc('partD',[['Beim Kaffee sagt dein Kollege ernst: „Die Kunden wollen jetzt jeden Freitag einen Vortrag von dir.“ Du wirst blass. Da lacht er laut. Was hat er gemacht?',['Er hat dich in den Arm genommen.','Er hat ein Auge zugedrückt.','Er hat dich auf den Arm genommen.'],2,'Es war nur ein Witz → <b>auf</b> den Arm nehmen. „<b>In</b> den Arm nehmen“ heißt umarmen.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ein Freund musste heute ohne Vorbereitung eine Präsentation halten. Am Abend erzählt er dir davon. Jetzt bist du dran: <b>Erzähl von einem Moment, in dem du selbst ins kalte Wasser gesprungen bist</b>, und benutz dabei drei Redewendungen aus der Lektion.</p>',
+ zeit:45,
+ hilfe:['Ich bin auch schon einmal ins kalte Wasser …','Mittendrin habe ich den Faden …','Ich stand total auf dem Schlauch.','Alle haben mir die Daumen …'],
+ muster:'Das kenne ich! Letztes Jahr war meine Chefin krank, und ich musste ins kalte Wasser springen und die Sitzung leiten. Eine Kollegin hat mir noch schnell die Daumen gedrückt. Nach fünf Minuten habe ich den Faden verloren, und dann hat jemand etwas zum Budget gefragt. Ich stand total auf dem Schlauch! Aber der Kunde hat ein Auge zugedrückt und gelacht. Seitdem schiebe ich die Vorbereitung nicht mehr auf die lange Bank. Meistens jedenfalls.',
+ achte:'Ganz oder gar nicht: Waren deine Redewendungen Wort für Wort richtig?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -144,9 +144,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
-<script src="../assets/sprechen.js?v=1"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Dreimal Wetter: was passiert bei Sonne, Wolken, Regen? '+' = Treffen am See
 const wetter=(...w)=>'<div class="wetter">'+['☀️','☁️','🌧️'].map((z,i)=>`<div class="${w[i][0]==='+'?'ja':'nein'}"><span class="emo" aria-hidden="true">${z}</span>${w[i][0]==='+'?'✓':'✗'} ${w[i].slice(1)}</div>`).join('')+'</div>';
@@ -193,7 +193,7 @@ sprich('sprechen',{auftrag:'<p>Dein Chef fragt am Montag: <b>„Ist die neue Ver
  achte:'Geht dein Satz nach „es sei denn“ normal weiter, mit dem Verb auf Position 2?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

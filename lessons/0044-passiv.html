@@ -109,6 +109,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -146,8 +151,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Eine Handlung, drei Blickwinkel
 steps('trip','stage',[
@@ -192,9 +198,16 @@ makeGap(D,{prompt:'<span class="ctx">Der Kundendienst antwortet:</span> „Das P
 makeMC(D,{prompt:'<span class="ctx">Du holst das Paket ab und packst es aus. Der Wassertank hat einen Riss. Du schreibst dem Shop:</span> „Die Maschine wurde ___ den Transport beschädigt.“',options:pick(['von','aus','durch'],'durch'),explain:'Der Transport ist die Ursache, keine Person → <b>durch</b> + Akkusativ. „Von“ braucht den Dativ und passt nicht zu „den Transport“.'});
 makeGap(D,{prompt:'„Ich vermute, dass sie nicht richtig ___.“ <span class="ctx">(verpacken + werden · Präteritum · zwei Wörter)</span>',answers:['verpackt wurde'],explain:'Im Nebensatz steht das konjugierte Verb am Ende: verpackt <b>wurde</b>. „Verpacken“ bekommt im Partizip kein ge-.'});
 makeMC(D,{prompt:'<span class="ctx">Der Shop entschuldigt sich. Welcher Satz ist richtig?</span>',options:pick(['Ihnen wird der Kaufpreis erstattet.','Sie werden den Kaufpreis erstattet.','Ihnen wird den Kaufpreis erstattet.'],'Ihnen wird der Kaufpreis erstattet.'),explain:'Aktiv: Wir erstatten <b>Ihnen</b> (Dativ) <b>den</b> Kaufpreis (Akkusativ). Im Passiv bleibt der Dativ, und der Akkusativ wird Nominativ: <b>der</b> Kaufpreis.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Eine Schulklasse besucht deine Firma. Ein Kind fragt: „Was passiert, wenn jemand in eurem Programm einen Fehler findet?“ <b>Erklär den Ablauf Schritt für Schritt.</b> Es ist egal, wer es macht. Erzähl dann, <b>was letzte Woche passiert ist</b>.</p>',
+ zeit:45,
+ hilfe:['Zuerst wird der Fehler …','Dann wird entschieden, …','Wenn er gefunden ist, wird …','Letzte Woche ist … worden.'],
+ muster:'Gute Frage! Zuerst wird der Fehler gemeldet, meistens mit einem Bild vom Bildschirm. Dann wird er auf eine Liste geschrieben. Jeden Morgen wird entschieden, welche Fehler am wichtigsten sind. Danach wird der Fehler gesucht, und das kann lange dauern! Wenn er gefunden ist, wird das Programm repariert und noch einmal getestet. Letzte Woche ist ein lustiger Fehler gemeldet worden: Alle Namen wurden rückwärts geschrieben. Der ist zum Glück noch am selben Tag repariert worden.',
+ achte:'Heute: „wird gemeldet“. Letzte Woche: „ist gemeldet worden“, nicht „geworden“.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

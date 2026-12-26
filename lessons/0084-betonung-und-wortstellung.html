@@ -104,6 +104,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -141,8 +146,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kiste','bild');
 
@@ -194,9 +200,16 @@ mc('partD',[
  ['Am Abend erzählst du am Telefon: „Im Wohnzimmer ist ein alter Kamin.“ Welcher nächste Satz beginnt mit etwas, das man schon kennt?',['„Auf dem Kamin stehen jetzt meine Pflanzen.“','„Meine Pflanzen stehen jetzt auf dem Kamin.“'],0,'Der Kamin ist schon bekannt und steht vorn, das Neue kommt hinten. So hängen die Sätze gut zusammen.']
 ]);
 wr('partD',[['Endlich sitzt ihr auf den Kisten. Pizza und Wein sind da. „___ uns jetzt noch fehlt“, sagt Julia, „ist der Korkenzieher!“ <span class="ctx">(ein Wort)</span>','Was','<b>Was</b> …, ist …: Der wichtige Punkt kommt am Ende.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du organisierst mit deinem Mitbewohner ein Fest. Er fragt: „Was ist mit den Getränken? Mit dem Kuchen? Mit der Musik?“ <b>Fang jede Antwort mit der Sache an, um die es geht</b>, und zeig den Gegensatz: Was ist schon erledigt, und was noch nicht?</p>',
+ zeit:40,
+ hilfe:['Die Getränke habe ich …','Den Kuchen macht …, aber die Salate …','Eingeladen habe ich …','Was noch fehlt, sind …'],
+ muster:'Die Getränke habe ich schon gekauft, die stehen im Keller. Den Kuchen macht meine Schwester, aber die Salate müssen wir selbst machen. Die Musik kannst du übernehmen, davon verstehe ich nichts. Herrn Keller habe ich eingeladen, seine Frau aber noch nicht, die war nicht zu Hause. Geputzt habe ich übrigens auch schon, hast du das gesehen? Was noch fehlt, sind Stühle. Zehn haben wir, zwanzig brauchen wir. Fragst du morgen deinen Bruder?',
+ achte:'Das wichtige Wort steht vorn, und du sprichst es stärker: „Die Getränke habe ich, den Kuchen nicht.“'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

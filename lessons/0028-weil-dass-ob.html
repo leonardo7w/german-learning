@@ -101,6 +101,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -139,8 +144,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','kette');
 
@@ -187,9 +193,16 @@ mc('partD',[
 wr('partD',[['„Am Samstag? Das tut mir leid, da geht es nicht, weil ich ___.“ <span class="ctx">(arbeiten müssen · zwei Wörter)</span>','arbeiten muss','Zuerst der Infinitiv, zuletzt „muss“ → …, weil ich arbeiten <b>muss</b>.']]);
 mc('partD',[['Carla ist traurig: „Schade. Immer wenn ich Hilfe brauche, ___ Zeit.“',['hat niemand','niemand hat','niemand haben'],0,'Der Nebensatz ist Position 1. Nach dem Komma kommt sofort das Verb → <b>hat</b> niemand.']]);
 wr('partD',[['Am Samstag öffnet Carla ihre Tür, und zwanzig Leute singen. Sie lacht und weint: „Und ich habe wirklich geglaubt, ___ ihr mich vergessen habt!“ <span class="ctx">(ein Wort)</span>','dass','Was hat sie geglaubt? Es folgt der Inhalt, und das Verb steht am Ende → <b>dass</b> mit zwei s.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du kannst heute Abend nicht zum Volleyball gehen. Sprich deiner Freundin Nora eine Nachricht auf: <b>Warum kommst du nicht? Was glaubst du? Was weißt du noch nicht?</b></p>',
+ zeit:40,
+ hilfe:['Ich kann heute nicht kommen, weil …','Ich glaube, dass …','Ich weiß noch nicht, ob …','Sag bitte den anderen, dass …'],
+ muster:'Hallo Nora, hier ist Alex. Ich kann heute leider nicht zum Volleyball kommen, weil ich seit gestern stark huste. Ich glaube, dass es nichts Schlimmes ist, aber ich möchte euch nicht anstecken. Ich weiß noch nicht, ob ich am Samstag beim Turnier mitspielen kann. Das sage ich dir, wenn ich beim Arzt war. Sag bitte den anderen, dass es mir leidtut. Und schreib mir, ob ihr gewonnen habt. Tschüss!',
+ achte:'Nach „weil“, „dass“ und „ob“: Kommt das Verb wirklich erst ganz am Ende?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

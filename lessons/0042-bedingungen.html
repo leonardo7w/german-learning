@@ -104,6 +104,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -141,8 +146,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Ein Satz, drei Wirklichkeiten
 steps('trip','stage',[
@@ -189,9 +195,16 @@ const D=$('partD');
  ['<span class="ctx">Du hast vor dem Ausfall gewarnt, aber niemand hat zugehört. Was sagst du?</span>',['Wenn ihr auf mich hört, passiert das nicht.','Wenn ihr auf mich gehört hättet, wäre das nicht passiert.','Wenn ihr auf mich hören würdet, würde das nicht passieren.'],'Wenn ihr auf mich gehört hättet, wäre das nicht passiert.','Der Ausfall ist vorbei → <b>gehört hättet</b>, <b>wäre</b> passiert. Vorsicht: Das ist ein Vorwurf.']
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'„Und was, wenn wir in die Cloud ziehen ___?“ – „Dann müssten wir viel neu bauen.“ <span class="ctx">(werden)</span>',answers:['würden'],explain:'Eine Idee, noch kein Plan → <b>würden</b> + Infinitiv. „Müssten“ in der Antwort zeigt dasselbe.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ein Freund kann für zwei Jahre in Kanada arbeiten und fragt dich: „Was würdest du an meiner Stelle machen?“ Sag ihm, <b>was du tun würdest</b>, <b>was passiert, wenn es ihm nicht gefällt</b>, und <b>was in deinem Leben anders gelaufen wäre</b>, wenn du nie weggegangen wärst.</p>',
+ zeit:45,
+ hilfe:['Wenn ich du wäre, würde ich …','Wenn es dir nicht gefällt, …','Wenn ich damals nicht … wäre, hätte ich nie …'],
+ muster:'Schwierige Frage! Wenn ich du wäre, würde ich gehen. Zwei Jahre sind schnell vorbei. Und wenn es dir nicht gefällt, kommst du einfach zurück, deine Firma nimmt dich bestimmt wieder. Natürlich hätte ich auch ein bisschen Angst, wenn ich alles allein organisieren müsste. Aber wenn ich vor fünf Jahren nicht nach Zürich gekommen wäre, hätte ich meine besten Freunde nie kennengelernt. Also, ich würde es machen. Und wenn du gehst, besuche ich dich im Winter!',
+ achte:'Möglich, nur vorgestellt oder schon vorbei? Achte auf „wenn du gehst“, „wenn ich wäre“ und „wenn ich gekommen wäre“.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

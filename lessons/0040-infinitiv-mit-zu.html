@@ -112,6 +112,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -149,8 +154,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // das Team informieren: Wer macht es?
 steps('trip','stage',[
@@ -200,9 +206,16 @@ const D=$('partD');
  ['<span class="ctx">Das ganze Team soll sich einmal pro Woche sehen. Deshalb kommen am Dienstag alle ins Büro. Welcher Satz ist richtig?</span>',['Der Dienstag ist Bürotag, damit sich alle einmal pro Woche sehen.','Der Dienstag ist Bürotag, damit sich alle einmal pro Woche zu sehen.','Der Dienstag ist Bürotag, um sich alle einmal pro Woche zu sehen.'],'Der Dienstag ist Bürotag, damit sich alle einmal pro Woche sehen.','„Alle“ ist ein neues Subjekt → <b>damit</b> + ganzer Satz, das Verb steht ohne „zu“ am Ende. Bei „um … zu“ darf kein eigenes Subjekt stehen.']
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'„Wir können nicht jeden Wunsch erfüllen. Aber wir hoffen, ___ alle mit den neuen Regeln leben können.“ <span class="ctx">(ein Wort)</span>',answers:['dass'],explain:'„Wir“ hoffen, aber „alle“ leben mit den Regeln → neues Subjekt → <b>dass</b>. Und das Verb steht am Ende: leben können.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du hast dir für die nächsten Monate etwas vorgenommen, zum Beispiel mehr Deutsch, mehr Sport oder weniger Handy. Erzähl einer Freundin, <b>was du vorhast</b>, <b>was du versuchst</b> und <b>was sie für dich tun soll</b>.</p>',
+ zeit:45,
+ hilfe:['Ich habe vor, … zu …','Ich versuche, …','Um … zu …, … ich …','Ich möchte, dass du …','Hast du Lust, …?'],
+ muster:'Ich habe mir drei Sachen vorgenommen. Erstens versuche ich, jeden Tag eine halbe Stunde Deutsch zu sprechen. Zweitens habe ich vor, wieder schwimmen zu gehen. Und drittens möchte ich aufhören, im Bett aufs Handy zu schauen. Um früher zu schlafen, lege ich es jetzt in die Küche. Das ist nicht leicht! Ich möchte, dass du mich ab und zu fragst, wie es läuft. Hast du Lust, am Donnerstag mit mir ins Hallenbad zu gehen?',
+ achte:'Du machst es selbst: „Ich versuche, … zu …“. Jemand anders macht es: „Ich möchte, dass du …“.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

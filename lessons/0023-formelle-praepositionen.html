@@ -103,6 +103,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -138,8 +143,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','ausreisser');
 
@@ -182,9 +188,16 @@ mc('partD',[
  ['„___ der Miete ändert sich für Sie nichts.“',['Hinsichtlich','Mithilfe','Innerhalb'],0,'Es geht um das Thema Miete → <b>hinsichtlich</b>.']
 ]);
 wr('partD',[['Deine Nachbarin hat kein Wort verstanden. Du sagst: „___ der Arbeiten gibt es am 4. März kein Wasser.“ <span class="ctx">(im Gespräch · fünf Buchstaben)</span>','Wegen','Dasselbe in normalem Deutsch → <b>wegen</b> der Arbeiten.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Im Treppenhaus hängt ein Zettel, und deine Nachbarin hat ihre Brille nicht dabei:</p><p><i>„Aufgrund von Bauarbeiten ist der Lift vom 3. bis zum 14. Mai außer Betrieb. Die Waschküche ist während dieser Zeit nur innerhalb der Bürozeiten geöffnet. Bezüglich Ihrer Fragen wenden Sie sich bitte an die Verwaltung.“</i></p><p><b>Erklär ihr alles in normalem Deutsch.</b></p>',
+ zeit:40,
+ hilfe:['Also, da steht, dass der Lift …','Der Grund ist, …','In die Waschküche kannst du nur, wenn …','Wenn du Fragen hast, …'],
+ muster:'Also, da steht, dass der Lift nicht fährt, und zwar vom dritten bis zum vierzehnten Mai. Sie bauen etwas um, deshalb. Und dann noch etwas zur Waschküche: Da kannst du in dieser Zeit nur rein, wenn das Büro offen ist. Am Abend und am Wochenende geht es also leider nicht. Wenn du Fragen hast, sollst du die Verwaltung anrufen. Ach, das schaffen wir schon. Soll ich dir in diesen zwei Wochen die Einkäufe hochtragen?',
+ achte:'Klingt es wie im Treppenhaus? Dann kommen „aufgrund“ und „bezüglich“ nicht mehr vor.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -120,6 +120,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -158,8 +163,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','fehler');
 
@@ -206,9 +212,16 @@ wr('partD',[
  ['<span class="ctx">Im Meeting:</span> „Und die Tests?“ – „Keine Sorge, bis Freitag ___ wir sie ergänzt.“ <span class="ctx">(ein Wort)</span>','haben','„bis“ + <b>Perfekt</b>: Am Freitag ist es fertig. Formeller wäre Futur II: „werden wir sie ergänzt haben“.']
 ]);
 mc('partD',[['<span class="ctx">Im Meeting:</span> „Der Kunde hat noch nicht geantwortet. Er ___ die E-Mail noch nicht gelesen haben.“',['hat','wird','ist'],1,'<b>Futur II</b> als Vermutung über früher: wird … gelesen haben.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Beim Apéro fragt jemand: „Wie bist du eigentlich nach Zürich gekommen?“ Erzähl deine Geschichte: <b>Was war vorher? Was ist dann passiert? Wie ist es heute? Und was kommt nächstes Jahr?</b></p>',
+ zeit:45,
+ hilfe:['Vorher hatte ich …','Dann hat mir jemand … erzählt.','Seit … Jahren wohne ich …','Nächstes Jahr …'],
+ muster:'Das war eigentlich Zufall. Ich hatte in Madrid studiert und dort schon fünf Jahre gearbeitet. Dann hat mir eine Freundin von einer Stelle in Zürich erzählt, und ich habe mich einfach beworben. Am Anfang war es schwer, ich kannte hier ja niemanden. Jetzt wohne ich seit drei Jahren in Wipkingen und fühle mich zu Hause. Nächstes Jahr ziehe ich mit meiner Partnerin zusammen. Und bis dahin werde ich hoffentlich noch besser Deutsch sprechen!',
+ achte:'Was früher anfing und heute noch stimmt, steht im Präsens: „Ich wohne seit drei Jahren hier.“'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

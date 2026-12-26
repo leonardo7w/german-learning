@@ -178,6 +178,11 @@
     <div class="fcgrid" id="cards"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">G</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -215,8 +220,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('tempo','bild');
 
@@ -269,9 +275,16 @@ hilfsverb('partE',[
   fc.onclick=()=>fc.setAttribute('aria-label',fc.classList.toggle('flip')?vorn+': '+hinten:vorn);
   $('cards').appendChild(fc);
 });
+
+// G — Sprechen
+sprich('sprechen',{auftrag:'<p>Montagmorgen an der Kaffeemaschine: „Und, wie war dein Wochenende?“ <b>Erzähl, was du gemacht hast, wo du warst und wie es war.</b> Dann frag zurück.</p>',
+ zeit:40,
+ hilfe:['Am Samstag bin ich …','Dann haben wir …','Es war …','Leider hatte ich …','Und du, was hast du …?'],
+ muster:'Schön, aber viel zu kurz! Am Samstag bin ich lange im Bett geblieben, und dann habe ich auf dem Markt eingekauft. Am Abend sind Freunde gekommen, und wir haben zusammen gekocht. Es gab Risotto, aber ich hatte keinen Safran im Haus. Am Sonntag war das Wetter super, also sind wir an den See gefahren. Ich bin sogar geschwommen, obwohl das Wasser noch ziemlich kalt war. Und du, was hast du gemacht?',
+ achte:'Ich bin geblieben, ich habe gekocht: Passt das erste Verb? Und hast du „es war“ und „ich hatte“ benutzt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

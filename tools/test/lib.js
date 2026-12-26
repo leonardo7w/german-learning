@@ -6,7 +6,7 @@ const LESSONS=html('lessons').filter(f=>/\/\d{4}-/.test(f)), SHEETS=html('refere
 // --nur=<slug>,<slug> limits the checks to these lessons with their cheat sheets and practice packs
 const NUR=(process.argv.find(a=>a.startsWith('--nur='))||'').slice(6).split(',').filter(Boolean);
 const NRS=NUR.map(s=>{ const f=LESSONS.find(f=>f.slice(13,-5)===s); if(!f){ console.error('No lesson is called „'+s+'“.'); process.exit(2); } return f.slice(8,12); });
-const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json'};
+const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 
 // The practice packs and the order of the course, read without a browser
 function course(){

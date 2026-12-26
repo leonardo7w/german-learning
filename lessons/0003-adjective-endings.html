@@ -139,6 +139,11 @@
     <div id="partE"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">F</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag mich alles</h3>
     <p>Das ist ein schweres Thema; Stolpern ist normal. Schreib mir im Chat:</p>
@@ -179,6 +184,7 @@
 </div>
 
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // A — welches Muster
 [
@@ -220,9 +226,16 @@ mc('partE',[
  ['Chefin: „Das ist eine ausgezeichnet___ Idee.“',['-e','-en','-er'],0,'die Idee, Nominativ feminin → <b>‑e</b>. eine ausgezeichnet<b>e</b> Idee.'],
  ['Du: „So bleibt auch der neu___ Code sauber.“',['-e','-en','-er'],0,'Nach „der“ schwach, Nominativ maskulin → <b>‑e</b>. der neu<b>e</b> Code.']
 ]);
+
+// F — Sprechen
+sprich('sprechen',{auftrag:'<p>Vorstellungsgespräch in Zürich. Die erste Frage kommt immer: „Erzählen Sie etwas über sich.“ Sag, <b>wer du bist</b>, <b>wo du im Moment arbeitest</b> und <b>was du suchst</b>. Jedes wichtige Nomen bekommt ein Adjektiv.</p>',
+ zeit:45,
+ hilfe:['Ich bin ein … / eine …','Im Moment arbeite ich in einer …','Ich mag …','Jetzt suche ich eine …'],
+ muster:'Guten Tag, ich heiße Alex Moreno und bin ein erfahrener Softwarearchitekt. Im Moment arbeite ich in einer kleinen Firma in Winterthur. Wir haben ein junges Team und bauen eine neue Plattform für große Spitäler. Ich mag klare Ziele, guten Code und kurze Meetings. Jetzt suche ich eine spannende Aufgabe mit mehr Verantwortung. Ihr aktuelles Projekt gefällt mir, weil Sie mit modernen Methoden arbeiten. Und ich habe gehört, dass es hier wirklich guten Kaffee gibt.',
+ achte:'Ein erfahrener Architekt, eine neue Plattform, guter Code: Stimmt die Endung auch dort, wo kein Artikel steht?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

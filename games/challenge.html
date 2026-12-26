@@ -52,8 +52,8 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="engine.js?v=18"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="engine.js?v=19"></script>
 <script src="data/answers.js?v=18"></script>
 <script src="data/gender.js?v=18"></script>
 <script src="data/verbs.js?v=18"></script>
@@ -253,7 +253,7 @@ function upcoming(){
 // Books one answer: series, card progress (shared with the card games), daily total.
 function book(cur,res,x,given){
   const [f,d,id,flag]=cur.e, deck=DG.decks[d], P=DG.progress(d);
-  const grade=(i,ok)=>{ if(!cur.rev||!ok) P.grade(DG.cid(deck,item(d,i),f==='t'),ok); };
+  const grade=(i,ok)=>{ if(!cur.rev||!ok) P.grade(DG.cid(deck,item(d,i),f==='t'),ok,f==='q'||f==='t'); };   // a new card right at first sight in a quiz or typed: box 3, as in the card games
   run.h.push([f,d,id,res,cur.rev?1:0]);
   if(cur.rev) run.rev=run.rev.filter(e=>e!==cur.e); else run.i++;
   if(f==='m'){ id.forEach(i=>grade(i,!res.includes(i))); res.forEach(i=>run.rev.push(['q',d,i,0])); }

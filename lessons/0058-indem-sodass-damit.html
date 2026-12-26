@@ -104,6 +104,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -142,8 +147,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('tempo','rueckwaerts');
 
@@ -189,9 +195,16 @@ wr('partD',[['„Ihr Mann hat sie aus dem Haus gelockt, ___ er mit ihr einkaufen
 mc('partD',[['„Um sieben haben wir das Licht ausgemacht, ___ sie uns nicht sofort sieht.“',['indem','ohne dass','damit'],2,'Das war das Ziel. Wozu das Licht aus? → <b>damit</b>.']]);
 wr('partD',[['„Leider war noch eine Pizza im Ofen. Bald war ___ viel Rauch in der Küche, dass der Rauchmelder losging.“ <span class="ctx">(ein Wort)</span>','so|derart|dermaßen|derartig','Danach kommt „dass“ mit der Folge → <b>so</b> viel Rauch, dass …']]);
 mc('partD',[['„Die Feuerwehr kam mit lauter Sirene, ___ leider auch die ganze Straße wach wurde. Und mittendrin stand Vera mit ihren Einkaufstaschen.“',['damit','sodass','indem'],1,'Das wollte niemand („leider“), aber es ist passiert → <b>sodass</b>.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Eine neue Kollegin fragt dich: „Wie lernst du eigentlich Deutsch?“ Sag ihr, <b>wie du es machst</b>, <b>wozu du das tust</b> und <b>was dabei herauskommt</b>.</p>',
+ zeit:45,
+ hilfe:['Ich lerne am meisten, indem ich …','…, damit ich …','…, sodass ich …','Am Anfang war ich so müde, dass …'],
+ muster:'Ich lerne am meisten, indem ich viel spreche, auch mit Fehlern. Im Tram höre ich einen Podcast, damit ich mich an das Tempo gewöhne. Neue Wörter klebe ich an den Kühlschrank, sodass ich sie beim Kochen jeden Tag sehe. Und in der Pause setze ich mich zu den Schweizer Kollegen, damit sie mit mir Hochdeutsch reden. Am Anfang war ich davon so müde, dass ich am Abend kein Wort mehr sagen konnte. Das wird aber besser, versprochen!',
+ achte:'„Indem“ sagt, wie. „Damit“ sagt, wozu. „Sodass“ sagt, was dann passiert. Passt jedes Wort zu seiner Frage?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -109,6 +109,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -146,8 +151,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Ein Verb, sechs Sätze
 steps('trip','stage',[
@@ -197,9 +203,16 @@ const D=$('partD');
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'<span class="ctx">Selma schreibt an die Hausverwaltung:</span> „Ich bitte Sie, mir einen zweiten Schlüssel ___.“ <span class="ctx">(zuschicken)</span>',answers:['zuzuschicken'],explain:'Das erste „zu“ ist die Vorsilbe, das zweite gehört zum Infinitiv: zu-<b>zu</b>-schicken, ein Wort.'});
 makeMC(D,{prompt:'<span class="ctx">Auf dem Rückweg sehen die beiden ein Schild:</span> „Bitte umfahren Sie die Baustelle.“ <span class="ctx">Welcher Teil des Verbs ist laut?</span>',options:pick(['UMfahren','umFAHren'],'umFAHren'),explain:'Das Verb bleibt hier zusammen, also ist es untrennbar: um<b>FAH</b>ren, außen herum. Mit lautem „UM“ hieße der Satz: Fahren Sie die Baustelle <b>um</b>!'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Beim Mittagessen fragt jemand: „Wie sieht dein Morgen aus?“ Erzähl der Reihe nach, <b>was du jeden Morgen machst</b>, und dann, <b>was gestern anders war</b>.</p>',
+ zeit:45,
+ hilfe:['Ich stehe um … auf.','Um … fährt mein Tram ab.','Im Büro schalte ich …','Gestern bin ich erst um …'],
+ muster:'Ich stehe um halb sieben auf und mache zuerst das Fenster auf. Dann rufe ich meine Mutter an, sie ist auch früh wach. Um halb acht fährt mein Tram ab, und am Hauptbahnhof steige ich um. Im Büro schalte ich den Computer ein und hole mir einen Kaffee. Aber gestern! Da bin ich erst um acht aufgestanden, habe den Schlüssel zu Hause vergessen und bin auch noch ins falsche Tram eingestiegen. Zum Glück hat es im Büro niemand bemerkt.',
+ achte:'„Aufgestanden“ und „eingestiegen“ mit -ge-, „vergessen“ und „bemerkt“ ohne: Hörst du, wo die Betonung liegt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

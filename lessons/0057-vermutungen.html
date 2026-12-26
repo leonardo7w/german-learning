@@ -107,6 +107,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -145,8 +150,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','kiste');
 
@@ -196,9 +202,16 @@ mc('partD',[
  ['An der Kaffeemaschine sagt Pavel: „Die Konkurrenz soll heute Nacht auch Probleme gehabt haben.“ Was heißt das?',['Er hat es irgendwo gehört.','Er hat es selbst gemessen.','Er wünscht es der Konkurrenz.'],0,'<b>Soll … gehabt haben</b>: Pavel gibt weiter, was andere erzählen. Selbst geprüft hat er es nicht.']
 ]);
 wr('partD',[['Am Ende ist klar: Es war ein automatisches Update. „Zum Glück war es mitten in der Nacht. Am Tag ___ wir viele Kunden verlieren können.“ <span class="ctx">(Es ist nicht passiert · ein Wort)</span>','hätten','Möglich, aber nicht passiert → <b>hätten</b> … verlieren können.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Dein Kuchen ist aus dem Kühlschrank im Büro verschwunden. Überleg laut mit einem Kollegen: <b>Wer muss es gewesen sein? Wer könnte es gewesen sein? Wer kann es nicht gewesen sein?</b> Und <b>was behauptet jemand</b>, was du nicht glaubst?</p>',
+ zeit:45,
+ hilfe:['Jemand muss ihn … gegessen haben.','… könnte es gewesen sein, denn …','… kann es nicht gewesen sein.','Er will … gewesen sein, sagt er.'],
+ muster:'Wo ist mein Kuchen? Heute Morgen war er noch da, also muss ihn jemand in der Pause gegessen haben. Priya kann es nicht gewesen sein, sie arbeitet heute zu Hause. Timo könnte es gewesen sein, er hat ja immer Hunger. Er will aber den ganzen Vormittag im Meeting gewesen sein. Und unser Chef? Der soll auf Diät sein, habe ich gehört. Moment mal, du hast da Schokolade am Hemd! Dann musst du es gewesen sein!',
+ achte:'„Er muss“ heißt: Du bist fast sicher. „Er will im Meeting gewesen sein“ heißt: Das sagt er selbst.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

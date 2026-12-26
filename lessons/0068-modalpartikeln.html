@@ -108,6 +108,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -144,8 +149,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','kiste');
 
@@ -190,9 +196,16 @@ wr('partD',[['Auf dem Lift klebt ein Zettel: „Außer Betrieb“. Elif seufzt: 
 mc('partD',[['Philipp nimmt drei Kisten auf einmal. Elif ruft: „Das ist doch viel zu schwer!“ Was meint sie?',['Das hätte ich nicht gedacht!','Das merkst du doch selbst. Lass es!','Ich bin nicht sicher, ob du das schaffst.'],1,'<b>Doch</b> heißt hier: Das ist klar, und du solltest es wissen. Für eine Überraschung sagt man „ja“, für eine Vermutung „wohl“.']]);
 wr('partD',[['Oben hast du die Hände voll. Du rufst: „Philipp, halt mir ___ kurz die Tür auf!“ <span class="ctx">(ganz locker · beginnt mit m · drei Buchstaben)</span>','mal','Eine kleine Bitte unter Freunden → <b>mal</b>. (Das „halt“ am Anfang ist hier ein Verb: aufhalten.)']]);
 mc('partD',[['Am Abend schreibst du für Elif eine E-Mail an die Hausverwaltung. Welcher Text passt?',['Der Lift ist ja seit Samstag kaputt. Schicken Sie doch mal jemanden!','Der Lift ist seit Samstag defekt. Ich bitte Sie, ihn bald zu reparieren.','Der Lift ist halt seit Samstag kaputt. Kommt denn niemand vorbei?'],1,'In einer offiziellen E-Mail lässt man die Partikeln weg. Mit „ja“, „halt“ und „doch mal“ klingt es wie ein Gespräch im Treppenhaus.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Es klingelt. Vor der Tür steht dein Freund Marco mit drei Koffern, er hat seinen Flug verpasst. <b>Reagier überrascht und herzlich</b>, stell ihm Fragen und bitte ihn herein. Benutz viele kleine Wörter: ja, doch, denn, mal, halt.</p>',
+ zeit:45,
+ hilfe:['Was machst du denn …?','Du bist doch …!','Komm doch …!','Setz dich mal …','Das ist halt …'],
+ muster:'Marco, das gibt’s ja nicht! Was machst du denn hier? Du bist doch schon in Lissabon! Ach so, den Flug verpasst. Na ja, das kann ja mal passieren. Komm doch rein und gib mir mal den Koffer. Der ist ja schwer, was hast du denn da drin? Setz dich, ich mache uns erst mal einen Tee. Du kannst auf dem Sofa schlafen, das ist halt ein bisschen kurz. Wann geht denn der nächste Flug? Erst morgen? Dann hast du ja Zeit für ein Fondue!',
+ achte:'Sprich „ja“, „denn“ und „mal“ ganz leicht, ohne Betonung. So klingen sie freundlich.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

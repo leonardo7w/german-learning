@@ -1,4 +1,4 @@
-// Plays every lesson: number and build of the questions, saved answers come back, the record fits, „Von vorn anfangen“, own sentences, report for the teacher.
+// Plays every lesson: number and build of the questions, saved answers come back, the record fits, „Nur die Fehler noch einmal“, „Von vorn anfangen“, own sentences, report for the teacher.
 const fs=require('fs'), os=require('os'), path=require('path'), {execFileSync}=require('child_process'), {ROOT,LESSONS,only}=require('./lib');
 const MAX=20, own=()=>{ window.own=()=>[...document.querySelectorAll('.q-block')].filter(b=>!b.closest('#aufwaermen')); };
 module.exports=async(t,T)=>{
@@ -26,7 +26,14 @@ module.exports=async(t,T)=>{
     is(JSON.stringify(await state())===before,'the answers do not come back after loading again'); is(await p.inputValue('#rueckblick [data-t=satz]')==='Ich helfe <b>dem</b> Kind.','the own sentences do not come back');
     await play([n-1]); await p.waitForTimeout(50); const s=await saved(); is(Object.keys(s.a).length===n&&s.n===n,'saved '+Object.keys(s.a).length+' of '+n+' answers');
     Object.assign(record,await p.evaluate(()=>({...localStorage})));
-    await p.reload(); await p.click('.mk-da button:text-is("Von vorn anfangen")'); await p.waitForTimeout(250); const z=await saved(); is(!Object.keys(z.a).length&&z.alt.length===1&&await p.textContent('#sc')==='0','„Von vorn anfangen“ does not start again'); is(z.um.satz,'„Von vorn anfangen“ loses the own sentences');
+    // „Nur die Fehler noch einmal“: exactly the wrong ones are open again, the first result is kept, and a second try does not count as a first one
+    const falsch=Object.values(s.a).filter(x=>!x.k).length, tage=()=>p.evaluate(s=>JSON.stringify(JSON.parse(localStorage['deutsch:verlauf:lektion:'+s]).d),slug), vorher=await tage();
+    await p.click('#rueckblick button:text-is("Nur die Fehler noch einmal")'); await p.waitForLoadState('load'); await p.waitForTimeout(150);
+    const offen=await p.evaluate(()=>window.own().filter(b=>!b.querySelector('.fb.show')).length), w=await saved();
+    is(falsch>0&&offen===falsch&&w.wdh===falsch&&w.alt.length===1&&w.alt[0][2]===n-falsch&&Object.keys(w.a).length===n,'„Nur die Fehler noch einmal“ opens '+offen+' questions, '+falsch+' were wrong');
+    await p.evaluate(()=>window.own().filter(b=>!b.querySelector('.fb.show')).forEach(b=>{ const f=b.querySelector('form.gap'); f?f.querySelector('.dunno').click():b.querySelector('.opt[data-c],.opt[data-correct]').click(); })); await p.waitForTimeout(50);
+    is(await tage()===vorher&&!Object.values((await saved()).a).some(x=>x.w),'a second try at the mistakes counts as a first try, or a question stays marked as open');
+    await p.reload(); await p.click('.mk-da button:text-is("Von vorn anfangen")'); await p.waitForTimeout(250); const z=await saved(); is(!Object.keys(z.a).length&&z.alt.length===2&&!z.wdh&&await p.textContent('#sc')==='0','„Von vorn anfangen“ does not start again'); is(z.um.satz,'„Von vorn anfangen“ loses the own sentences');
   });
   await require('./eigenes')(t,T);
   // The export of all these answers can be read by the report

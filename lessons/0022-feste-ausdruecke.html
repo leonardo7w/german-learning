@@ -100,6 +100,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -134,8 +139,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('rueckwaerts','bild');
 
@@ -178,9 +184,16 @@ mc('partD',[
 wr('partD',[['„Ich teile jetzt das Diagramm. Seht ihr es ___ Bildschirm?“ <span class="ctx">(der Bildschirm)</span>','auf dem|am','Eine Fläche, die man anschaut → <b>auf dem</b> Bildschirm. „Am Bildschirm“ ist auch richtig.']]);
 mc('partD',[['„Nein? Dann schicke ich euch den Link ___ Chat.“',['auf','an dem','im'],2,'Texte und Medien → <b>im</b> Chat.']]);
 wr('partD',[['Danach klappt alles. Und ___ Ende der Sitzung klatschen sogar alle.','am|zum|gegen|nach|bei','Der letzte Moment → <b>am</b> Ende. „Zu Ende“ heißt nur: vorbei.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du bist unterwegs, und ein Kollege ruft an: Er sucht die Datei mit den Preisen. Sag ihm, <b>wo du gerade bist</b>, <b>wo er die Datei findet</b>, <b>auf welcher Seite die Preise stehen</b> und <b>wie er den Kunden am besten erreicht</b>.</p>',
+ zeit:40,
+ hilfe:['Ich bin gerade im … / auf dem Weg …','Die Datei liegt auf dem …','Die Preise stehen auf Seite …','Schreib ihm am besten …'],
+ muster:'Hallo Timo, ich bin gerade im Zug, vielleicht bin ich also gleich weg. Die Datei liegt auf dem Server, im Ordner „Angebote“. Den Link findest du auch auf unserer Website, ganz unten auf der Seite. Die Preise stehen auf Seite vier. Im Internet gibt es noch ein Video dazu, aber nur auf Englisch. Der Kunde ist selten am Telefon, schreib ihm lieber im Chat. Ich bin auf dem Weg nach Bern und um drei wieder im Büro.',
+ achte:'Im Internet, auf der Website, auf Seite vier: Kam der ganze Ausdruck ohne Pause?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -15,5 +15,7 @@ module.exports=async(t,T)=>{
   await t.each(cards,T,async(p,f)=>{ await p.goto(t.url+f); await p.waitForSelector('[data-m=quiz]'); const r=await p.evaluate(draw); T(r.n>100,f+': only '+r.n+' draws'); r.bad.slice(0,10).forEach(m=>T(false,f+': '+m));
     await p.waitForTimeout(320); await p.click('[data-m=quiz]');
     for(let i=0;i<4;i++){ await p.waitForTimeout(330); await p.locator('#opts button').nth(i%2).click(); T(await p.locator('#fb.show').count()===1,f+': no answer after tapping'); T(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),f+': too wide in the round'); await p.waitForTimeout(330); await p.click('#next',{timeout:3000}).catch(()=>{}); }
-    T(await p.evaluate(()=>Object.keys(localStorage).some(k=>/verlauf/.test(k))),f+': the round leaves no record'); });
+    T(await p.evaluate(()=>Object.keys(localStorage).some(k=>/verlauf/.test(k))),f+': the round leaves no record');
+    // a new card: wrong = box 1, right at first sight = box 3 (known words skip a step), never box 2
+    const boxes=await p.evaluate(()=>Object.keys(localStorage).filter(k=>/^deutschgame:[a-z]+$/.test(k)&&k!=='deutschgame:training').flatMap(k=>Object.values(JSON.parse(localStorage[k])))); T(boxes.length>0&&boxes.every(b=>b===1||b===3),f+': new cards are in the boxes '+boxes+', expected 1 or 3'); });
 };

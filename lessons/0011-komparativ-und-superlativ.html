@@ -113,6 +113,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -149,8 +154,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','tempo');
 
@@ -195,9 +201,16 @@ wr('partD',[['Du sagst: „Ja, aber in Oerlikon ist es viel ___ als in Wiedikon.
 mc('partD',[['Carla: „Und im Seefeld ist die Miete ___. Das Seefeld ist gestrichen!“',['am hochsten','am höchste','am höchsten'],2,'2600 Franken sind die Nummer eins: hoch, höher, <b>am höchsten</b>.']]);
 wr('partD',[['Du: „Dann Wiedikon! Das ist sowieso die ___ Wohnung von allen dreien.“ <span class="ctx">(hell · Superlativ)</span>','hellste','Mit Artikel und Nomen: die hell<b>ste</b> Wohnung.']]);
 mc('partD',[['Carla lacht: „Und der vierte Stock ohne Lift? Egal, so werden wir jeden Monat ein bisschen sportlicher.“ – „Genau, ___!“',['mehr fit','immer fitter','am fitter'],1,'Schritt für Schritt ein bisschen mehr → <b>immer</b> + Komparativ.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du willst mit einer Freundin nach Hamburg. Sie fragt: „Zug, Auto oder Flugzeug?“ <b>Vergleiche die drei</b>: Zeit, Preis, Ruhe. Sag am Ende, <b>was für euch am besten ist</b>.</p>',
+ zeit:45,
+ hilfe:['Am schnellsten ist …','Mit dem Auto dauert es … als …','Der Zug ist nicht so … wie …','Für mich ist … am wichtigsten.'],
+ muster:'Also, am schnellsten ist natürlich das Flugzeug, da sind wir in anderthalb Stunden dort. Aber mit dem Weg zum Flughafen und dem Warten ist es gar nicht so viel schneller. Das Auto ist flexibler als der Zug, aber auch viel anstrengender. Am liebsten nehme ich den Nachtzug. Er ist zwar teurer als der Bus, dafür schlafen wir unterwegs und sparen ein Hotel. Für mich ist Ruhe wichtiger als Zeit. Und am bequemsten sitzt man sowieso im Zug.',
+ achte:'Schneller als, nicht so schnell wie, am schnellsten: Hast du alle drei benutzt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -139,6 +139,11 @@
     <div id="partE"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">F</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag mich alles</h3>
     <p>Unklar, warum ein Verb den Dativ verlangt? Willst du mehr Übungen oder Beispiele aus
@@ -179,6 +184,7 @@
 </div>
 
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // A — Fall bestimmen
 const FAELLE=[['nom','Nominativ'],['akk','Akkusativ'],['dat','Dativ'],['gen','Genitiv']];
@@ -224,9 +230,16 @@ mc('partE',[
  ['Du: „Natürlich. Ich brauche nur ___ Termin im Kalender.“ <span class="ctx">(maskulin)</span>',['der','den','dem'],1,'„brauchen“ verlangt ein direktes Objekt → Akkusativ <b>den</b> Termin.'],
  ['Kollege: „Danke! Das hilft ___ Team sehr.“ <span class="ctx">(neutrum)</span>',['das','dem','des'],1,'„helfen“ + Dativ, neutrum „das Team“ → <b>dem</b> Team.']
 ]);
+
+// F — Sprechen
+sprich('sprechen',{auftrag:'<p>Dein erster Tag im neuen Büro ist vorbei. Am Abend fragt eine Freundin: „Und, wie war’s?“ Erzähl ihr, <b>wen du kennengelernt hast</b>, <b>wer dir etwas gezeigt oder gegeben hat</b> und <b>wem du geholfen hast</b>.</p>',
+ zeit:40,
+ hilfe:['Die Chefin hat mir … gezeigt.','Ich habe den … kennengelernt.','Eine Kollegin hat mir … gegeben.','Ich habe dem … geholfen.'],
+ muster:'Gut, aber ich bin müde! Am Morgen hat mir die Chefin das ganze Büro gezeigt. Dann habe ich den Mann vom Support kennengelernt, er hat auch heute angefangen. Eine Kollegin hat mir den Schlüssel und einen Laptop gegeben. Am Nachmittag habe ich dem Hausmeister geholfen, er musste einen Tisch in den dritten Stock tragen. Nur den Namen der Frau am Empfang habe ich schon wieder vergessen. Peinlich!',
+ achte:'Wer macht etwas, und wer bekommt etwas? Achte auf „der“, „den“ und „dem“.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

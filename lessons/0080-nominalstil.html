@@ -104,6 +104,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -140,8 +145,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','rueckwaerts');
 
@@ -187,9 +193,16 @@ mc('partD',[
  ['Dazu kommt: „Bei Regen Schließung der Wiese.“ Am Himmel stehen graue Wolken. Du erklärst:',['Wenn es regnet, machen sie die Wiese zu.','Nachdem es geregnet hat, machen sie die Wiese auf.','Obwohl es regnet, bleibt die Wiese offen.'],0,'<b>Bei</b> Regen = wenn es regnet. Schließung → schließen, zumachen.']
 ]);
 wr('partD',[['Abends schreibst du den anderen Eltern: „Das Bad ist zu, ___ sie das Becken reinigen.“ <span class="ctx">(= wegen der Reinigung · ein Wort)</span>','weil|da','Eine Nachricht an Menschen, also mit Verb: wegen der Reinigung → <b>weil</b> sie reinigen.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Am Bahnhof steht auf der Anzeige:</p><p><i>„Wegen Bauarbeiten Ausfall der S8 zwischen Thalwil und Zürich. Ersatz durch Busse. Ankunft in Zürich 20 Minuten später. Mitnahme von Velos nicht möglich.“</i></p><p>Neben dir steht ein Tourist mit einem Velo, der nur wenig Deutsch versteht. <b>Erklär es ihm mit Verben.</b></p>',
+ zeit:40,
+ hilfe:['Die S8 fährt …, weil …','Aber es fahren …','Sie kommen … später an.','Ihr Velo können Sie …'],
+ muster:'Entschuldigung, haben Sie das verstanden? Die S8 fährt heute nicht bis Zürich, weil hier gebaut wird. Aber es fahren Busse, schauen Sie, gleich da vorne. Der Bus braucht länger als der Zug, Sie kommen also zwanzig Minuten später an. Nur Ihr Velo können Sie leider nicht mitnehmen, das geht im Bus nicht. Wollen Sie es vielleicht hier abschließen und später holen? Kommen Sie, ich zeige Ihnen, wo der Bus abfährt.',
+ achte:'Ausfall, Ersatz, Ankunft, Mitnahme: Ist aus jedem Nomen ein Verb geworden?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

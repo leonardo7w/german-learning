@@ -49,17 +49,18 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/sprechen.js?v=1"></script>
-<script src="engine.js?v=18"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/sprechen.js?v=2"></script>
+<script src="engine.js?v=19"></script>
 <script src="data/reden.js?v=18"></script>
 <script>
 /* „Redezeit“: the learner speaks, compares with a model answer and judges the talk. No machine grades anything, and nothing here may look as if one did.
    Round: three turns, one card per level (Aufwärmen, Auftritt, Finale). For each turn the learner takes one of two open cards or a hidden one. A rule holds for the whole round.
-   After the last card somebody answers, and the learner has to react at once. #erk-5 opens one card, #erk a round of one topic.
+   After the last card somebody answers, and the learner has to react at once. #erk-5 opens one card, #erk a round of one topic,
+   #karte one card that fits the learner („Eine Minute sprechen“ on the hub): what comes back today, then a new one of a level that rises with the number of cards spoken.
    Stored:
      deutschgame:reden       {card id: box}, with :due. „Nochmal üben“ → box 3, back after 3 days; „Ging gut“ after that → box 4, once more a week later; „Ging gut“ otherwise → box 5, done
-     deutschgame:reden:zeit  {s: seconds on the clock, n: attempts}
+     deutschgame:reden:zeit  {s: seconds on the clock, n: attempts, t: day of the last one (the hub offers a card once a day)}
      deutschgame:reden:opts  {ohne: true} = play without a rule
      deutschgame:reden:status for the tile
    A verdict is the learner's own opinion, not right or wrong: DG.logAnswer() is called without a record. So it counts for the day and the streak,
@@ -114,7 +115,12 @@ function home(back){
 // ---- one round: g = topic or null, zuege = the turns {k card, vor box before, s seconds, u verdict, r rule kept} ----
 function neueRegel(){ let i; do i=Math.random()*regeln.length|0; while(i===letzteRegel); letzteRegel=i; return regeln[i]; }
 function start(g){ runde={g,zuege:[],regel:g&&g.id==='wort'?null:neueRegel(),frei:!!g&&g.id==='wort'}; waehlen(); }
-function einzeln(k){ runde={g:k.g,zuege:[],regel:null,frei:true,eine:true}; spielen(k); }
+function einzeln(k,kurz){ runde={g:k.g,zuege:[],regel:null,frei:true,eine:true,kurz:!!kurz}; spielen(k); }
+// One card for a short moment. nicht = the card that was just refused.
+function eineKarte(nicht){
+  const n=gesprochen(karten), hoch=n<8?1:n<24?2:3, frei=karten.filter(k=>k!==nicht), dran=frei.filter(zurueck), neu=frei.filter(k=>!P.seen(k.id)&&k.lv<=hoch), alt=k=>P.due(k.id)||'';
+  einzeln(shuffle(dran)[0]||shuffle(neu)[0]||shuffle(frei.filter(k=>!P.seen(k.id)))[0]||frei.sort((a,b)=>alt(a)<alt(b)?-1:1)[0],true);
+}
 
 // Three different cards of one level: what comes back today, then new ones, then the ones that were spoken longest ago. Mixed rounds change the topic.
 function angebot(lv){
@@ -123,7 +129,7 @@ function angebot(lv){
   for(const k of list) if(out.length<3&&(runde.g||!out.some(o=>o.g===k.g))) out.push(k);
   return out;
 }
-const kopf=()=>'<div class="bar2"><button type="button" class="skip" id="quit">✕ Beenden</button></div>'+(runde.eine?'':'<ol class="stufen" aria-label="Deine Runde">'+[1,2,3].map(i=>{ const n=runde.zuege.length+(zug?0:1);
+const kopf=()=>'<div class="bar2"><button type="button" class="skip" id="quit">✕ Beenden</button>'+(runde.kurz&&zug&&!zug.u?'<button type="button" class="skip" id="tausch">Andere Karte</button>':'')+'</div>'+(runde.eine?'':'<ol class="stufen" aria-label="Deine Runde">'+[1,2,3].map(i=>{ const n=runde.zuege.length+(zug?0:1);
   return '<li class="'+(i<n?'war':i===n?'ist':'')+'"'+(i===n?' aria-current="step"':'')+'>'+(i<n?'✓ ':'')+STUFE[i]+'</li>'; }).join('')+'</ol>');
 const gilt=k=>runde.regel&&!ohne&&k.g.id!=='wort';
 const regelZeile=()=>'<p class="regel eine">📏 Regel: '+runde.regel.t+'</p>';   // under the task: the situation comes first
@@ -148,14 +154,15 @@ const sagt=([wer,text],icon)=>'<div class="sagt"><i aria-hidden="true">'+icon+'<
 const szene=k=>'<div class="art0">'+k.g.icon+' '+esc(k.g.name)+' · '+k.z+' Sekunden</div>'+(k.w?
   '<h2 id="titel" tabindex="-1">Erklär das Wort, ohne es zu sagen.</h2><div class="tabu"><strong>'+esc(k.w)+'</strong><small>Auch diese drei Wörter sind verboten:</small><div>'+k.no.map(w=>'<s>'+esc(w)+'</s>').join('')+'</div></div>':
   '<h2 id="titel" tabindex="-1">'+esc(k.t)+'</h2>'+(k.s?sagt(k.s,k.g.id==='tel'?'📞':'💬'):'')+'<p>'+esc(k.a)+'</p>');
-const zaehle=(s,um)=>{ const z=konto(); store(KEY+':zeit',{s:z.s+s,n:z.n+1}); if(zug) zug.s+=s; status(); if(um) DG.sound.ok(); };   // a short tone when the time is up
+const zaehle=(s,um)=>{ const z=konto(); store(KEY+':zeit',{s:z.s+s,n:z.n+1,t:day()}); if(zug) zug.s+=s; status(); if(um) DG.sound.ok(); };   // a short tone when the time is up
 const weiter=text=>{ const b=document.createElement('div'); b.className='btns'; b.innerHTML='<button type="button" class="main" id="next">'+text+'</button>'; $('danach').append(b); keys=e=>{ if(e.key==='Enter'){ $('next').click(); return true; } }; };
 
 function spielen(k){
   const z=zug={k,vor:P.seen(k.id)?P.box(k.id):0,s:0,u:'',r:false}; runde.zuege.push(z);
   screen(kopf()+'<div id="sp"></div><div id="danach" role="status"></div>',true);
   stopp=sprich($('sp'),{auftrag:szene(k)+(gilt(k)?regelZeile():''),zeit:k.z,kurz:k.z>=45?Math.round(k.z*2/15)*5:0,hilfe:k.h.map(esc),muster:esc(k.m),achte:esc(k.o),ende:zaehle,nach:u=>{
-    if(!z.u) DG.logAnswer(); z.u=u; P.set(k.id,u==='nochmal'?3:z.vor===3?4:FERTIG); status(); danach(k,z); }});
+    if($('tausch')) $('tausch').remove(); if(!z.u) DG.logAnswer(); z.u=u; P.set(k.id,u==='nochmal'?3:z.vor===3?4:FERTIG); status(); danach(k,z); }});
+  if($('tausch')) $('tausch').onclick=()=>eineKarte(k);
   $('titel').focus({preventScroll:true});
 }
 function danach(k,z){
@@ -182,8 +189,8 @@ function ende(){
     '<ul class="fazit">'+r.zuege.map(z=>'<li><span aria-hidden="true">'+(z.u==='gut'?'👍':'🔁')+'</span><span><b>'+esc(z.k.t)+'</b><small>'+(z.u==='gut'?'Ging gut':'Nochmal üben')+' · '+wann(z.k)+'</small></span></li>').join('')+
     (mit.length?'<li><span aria-hidden="true">📏</span><span><b>'+(ok===mit.length?'Regel immer geschafft':ok?'Regel '+ok+'-mal geschafft':'Regel noch nicht geschafft')+'</b><small>'+r.regel.t.replace(/<[^>]+>/g,'')+'</small></span></li>':'')+
     '<li><span aria-hidden="true">⏱️</span><span><b>'+dauer(konto().s)+' insgesamt</b><small>'+gesprochen(karten)+' von '+karten.length+' Karten gesprochen</small></span></li></ul></div>'+
-    '<div class="btns"><button type="button" id="over">Übersicht</button><button type="button" class="main" id="more">'+(r.eine?'Runde starten →':'Noch eine Runde →')+'</button></div>',true);
-  $('over').onclick=()=>home(true); $('more').onclick=()=>start(r.eine?null:r.g); $('more').focus({preventScroll:true});
+    '<div class="btns"><button type="button" id="over">'+(r.kurz?'Noch eine Karte':'Übersicht')+'</button><button type="button" class="main" id="more">'+(r.kurz?'Fertig für heute →':r.eine?'Runde starten →':'Noch eine Runde →')+'</button></div>',true);
+  $('over').onclick=()=>r.kurz?eineKarte():home(true); $('more').onclick=()=>{ if(r.kurz) location.href='../index.html'; else start(r.eine?null:r.g); }; $('more').focus({preventScroll:true});
 }
 
 document.addEventListener('keydown',e=>{
@@ -192,7 +199,7 @@ document.addEventListener('keydown',e=>{
   if(!keys||(/^(BUTTON|A|SUMMARY|AUDIO)$/.test(e.target.tagName)&&(e.key==='Enter'||e.key===' '))) return;   // the focused button handles it
   if(keys(e)) e.preventDefault();
 });
-const adresse=()=>{ const id=decodeURIComponent(location.hash.slice(1)), k=karteVon(id), g=gruppen.find(g=>g.id===id); if(k) einzeln(k); else if(g) start(g); else home(); };
+const adresse=()=>{ const id=decodeURIComponent(location.hash.slice(1)); if(id==='karte') return eineKarte(); const k=karteVon(id), g=gruppen.find(g=>g.id===id); if(k) einzeln(k); else if(g) start(g); else home(); };
 addEventListener('hashchange',adresse); adresse();
 })();
 </script>

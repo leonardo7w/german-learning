@@ -1,7 +1,9 @@
-/* The warm-up at the start of a lesson: two short rounds on cases and endings, in eight different formats.
+/* The warm-up at the start of a lesson: two short rounds. The first is about cases and endings, in one of eight formats.
+   The second is „Aus früheren Lektionen“: three choose exercises from the practice packs the learner has already worked on
+   (see frueher()); as long as there are none, or if they do not load, the second case format is played instead.
    In a lesson: <div id="aufwaermen"></div>, <script src="../assets/warmup.js"></script> with its ?v= number, then Aufwaermen('kette','detektiv');
-   New content goes into POOL. Items that were not played yet come first (localStorage 'deutsch:aufwaermen'), together with
-   some that went wrong earlier (ledger of ../fortschritt.js), see fresh().
+   New content for the case rounds goes into POOL. Items that were not played yet come first (localStorage 'deutsch:aufwaermen'),
+   together with some that went wrong earlier (ledger of ../fortschritt.js), see fresh().
    The rounds do not count for the points of the lesson. */
 (()=>{
 const POOL={
@@ -207,7 +209,8 @@ const NAMES={
   tempo:['⚡ 45 Sekunden','So viele Artikel wie möglich. Nicht rechnen, sondern hören, was richtig klingt!',10],
   rueckwaerts:['🔄 Rückwärts','Die Antwort steht schon da. Tippe alle Anfänge an, die dazu passen.',3],
   kiste:['🧰 Wortkiste','Welches Wort gehört in die gelbe Lücke? Zwei Wörter in der Kiste brauchst du nicht.',1],
-  bild:['🖼️ Bild und Satz','Beide Sätze sind richtiges Deutsch. Aber nur einer passt zum Bild.',4]
+  bild:['🖼️ Bild und Satz','Beide Sätze sind richtiges Deutsch. Aber nur einer passt zum Bild.',4],
+  frueher:['📚 Aus früheren Lektionen','Drei Aufgaben zu Themen, die du schon geübt hast. Was nicht klappt, kommt morgen bei „Heute wiederholen“ wieder.',3]
 };
 
 const CSS=`
@@ -235,6 +238,7 @@ const CSS=`
 .wu-pic .p{font-size:4.4rem} .wu-pic .a{font-size:2rem;color:var(--warm,#b8521a);font-weight:800} .wu-pic.in .who{position:absolute;left:50%;top:50%;transform:translate(-30%,-28%);filter:var(--halo,drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff))}
 .wu-cap{margin:4px 0 9px;font-size:.88rem;font-weight:700;color:var(--muted);text-align:center}
 .wu-bar{height:8px;border-radius:6px;background:var(--off,#efe5dc);overflow:hidden;margin-bottom:12px} .wu-bar i{display:block;height:100%;width:100%;background:var(--warm,#b8521a)}
+.wu-aus{margin:0 0 2px;font-size:.88rem;font-weight:700;color:var(--muted)} .wu-q{font-size:1.12rem} .wu-q u{text-decoration-thickness:2px;text-underline-offset:3px} .wu-q small{font-weight:600;color:var(--muted);font-size:.86em}
 .wu-fast{display:grid;grid-template-columns:repeat(5,1fr);gap:7px} .wu-fast button{text-align:center;padding:8px 2px} .wu-sum{margin:.5em 0;padding-left:1.2em}
 @media (prefers-reduced-motion:no-preference){.wu-shake{animation:wus .3s} @keyframes wus{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}}`;
 
@@ -360,27 +364,69 @@ const PLAY={
   }
 };
 
+/* ---- the second round: „Aus früheren Lektionen“ ----
+   Exercises of type w (choose) from games/data/training/<topic>.js, format in games/training.js. Only topics the learner has practised before
+   (an entry in deutschgame:training), never the topic of this lesson: the newest one and two that were not practised for a long time; exercises missed before come first.
+   An answer goes into the record of that practice (uebung:<topic>, as in training.js). A mistake sets the exercise to box 1, due today:
+   training.js then brings it back tomorrow in „Heute wiederholen“. A right answer leaves the boxes alone. */
+const V=((document.currentScript||{}).src||'').split('?')[1]||'', TR='deutschgame:training', DATEN='../games/data/training/';
+const lies=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}};
+const hol=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=DATEN+f+'.js'+(V?'?'+V:'');s.onload=ok;s.onerror=no;document.head.append(s);});
+const slug=decodeURIComponent(location.pathname).split('/').pop().replace(/^\d{4}-|\.html$/g,'');
+function frueher(n){
+  const geuebt=new Set(Object.keys(lies(TR)).map(k=>k.split('.')[0])); if(!geuebt.size) return Promise.resolve([]);
+  const packs={},vorher=window.TRAINING; window.DG=window.DG||{};
+  return hol('index').then(()=>{
+    const wann=s=>String(lies('deutsch:lektion:'+s.f.slice(5)).zu||''),
+      da=shuffle(DG.kurs.stops.filter(s=>s.t&&geuebt.has(s.t)&&s.f.slice(5)!==slug)).sort((a,b)=>wann(a)<wann(b)?1:wann(a)>wann(b)?-1:0); if(!da.length) return [];
+    // the topic of the newest lesson, and two of the six whose practice was not used for the longest time (a warm-up answer counts as use, so the topics take turns)
+    const ruht=s=>String(lies('deutsch:verlauf:uebung:'+s.t).zu||''),lang=shuffle(da.slice(1)).sort((a,b)=>ruht(a)<ruht(b)?-1:ruht(a)>ruht(b)?1:0).slice(0,6),wahl=[da[0],...shuffle(lang).slice(0,2)];
+    window.TRAINING=(id,p)=>{packs[id]=p;};
+    return Promise.all(wahl.map(s=>hol(s.t))).then(()=>{
+      const box=lies(TR),je=wahl.map(s=>shuffle((packs[s.t]?packs[s.t].levels:[]).flatMap((l,lv)=>l.filter(x=>x[1]==='w'&&!x[5]&&x[3].length>1).map(x=>({s,x,lv})))).sort((a,b)=>(box[b.s.t+'.'+b.x[0]]===1)-(box[a.s.t+'.'+a.x[0]]===1))),out=[];
+      for(let k=0;out.length<n&&je.some(l=>l[k]);k++) je.forEach(l=>{if(out.length<n&&l[k])out.push(l[k]);});
+      return out;
+    });
+  }).catch(()=>[]).then(l=>{window.TRAINING=vorher;return l;});
+}
+const tag=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
+const verfehlt=id=>{try{const b=lies(TR),d=lies(TR+':due');b[id]=1;d[id]=tag();localStorage.setItem(TR,JSON.stringify(b));localStorage.setItem(TR+':due',JSON.stringify(d));}catch(e){}};
+PLAY.frueher=(st,it,end)=>series(st,it,(box,{s,x,lv},done)=>{
+  const k=x[2].indexOf(' ¦ '),ctx=k<0?'':x[2].slice(0,k),main=k<0?x[2]:x[2].slice(k+3),voll=main.includes('___')?main.replace(/<small>.*?<\/small>/g,'').replace(/___/g,'<b>'+x[3][0]+'</b>'):'';
+  add(box,'p','wu-aus',s.ic+' '+s.lt);if(ctx)add(box,'p','wu-how',ctx);add(box,'p','wu-s wu-q',main.replace(/___/g,'<span class="wu-gap now">&nbsp;&nbsp;&nbsp;&nbsp;</span>'));
+  choose(box,x[3],'col',(ok,h)=>{
+    if(window.STAND)STAND.log({q:'uebung:'+s.t,id:x[0],ok,sub:lv+1,t:x[2].replace(/___/g,'<span class="gap">&nbsp;</span>'),a:h,r:x[3][0]});
+    if(!ok)verfehlt(s.t+'.'+x[0]);
+    done(ok,(voll?voll+'<br>':'')+x[4]);});},end);
+
 window.Aufwaermen=(...names)=>{
   const style=document.createElement('style');style.textContent=CSS;document.head.append(style);
   const card=document.getElementById('aufwaermen');card.className='card wu-card';
-  add(card,'h2','','<span class="n">↻</span>Aufwärmen: Fälle und Endungen');
-  add(card,'p','','Zwei kleine Runden, etwa drei Minuten. Jedes Mal kommen andere Aufgaben, und die Punkte der Lektion zählen erst danach.');
+  // The packs are fetched while the first round is played. Nothing practised yet (a new learner): no request at all.
+  const mehr=frueher(NAMES.frueher[2]),misch=Object.keys(lies(TR)).length>0;
+  add(card,'h2','','<span class="n">↻</span>'+(misch?'Aufwärmen':'Aufwärmen: Fälle und Endungen'));
+  add(card,'p','',misch?'Zwei kleine Runden, etwa drei Minuten: zuerst Fälle und Endungen, dann drei Aufgaben aus früheren Lektionen. Die Punkte der Lektion zählen erst danach.'
+    :'Zwei kleine Runden, etwa drei Minuten. Jedes Mal kommen andere Aufgaben, und die Punkte der Lektion zählen erst danach.');
   const log=[],played=[];
-  const round=(name,nr)=>{
+  const round=(name,nr,items)=>{
     played.push(name);const [title,how,n]=NAMES[name],r=add(card,'div','wu-round');r.dataset.f=name;
     add(r,'h3','',title);add(r,'p','wu-how',how);const st=add(r,'div');
-    PLAY[name](st,name==='tempo'?null:fresh(name,n),(right,total)=>{
-      log.push([title,right,total]);r.innerHTML='';add(r,'h3','',title+': '+right+' von '+total);
-      if(nr+1<names.length){round(names[nr+1],nr+1);return;}
-      finish();
+    PLAY[name](st,items||(name==='tempo'?null:fresh(name,n)),(right,total)=>{
+      log.push([title,right,total,name]);r.innerHTML='';add(r,'h3','',title+': '+right+' von '+total);
+      if(nr+1>=names.length)return finish();
+      // the second round: from earlier lessons if there is something, otherwise the second case format. Never wait long for the files.
+      if(nr)return round(names[nr+1],nr+1);
+      let los=false;const weiter=l=>{if(los)return;los=true;l&&l.length>1?round('frueher',1,l):round(names[1],1);};
+      mehr.then(weiter);setTimeout(weiter,2500);
     });
     if(log.length)r.scrollIntoView({block:'nearest'});
   };
   const finish=()=>{
-    const e=add(card,'div','wu-end'),ok=log.reduce((s,x)=>s+x[1],0),all=log.reduce((s,x)=>s+x[2],0),p=all?ok/all:0;
-    add(e,'p','',p>=.8?'<b>Aufgewärmt!</b> Die Fälle sitzen heute. Weiter geht’s mit der Lektion.':p>=.5?'<b>Aufgewärmt!</b> Lies die roten Erklärungen beim nächsten Mal langsam, dann wird es sicherer.':'<b>Die Fälle wackeln heute noch.</b> Nimm dir später fünf Minuten für den <a href="../games/training.html?z=1">Zwischenstopp von Teil 1</a>.');
+    const e=add(card,'div','wu-end'),f=log.filter(x=>x[3]!=='frueher'),ok=f.reduce((s,x)=>s+x[1],0),all=f.reduce((s,x)=>s+x[2],0),p=all?ok/all:0,alt=log.find(x=>x[3]==='frueher');
+    add(e,'p','',(p>=.8?'<b>Aufgewärmt!</b> Die Fälle sitzen heute. Weiter geht’s mit der Lektion.':p>=.5?'<b>Aufgewärmt!</b> Lies die roten Erklärungen beim nächsten Mal langsam, dann wird es sicherer.':'<b>Die Fälle wackeln heute noch.</b> Nimm dir später fünf Minuten für den <a href="../games/training.html?z=1">Zwischenstopp von Teil 1</a>.')+
+      (alt&&alt[1]<alt[2]?' Was bei den früheren Lektionen nicht geklappt hat, wartet morgen bei „Heute wiederholen“.':''));
     const b=add(e,'button','wu-go soft','Noch eine Runde');
-    b.onclick=()=>{e.remove();const f=shuffle(Object.keys(PLAY).filter(x=>!played.includes(x)))[0]||shuffle(Object.keys(PLAY))[0];names=[f];round(f,0);};
+    b.onclick=()=>{e.remove();const f=shuffle(Object.keys(POOL).filter(x=>!played.includes(x)))[0]||shuffle(Object.keys(POOL))[0];names=[f];round(f,0);};
   };
   round(names[0],0);
 };

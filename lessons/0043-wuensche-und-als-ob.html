@@ -113,6 +113,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -150,8 +155,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Eine Wohnung, sechs Abstände
 steps('trip','stage',[
@@ -204,9 +210,16 @@ makeGap(D,{prompt:'Selma will trotzdem sofort unterschreiben. Du bremst sie: „
  ['<span class="ctx">Ihr habt die Unterlagen erst am Montag geschickt. Da war die Wohnung schon weg. Was sagst du zu Selma?</span>',['Hätten wir die Unterlagen doch gleich geschickt!','Wenn wir die Unterlagen doch bald schicken könnten!','Fast hätten wir die Unterlagen geschickt.'],'Hätten wir die Unterlagen doch gleich geschickt!','Es ist zu spät, und du bedauerst es → <b>hätten … geschickt</b>. „Bald schicken könnten“ passt nur, wenn sie noch bei euch liegen. „Fast“ heißt: Ihr habt sie gar nicht geschickt.'],
  ['Eine Woche später ruft Frau Zbinden an: Die anderen haben abgesagt, ihr bekommt die Wohnung doch noch. Selma lacht: „Und ich ___ gestern fast eine andere genommen!“',['wäre','hätte','würde'],'hätte','Ich habe genommen → ich <b>hätte</b> genommen. „Fast“ zeigt: Sie hat die andere Wohnung nicht genommen.']
 ].forEach(mcD);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du sitzt mit einer Freundin im Restaurant, und der Kellner geht seit zwanzig Minuten an euch vorbei. Sag deiner Freundin leise, <b>wie er sich verhält</b> und <b>was ihr besser gemacht hättet</b>. Dann kommt er endlich: <b>Bitte ihn sehr höflich um zwei Dinge.</b></p>',
+ zeit:40,
+ hilfe:['Er tut so, als ob …','Hätten wir doch …!','Könnten Sie uns bitte …?','Wären Sie so nett, uns … zu …?'],
+ muster:'Siehst du das? Er tut so, als ob wir gar nicht da wären. Hätten wir doch die Pizzeria am See genommen! Dort wären wir jetzt schon beim Dessert. Und er sieht aus, als hätte er seit gestern nicht geschlafen. Achtung, jetzt kommt er. Entschuldigung! Könnten Sie uns bitte die Karte bringen? Und wären Sie so nett, uns gleich etwas Brot zu geben? Vielen Dank! Wenn er doch wenigstens einmal gelächelt hätte!',
+ achte:'Klang die Bitte weich? „Könnten Sie“ und „Wären Sie so nett“ helfen dabei, deine Stimme aber auch.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

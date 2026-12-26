@@ -99,6 +99,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -136,8 +141,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','tempo');
 
@@ -188,9 +194,16 @@ wr('partD',[
  ['Plötzlich reden zwei Kollegen über das neue Logo. Du sagst: „Das besprechen wir gern später. ___ zum Thema: Machen wir im Juni weiter?“ <span class="ctx">(ein Wort · beginnt mit Z)</span>','Zurück','<b>Zurück zu</b> + Dativ: Damit lenkst du das Gespräch, ohne unhöflich zu sein.']
 ]);
 mc('partD',[['Die Zeit ist um. Was ist ein guter letzter Satz?',['„Damit komme ich zum ersten Punkt.“','„Meinen Sie den Chat oder das Wiki?“','„Ich halte also fest: weniger Mails, mehr Ruhe. Vielen Dank für Ihre Fragen!“'],2,'Am Ende noch einmal der <b>Kern</b>, dann der Dank. Das bleibt im Kopf.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Stell dem Team <b>in einer Minute ein Projekt vor</b>, am besten dein eigenes: Anfang, zwei Punkte, Schluss. Dann stellst du dir vor, dass jemand etwas fragt, was du nicht weißt. <b>Beantworte auch das ruhig.</b></p>',
+ zeit:60,
+ hilfe:['Ich möchte euch heute kurz … vorstellen.','Zuerst …, und dann …','Damit komme ich zum zweiten Punkt: …','Ich fasse zusammen: …','Das weiß ich im Moment nicht, aber …'],
+ muster:'Guten Morgen zusammen, schön, dass ihr da seid. Ich möchte euch kurz unser neues Buchungssystem vorstellen. Zuerst zeige ich euch, was sich ändert, und dann, was ihr tun müsst. Also, was ändert sich? Bisher habt ihr die Sitzungszimmer per Mail reserviert. Ab Mai geht das mit zwei Klicks im Kalender. Damit komme ich zum zweiten Punkt: Ihr müsst euch nur einmal anmelden, das dauert eine Minute. Ich fasse zusammen: ein Kalender für alle, ab Mai, ohne Mails. Habt ihr Fragen? Ob das auch mit den Parkplätzen geht? Gute Frage. Das weiß ich im Moment nicht, aber ich kläre es und schreibe euch bis Freitag.',
+ achte:'Weiß man in jedem Moment, wo du gerade bist? Dafür sind die Brückensätze da.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

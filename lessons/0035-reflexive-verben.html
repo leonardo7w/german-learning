@@ -108,6 +108,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -145,8 +150,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 // Ein Verb, sechs Sätze
 steps('trip','stage',[
@@ -196,9 +202,16 @@ const D=$('partD');
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 makeGap(D,{prompt:'<span class="ctx">Amir kommt zu spät zum Mittagessen:</span> „Entschuldigung! Ich ___ im Gebäude verlaufen.“ <span class="ctx">(sich verlaufen · Perfekt · zwei Wörter)</span>',answers:['habe mich','hab mich'],explain:'Mit „mich“ steht das Perfekt mit „haben“, auch bei einer Bewegung: Ich <b>habe mich</b> verlaufen. Aber: Ich <b>bin</b> gelaufen.'});
 makeMC(D,{prompt:'<span class="ctx">Am Nachmittag:</span> „Steht der Projektplan schon fest?“ – „Nein, der ___ fast jede Woche.“',options:pick(['ändert','ändert sich','wird ändern'],'ändert sich'),explain:'Der Plan wird anders → <b>sich ändern</b>. Ohne „sich“ braucht „ändern“ ein Objekt: Die Chefin ändert <b>den Plan</b>.'});
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Ihr seid zu einer Hochzeit eingeladen und viel zu spät dran. Die Gastgeberin ruft an. Sag ihr, <b>was du schon gemacht hast</b>, <b>was dein Bruder noch machen muss</b> und <b>worauf ihr euch freut</b>.</p>',
+ zeit:45,
+ hilfe:['Wir beeilen uns!','Ich habe mich schon …','Mein Bruder muss sich noch die …','Ich habe mir … gekauft.','Wir freuen uns …'],
+ muster:'Hallo Vera! Ja, wir beeilen uns schon! Ich habe mich längst umgezogen, und ich habe mir für heute sogar neue Schuhe gekauft. Aber mein Bruder muss sich noch die Haare waschen und sich rasieren. Er hat sich im Datum geirrt, stell dir das vor! Er dachte, die Hochzeit ist morgen. Ich mache mir jetzt noch schnell einen Kaffee, und dann fahren wir los. Den Weg habe ich mir gemerkt. Wir freuen uns sehr auf euch!',
+ achte:'Ich habe mich umgezogen, aber ich habe mir Schuhe gekauft: „mich“ oder „mir“, und steht es früh genug im Satz?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -96,6 +96,11 @@
     <div id="protokoll"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -132,8 +137,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','ausreisser');
 
@@ -257,9 +263,16 @@ ohr('partD',[['Mirjam','Und dann noch du: Könntest du unsere Kunden informieren
 mc('partD',[['Du hast die Mail geschrieben. Was machst du jetzt zuerst?',['Ich rufe die Kunden an.','Ich schicke die Mail an die Kunden.','Ich schicke den Text an Mirjam.'],2,'„Schick <b>mir</b> den Text zuerst, <b>bevor</b> er rausgeht.“ Erst Mirjam, dann die Kunden.']]);
 wr('partD',[['Um wie viel Uhr ist das nächste Meeting? <span class="ctx">(in Zahlen, z. B. 8.20)</span>','9.30|09.30|9.30 Uhr|09.30 Uhr|930|0930|9 Uhr 30|halb zehn|halb 10','<b>Halb zehn</b> = eine halbe Stunde <b>vor</b> zehn → 9.30 Uhr.']]);
 Ton.onchange=neu; neu();
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Das Meeting über den Umzug ist vorbei. Timo war krank und ruft dich an: „Habe ich etwas verpasst?“ Schau auf deinen Zettel und sag ihm: <b>Was ist beschlossen? Was ist noch offen? Und wer macht was, bis wann?</b></p>',
+ zeit:40,
+ hilfe:['Beschlossen ist: Wir ziehen am … um.','Noch offen ist …','Elif ruft …','Jonas macht bis …','Ich …'],
+ muster:'Nicht viel, das Wichtigste ist schnell gesagt. Beschlossen ist: Wir ziehen am neunzehnten Mai um, also eine Woche später als geplant. Noch offen ist die alte Küche. Jonas möchte sie als Sitzungszimmer benutzen, aber das klärt Mirjam nach dem Meeting. Jetzt die Aufgaben: Elif ruft die Umzugsfirma an, am besten noch heute. Jonas macht bis Donnerstag eine Liste mit allen Geräten. Und ich schreibe die Mail an die Kunden. Wir sehen uns am Montag um halb zehn wieder.',
+ achte:'Beschlossen, offen, Aufgaben: Hört man, wo ein neuer Teil anfängt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

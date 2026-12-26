@@ -120,6 +120,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -158,8 +163,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','kiste');
 
@@ -206,9 +212,16 @@ wr('partD',[
 mc('partD',[['<span class="ctx">Ein Kunde hat zwei Wochen lang auf keine E-Mail geantwortet. Du bist fast sicher, warum.</span>',['Er musste in den Ferien sein.','Er soll in den Ferien gewesen sein.','Er muss in den Ferien gewesen sein.'],2,'Fast sicher, über früher → <b>muss … gewesen sein</b>. „Soll“ passt, wenn dir jemand davon erzählt hat.']]);
 wr('partD',[['„Müssen jetzt alle am Wochenende arbeiten?“ – „Nein, ihr ___ nicht. Es ist freiwillig.“ <span class="ctx">(müssen oder dürfen?)</span>','müsst','Freiwillig → <b>nicht müssen</b>. „Ihr dürft nicht“ wäre ein Verbot.']]);
 mc('partD',[['<span class="ctx">Deine Chefin will bis Mittwoch eine Zusammenfassung. Du sagst es dem Team:</span> „Wir ___ bis Mittwoch eine Zusammenfassung schreiben.“',['möchten','dürfen','sollen'],2,'Der Auftrag kommt von einer anderen Person → <b>sollen</b>.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Eine Freundin zieht in dein Haus ein und fragt: „Was muss ich hier wissen?“ Erklär ihr, <b>was sie nicht darf</b>, <b>was sie nicht muss</b>, <b>was sie bald machen sollte</b> und <b>was du selbst besser anders gemacht hättest</b>.</p>',
+ zeit:45,
+ hilfe:['Am Sonntag darfst du nicht …','Du musst nicht …, es reicht, wenn …','Du solltest dich bald …','Ich hätte … sollen.'],
+ muster:'Also, das Wichtigste: Am Sonntag darfst du nicht waschen, da ist Frau Huber streng. Nach zehn sollen wir leise sein, so steht es in der Hausordnung. Den Müll musst du am Dienstag vor die Tür stellen. Du musst aber nicht früh aufstehen, du kannst es auch am Montagabend machen. Und du solltest dich bald bei den Nachbarn vorstellen. Ich hätte das gleich am ersten Tag machen sollen. Ich habe drei Wochen gewartet, und alle dachten, ich will sie nicht kennenlernen.',
+ achte:'„Du darfst nicht“ ist ein Verbot. „Du musst nicht“ heißt: Es ist nicht nötig. Hast du beides richtig gesagt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

@@ -20,13 +20,18 @@ Präteritum.
 - **Shared parts:** look and question types are in `assets/lektion.css` and `assets/lektion.js` (its head lists them: `mc`, `wr`, `rf`, `steps`, `schreib` …), cheat sheets use
   `assets/blatt.css`. A lesson has its own `<style>` only for what no other lesson needs. Something a second lesson could use goes into `assets/`. After changing a shared
   file raise its `?v=` in **all** pages (a test compares them), otherwise phones keep the old one.
-- **Produce language:** every new lesson ends with a speaking task, `sprich(…)` in `assets/sprechen.js`: a real situation, 30–60 seconds, a model answer the learner could really say.
+- **Produce language:** every lesson ends with a speaking task, `sprich(…)` in `assets/sprechen.js`: a real situation, 30–60 seconds, a model answer the learner could really say
+  (one to two words per second, a check counts them). The task needs the structure of the lesson. Its box has an id of its own and a heading (`h3` before it, or the `h2` of its
+  card): the learner's verdict is stored per task and the report names it. The two lessons about one kind of text („Eine Beschwerde schreiben“, „Stellung nehmen“) end with
+  `schreib(…)` instead.
   Lessons about a conversation have `gespraech(…)` in `assets/gespraech.js`: the learner picks the next line, the other person reacts, weak lines get a second chance.
   Lessons about a kind of text have `schreib(…)`, a longer text with points to check and a model. Neither is graded; the teacher sees the text and the learner's verdict.
 - **Options:** about equally long, the right one not always in the same place, and it must not stand out. In a question about spelling write the typed answer as `'=Montag'`: only exactly
   this spelling counts.
 - **Warm-up:** `<div id="aufwaermen"></div>`, `assets/warmup.js`, then `Aufwaermen('kette','fehler');`. Eight formats, a different pair than the neighbours
-  (`grep -o "Aufwaermen('[^)]*" lessons/*.html`). New tasks go into the lists at the top of `warmup.js`; the first field of a task is its permanent id. The first three
+  (`grep -o "Aufwaermen('[^)]*" lessons/*.html`). The first format is always played. The second round is „Aus früheren Lektionen“ as soon as the learner has practised
+  anything: three choose exercises from the practice packs of other lessons (the newest topic and two that were not practised for the longest time; missed ones first), so every topic comes back, not only the
+  cases. A mistake there is due the next day in „Heute wiederholen“. The second format of the lesson is played only by a new learner, or when the packs do not load. New tasks go into the lists at the top of `warmup.js`; the first field of a task is its permanent id. The first three
   lessons teach exactly this and have none.
 - **End:** box „Jetzt vertiefen“ with the practice stop (its first 🎯 link becomes the button in „Dein Rückblick“), cheat sheet and related lessons, „Zum Weiterlesen“ with the
   one best source, all sources, then `fortschritt.js` and `merken.js`.
@@ -46,6 +51,8 @@ Präteritum.
 ## Shared behaviour
 - Typed answers: a small first letter counts as right, plus „Achte auf den großen Anfangsbuchstaben: …“, but not at the start of a sentence (`gross()`; same rule in the practice).
 - The verdict in the score bar appears from five answers on (🏆 from 90 %, 💪 from 75 %, 📈 from 50 %, 🌱).
+- „Nur die Fehler noch einmal“ (in „Dein Rückblick“ and in the line at the top, when every question is answered): the wrong questions open again, the right ones stay. The
+  first result is kept as an earlier run, and the second tries do not count as first tries (`nurFehler()` in `merken.js`).
 - The hub opens the part with the lesson used last. Its search looks at title, teaser and `data-w`; ä may be typed as ä, ae or a.
 
 ## Facts and sources

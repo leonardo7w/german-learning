@@ -105,6 +105,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -142,8 +147,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','bild');
 
@@ -194,9 +200,16 @@ mc('partD',[
  ['Du gibst es zu: „Dass das Paket brummt, ___.“',['macht es mir Angst','es macht mir Angst','macht mir Angst'],2,'Der dass-Satz steht vorn und ist das Subjekt → kein <b>es</b>, und das Verb kommt sofort.']
 ]);
 wr('partD',[['Dann öffnet Frau Amsler das Paket und lacht: „Alles gut! Dabei handelt ___ sich um meine neue Zahnbürste. Sie ist wohl auf dem Weg angegangen.“ <span class="ctx">(ein Wort)</span>','es','<b>Es</b> handelt sich um: „Es“ gehört fest dazu, auch wenn „dabei“ vorn steht.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du bist im Winter in den Bergen und rufst zu Hause an. Erzähl, <b>wie das Wetter ist</b>, <b>wie es dir geht</b>, <b>was es im Dorf gibt</b> und <b>was heute nicht möglich ist</b>.</p>',
+ zeit:40,
+ hilfe:['Hier schneit es …','Mir geht es …','Im Dorf gibt es …','Heute ist es zu gefährlich, …','Es freut mich, dass …'],
+ muster:'Hallo Mama! Hier schneit es seit heute Morgen, es ist wunderschön. Mir geht es gut, keine Sorge. Im Dorf gibt es nur einen Laden, aber der hat alles. Gestern Abend hat es an der Tür geklopft, und wer stand da? Unser Nachbar aus Zürich! Er macht auch hier Ferien. Heute ist es zu gefährlich, auf den Berg zu fahren, also spielen wir Karten. Es freut mich, dass es dir besser geht. Bis morgen!',
+ achte:'Hier gibt es …, mir geht es …: Ist „es“ da geblieben, auch wenn ein anderes Wort vorn steht?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

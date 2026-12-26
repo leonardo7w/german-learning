@@ -103,6 +103,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -139,8 +144,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('tempo','kiste');
 
@@ -190,9 +196,16 @@ mc('partD',[
  ['Da springt Mogli vom Baum und läuft durch die offene Haustür. Jetzt ist er ___.',['hinein','drinnen','rein'],1,'„Er ist“ → wo? → <b>drinnen</b>. „Hinein“ und „rein“ passen nur zu einer Bewegung.'],
  ['Kurz danach ruft Frau Lutz aus ihrer Küche: „Er ist bei mir! Kommen Sie doch ___, ich habe Kaffee gekocht.“',['hinaus','hinein','herein'],2,'Sie ist drinnen, und du sollst zu ihr → <b>her</b>ein.']
 ]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Du stehst auf deinem Balkon im zweiten Stock. Unten wartet dein Freund Ben mit einem großen Regal. Ruf ihm zu, <b>was er tun soll</b>: Tür, Treppe, Lift. Und sag, <b>was du machst</b>.</p>',
+ zeit:40,
+ hilfe:['Warte, ich komme …!','Komm einfach …!','Trag zuerst … rauf.','Pass auf, da kommt jemand …!'],
+ muster:'Hallo Ben! Warte, ich komme schnell runter! Nein, doch nicht, ich muss hier auf den Ofen aufpassen. Also, die Tür ist offen, komm einfach rein. Stell das Regal kurz im Eingang hin und schau, ob der Lift geht. Wenn nicht, trägst du zuerst die Bretter rauf, und ich komme dir entgegen. Pass auf, die Nachbarin will gerade raus! Und wirf den Schlüssel bitte nicht wieder herauf, letztes Mal ist er aufs Dach geflogen.',
+ achte:'Rein, raus, rauf, runter: Hast du jedes Mal in die richtige Richtung gezeigt?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

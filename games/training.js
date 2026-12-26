@@ -1,6 +1,6 @@
 /* Practice stops: after every lesson one topic with three levels (★ Erkennen, ★★ Anwenden, ★★★ Profi).
      training.html            overview of all topics by part of the course
-     training.html?t=hinher   one topic (ids in data/training/index.js)
+     training.html?t=hinher   one topic (ids in data/training/index.js); &l=2 starts a round of that level at once (from the hub)
      training.html?z=2        "Zwischenstopp": a mixed round over all topics of part 2
      training.html?t=heute    repeats what is due today, across all topics
 
@@ -23,7 +23,8 @@
      „Heute wiederholen“ is one portion of at most 12: the due ones first, free places get refreshers.
 
    Storage: progress deck "training" (see engine.js), deutschgame:training:best = {'hinher:0': best % of level ★, 'z2': …} (the hub reads it
-   for its stars) and deutschgame:training:heute = {t: day of the last finished round „Heute wiederholen“}. */
+   for its stars), deutschgame:training:heute = {t: day of the last finished round „Heute wiederholen“} and
+   deutschgame:training:stufe = {t: day of the last finished round of a level ★★ or ★★★, of an older lesson or of a checkpoint}: one star a day is enough for the hub. */
 (()=>{
 'use strict';
 const CSS=`
@@ -116,7 +117,7 @@ function overview(){
   page({title:'Üben, Schritt für Schritt 🎯',tag:'Zu den Lektionen',subtitle:'Zu jeder Lektion gehört eine Übung mit drei Stufen. Lies zuerst die Lektion, dann hol dir hier die Sterne.',
     footer:foot(['<a href="index.html">← Alle Spiele</a>','<a href="../index.html">⌂ Alle Lektionen</a>'])});
   const w=lage(), next=topics.find(s=>[0,1,2].some(i=>!star(s.t+':'+i))&&Object.keys(load('deutschgame:training',{})||{}).some(k=>k.startsWith(s.t+'.')))||topics.find(s=>!star(s.t+':0'));
-  draw((w.n?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+dauer(w.n)+'</small></a>':w.alt.length>=4?'<a class="go leise" href="?t=heute">🔁 Altes auffrischen<small>Heute ist nichts fällig. Wenn du magst: '+Math.min(MIX,w.alt.length)+' Aufgaben von früher.</small></a>':'')+
+  draw((w.n?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+dauer(w.n)+'</small></a>':w.frisch&&!w.erledigt?'<a class="go leise" href="?t=heute">🔁 Altes auffrischen<small>Heute ist nichts fällig. Wenn du magst: '+w.frisch+' Aufgaben von früher.</small></a>':'')+
     teile.map(([z,name])=>{ const eig=topics.filter(s=>s.z===z), hat=eig.reduce((n,s)=>n+[0,1,2].filter(i=>star(s.t+':'+i)).length,0);
       return '<details class="teil"'+(z===(next||topics[0]).z?' open':'')+'><summary><h2 class="teil">Teil '+platz(z)+' · '+name+'</h2><small>'+(hat?hat+' von '+eig.length*3+' Sternen':eig.length+' Übungen')+'</small></summary>'+stops.filter(s=>s.z===z).map(s=>
       (s.t?'<a class="stop'+(s===next?' next':'')+'" href="?t='+s.t+'"><span class="ic" aria-hidden="true">'+s.ic+'</span><span class="in"><b>'+s.name+'</b><small>Zu Lektion '+nr(s.n)+' · '+s.d+'</small></span>'+say3(s.t)+'</a>'
@@ -129,7 +130,7 @@ function overview(){
 const low=(a,b)=>P.box(a.id)-P.box(b.id);
 const pick=(items,n)=>{ const due=shuffle(items.filter(x=>P.isDue(x.id))).sort(low), fresh=shuffle(items.filter(x=>!P.seen(x.id))), rest=shuffle(items.filter(x=>P.seen(x.id)&&!P.isDue(x.id))).sort(low);
   return shuffle(fresh.concat(due,rest).slice(0,n)); };
-function follow(s){ const i=stops.indexOf(s), n=stops[i+1]; return n?'<a href="'+lesson(n)+'">Weiter: Lektion '+nr(n.n)+' →</a>':'<a href="?z='+s.z+'">Zwischenstopp →</a>'; }
+function follow(s){ const i=stops.indexOf(s), n=stops[i+1]; return n&&n.z===s.z?'<a href="'+lesson(n)+'">Weiter: Lektion '+nr(n.n)+' →</a>':'<a href="?z='+s.z+'">Zwischenstopp Teil '+platz(s.z)+' →</a>'; }   // the last lesson of a part leads to its checkpoint
 function topic(s){
   page({title:s.name+' '+s.ic,tag:'Übung zu Lektion '+nr(s.n),subtitle:s.d+(/[?!…]$/.test(s.d)?'':'.'),
     footer:foot(['<a href="training.html">← Alle Übungen</a>','<a href="../index.html">⌂ Alle Lektionen</a>',follow(s)])});
@@ -147,7 +148,7 @@ function topic(s){
     if(pk.explore) $('ex').onclick=()=>{ draw('<div class="bar2"><button type="button" class="skip" id="quit">← Zurück</button></div><div id="exp"></div>'); $('quit').onclick=menu; pk.explore[1]($('exp')); };
   };
   const level=i=>start(pick(packs[s.t].levels[i],SIZE),{key:s.t+':'+i,again:()=>level(i),back:menu,s,i,next:i<2?()=>level(i+1):null});
-  menu();
+  menu(); const l=+q.get('l'); if(l>=1&&l<=3){ history.replaceState(null,'','?t='+s.t); level(l-1); }   // only once: „back“ and a reload lead to the page of the topic
 }
 function mixed(title,sub,items,meta){
   page({title,tag:'Gemischt',subtitle:sub,footer:foot(['<a href="training.html">← Alle Übungen</a>','<a href="../index.html">⌂ Alle Lektionen</a>'])});
@@ -271,21 +272,27 @@ function result(card,ok,html,say,a,r){   // a given answer, r right answer
 const short=x=>{ const [,m]=body(x[2]), clean=s=>s.replace(/<small>.*?<\/small>/g,'');
   return x[1]==='w'?(m.includes('___')?gapped(m,[x[3][0]]):DG.plain(m)+' → <b>'+x[3][0]+'</b>')+'<small>'+x[4]+'</small>':x[1]==='l'?gapped(clean(m),[].concat(x[3]).map(a=>a.split('|')[0]))+'<small>'+x[4]+'</small>':
     x[1]==='b'?x[3].replace(/ \/ /g,' ').replace(/ ,/g,',')+'<small>'+x[4]+'</small>':DG.plain(x[2])+(x[1]!=='f'&&x[1]!=='t'&&x[4]?'<small>'+x[4]+'</small>':''); };
+// Lesson not opened yet: a round of ★★ is then the question „Kann ich das schon?“ (STAND.empfehlung counts its star as known).
+const begonnen=s=>{ const l=window.STAND&&STAND.lektion(STAND.lies,s.f.slice(5)); return !!l&&(l.fertig>0||l.alt.length>0); };
+const naechste=()=>window.STAND?STAND.empfehlung(STAND.lies,STAND.kursAus(DG.kurs)).naechste:null;   // the next lesson on the way through the course, or null
 function finish(){
   const {right,items,missed,meta}=round, n=items.length, pct=Math.round(100*right/n), won=pct>=STAR, had=meta.key&&star(meta.key);
   if(meta.key){ const b=best(); if(!(b[meta.key]>=pct)){ b[meta.key]=pct; store(BEST,b); } }
   if(won) DG.sound.win();
   imSpiel(false); eintragWeg();
-  const btn=[];
-  if(meta.s){
+  const btn=[], weiter=meta.stopp&&won?naechste():null, probe=!!meta.s&&meta.i===1&&!!window.STAND&&STAND.geht()&&!begonnen(meta.s), alt=()=>{ const l=STAND.lektion(STAND.lies,meta.s.f.slice(5)); return !!l&&l.zu.slice(0,10)<DG.day(); };
+  if(meta.stopp||meta.s&&window.STAND&&!probe&&(meta.i>0||alt())) store('deutschgame:training:stufe',{t:DG.day()});
+  if(probe) btn.push(won?['Trotzdem zur Lektion',()=>{ location.href=lesson(meta.s); }]:['Übersicht',meta.back],won?['Weiter →',()=>{ location.href='../index.html'; },1]:['Zur Lektion →',()=>{ location.href=lesson(meta.s); },1]);
+  else if(meta.s){
     if(won&&meta.next) btn.push(['Nochmal',meta.again],['Weiter zu '+'★'.repeat(meta.i+2)+' →',meta.next,1]);
     else if(won) btn.push(['Nochmal',meta.again],['Übersicht →',meta.back,1]);
     else btn.push(['Übersicht',meta.back],['Noch eine Runde →',meta.again,1]);
   }else if(meta.heute){ store('deutschgame:training:heute',{t:DG.day()}); btn.push(['Noch eine Runde',meta.again],['Fertig für heute →',()=>{ location.href='../index.html'; },1]); }
-  else if(won&&meta.weiter) btn.push(['Noch eine Runde',meta.again],['Weiter: Lektion '+nr(meta.weiter.n)+' →',()=>{ location.href=lesson(meta.weiter); },1]);   // checkpoint passed: the next part
+  else if(won&&meta.key&&weiter) btn.push(['Noch eine Runde',meta.again],['Weiter: Lektion '+weiter.nr+' →',()=>{ location.href='../'+weiter.href; },1]);   // checkpoint passed: the next lesson on the way
   else btn.push(['Alle Übungen',meta.back],['Noch eine Runde →',meta.again,1]);
+  const lob=probe?won?'Das kannst du schon! Lektion '+nr(meta.s.n)+' darfst du überspringen.':'Da fehlt noch etwas. Genau dafür ist Lektion '+nr(meta.s.n)+' da.':'';
   draw('<div class="end">'+(meta.s?'<div class="stars">'+stars(meta.s.t)+'</div>':'')+'<div class="score">'+right+' / '+n+'</div>'+
-    (won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?(meta.key?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Gut geübt. Was du verfehlt hast, kommt morgen wieder.'):'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt morgen wieder.'))+'</div>'+
+    (lob?lob:won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?(meta.key?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Gut geübt. Was du verfehlt hast, kommt morgen wieder.'):'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt morgen wieder.'))+'</div>'+
     (missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+missed.map(x=>'<div class="plain">'+short(x)+'</div>').join('')+'</div>':'')+
     '<div class="btns">'+btn.map(([t,,m],i)=>'<button type="button" data-i="'+i+'"'+(m?' class="main"':'')+'>'+t+'</button>').join('')+'</div>'+
     (won&&meta.s&&meta.i===2?'<p style="text-align:center;margin:14px 0 0;font-weight:700">'+follow(meta.s).replace('<a ','<a style="color:var(--accent)" ')+'</p>':'')+(meta.s&&window.STAND&&STAND.geht()?'<p class="hint wie" role="group" aria-label="Wie war diese Runde?">Diese Runde war: '+WIE.map(w=>'<button type="button" class="say" aria-pressed="false">'+w+'</button>').join(' ')+'</p>':''));
@@ -307,16 +314,16 @@ if(t==='heute'){ const go=()=>{ const w=lage(), ids=w.faellig.concat(w.alt); ret
     const by=Object.fromEntries(all(Object.keys(packs)).map(x=>[x.id,x])), have=l=>shuffle(l.map(i=>by[i]).filter(Boolean)), wait=(a,b)=>{ const x=P.due(a.id)||'', y=P.due(b.id)||''; return x<y?-1:x>y?1:0; };
     const F=have(w.faellig).sort(wait), A=F.filter(x=>P.box(x.id)<=2), B=F.filter(x=>P.box(x.id)>2), nA=Math.min(A.length,Math.max(8,MIX-B.length)), items=A.slice(0,nA).concat(B.slice(0,MIX-nA));
     const alt=have(w.alt).sort((a,b)=>((b.lv>0)-(a.lv>0))||wait(a,b)).slice(0,MIX-items.length);
-    const nur=!items.length&&alt.length>0;   // nothing is due, only refreshers: a round by choice, it does not count as today's portion
-    mixed(nur?'Altes auffrischen 🔁':'Heute wiederholen 🔁',nur?'Aufgaben, die du seit mindestens drei Wochen nicht gesehen hast.':'Zuerst das, was du verfehlt hast. Ist noch Platz, kommt Altes zur Auffrischung dazu.',shuffle(items.concat(alt)),{again:go,back:home,heute:!nur}); }).catch(fail); }; go(); }
+    const nur=!items.length&&alt.length>0;   // nothing is due, only refreshers
+    mixed(nur?'Altes auffrischen 🔁':'Heute wiederholen 🔁',nur?'Aufgaben, die du seit mindestens drei Wochen nicht gesehen hast.':'Zuerst das, was du verfehlt hast. Ist noch Platz, kommt Altes zur Auffrischung dazu.',shuffle(items.concat(alt)),{again:go,back:home,heute:true}); }).catch(fail); }; go(); }
 else if(teile.some(x=>x[0]===z)){
   // Before the end of a part: only the topics whose lesson is begun or whose pack was practised (three or more, otherwise all). Then no star, it belongs to the whole part.
-  const alle=topics.filter(s=>s.z===z), box=load('deutschgame:training',{})||{}, begun=s=>{ const l=window.STAND&&STAND.lektion(STAND.lies,s.f.slice(5)); return !!l&&(l.fertig>0||l.alt.length>0); };
-  const kennt=alle.filter(s=>begun(s)||Object.keys(box).some(k=>k.startsWith(s.t+'.'))), teil=kennt.length>=3&&kennt.length<alle.length, name=teile.find(x=>x[0]===z)[1];
+  const alle=topics.filter(s=>s.z===z), box=load('deutschgame:training',{})||{};
+  const kennt=alle.filter(s=>begonnen(s)||Object.keys(box).some(k=>k.startsWith(s.t+'.'))), teil=kennt.length>=3&&kennt.length<alle.length, name=teile.find(x=>x[0]===z)[1];
   const ids=(teil?kennt:alle).map(s=>s.t), go=()=>need(ids).then(()=>{
     // one exercise per topic in turn, weak and due ones first, the easy level only when nothing else is left
     const per=shuffle(ids).map(i=>shuffle(packs[i].levels.flat()).sort((a,b)=>(P.isDue(b.id)-P.isDue(a.id))||((b.lv>0)-(a.lv>0)))), items=[]; for(let k=0;items.length<MIX;k++) per.forEach(l=>{ if(items.length<MIX&&l[k]) items.push(l[k]); });
-    mixed('Zwischenstopp Teil '+platz(z)+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,again:go,back:home,weiter:teil?null:stops.find(s=>s.z===z+1)}); }).catch(fail); go(); }
+    mixed('Zwischenstopp Teil '+platz(z)+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,stopp:!teil,again:go,back:home}); }).catch(fail); go(); }
 else if(byId[t]) need([t]).then(()=>{ document.title='Üben — '+DG.plain(byId[t].name); topic(byId[t]); }).catch(fail);
 else overview();
 addEventListener('pageshow',e=>{ if(e.persisted&&!round) location.reload(); });

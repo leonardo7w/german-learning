@@ -17,7 +17,8 @@
 'use strict';
 const NEU='deutsch:', SPIEL='deutschgame:', LEKTION=NEU+'lektion:', VERLAUF=NEU+'verlauf:', FORMAT='deutsch-lernstand', VERSION=1;
 const MAX={fehler:80,antworten:6,tage:400,letzte:30};
-const GENUG=8, FENSTER=12, WACKELT=.7;   // rules of the recommendations, see empfehlung()
+const GENUG=8, FENSTER=12, WACKELT=.7, STERN=75;   // rules of the recommendations, see empfehlung(); STERN = result in % from which a practice level has its star
+const ZWEITER=[13,14,10], ABWECHSLUNG=3, WARTEN=[1,2,10];   // the second way through the course (ids of its parts), main lessons between two of its lessons, days from the lesson to ★, ★★, ★★★
 
 // Page and name of the games. Lessons and practice stops are named by the hub (or games/data/training/index.js in the report).
 const SPIELE={'karten:dativ':['Wem oder wen?','dativ.html'],'karten:endungen':['Endungs-Trainer','endungen.html'],'karten:gender':['Der · Die · Das','gender.html'],'karten:perfekt':['Perfekt & Präteritum','perfekt.html'],
@@ -114,26 +115,47 @@ const quelleVon=href=>{ const t=/training\.html\?t=([\w-]+)/.exec(href||''); ret
      box 1–4 and its date reached = due (a mistake made today waits until tomorrow)
      box 5 = done; from its date on (21 days after the last answer) it may fill a free place of the portion as a refresher
    passt(topic) limits the count to the topics of the course. → {faellig:[ids], alt:[ids of possible refreshers], n: size of today's portion, 0 if nothing is due,
+   frisch: size of a round of refreshers only, if nothing is due and at least 6 are ready,
    erledigt: a round „Heute wiederholen“ was finished today (deutschgame:training:heute = {t:day})} */
-const PORTION=12;
+const PORTION=12, FRISCH=6;
 function wiederholen(get,passt,heute=tag()){
   const box=get(SPIEL+'training')||{}, due=get(SPIEL+'training:due')||{}, faellig=[], alt=[];
   Object.keys(box).forEach(i=>{ const b=zahl(box[i]), d=String(due[i]||''); if(passt&&!passt(i.split('.')[0])||d>heute) return; if(b>=5) alt.push(i); else if(b>1||d<heute) faellig.push(i); });
-  return {faellig,alt,n:faellig.length?Math.min(PORTION,faellig.length+alt.length):0,erledigt:String((get(SPIEL+'training:heute')||{}).t||'')===heute};
+  return {faellig,alt,n:faellig.length?Math.min(PORTION,faellig.length+alt.length):0,frisch:!faellig.length&&alt.length>=FRISCH?Math.min(PORTION,alt.length):0,erledigt:String((get(SPIEL+'training:heute')||{}).t||'')===heute};
 }
 const dauer=n=>n>=10?'etwa 5 Minuten':n>=5?'etwa 3 Minuten':'ein bis zwei Minuten';
 
-/* What to do next: at most three lines. kurs = [{slug,nr,name,href,ueb:[[href,label],…]},…] in the order of the course.
+// The course from games/data/training/index.js, in the form empfehlung() needs (the hub reads the same from its tiles).
+const ohneTags=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+const kursAus=K=>K.stops.map(s=>({slug:s.f.slice(5),nr:zwei(s.n),z:s.z,t:s.t,name:ohneTags(s.lt),href:'lessons/'+s.f+'.html',
+  ueb:s.t?[['games/training.html?t='+s.t,ohneTags(s.name)]]:(s.more||[]).map(([h,n])=>['games/'+h,ohneTags(n)])}));
+
+/* What to do next. kurs = [{slug,nr,z,name,href,ueb:[[href,label],…]},…] in the order of the course; z = id of the part.
+
+   Two ways through the course: the main one (grammar, vocabulary, style) and the second one (parts ZWEITER: speaking, reading and writing). Each has a pointer: its first
+   lesson that is not known. After ABWECHSLUNG main lessons in a row the next lesson is one of the second way. So a jump somewhere into the course moves neither pointer.
+   A lesson is known when it was begun, or when its practice has the star of level ★★ („Kann ich das schon?“).
+
    First line = the way forward (weg:true, the hub shows its first link as a button), one of:
      start    nothing used yet → lesson 01
      offen    the lesson used last still has open questions
-     ueben    the lesson used last is finished and its own practice pack is untouched (second link: the next lesson);
+     ueben    the lesson used last is finished, and its practice has no star and was not used since (second link: the next lesson);
               if that lesson went badly, its „wackelt“ line stands here instead (links: the practice, the lesson)
-     weiter   the first lesson not begun after the one used last; course finished → no line
-   Below it: heute   = a portion of practice exercises is due (see wiederholen) and no round was finished today
-             wackelt = less than 70 % right in the newest result with at least 8 answers (lesson: whole run, practice: last 12 answers);
-                       a good practice round after a weak lesson removes the hint. Not for the lesson of the first line.
-   liste.alle = every „wackelt“, liste.offen = every lesson with open questions (both for the reports). */
+     stopp    every lesson of the part used last is known, its checkpoint was never tried (second link: the next lesson)
+     weiter   the next lesson, see above (ab:true = from the second way, for a change); other links: „Kann ich das schon?“ (main way, level ★★ not tried yet) and
+              the pointer of the other way, if it is that way's turn or the main way is finished. Course finished → no line
+   Below it a menu for short moments, only after the first lesson. Each line is gone once it was done today:
+     heute    a portion of practice exercises is due · frisch  nothing is due, but at least 6 refreshers are ready
+     stufe    the next star, oldest lesson first: ★ one day, ★★ two days, ★★★ ten days after the lesson, and two days after the last answer in that practice;
+              pruefung = the same for a checkpoint: every lesson of the part known, never tried (after the levels: without a star)
+     wackelt  less than 70 % right in the newest result with at least 8 answers (lesson: whole run, practice: last 12 answers); a good practice round after a weak
+              lesson removes it. Not for the lesson of the first line. One of stufe and wackelt a day, in turn; done today = deutschgame:training:stufe {t:day}
+     reden    one card of „Redezeit“ (deutschgame:reden:zeit.t = day of the last talk; a speaking task in a lesson counts too: um.sprichZu)
+     challenge  the „Tages-Challenge“ (deutschgame:challenge:days)
+   liste.alle = every „wackelt“, liste.offen = every lesson with open questions (both for the reports), liste.naechste = the next lesson (entry of kurs) or null,
+   liste.stand = {erster:{n,da,next}, zweiter:{n,da,next}}: lessons of each way, how many are known, and its pointer (entry of kurs or null). */
+const thema=k=>(k.ueb.map(([h])=>/training\.html\?t=([\w-]+)/.exec(h)).find(Boolean)||[])[1];
+const tagNr=d=>Math.round(Date.UTC(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8,10))/864e5), vorTagen=(d,heute)=>/^\d{4}-\d\d-\d\d/.test(d||'')?tagNr(heute)-tagNr(d):-1;
 function empfehlung(get,kurs,heute=tag()){
   const gezeigt=new Set(), wackelt=[], neuer=(a,b)=>a.zu<b.zu?1:-1;
   const dazu=(name,quellen,links,slug)=>{ quellen.forEach(q=>gezeigt.add(q)); const e=quellen.map(q=>ergebnis(get,q)).filter(Boolean).sort(neuer)[0]; if(e&&e.r/e.n<WACKELT) wackelt.push({art:'wackelt',name,r:e.r,n:e.n,q:e.q,zu:e.zu,links,slug}); };
@@ -144,29 +166,60 @@ function empfehlung(get,kurs,heute=tag()){
   dazu('Fälle und Endungen',['aufwaermen'],[['games/training.html?z=1','Üben']]);
   Object.keys(SPIELE).filter(q=>q.startsWith('karten:')&&!gezeigt.has(q)).forEach(q=>dazu(SPIELE[q][0],[q],[['games/'+SPIELE[q][1],'Üben']]));
   wackelt.sort((a,b)=>a.r/a.n-b.r/b.n||neuer(a,b));
-  const stand=kurs.map(k=>[k,lektion(get,k.slug)]), da=l=>!!l&&(l.fertig>0||l.alt.length>0), liste=[];
-  const offen=stand.filter(([,l])=>l&&l.fertig&&l.fertig<l.n).sort((a,b)=>neuer(a[1],b[1])).map(([k,l])=>({art:'offen',name:k.name,nr:k.nr,n:l.n-l.fertig,slug:k.slug,links:[[k.href,'Weitermachen']]}));
-  const zuletzt=stand.filter(([,l])=>da(l)).sort((a,b)=>neuer(a[1],b[1]))[0];
-  let weg=null;
-  if(!zuletzt){ if(kurs[0]) weg={art:'start',name:kurs[0].name,nr:kurs[0].nr,links:[[kurs[0].href,'Anfangen']]}; }
+
+  // ---- where the learner stands: L = one entry per lesson {k, l record or null, t topic, zu last answer, da begun, kennt known} ----
+  const best=get(SPIEL+'training:best')||{}, stern=x=>zahl(best[x])>=STERN;
+  const L=kurs.map(k=>{ const l=lektion(get,k.slug), t=thema(k), da=!!l&&(l.fertig>0||l.alt.length>0); return {k,l,t,da,zu:!da?'':l.fertig?l.zu:l.alt[l.alt.length-1].zu,kennt:da||!!t&&stern(t+':1')}; });
+  const offen=L.filter(({l})=>l&&l.fertig&&l.fertig<l.n).sort(neuer).map(({k,l})=>({art:'offen',name:k.name,nr:k.nr,z:k.z,n:l.n-l.fertig,slug:k.slug,links:[[k.href,'Weitermachen']]}));
+  const weg2=x=>ZWEITER.includes(x.k.z), wege=[L.filter(x=>!weg2(x)),L.filter(weg2)], [next1,next2]=wege.map(w=>w.find(x=>!x.kennt)), da=L.filter(x=>x.da).sort(neuer), letzter2=(da.find(weg2)||{}).zu||'';
+  const wechsel=!!next2&&(!next1||da.filter(x=>!weg2(x)&&x.zu>letzter2).length>=ABWECHSLUNG), nach=wechsel?next2:next1||null, anderer=wechsel?next1:null;
+  const zuLektion=x=>x?[[x.k.href,'Gleich weiter mit Lektion '+x.k.nr]]:[], geuebt=t=>String((get(VERLAUF+'uebung:'+t)||{}).zu||'');
+  const anfang=(x,art)=>({art,name:x.k.name,nr:x.k.nr,z:x.k.z,ab:wechsel&&!!next1,links:[[x.k.href,'Anfangen']].concat(!weg2(x)&&x.t&&best[x.t+':1']==null?[['games/training.html?t='+x.t+'&l=2','Kann ich das schon?']]:[],anderer?[[anderer.k.href,'Lieber Lektion '+anderer.k.nr]]:[])});
+  const teile=[...new Set(kurs.map(k=>k.z))], teil=z=>L.filter(x=>x.k.z===z), stopp=z=>['games/training.html?z='+z,'Starten'];
+
+  // ---- the way forward ----
+  let weg=null; const letzte=da[0];
+  if(!letzte){ if(nach) weg=anfang(nach,nach.k===kurs[0]?'start':'weiter'); }
   else{
-    const [k,l]=zuletzt, nach=stand.slice(kurs.indexOf(k)+1).find(([,x])=>!da(x))||stand.find(([,x])=>!da(x)), pack=k.ueb.find(([h])=>/training\.html\?t=[\w-]+/.test(h)), t=pack&&/\?t=([\w-]+)/.exec(pack[0])[1];
+    const {k,l,t}=letzte;
     if(l.fertig&&l.fertig<l.n) weg=offen.find(x=>x.slug===k.slug);
-    else if(t&&!get(VERLAUF+'uebung:'+t)&&!Object.keys(get(SPIEL+'training')||{}).some(i=>i.startsWith(t+'.')))   // a weak lesson says so, its links are the practice and the lesson
-      weg=wackelt.find(x=>x.slug===k.slug)||{art:'ueben',name:pack[1],nr:k.nr,slug:k.slug,links:[[pack[0],'Üben']].concat(nach?[[nach[0].href,'gleich weiter mit Lektion '+nach[0].nr]]:[])};
-    else if(nach) weg={art:'weiter',name:nach[0].name,nr:nach[0].nr,links:[[nach[0].href,'Anfangen']]};
+    else if(t&&![0,1,2].some(i=>stern(t+':'+i))&&geuebt(t)<letzte.zu)   // a weak lesson says so, its links are the practice and the lesson
+      weg=Object.assign({z:k.z},wackelt.find(x=>x.slug===k.slug)||{art:'ueben',name:k.ueb.find(([h])=>h.includes('t='+t))[1],nr:k.nr,slug:k.slug,links:[['games/training.html?t='+t,'Üben']].concat(zuLektion(nach))});
+    else if(k.z!=null&&best['z'+k.z]==null&&teil(k.z).every(x=>x.kennt)) weg={art:'stopp',nr:teile.indexOf(k.z)+1,z:k.z,links:[stopp(k.z)].concat(zuLektion(nach))};
+    else if(nach) weg=anfang(nach,'weiter');
   }
-  if(weg) liste.push(Object.assign({weg:true},weg));
-  const topics=new Set(kurs.flatMap(k=>k.ueb.map(([h])=>(/\?t=([\w-]+)/.exec(h)||[])[1]))), w=wiederholen(get,t=>topics.has(t),heute);
-  if(w.n&&!w.erledigt) liste.push({art:'heute',n:w.n,links:[['games/training.html?t=heute','Starten']]});
-  liste.push(...wackelt.filter(x=>!(weg&&weg.slug&&x.slug===weg.slug)).slice(0,3-liste.length));   // one line per lesson
-  liste.alle=wackelt; liste.offen=offen; return liste;
+
+  // ---- the menu for short moments ----
+  const liste=weg?[Object.assign({weg:true},weg)]:[], topics=new Set(L.map(x=>x.t)), heuteSchon=k=>String((get(SPIEL+k)||{}).t||'').slice(0,10)===heute;
+  if(letzte){
+    const w=wiederholen(get,t=>topics.has(t),heute); if(!w.erledigt&&(w.n||w.frisch)) liste.push({art:w.n?'heute':'frisch',n:w.n||w.frisch,links:[['games/training.html?t=heute','Starten']]});
+    if(!heuteSchon('training:stufe')){
+      const reif=L.filter(x=>x.da&&x.t&&x.l.fertig>=x.l.n&&!(weg&&weg.slug===x.k.slug)).map(x=>({x,i:[0,1,2].find(i=>!stern(x.t+':'+i))})).filter(({x,i})=>i!=null&&vorTagen(x.zu,heute)>=WARTEN[i]&&(!geuebt(x.t)||vorTagen(geuebt(x.t),heute)>=2)).sort((a,b)=>a.x.zu<b.x.zu?-1:1)
+        .map(({x,i})=>({art:'stufe',name:x.k.ueb.find(([h])=>h.includes('t='+x.t))[1],i,links:[['games/training.html?t='+x.t+'&l='+(i+1),'Starten']]}));
+      const pruefung=neu=>teile.filter(z=>!(weg&&weg.z===z&&weg.art!=='weiter')&&(neu?best['z'+z]==null:best['z'+z]!=null&&!stern('z'+z))&&teil(z).every(x=>x.kennt)).map(z=>({art:'pruefung',nr:teile.indexOf(z)+1,links:[stopp(z)]}));
+      const s=[...pruefung(true),...reif,...pruefung(false)][0], u=wackelt.find(x=>!(weg&&weg.slug&&x.slug===weg.slug)&&x.zu.slice(0,10)!==heute), e=tagNr(heute)%2?u||s:s||u; if(e) liste.push(e);
+    }
+    if(!heuteSchon('reden:zeit')&&!L.some(x=>x.l&&x.l.um&&String(x.l.um.sprichZu||'').slice(0,10)===heute)) liste.push({art:'reden',links:[['games/reden.html#karte','Starten']]});
+    if(!(get(SPIEL+'challenge:days')||{})[heute]) liste.push({art:'challenge',links:[['games/challenge.html','Starten']]});
+  }
+  const spur=(w,n)=>({n:w.length,da:w.filter(x=>x.kennt).length,next:n?n.k:null});
+  liste.alle=wackelt; liste.offen=offen; liste.naechste=nach?nach.k:null; liste.stand={erster:spur(wege[0],next1),zweiter:spur(wege[1],next2)}; return liste;
 }
+// The first line as a sentence in three pieces, the middle one is bold.
 const satz=e=>e.art==='wackelt'?['Das wackelt: ',e.name,', zuletzt '+e.r+' von '+e.n+' richtig.']:
   e.art==='offen'?['Lektion '+e.nr+', ',e.name,': noch '+e.n+(e.n===1?' Frage':' Fragen')+' offen.']:
-  e.art==='heute'?['Heute wiederholen: ',e.n===1?'eine Aufgabe':e.n+' Aufgaben',', '+dauer(e.n)+'.']:
   e.art==='ueben'?['Lektion '+e.nr+' ist geschafft. Jetzt die Übung dazu: ',e.name,'.']:
-  e.art==='start'?['Fang hier an: Lektion '+e.nr+', ',e.name,'.']:['Als Nächstes: Lektion '+e.nr+', ',e.name,'.'];
+  e.art==='stopp'?['Du hast alle Lektionen von Teil '+e.nr+' geschafft. Jetzt der ','Zwischenstopp',': zwölf Aufgaben, bunt gemischt.']:
+  e.art==='start'?['Fang hier an: Lektion '+e.nr+', ',e.name,'.']:[(e.ab?'Zur Abwechslung':'Als Nächstes')+': Lektion '+e.nr+', ',e.name,'.'];
+// A line of the menu: [icon, title, what and how long].
+const STUFEN=['Erkennen','Anwenden','Profi'], aufgaben=n=>n===1?'Eine Aufgabe':n+' Aufgaben';
+const zeile=e=>e.art==='heute'?['🔁',aufgaben(e.n)+' wiederholen',dauer(e.n).replace(/^./,c=>c.toUpperCase())]:
+  e.art==='frisch'?['🔁','Altes auffrischen',aufgaben(e.n)+' von früher, '+dauer(e.n)]:
+  e.art==='stufe'?['⭐','Stern holen: '+e.name,'Stufe '+'★'.repeat(e.i+1)+' '+STUFEN[e.i]+', '+dauer(8)]:
+  e.art==='pruefung'?['🏁','Zwischenstopp Teil '+e.nr,'Bunt gemischt, '+dauer(12)]:
+  e.art==='wackelt'?['🔧','Das wackelt: '+e.name,'Zuletzt '+e.r+' von '+e.n+' richtig']:
+  e.art==='reden'?['🎙️','Eine Minute sprechen','Eine Karte, laut und ohne Vorbereitung']:
+  ['📅','Tages-Challenge','Aus allen Kartenspielen, 5 Minuten'];
 
 // Totals over all sources: {antworten, richtig, tage, zuletzt}
 function summe(get,keys){
@@ -220,11 +273,11 @@ function pruefe(inhalt){
   if(!Object.keys(werte).length) nein('In dieser Datei ist noch nichts gespeichert.');
   return {erstellt:String(o.erstellt||''),werte};
 }
-const kurzInfo=(get,keys)=>{ const s=summe(get,keys), l=keys.filter(k=>k.startsWith(LEKTION)).length; return s.antworten+(s.antworten===1?' Antwort':' Antworten')+', '+l+(l===1?' Lektion':' Lektionen')+(s.zuletzt?', zuletzt am '+datum(s.zuletzt):''); };
+const kurzInfo=(get,keys)=>{ const s=summe(get,keys), l=keys.filter(k=>k.startsWith(LEKTION)).length; return s.antworten+(s.antworten===1?' Antwort':' Antworten')+', '+l+(l===1?' Lektion':' Lektionen')+(s.zuletzt?', zuletzt am '+datum(s.zuletzt):'.'); };   // a date ends with its own full stop
 // Sentence for the confirm dialog: what comes, what goes.
 function frage(p){
   const g=k=>{ try{ return JSON.parse(p.werte[k]); }catch(e){ return null; } };
-  return 'In der Datei'+(datum(p.erstellt)?' vom '+datum(p.erstellt):'')+': '+kurzInfo(g,Object.keys(p.werte))+'.\nJetzt in diesem Browser: '+kurzInfo(lies,schluessel())+'.\n\nDie Datei ersetzt den Stand in diesem Browser. Fortfahren?';
+  return 'In der Datei'+(datum(p.erstellt)?' vom '+datum(p.erstellt):'')+': '+kurzInfo(g,Object.keys(p.werte))+'\nJetzt in diesem Browser: '+kurzInfo(lies,schluessel())+'\n\nDie Datei ersetzt den Stand in diesem Browser. Fortfahren?';
 }
 // Replaces the stored keys. Returns a function that brings the old state back; if anything fails, the old state is restored at once.
 function ersetze(p){
@@ -242,6 +295,6 @@ async function laden(file,msg,fertig){
   }catch(e){ msg.textContent=(e&&e.message||'Diese Datei konnte nicht gelesen werden.')+(/unverändert/.test(e&&e.message)?'':' Dein Stand ist unverändert.'); }
 }
 
-const STAND={LEKTION,VERLAUF,SPIELE,GENUG,PORTION,geht,lies,schreib,schluessel,klar,frageText,flucht,tag,jetzt,datum,log,werte,lektion,ergebnis,wiederholen,dauer,empfehlung,satz,summe,fehler,quelleVon,quellenName,kurzbericht,paket,text,speichern,kannTeilen,teilen,pruefe,frage,ersetze,laden};
+const STAND={LEKTION,VERLAUF,SPIELE,GENUG,PORTION,geht,lies,schreib,schluessel,klar,frageText,flucht,tag,jetzt,datum,log,werte,lektion,ergebnis,wiederholen,dauer,kursAus,empfehlung,satz,zeile,summe,fehler,quelleVon,quellenName,kurzbericht,paket,text,speichern,kannTeilen,teilen,pruefe,frage,ersetze,laden};
 if(typeof module==='object'&&module.exports) module.exports=STAND; else window.STAND=STAND;
 })();

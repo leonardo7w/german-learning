@@ -101,6 +101,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -138,8 +143,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('fehler','ausreisser');
 
@@ -187,9 +193,16 @@ mc('partD',[
 ]);
 wr('partD',[['Du nennst auch das Risiko: „Wenn die Warteschlange selbst ___, bekommt niemand mehr ein Ticket.“ <span class="ctx">(das Verb zu „der Ausfall“)</span>','ausfällt|ausfaellt','<b>ausfallen</b> ist trennbar. Im Nebensatz steht es zusammen am Ende: wenn sie <b>ausfällt</b>.']]);
 mc('partD',[['Am Nachmittag fragt die Zoodirektorin: „Und was habe ich davon?“ Sie kommt nicht aus der IT.',['„Wir haben jetzt eine Queue zwischen dem Ticket-Service und der Bezahlung.“','„Die Abhängigkeiten sind aufgelöst.“','„Auch an einem sonnigen Sonntag bekommt jeder sein Ticket.“'],2,'Sie will nicht wissen, <b>was</b> ihr gebaut habt, sondern <b>was sich ändert</b>.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>In der Architekturrunde fragt jemand: „Warum habt ihr das so gebaut?“ Nimm eine Entscheidung aus einem echten Projekt und sag: <b>Wofür habt ihr euch entschieden? Warum? Was ist der Nachteil?</b> Erklär es am Ende noch einmal <b>für jemanden, der nicht aus der IT kommt</b>.</p>',
+ zeit:60,
+ hilfe:['Wir haben uns für … entschieden, weil …','Der Nachteil ist, dass …','Das nehmen wir in Kauf, denn …','Einfach gesagt: Stell dir … vor.'],
+ muster:'Wir haben uns für eine Warteschlange zwischen Shop und Lager entschieden, weil die beiden Systeme unterschiedlich schnell sind. Wenn das Lager langsam ist oder kurz ausfällt, kann der Shop trotzdem Bestellungen annehmen. Der Nachteil ist, dass die Daten manchmal ein paar Sekunden alt sind. Außerdem müssen wir ein System mehr überwachen. Das nehmen wir in Kauf, denn ein Shop, der steht, kostet uns viel mehr. Einfach gesagt: Stell dir ein Restaurant vor. Der Kellner hängt den Zettel in die Küche und geht schon zum nächsten Tisch. Er wartet nicht, bis das Essen fertig ist.',
+ achte:'Hast du auch den Nachteil genannt? Erst dann klingt die Entscheidung überlegt.'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

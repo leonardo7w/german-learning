@@ -106,6 +106,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -144,8 +149,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('tempo','kiste');
 
@@ -194,9 +200,16 @@ mc('partD',[
 wr('partD',[['„Ich habe alles fotografiert, ___ ich geputzt habe. Auf den Fotos sieht man den Schaden genau.“ <span class="ctx">(zuerst die Fotos, dann das Putzen · ein Wort)</span>','bevor|ehe','Das Putzen war später, und es folgt ein Satz mit Verb → <b>bevor</b>.']]);
 mc('partD',[['Die Frau am Telefon fragt: „Das Rohr ist also geplatzt, ___ Sie in den Ferien waren?“',['bis','seit','während'],2,'In dieser Zeit warst du weg, und da ist es passiert → <b>während</b>.']]);
 wr('partD',[['„Ja, genau. Und wann bekomme ich das Geld?“ – „___ wir Ihre Fotos haben, überweisen wir es. Sie müssen keinen Tag warten.“ <span class="ctx">(sofort danach · ein Wort mit S)</span>','Sobald|Sowie','Zuerst die Fotos, und sofort danach das Geld → <b>sobald</b>.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Dein Velo ist weg. Du bist bei der Polizei am Schalter und musst genau erzählen: <b>Was hast du gemacht, bevor es verschwunden ist?</b> <b>Wo warst du währenddessen?</b> <b>Was war, als du zurückkamst?</b></p>',
+ zeit:45,
+ hilfe:['Als ich …, war das Velo noch da.','Bevor ich …, habe ich es …','Während ich …','Nachdem ich …, bin ich …'],
+ muster:'Guten Tag, ich möchte einen Diebstahl melden. Mein Velo ist weg, ein rotes mit einem Korb. Als ich heute um acht zum Bahnhof kam, habe ich es neben den Eingang gestellt. Bevor ich zum Zug gegangen bin, habe ich es abgeschlossen, da bin ich ganz sicher. Während ich gearbeitet habe, war es den ganzen Tag dort. Als ich um sechs zurückkam, war der Platz leer. Nachdem ich überall gesucht hatte, bin ich direkt zu Ihnen gekommen.',
+ achte:'Einmal in der Vergangenheit: „als“, nicht „wenn“. Und was war zuerst, was danach?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

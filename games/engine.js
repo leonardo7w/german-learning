@@ -8,7 +8,8 @@
    a new card comes as a flashcard or a quiz, a card in box 1–2 as a quiz, from box 3 on in writing (at most 5, at the end).
    „Karten“, „Quiz“ and „Schreiben“ play a round in one mode, „Liste“ shows the deck.
    Spaced repetition: 5 Leitner boxes with real intervals. A card you know comes back after 1, 3, 7, then 21 days;
-   a card you miss comes back up to twice in the same round and stays due today.
+   a card you miss comes back up to twice in the same round and stays due today. A new card that is right at first sight
+   skips the first of these steps (box 3: back after three days, then in writing), so that known words take less time.
 
    A deck consists of tasks, see tasks(): one per card, and a second one with the id "<cardId>#<track>" where typing
    trains another skill (plural, Partizip II). Boxes, due dates and all counters belong to tasks.
@@ -373,9 +374,11 @@
       weak:cid=>boxes[cid]===1,                 // the last answer was wrong
       set(cid,b){ read(); boxes[cid]=b; due[cid]=day(STEPS[b]); save(); },
       // First answer to a card in a round. Practising ahead of schedule doesn't move a card up.
-      grade(cid,ok){
+      // fast: a card never seen before goes straight to box 3 (the card games and the challenge, where one of four options or a typed word is the proof)
+      grade(cid,ok,fast){
         if(!ok) P.set(cid,1);
-        else if(!P.seen(cid)||P.isDue(cid)) P.set(cid,Math.min(5,P.box(cid)+1));
+        else if(!P.seen(cid)) P.set(cid,fast?3:2);
+        else if(P.isDue(cid)) P.set(cid,Math.min(5,P.box(cid)+1));
       },
       reset(){ boxes={};due={};save(); }
     };
@@ -552,7 +555,7 @@
     function grade(card,ok,sub,t,a,r){
       const again=card.retry||0, was=box(card);
       logAnswer({q:'karten:'+cfg.id,id:card.cid,ok,neu:!again,sub,t,a,r});
-      if(ok){ if(!again){ P.grade(card.cid,true); if(box(card)>was) round.up++; } round.streak++; }
+      if(ok){ if(!again){ P.grade(card.cid,true,true); if(box(card)>was) round.up++; } round.streak++; }
       else{
         P.grade(card.cid,false); round.streak=0; if(!again) round.missed.push(card.it);
         // comes back up to twice, a flashcard as a quiz

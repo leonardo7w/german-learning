@@ -105,6 +105,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -142,8 +147,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('kette','kiste');
 
@@ -186,9 +192,16 @@ mc('partD',[
  ['„Plötzlich ging das Licht aus, und ein Kind schrie laut ___ Schreck.“',['aus','für','vor'],2,'Eine Reaktion, die von allein kommt → <b>vor</b> Schreck.']
 ]);
 wr('partD',[['„___ Frau Kunz wurde es trotzdem ein schöner Abend. Sie hatte Kerzen und eine Gitarre dabei.“ <span class="ctx">(ein Grund zur Freude · vier Buchstaben)</span>','Dank','Ein Grund, über den alle froh sind → <b>dank</b> Frau Kunz.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Erzähl von einem Tag, an dem fast alles schiefging. <b>Warum ist es passiert?</b> <b>Was hast du aus Versehen gemacht?</b> Und <b>wer oder was hat dir geholfen?</b> Du darfst auch etwas erfinden.</p>',
+ zeit:45,
+ hilfe:['Wegen … ist mein Zug …','Vor Kälte / vor Freude habe ich …','Aus Versehen habe ich …','Trotz … hat …','Dank … war ich …'],
+ muster:'Gestern war so ein Tag. Wegen des Schnees ist mein Zug ausgefallen, und ich habe auf dem Bahnsteig vor Kälte gezittert. Dank einer netten Frau mit Auto war ich trotzdem um neun in Winterthur. Dort habe ich gemerkt, dass ich aus Versehen den falschen Vertrag mitgenommen hatte! Trotz allem hat die Kundin gelacht und mir zum Aufwärmen einen Tee gemacht. Und vor lauter Freude habe ich dann noch meinen Schirm bei ihr vergessen. Den hole ich morgen, mit Schokolade.',
+ achte:'Vor Kälte, aus Versehen: Ist es dir einfach passiert, oder hattest du einen Grund?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

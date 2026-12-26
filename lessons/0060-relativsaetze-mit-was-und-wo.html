@@ -105,6 +105,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -142,8 +147,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','kette');
 
@@ -189,9 +195,16 @@ wr('partD',[
 ]);
 mc('partD',[['Ihr grabt zwei Stunden. Dann findet Anton eine Kiste, ___ Schloss ganz rostig ist.',['deren','was','dessen'],0,'Die Kiste, <b>ihr</b> Schloss → <b>deren</b> Schloss. Es zählt die Kiste, nicht das Schloss.']]);
 wr('partD',[['Darin liegt nur ein Rezept für Apfelkuchen. Ihr backt ihn noch am selben Abend, und Anton sagt: „Das ist das Beste, ___ ich je gegessen habe!“','was|das','Superlativ ohne Nomen → <b>was</b>. Manchmal hörst du hier auch „das“.']]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Erzähl von einem Ort aus deiner Kindheit: <b>Wo war das? Was hast du dort gelernt oder gemacht? Und was ist das Schönste, was dir dazu einfällt?</b></p>',
+ zeit:45,
+ hilfe:['Das war der Ort, wo …','Alles, was ich über … weiß, …','Das Schönste, was …','…, was meine Großmutter sehr lustig fand.','Wer zu spät kam, …'],
+ muster:'Das Haus meiner Großeltern war der Ort, wo ich jeden Sommer war. Alles, was ich über Tomaten weiß, habe ich dort gelernt. Hinter dem Haus hat mein Großvater Boote gebaut. Das Beste, was er je gebaut hat, war ein Boot aus alten Türen. Es ist sofort gesunken, was meine Großmutter sehr lustig fand. Wer zu spät zum Essen kam, musste abwaschen. Und das war immer ich! Nichts, was ich heute koche, schmeckt so gut wie bei ihr.',
+ achte:'Nach „alles“, „nichts“ und „das Beste“ kommt „was“, nicht „das“. Hast du daran gedacht?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>

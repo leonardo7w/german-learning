@@ -15,7 +15,7 @@ Read before changing anything in `games/`. The comment at the top of each file i
   its answers through `DG.logAnswer`. A new card deck also goes into `challenge.html`.
 
 ## Card games
-One engine, `engine.js`; content in `data/<deck>.js`. Boxes 1–5 come back after 0/1/3/7/21 days. A round has 10 cards: due ones first, then new ones; box 1–2 = quiz, from
+One engine, `engine.js`; content in `data/<deck>.js`. Boxes 1–5 come back after 0/1/3/7/21 days; a new card that is right at first sight starts in box 3 (known words: three days, then typed), also in the challenge. A round has 10 cards: due ones first, then new ones; box 1–2 = quiz, from
 box 3 on writing (at most 5, at the end). Missed cards return up to twice in the round. „Karten“, „Quiz“, „Schreiben“ and „Liste“ are there as an extra choice.
 
 | Deck | Asks | Good to know |
@@ -46,19 +46,21 @@ Built on the `DG` toolkit in `engine.js`.
 | `tresor` | wrong dial forms must not be valid in that slot |
 | `blitz` | uses the `gender` deck, without nouns of two genders |
 | `codereview` | texts with language bugs |
-| `reden` | „Redezeit“, speaking against the clock with `assets/sprechen.js`: 88 cards, 8 topics, three levels. Nobody grades: the learner's own verdict calls `DG.logAnswer()` without a record, so it counts for the day and the streak, never as right or wrong. „Nochmal üben“ = box 3 (back after 3 days), then box 4 (a week), box 5 = done. A model answer has at most two words per second of the task. Deep links: `#<topic>-<number>` one card, `#<topic>` a round, for example `reden.html#tel-5` |
+| `reden` | „Redezeit“, speaking against the clock with `assets/sprechen.js`: 88 cards, 8 topics, three levels. Nobody grades: the learner's own verdict calls `DG.logAnswer()` without a record, so it counts for the day and the streak, never as right or wrong. „Nochmal üben“ = box 3 (back after 3 days), then box 4 (a week), box 5 = done. A model answer has at most two words per second of the task. Deep links: `#<topic>-<number>` one card, `#<topic>` a round, for example `reden.html#tel-5`; `#karte` one card that fits the learner („Eine Minute sprechen“ on the hub) |
 | `zeitmaschine`, `modalverben` | share `vergleich.js` (`DG.compare({…})`). The wrong options are good German with another meaning, so the situation must rule them out. Deep links: `#<sentence id>`, `#<tense id>`, `#<verb>-<form>`, `#vermuten`, `#ueben`. The percentages in „Vermuten“ come from one university handout and are marked as rough |
 
 ## Practice stops (`training.html`)
 Every lesson is followed by one: the row under its tile on the hub, the box „Jetzt vertiefen“ in the lesson, and the overview. Lessons without an own pack lead to the
-game made for them. Each part of the course ends with a „Zwischenstopp“ of 12 mixed exercises.
+game made for them. Each part of the course ends with a „Zwischenstopp“ of 12 mixed exercises; a star there leads on to the next lesson of the learner's way (`STAND.empfehlung()`).
 
 - **Three levels:** Erkennen (choose, sort, match), Anwenden (type, build sentences, find a mistake), Profi (whole texts, fine differences). Rounds of 8, star from 6 right.
 - **Difficulty:** add or move exercises in `data/training/<topic>.js` (three plain lists; the seven types `w l s b f p t` are explained in `training.js`). Round length and
   star threshold are constants at the top of `training.js`. The counts `c:[…]` in `data/training/index.js`, which also holds the order of the course, must fit.
 - **What comes back** (`note()` in `training.js`): right at first sight = done. Wrong → next day; right then → once more a week later. „Heute wiederholen“ is one portion of
   at most 12: due ones first (up to 8 missed recently), free places are filled with exercises not seen for 21 days. A lesson costs about 12 later answers, so one round
-  a day keeps up. Before, every exercise returned four times and the pile grew to over 300. `STAND.wiederholen()` in `fortschritt.js` is the one place that counts.
+  a day keeps up. Before, every exercise returned four times and the pile grew to over 300. When nothing is due, a round of refreshers is offered from 6 on.
+  `STAND.wiederholen()` in `fortschritt.js` is the one place that counts.
+- **„Kann ich das schon?“** is a round of ★★ before the lesson was opened: with the star the lesson counts as known, without it the button leads to the lesson.
 - A checkpoint opened before the end of its part takes only topics already begun (three or more) and gives no star.
 - During a round only „Beenden“ leads out; a round of a topic has its own history entry, so the back gesture ends the round.
-- Addresses: `?t=<topic>`, `?z=<part>`, `?t=heute`, nothing = overview. Drawings: `training-bilder.js`.
+- Addresses: `?t=<topic>`, `?t=<topic>&l=2` (starts a round of that level), `?z=<part>`, `?t=heute`, nothing = overview. Drawings: `training-bilder.js`.

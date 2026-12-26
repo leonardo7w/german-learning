@@ -102,6 +102,11 @@
     <div id="partD"></div>
   </div>
 
+  <div class="card">
+    <h2><span class="n">E</span>Sprich selbst</h2>
+    <div id="sprechen"></div>
+  </div>
+
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
@@ -137,8 +142,9 @@
   </footer>
 </div>
 
-<script src="../assets/warmup.js?v=7"></script>
+<script src="../assets/warmup.js?v=8"></script>
 <script src="../assets/lektion.js?v=2"></script>
+<script src="../assets/sprechen.js?v=2"></script>
 <script>
 Aufwaermen('detektiv','kette');
 
@@ -187,9 +193,16 @@ mc('partD',[
  ['„Mama möchte unbedingt ___ Kunsthaus, um die Bilder zu sehen.“ <span class="ctx">(das Kunsthaus)</span>',['nach','ins','auf das'],1,'Die Bilder hängen drinnen, also hinein → <b>ins</b> Kunsthaus.'],
  ['„Um neun sind sicher alle müde. Dann fahren wir ___.“',['zu Hause','nach Hause','bei Hause'],1,'„Fahren“ hat ein Ziel → <b>nach</b> Hause. „Bei Hause“ gibt es nicht.']
 ]);
+
+// E — Sprechen
+sprich('sprechen',{auftrag:'<p>Nächste Woche hast du Ferien. Eine Kollegin fragt: „Und, wohin geht’s?“ Nenn <b>vier oder fünf Ziele</b>: eine Stadt, einen See, einen Berg, eine Person. Sag auch, <b>wo ihr übernachtet</b>.</p>',
+ zeit:45,
+ hilfe:['Zuerst fahren wir nach …','Dann gehen wir an den … / auf den …','Wir übernachten bei …','Am Freitag fahren wir nach Hause.'],
+ muster:'Zuerst fahren wir nach Luzern und gehen dort ins Verkehrshaus, das wollte ich schon lange sehen. Dann geht es ins Tessin, an den Lago Maggiore. Wir übernachten bei Freunden in Locarno. Wenn das Wetter gut ist, wandern wir auf einen Berg, sonst gehen wir ins Kino. Und einen Tag möchte ich nach Italien, dort auf den Markt und danach ans Meer. Am Samstag muss ich zum Zahnarzt, also fahren wir am Freitag schon wieder nach Hause. Leider!',
+ achte:'Nach Luzern, ins Tessin, an den See, auf einen Berg, zum Arzt: Passt das kleine Wort zu jedem Ort?'});
 tally();
 </script>
-<script src="../assets/fortschritt.js?v=6"></script>
-<script src="../assets/merken.js?v=7"></script>
+<script src="../assets/fortschritt.js?v=7"></script>
+<script src="../assets/merken.js?v=8"></script>
 </body>
 </html>
