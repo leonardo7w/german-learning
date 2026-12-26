@@ -25,5 +25,5 @@ TRAINING('getrennt',{levels:[[
   [205,'f','Vier Fehler im Protokoll','Das Treffen hat am Dienstag [statt gefunden>stattgefunden>„Stattfinden“ ist ein Wort]. Vera hat gezeigt, wie sie die [Kunden Daten>Kundendaten>Nomen + Nomen ohne Lücke] schützt. Am Schluss mussten alle für den Kaffee [schlangestehen>Schlange stehen>Nomen + Verb → zwei Wörter]. Beim nächsten Mal möchten auch die Kollegen aus Bern [dabeisein>dabei sein>Mit „sein“ immer zwei Wörter].'],
   [206,'l','zurückrufen + zu ¦ Vergiss bitte nicht, die Kundin ___.','=zurückzurufen','„Zu“ steht in der Mitte, und alles bleibt ein Wort.'],
   [207,'w','In einer Schweizer Adresse steht „Baslerstrasse 12“. ¦ Wie schreibt man den Namen in Deutschland?',['Basler Straße','Basler-Straße','Baslerstraße'],'In Deutschland zwei Wörter und ß, in der Schweiz ein Wort und ss.'],
-  [208,'b','Warum bist du so müde? Du bist heute viel Rad gefahren.','Ich bin müde, / weil / ich / heute / so lange / Rad / gefahren / bin.','Auch am Satzende bleiben es zwei Wörter: Rad gefahren.']
+  [208,'b','Eine Freundin fragt: „Warum bist du so müde?“ Du warst den ganzen Tag mit dem Rad unterwegs.','Ich bin müde, / weil / ich / heute / so lange / Rad / gefahren / bin.','Auch am Satzende bleiben es zwei Wörter: Rad gefahren.']
 ]]});

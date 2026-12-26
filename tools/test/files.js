@@ -15,6 +15,10 @@ module.exports=async(t,T)=>{
   const v={}; [...PAGES,...fs.readdirSync(ROOT+'games').filter(f=>f.endsWith('.js')).map(f=>'games/'+f)].forEach(f=>{ for(const m of read(f).matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?(v=\d+))?"/g)){
     const name=m[1].split('/').pop(); ((v[name]=v[name]||{})[m[2]||'no version']=v[name][m[2]||'no version']||[]).push(f); } });
   for(const [name,x] of Object.entries(v)) T(Object.keys(x).length===1,name+' is asked for in different versions: '+Object.entries(x).map(([k,l])=>k+' ('+l.length+'×, '+l[0]+')').join(', '));
+  // A shared file that differs from the published one needs a new version (no answer from git, for example in a shallow copy: nothing to compare)
+  const git=(...a)=>{ try{ return execFileSync('git',a,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']}); }catch(e){ return ''; } };
+  git('diff','--name-only','--diff-filter=M','origin/main','--','assets','games').split('\n').filter(f=>/^assets\/.*\.(js|css)$|^games\/.*\.js$/.test(f)).forEach(f=>{ const name=f.startsWith('games/')?'engine.js':f.split('/').pop(), now=Object.keys(v[name]||{})[0];
+    if(now) T(!git('grep','-hF','-m1',name+(now==='no version'?'"':'?'+now+'"'),'origin/main','--','*.html'),f+': changed, but the published pages already ask for '+name+'?'+now+'. Raise it, otherwise the phone keeps the old file'); });
   // Practice packs
   const norm=s=>s.toLowerCase().replace(/[.!?,…]+$/,'').trim(), twice=l=>new Set(l).size!==l.length;
   for(const s of chosen){ const p=packs[s.t], nums=[], seen=new Set(); if(!T(p,s.t+': no pack')) continue;

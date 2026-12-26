@@ -30,4 +30,5 @@ Nearly everything it found was built the same day: 53 lessons with practice, the
 - Fixed forms of the Konjunktiv I: Gott sei Dank, sei es … oder …
 
 ## Needs a person from Zurich
-„Schweizerdeutsch verstehen“ (the dialect forms), „Umgangssprache“ (is „passt schon“ usual here? is the grouping right?), „Ich bin gerade daran, … zu“ in „Präsens“, „Varia“ in „Eine Sitzung leiten“.
+„Schweizerdeutsch verstehen“ (the dialect forms), „Umgangssprache“ (is „passt schon“ usual here? is the grouping right?), „Ich bin gerade daran, … zu“ in „Präsens“, „Varia“ in „Eine Sitzung leiten“, „Auf 50, bitte“ in „Ich hätte gern …“. In the Swiss deck: Morgenessen or Zmorge, der or das Zvieri, Combox.
+Pronunciation here: is „BÜro“ usual, do „Rad“ and „Rat“ sound the same?

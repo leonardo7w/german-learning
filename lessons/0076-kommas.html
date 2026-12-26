@@ -6,7 +6,7 @@
 <title>Lektion 76 — Kommas: Komma oder kein Komma?</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
-<link rel="stylesheet" href="../assets/lektion.css?v=1">
+<link rel="stylesheet" href="../assets/lektion.css?v=2">
 <style>
 .zug{display:flex; flex-wrap:wrap; align-items:center; margin:2px 0 8px; font-weight:700;}
 .wg{--w:var(--c2); position:relative; border:2px solid var(--w); border-radius:9px 9px 4px 4px; padding:6px 9px; margin:3px 0 12px; background:var(--field,#fff); max-width:100%;}
@@ -43,18 +43,18 @@
   </div>
 
   <div class="card">
-    <h2><span class="n">ii</span>Hier steht immer ein Komma</h2>
+    <h2><span class="n">ii</span>Hier steht ein Komma</h2>
     <table>
       <tr><th>Stelle</th><th>Beispiel</th></tr>
       <tr class="c4"><td><mark>am Nebensatz</mark><br>(weil, dass, wenn, ob …)</td><td>Ruf an<b>,</b> wenn du da bist.</td></tr>
       <tr class="c4"><td><mark>um den Relativsatz</mark></td><td>Der Brief<b>,</b> der gestern kam<b>,</b> ist für dich.</td></tr>
       <tr class="c5"><td><mark>an einer Gruppe mit „zu“</mark></td><td>Er ging<b>,</b> ohne die Rechnung zu bezahlen.</td></tr>
-      <tr class="c3"><td><mark>vor aber, sondern, doch</mark></td><td>Das Zimmer ist klein<b>,</b> aber hell.</td></tr>
+      <tr class="c3"><td><mark>zwischen zwei Teilen</mark><br>mit aber, sondern, doch</td><td>Das Zimmer ist klein<b>,</b> aber hell.<br>Kein zweiter Teil: Das ist aber nett!</td></tr>
       <tr class="c1"><td><mark>beim Namen</mark>, wenn du jemanden ansprichst</td><td>Danke<b>,</b> Nora! · Jan<b>,</b> kommst du?</td></tr>
     </table>
     <p>Ein Nebensatz in der Mitte braucht <b>zwei</b> Kommas: eins am Anfang, eins am Ende. Das zweite vergisst man leicht. Mehr zu diesen Sätzen steht in <a href="0031-relativsaetze.html">„Relativsätze“</a>.</p>
-    <div class="tip"><b>Neu seit 2024:</b> Vor einer Gruppe mit „zu“ ist das Komma jetzt Pflicht. In älteren Texten fehlt es oft. Nur bei einem kurzen „zu“ + Verb darfst du wählen: Sie versprach(,) zu kommen.<br><b>Kein Komma</b> steht nach <b>brauchen, scheinen, haben</b> und <b>sein</b>:
-      Du brauchst nicht zu warten. Mehr Beispiele: <a href="0040-infinitiv-mit-zu.html">„Infinitiv mit zu“</a>.</div>
+    <div class="tip"><b>Neu seit 2024:</b> Vor einer Gruppe mit „zu“ ist das Komma jetzt Pflicht. In älteren Texten fehlt es oft. Wählen darfst du zum Beispiel, wenn „zu“ + Verb allein steht: Sie versprach(,) zu kommen.<br><b>Kein Komma</b> steht, wenn „zu“ direkt zu <b>brauchen, scheinen, haben</b> oder <b>sein</b> gehört:
+      Du brauchst nicht zu warten. Ich habe viel zu tun. Wann „zu“ überhaupt steht, liest du in <a href="0040-infinitiv-mit-zu.html">„Infinitiv mit zu“</a>.</div>
   </div>
 
   <div class="card">
@@ -148,7 +148,7 @@
 </div>
 
 <script src="../assets/warmup.js?v=7"></script>
-<script src="../assets/lektion.js?v=1"></script>
+<script src="../assets/lektion.js?v=2"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
 Aufwaermen('ausreisser','bild');
@@ -156,7 +156,7 @@ Aufwaermen('ausreisser','bild');
 // Züge: .wg = Wagen (Hauptsatz), .wg.n = Wagen (Nebensatz), .kp.k = Komma
 const wg=(t,n)=>'<span class="wg'+(n?' n':'')+'">'+t+'</span>', k='<span class="kp k">,</span>', zug=(...x)=>'<div class="zug">'+x.join('')+'</div>';
 steps('trip','stage',[
- ['c4','Nebensatz hinten',zug(wg('Ich <u>glaube</u>'),k,wg('dass der Bus gleich <u>kommt</u>',1))+'<p class="job">zwei Verben, ein Komma</p><p>Mit „dass“ beginnt ein neuer Satz. Das Komma steht davor, nie danach.</p>'],
+ ['c4','Nebensatz hinten',zug(wg('Ich <u>glaube</u>'),k,wg('dass der Bus gleich <u>kommt</u>',1))+'<p class="job">zwei Verben, ein Komma</p><p>Mit „dass“ beginnt ein neuer Satz. Das Komma steht davor, nicht danach.</p>'],
  ['c4','Nebensatz vorn',zug(wg('Wenn der Bus <u>kommt</u>',1),k,wg('<u>steigen</u> wir ein'))+'<p class="job">zwei Verben, ein Komma</p><p>Hier treffen sich die beiden Verben: kommt, steigen. Genau dazwischen steht das Komma.</p>'],
  ['c4','in der Mitte',zug(wg('Der Bus'),k,wg('der gerade <u>kommt</u>',1),k,wg('<u>fährt</u> zum See'))+'<p class="job">zwei Verben, zwei Kommas</p><p>Der Nebensatz steckt im Hauptsatz. Er braucht vorn und hinten eine Kupplung.</p>'],
  ['c5','Gruppe mit „zu“',zug(wg('Ich <u>habe vergessen</u>'),k,wg('ein Ticket zu <u>kaufen</u>',1))+'<p class="job">zwei Verben, ein Komma</p><p>Eine Gruppe mit „zu“ ist fast ein eigener Satz. Oft beginnt sie mit um, ohne oder statt.</p>'],
@@ -169,7 +169,7 @@ mc('partA',[
  ['Wenn es morgen regnet bleiben wir zu Hause.',['Komma nach „Wenn“','Komma nach „morgen“','Komma nach „regnet“'],2,'Die Verben treffen sich: Wenn es morgen <b>regnet, bleiben</b> wir zu Hause.'],
  ['Nach dem Umzug in die neue Stadt hatte ich kaum Zeit.',['Komma nach „Umzug“','Hier fehlt kein Komma.','Komma nach „Stadt“'],1,'Es gibt nur ein Verb: hatte. Also steht <b>kein Komma</b>, auch nicht nach dem langen Anfang.'],
  ['Die Frau die nebenan wohnt ist Ärztin.',['nur nach „Frau“','nach „Frau“ und nach „wohnt“','nur nach „wohnt“'],1,'Der Relativsatz steht in der Mitte: Die <b>Frau, die nebenan wohnt, ist</b> Ärztin.'],
- ['Das Sofa ist alt aber sehr bequem.',['Komma vor „aber“','Komma nach „aber“','Hier fehlt kein Komma.'],0,'Vor „aber“ steht immer ein Komma: <b>alt, aber</b> sehr bequem.']
+ ['Das Sofa ist alt aber sehr bequem.',['Komma vor „aber“','Komma nach „aber“','Hier fehlt kein Komma.'],0,'„Aber“ verbindet hier zwei Teile, davor steht ein Komma: <b>alt, aber</b> sehr bequem.']
 ]);
 
 wr('partB',[

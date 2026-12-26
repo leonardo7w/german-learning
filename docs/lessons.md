@@ -61,4 +61,4 @@ dem Regen“ in Switzerland), so check a form there before a question calls it w
 **Still without a source:** „offline klären“; state verbs + Futur = usually an assumption; the Fugen-s and „-lich/-ig → -keit“ in „Wortbildung“; letter formulas in
 „Eine Beschwerde schreiben“; the dialect forms in „Schweizerdeutsch verstehen“; which idioms are too casual for work (Duden gives only the label). In the lessons of December 2026:
 „passt schon“ and the three groups in „Umgangssprache“, „Varia“ as the last item of an agenda, the order of the four questions in „Plural“, „daran sein, … zu“ in „Präsens“, learning aids
-such as „ch wie ein geflüstertes j“. The lesson words them softly.
+such as „ch wie ein geflüstertes j“, „Auf 50, bitte“ when paying, „Kredit“ as a decision about spending, how „akonto“ is settled later. The lesson words them softly.

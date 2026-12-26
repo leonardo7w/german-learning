@@ -95,7 +95,7 @@ stops:[
   {n:75,z:12,f:'0075-zusammen-oder-getrennt',t:'getrennt',name:'Code-Review, kennenlernen',ic:'🖇️',d:'Ein Wort, zwei Wörter, Bindestrich',c:[8,8,8],lt:'Zusammen oder getrennt'},
   {n:76,z:12,f:'0076-kommas',t:'komma',name:'Komma oder kein Komma?',ic:'🪶',d:'Kommas richtig setzen',c:[8,8,8],lt:'Kommas'},
   {n:77,z:12,f:'0077-wortakzent-und-melodie',t:'akzent',name:'ANrufen, verSTEHen',ic:'🎼',d:'Wo liegt der Akzent?',c:[8,8,8],lt:'Wortakzent &amp; Melodie'},
-  {n:78,z:12,f:'0078-laute-und-endungen',t:'laute',name:'schon oder schön?',ic:'👄',d:'Laute hören und unterscheiden',c:[8,8,8],lt:'Laute &amp; Endungen'},
+  {n:78,z:12,f:'0078-laute-und-endungen',t:'laute',name:'schon oder schön?',ic:'👄',d:'Laute unterscheiden',c:[8,8,8],lt:'Laute &amp; Endungen'},
   {n:79,z:9,f:'0079-formelle-konnektoren',t:'konnektor',name:'folglich, hingegen, sofern',ic:'🏛️',d:'Verbinden in Berichten und Mails',c:[8,8,8],lt:'Formelle Konnektoren',more:[['konnektoren.html','Konnektoren']]},
   {n:80,z:9,f:'0080-nominalstil',t:'nominal',name:'Nominalstil und Verbalstil',ic:'🔁',d:'Aus Sätzen werden Nomen und zurück',c:[8,8,8],lt:'Nominalstil'},
   {n:81,z:9,f:'0081-lange-nomengruppen',t:'nomengruppe',name:'Lange Sätze knacken',ic:'🪆',d:'die seit Mai geplante Lösung',c:[8,8,8],lt:'Lange Nomengruppen'},
