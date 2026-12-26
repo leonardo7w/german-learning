@@ -29,8 +29,10 @@ thing at a time — and track your progress across sessions.
 | `manifest.webmanifest`, `assets/icon*` | Name and icon for the phone's home screen (no offline copy) |
 | `tools/kurs.js` | Keeps the course in order: file numbers, links and the hub follow `games/data/training/index.js` |
 | `tools/progress-report.js` | Turns that file into a report for the teacher: `node tools/progress-report.js <file>` |
+| `tools/schau.js` | Phone pictures of a lesson or page, light and dark: `node tools/schau.js <lesson>` |
+| `tools/quelle.js` | Reads a word at Duden or any source page as plain text: `node tools/quelle.js <word or address>` |
 | `tools/test/` | Checks for the whole site: `node tools/test/run.js`; they also run on every push |
-| `docs/` | How lessons, games and learner data work, a checklist for reviewers, topics still missing |
+| `docs/` | How lessons, games and learner data work, a checklist for reviewers, the briefs for work with several agents, topics still missing |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 

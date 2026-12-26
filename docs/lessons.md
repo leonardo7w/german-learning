@@ -26,6 +26,8 @@ Präteritum.
   `schreib(…)` instead.
   Lessons about a conversation have `gespraech(…)` in `assets/gespraech.js`: the learner picks the next line, the other person reacts, weak lines get a second chance.
   Lessons about a kind of text have `schreib(…)`, a longer text with points to check and a model. Neither is graded; the teacher sees the text and the learner's verdict.
+- **One right answer:** solve every question before handing over. For each gap, which other words fit sentence and hint? For each wrong option, is there a situation in which it is right?
+  This is what reviewers had to correct most often.
 - **Options:** about equally long, the right one not always in the same place, and it must not stand out. In a question about spelling write the typed answer as `'=Montag'`: only exactly
   this spelling counts.
 - **Warm-up:** `<div id="aufwaermen"></div>`, `assets/warmup.js`, then `Aufwaermen('kette','fehler');`. Eight formats, a different pair than the neighbours
@@ -37,7 +39,7 @@ Präteritum.
   one best source, all sources, then `fortschritt.js` and `merken.js`.
 - **Practice pack** with three levels in `games/data/training/` and new words in the card decks (`docs/games.md`).
 - **Cheat sheet** in German, at most two A4 pages.
-- **Check one lesson:** `node tools/test/run.js --nur=<slug>` (lesson, cheat sheet and pack in a few seconds).
+- **Check one lesson:** `node tools/test/run.js --nur=<slug>` (lesson, cheat sheet and pack in a few seconds). See it: `node tools/schau.js <slug>` (phone pictures, light and dark).
 
 ## Look
 - **Text size:** `assets/schrift.css` sets it for the whole site (13 px on phones, 14.5 px on larger screens; the learner asked for „a bit larger than WhatsApp“). Every page links it
@@ -56,7 +58,7 @@ Präteritum.
 - The hub opens the part of the next lesson on the way (`empfehlung()` in `fortschritt.js`). Its search looks at title, teaser and `data-w`; ä may be typed as ä, ae or a.
 
 ## Facts and sources
-Take rules from a source you opened, and cite it in the lesson. In the cloud session these hosts can be opened: www.duden.de, www.dwds.de,
+Take rules from a source you opened, and cite it in the lesson. `node tools/quelle.js Büro` shows the entry at Duden, with an address any page as text (`--suche=Komma` only the lines about it). In the cloud session these hosts can be opened: www.duden.de, www.dwds.de,
 grammis.ids-mannheim.de, deutsch.lingolia.com, deutschegrammatik20.de, mein-deutschbuch.de, www.srf.ch, www.ch.ch, learngerman.dw.com, www.wirtschaftsdeutsch.de. Goethe,
 Wiktionary, Redensarten-Index and the Hueber PDFs refuse automated requests or lead elsewhere.
 

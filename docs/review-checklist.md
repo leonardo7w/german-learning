@@ -1,6 +1,7 @@
 # Checklist for reviewing a lesson
 
 For the reviewer of a new or changed lesson, practice pack or cheat sheet. The reviewer is not the author and gets the files, not the author's opinion.
+Pictures: `node tools/schau.js <slug>`. Sources: `node tools/quelle.js <word or address>`.
 Run `node tools/test/run.js` first: it covers everything that can be counted (number of questions, one marked answer, links, numbers, width, contrast). This list is for
 what needs judgement. Answer **every point** with „ok“ or with the place, the problem and a replacement.
 
@@ -21,14 +22,16 @@ what needs judgement. Answer **every point** with „ok“ or with the place, th
 **Lesson as a whole**
 10. One thing per lesson, with one sentence that sums it up. Can the learner do it in 20–30 minutes?
 11. Does it build only on lessons before it?
-12. Would a person in Zurich say or write these sentences? Scenes from work, offices, flat, trains.
-13. Language: about B1, German throughout, „Nomen“ and „Fall“ (not Substantiv, Kasus), du, short sentences, no English.
+12. Does it contradict or repeat another lesson? Search the rule and its key words in `lessons/` and `reference/`, not only in the neighbours (example: a lesson wrote „dieselben eine
+    Nummer größer“, another one teaches why that is wrong). The same example twice is also too much.
+13. Would a person in Zurich say or write these sentences? Scenes from work, offices, flat, trains.
+14. Language: about B1, German throughout, „Nomen“ and „Fall“ (not Substantiv, Kasus), du, short sentences, no English.
 
 **Speaking, writing, reading texts**
-14. Does the task need this lesson, and would the learner ever be in this situation? Read the model answer aloud: does a person talk like that, and does it fit the time?
-15. Do the points to check match the task, and does the model text pass them all?
-16. Facts about Switzerland (deadlines, offices, law) and about health: on the cited page? Nothing beyond it.
+15. Does the task need this lesson, and would the learner ever be in this situation? Read the model answer aloud: does a person talk like that, and does it fit the time?
+16. Do the points to check match the task, and does the model text pass them all?
+17. Facts about Switzerland (deadlines, offices, law) and about health: on the cited page? Nothing beyond it.
 
 **Practice and cheat sheet**
-17. Do the three levels get harder, and does Profi go beyond the lesson without a new rule?
-18. Does the cheat sheet say the same as the lesson, and only the core?
+18. Do the three levels get harder, and does Profi go beyond the lesson without a new rule?
+19. Does the cheat sheet say the same as the lesson, and only the core?

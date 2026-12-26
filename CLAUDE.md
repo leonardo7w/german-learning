@@ -27,15 +27,20 @@ root as the workspace and reads/writes the following state:
 
 - `games/*.html` — vocabulary and grammar games on one shared engine (`games/engine.js`).
 
-See `.claude/skills/teach/` for the formats.
+See `.claude/skills/teach/` for the formats. Where the skill and this file or `docs/` differ, this file and `docs/` win: the number of a lesson
+is its position in the course (`node tools/kurs.js`), it does not simply count up.
 
 Read when needed:
 
 - `docs/lessons.md` — before writing, changing or moving a lesson or cheat sheet; also which sources can be opened.
 - `docs/review-checklist.md` — when reviewing a lesson or practice pack. Give it to every reviewer.
+- `docs/parallel-work.md` — when I ask for several lessons, a game or a review with subagents: order of work and the briefs.
 - `docs/games.md` — before changing anything in `games/`.
 - `docs/learner-data.md` — when I give you my progress file, or before touching what the site stores.
 - `docs/coverage-gaps.md` — when choosing what to build next.
+
+Tools: `node tools/schau.js <slug>` makes phone pictures of a lesson or page, `node tools/quelle.js <word or address>` reads Duden or another source as text.
+Use them instead of writing your own scripts.
 
 ## Conventions for the teacher (Claude)
 
@@ -47,8 +52,8 @@ Read when needed:
   The hub and the games UI are German too; only the explicit vocabulary translations (English
   meanings in the games) stay English. Workspace docs (MISSION/NOTES/RESOURCES/learning-records,
   GLOSSARY definitions) stay English. See `learning-records/0006` and the language policy in `NOTES.md`.
-- Every new lesson opens with the shared case warm-up (`assets/warmup.js`, two formats per lesson),
+- Every new lesson opens with the shared warm-up (`assets/warmup.js`: one round on cases, one with exercises from earlier lessons),
   new vocabulary introduced in a lesson gets added to the games in `games/`,
   and every lesson is followed by a practice stop with three levels (`games/training.html`).
-- Run `node tools/test/run.js` before every push (under a minute). The same checks run on GitHub after it. A mistake that a machine can find gets a check there.
+- Run `node tools/test/run.js` before every push (about 70 seconds). The same checks run on GitHub after it. A mistake that a machine can find gets a check there.
 - Keep lessons openable with a single command (e.g. `open lessons/0001-*.html`).
