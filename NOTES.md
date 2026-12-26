@@ -332,6 +332,25 @@ pack and not in the connector deck. Open from before this audit: free writing wi
 - Pronunciation: no lesson. Word stress (also foreign words), long and short vowels, ü/ö, ch, r, hard endings, sentence melody. The CEFR has own scales for it.
 - Spelling and commas: only side notes (09, 20, 31). No lesson on commas, capital letters, one word or two, hyphens with English words (Code-Review), ß/ss.
 
+**Second pass, same day** (sub-topics inside the lessons, speech functions, conversation strategies; also compared with the chapter lists of Grammatik aktiv B2/C1 and the
+categories of speech acts in Profile deutsch)
+- Article or no article (B1–B2): professions, nationalities, materials, abstract nouns, „die Schweiz“. Taught only for places (10) and with „kein“ (19).
+- Verb pairs „it happens / someone does it“ (B2–C1): steigen/steigern, sinken/senken, erhöhen; antworten auf / beantworten, zweifeln an / bezweifeln. Never explained; needed for numbers and trends.
+- Verbs and adjectives with genitive or dative (C1): bedürfen, sich einer Sache bewusst sein; jemandem dankbar, behilflich, ähnlich. Not found.
+- Verb agreement with amounts (C1): „die Mehrheit ist“, „40 Prozent sind“. One sentence in 39.
+- Ongoing action (B1–B2): gerade, dabei sein zu, „am Arbeiten“ (common in Switzerland). One example in 16.
+- Formal prepositions that lesson 17 and its pack do not have: dank, anlässlich, zugunsten, mangels, zwecks, ungeachtet, binnen, einschließlich, bis auf.
+- Word formation (45): nouns and adjectives only. Adverbs in -weise and -mäßig are missing.
+- Repair in conversation (B1–B2, own CEFR scales): asking back, describing a word you do not know, correcting yourself (besser gesagt, ich meine), taking and keeping the floor.
+  57 has buying time for questions after a talk, 59 the request for Hochdeutsch, the Redemittel deck two phrases.
+- Feelings and reactions (B1–B2, an own category in Profile deutsch): joy, anger, disappointment, sympathy. Only the prepositions (44) and 19 verbs in the deck.
+- Leading a meeting: agenda (Traktanden), giving the floor, decisions, tasks. 16 phrases in the deck and listening in 54, no lesson.
+- Technical writing: instructions, ticket, decision record. Only as texts to proofread in the game „Code-Review“.
+- Spoken forms (a chapter in Grammatik aktiv B2/C1): 54 has the short forms (hab, is, nich); spoken patterns such as „weil“ with the verb in second place are not shown.
+- IT nouns (83): systems and code are covered; the project and business side has 0 cards (Offerte, Abnahme, Lizenz, Datenschutz, Ausschreibung, Pflichtenheft).
+- Adjectives: 97 cards, 12 of them false friends. Phone & small talk: 12 phrases of 77.
+- Not topics, but missing in the course: a way to practise speaking aloud, and a check of the level (B1, B2) against can-do statements or a mock test.
+
 ## Lesson UX conventions (added per user request)
 - **Text size:** the user found 16px too big on the phone and asked for a size "a bit larger than the one on WhatsApp messages" (about 11px there,
   measured from the screenshots). `schrift.css` sets it for the whole site: 13px on phones, 14.5px on larger screens, print unchanged. Every new page
