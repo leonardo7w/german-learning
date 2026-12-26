@@ -7,7 +7,7 @@ TRAINING('woher',{explore:['Orte-Atlas: 30 Orte mit wohin, wo und woher',el=>DG.
   [5,'w','Wo bist du aufgewachsen? ¦ Ich komme ___ Portugal.',['aus','von','nach'],'Heimat: in Portugal → aus Portugal.'],
   [6,'w','Woher ist dieser Käse? ¦ Er ist ___.',['aus der Schweiz','von der Schweiz','in die Schweiz'],'in der Schweiz → aus der Schweiz.'],
   [7,'w','Der Teller fällt … Er stand auf dem Tisch. ¦ Er fällt ___.',['vom Tisch','aus dem Tisch','auf dem Tisch'],'auf dem Tisch → vom Tisch.'],
-  [8,'s','Du warst drinnen, darauf oder bei jemandem. ¦ Du kommst … aus oder von?',{'aus':['dem Kino','der Küche','dem Keller','dem Badezimmer'],'von':['der Ärztin','meiner Oma','dem Balkon','einer Party']},'Du warst im Kino → aus. Du warst bei der Ärztin oder auf dem Balkon → von.'],
+  [8,'s','Du warst drinnen, darauf oder bei jemandem. Du kommst … aus oder von?',{'aus':['dem Kino','der Küche','dem Keller','dem Badezimmer'],'von':['der Ärztin','meiner Oma','dem Balkon','einer Party']},'Du warst im Kino → aus. Du warst bei der Ärztin oder auf dem Balkon → von.'],
   [9,'p','Wo warst du, und woher kommst du?',[['im Bett','aus dem Bett'],['auf dem Bett','vom Bett'],['bei Selma','von Selma'],['in Selmas Wohnung','aus Selmas Wohnung'],['zu Hause','von zu Hause']],'in → aus. Auf, an, bei → von.'],
   [10,'s','Welche Frage passt?',{'Wohin?':['ins Bad','zur Oma','auf den Turm'],'Wo?':['im Bad','bei der Oma','auf dem Turm'],'Woher?':['aus dem Bad','von der Oma','vom Turm']},'Drei Fragen, drei Formen.']
 ],[

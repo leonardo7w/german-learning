@@ -6,6 +6,7 @@ Read before changing anything in `games/`. The comment at the top of each file i
 - **Exactly one right answer per question.** Check new wrong options for near-synonyms. Other right answers go into `data/answers.js` (`same` = simply right, `alt` =
   a synonym, `opp` = another opposite; the last two give a free second try). `data/challenge.js` lists words too close in meaning to stand against each other
   (`near`): add new verbs, adjectives and Swiss words there.
+- **Useful words first.** New cards come in random order. Rare or special words of a deck go into its `late` list; they come after all the others.
 - **Ids are permanent.** Renaming a card id or an exercise number loses its progress. New ones get a new number.
 - **Raise `?v=N`** in every page of `games/` when `engine.js` or a file in `data/` changes. Browsers keep old scripts for a long time.
 - **Colours that carry meaning** (der blue, die red, das green; haben, sein): such options are `class="opt tint" style="--t:var(--die)"` and keep their colour after the

@@ -158,6 +158,7 @@ const items=[
 
 DECK({
   id:'kleinewoerter', kind:'gen', tag:'Adverbien', make:it=>exercise(it,any(it.s)), items,
+  late:'gegebenenfalls|scheinbar|anderthalb|freundlicherweise|dummerweise|sozusagen|bei Weitem|rückwärts',
   title:'Kleine Wörter',
   subtitle:'<b>Neulich</b> oder <b>demnächst</b>? <b>Mindestens</b> oder <b>höchstens</b>? Ein kleines Wort dreht den ganzen Satz um.',
   what:{quiz:'Welches Wort passt?',type:'Schreib das fehlende Wort'},

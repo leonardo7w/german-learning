@@ -30,7 +30,7 @@ function gespraech(id,o){
     if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
     const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
     wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
-      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
+      b.onclick=()=>{ if(wahl.length>1){ alle++; if(wie===2) gut++; } w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
         du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
       w.append(b); });
     box.append(w);

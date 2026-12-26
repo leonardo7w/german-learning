@@ -3,6 +3,7 @@
 const V=ROWS('id','q','a','sub','ex');
 DECK({
   id:'verbs', kind:'meaning', tag:'Verben',
+  late:'umknicken|anbraten|diktieren|sich-aussperren|bedürfen|reproduzieren|verwerfen|sich-halbieren|sich-enthalten|auslachen|sich-versöhnen|graben|zudrücken|brummen|zittern|klatschen|seufzen|flüstern|ausschreiben|untergehen|reizen|gönnen|kapieren|vorverlegen',
   title:'Verb-Labor',
   subtitle:'Verben von A2 bis B2 mit Perfekt und Beispielsatz. Zuerst erkennst du sie, dann schreibst du sie selbst.',
   browseNote:'Verben der <b>Bewegung / Zustandsänderung</b> bilden das Perfekt mit <b>sein</b> '+
@@ -124,7 +125,8 @@ DECK({
       ['missverstehen','missverstehen','to misunderstand','hat missverstanden · Prät. missverstand','Entschuldige, da habe ich dich missverstanden.'],
       ['zusagen','zusagen','to accept (an invitation)','hat zugesagt · Gegenteil: absagen','Wir haben für Samstag schon zugesagt.'],
       ['diktieren','diktieren','to dictate','hat diktiert (kein ge-!)','Sie diktiert ihrem Handy eine Nachricht.'],
-      ['kapieren','kapieren','to get, understand (colloquial)','hat kapiert (kein ge-!)','Das habe ich nicht kapiert.']
+      ['kapieren','kapieren','to get, understand (colloquial)','hat kapiert (kein ge-!)','Das habe ich nicht kapiert.'],
+      ['beantworten','beantworten','to answer (a question, a mail)','hat beantwortet · etwas beantworten, aber: auf etwas antworten','Ich beantworte deine Mail heute Abend.']
     ]),
     ...V('Meinung & Diskussion',[
       ['meinen','meinen','to mean, be of the opinion','hat gemeint','Was meinst du dazu?'],
@@ -257,7 +259,10 @@ DECK({
       ['gießen','gießen','to water (plants), pour','hat gegossen · Prät. goss','Kannst du in den Ferien meine Pflanzen gießen?'],
       ['anbraten','anbraten','to sear, fry briefly','hat angebraten · Prät. briet an','Zuerst die Zwiebeln kurz anbraten.'],
       ['aufheben','aufheben','to pick up; keep; revoke','hat aufgehoben · Prät. hob auf','Heb die Quittung gut auf!'],
-      ['sich-gedulden','sich gedulden','to be patient, wait','hat sich geduldet','Bitte gedulden Sie sich noch einen Moment.']
+      ['sich-gedulden','sich gedulden','to be patient, wait','hat sich geduldet','Bitte gedulden Sie sich noch einen Moment.'],
+      ['drücken','drücken','to press, push','hat gedrückt','Zum Öffnen bitte den grünen Knopf drücken.'],
+      ['füllen','füllen','to fill','hat gefüllt','Kannst du die Flasche mit Wasser füllen?'],
+      ['wiederholen','wiederholen','to repeat','hat wiederholt (kein ge-!)','Können Sie das Datum bitte wiederholen?']
     ]),
     ...V('Haushalt & Alltag',[
       ['aufräumen','aufräumen','to tidy up','hat aufgeräumt','Am Samstag räume ich die Wohnung auf.'],
@@ -428,7 +433,8 @@ DECK({
       ['befördern','befördern','to promote (someone); to transport','hat befördert','Meine Kollegin ist im Mai befördert worden.'],
       ['verwerfen','verwerfen','to discard (an idea), dismiss','hat verworfen · Prät. verwarf','Variante B haben wir verworfen, weil sie zu teuer ist.'],
       ['einholen','einholen','to obtain (advice, consent); to catch up with','hat eingeholt','Vor dem Umbau müssen Sie eine Bewilligung einholen.'],
-      ['sich-enthalten','sich enthalten','to abstain','hat sich enthalten · Prät. enthielt sich','Zwei waren dafür, einer hat sich enthalten.']
+      ['sich-enthalten','sich enthalten','to abstain','hat sich enthalten · Prät. enthielt sich','Zwei waren dafür, einer hat sich enthalten.'],
+      ['weglassen','weglassen','to leave out, omit','hat weggelassen · Prät. ließ weg','Die Details lasse ich im Protokoll weg.']
     ]),
     ...V('IT & Technik',[
       ['bereitstellen','bereitstellen','to provide, deploy','hat bereitgestellt','Wir stellen die neue Version heute bereit.'],
@@ -465,7 +471,8 @@ DECK({
       ['reproduzieren','reproduzieren','to reproduce (an error)','hat reproduziert (kein ge-!)','Der Fehler lässt sich nicht reproduzieren.'],
       ['fehlschlagen','fehlschlagen','to fail, be unsuccessful','ist fehlgeschlagen · Prät. schlug fehl','Das Backup vom Sonntag ist fehlgeschlagen.'],
       ['erscheinen','erscheinen','to appear, come out','ist erschienen · Prät. erschien','Nach drei Sekunden erscheint eine Fehlermeldung.'],
-      ['verknüpfen','verknüpfen','to link, tie together','hat verknüpft','Das Tool verknüpft Tickets mit Commits.']
+      ['verknüpfen','verknüpfen','to link, tie together','hat verknüpft','Das Tool verknüpft Tickets mit Commits.'],
+      ['drucken','drucken','to print','hat gedruckt','Ich muss noch zehn Seiten drucken.']
     ]),
     ...V('Behörden & Geld',[
       ['beantragen','beantragen','to apply for (officially)','hat beantragt','Ich möchte eine Bewilligung beantragen.'],

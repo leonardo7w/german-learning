@@ -42,7 +42,7 @@
 
     <h3>1. „hätte gern“ oder „würde gern“?</h3>
     <div class="duo">
-      <div class="c1"><span class="pill">EIN DING</span><p class="s">Ich <mark>hätte gern</mark> einen Tisch am Fenster.</p><p class="en">Danach kommt nur das Ding, im Akkusativ. Mehr brauchst du nicht.</p></div>
+      <div class="c1"><span class="pill">EIN DING</span><p class="s">Ich <mark>hätte gern</mark> einen Tisch am Fenster.</p><p class="en">Danach kommt nur das Ding, im Akkusativ. Auch ein Tisch, eine Größe oder ein Termin ist hier „ein Ding“.</p></div>
       <div class="c2"><span class="pill">EINE HANDLUNG</span><p class="s">Ich <mark>würde gern</mark> am Fenster <mark>sitzen</mark>.</p><p class="en">Der Satz braucht noch ein Verb. Es steht im Infinitiv am Ende.</p></div>
     </div>
     <p class="en">„Ich <b>möchte</b> …“ passt zu beidem und ist auch höflich. „Ich <b>will</b> …“ klingt am Schalter schnell hart.</p>
@@ -169,7 +169,7 @@ Aufwaermen('fehler','rueckwaerts');
 
 mc('partA',[
  ['Ihr seid zu zweit und kommt ins Restaurant. Am Fenster ist noch etwas frei.',['Wir würden gern den Tisch am Fenster.','Wir hätten gern den Tisch am Fenster.','Wir haben gern den Tisch am Fenster.'],1,'Der Tisch ist ein Ding → <b>hätten gern</b>. Nach „würden gern“ fehlt noch ein Verb, und „haben gern“ heißt: Wir mögen den Tisch.'],
- ['Die Wanderschuhe drücken. Du möchtest dieselben eine Nummer größer.',['Ich würde die Schuhe gern umziehen.','Ich würde die Schuhe gern zurückgeben.','Ich würde die Schuhe gern umtauschen.'],2,'Du bekommst andere dafür → <b>umtauschen</b>. Beim Zurückgeben bekommst du Geld, und umziehen kannst du dich oder in eine neue Wohnung.'],
+ ['Die Wanderschuhe drücken. Du möchtest das gleiche Modell eine Nummer größer.',['Ich würde die Schuhe gern umziehen.','Ich würde die Schuhe gern zurückgeben.','Ich würde die Schuhe gern umtauschen.'],2,'Du bekommst andere dafür → <b>umtauschen</b>. Beim Zurückgeben willst du dein Geld, und beim Umziehen wechselst du die Kleidung oder die Wohnung.'],
  ['Das Essen kostet 46 Franken. Du legst einen Fünfziger hin und möchtest nichts zurück.',['Stimmt so.','Stimmt das so?','Das stimmt nicht.'],0,'<b>Stimmt so</b> = Der Rest ist für Sie. Mit „Stimmt das so?“ fragst du, ob die Rechnung richtig ist.'],
  ['Am Käsestand hast du alles bekommen. „Darf es sonst noch etwas sein?“',['Ja, gern geschehen.','Nein danke, das ist alles.','Nein danke, das stimmt so.'],1,'Die Verkäuferin fragt, ob du noch etwas brauchst. „Stimmt so“ passt erst, wenn du bezahlst.']
 ]);
@@ -184,7 +184,7 @@ wr('partB',[
 
 rf('partC',[
  ['Ich hätte gern bezahlen.',false,'<b>Falsch.</b> „Bezahlen“ ist eine Handlung: Ich <b>würde</b> gern bezahlen. Kürzer geht auch: Zahlen, bitte!'],
- ['Könnte ich bitte noch ein Glas Wasser haben?',true,'<b>Richtig.</b> Auch diese Frage ist höflich. Sie passt überall, wo du etwas haben möchtest.'],
+ ['Könnte ich bitte noch ein Glas Wasser haben?',true,'<b>Richtig.</b> „Könnte ich … haben?“ ist genauso höflich wie „Ich hätte gern …“.'],
  ['Ich würde dieses Paket gern nach Portugal schicken.',true,'<b>Richtig.</b> „würde“ steht auf Position 2, der Infinitiv „schicken“ am Ende.'],
  ['Könnten Sie mich bitte beim Ausfüllen helfen?',false,'<b>Falsch.</b> „Helfen“ steht mit Dativ: Könnten Sie <b>mir</b> bitte beim Ausfüllen helfen?']
 ]);
@@ -194,7 +194,7 @@ mc('partD',[
  ['„Haben Sie den Kassenzettel noch?“ <span class="ctx">Was will die Verkäuferin sehen?</span>',['deine Kundenkarte','die Verpackung','die Quittung vom Montag'],2,'Der <b>Kassenzettel</b> oder die <b>Quittung</b> zeigt, wann und wo du gekauft hast.'],
  ['„Da muss ich kurz nachfragen. Gedulden Sie sich bitte einen Moment.“ <span class="ctx">Was machst du?</span>',['Ich warte.','Ich fülle etwas aus.','Ich komme morgen wieder.'],0,'Sich gedulden = Geduld haben, also <b>warten</b>.']
 ]);
-wr('partD',[['„Wir können die Lampe reparieren, das dauert drei Wochen.“ – „Das ist mir zu lang. Ich hätte lieber eine ___ Lampe.“ <span class="ctx">(neu)</span>','neue|Neue','eine Lampe (die) → eine <b>neue</b> Lampe. „Ich hätte <b>lieber</b>“ sagst du, wenn du zwischen zwei Dingen wählst.']]);
+wr('partD',[['„Wir können die Lampe reparieren, das dauert drei Wochen.“ – „Das ist mir zu lang. Ich hätte lieber eine ___ Lampe.“ <span class="ctx">(neu)</span>','neue','eine Lampe (die) → eine <b>neue</b> Lampe. „Ich hätte <b>lieber</b>“ sagst du, wenn du zwischen zwei Dingen wählst.']]);
 mc('partD',[['Stell dir vor, die Lampe funktioniert, aber sie gefällt dir nicht mehr. Welche Frage passt in der Schweiz?',['Wann bekomme ich mein Geld zurück?','Wäre es möglich, die Lampe umzutauschen?','Warum haben Sie mir diese Lampe verkauft?'],1,'Ohne Defekt gibt es <b>kein gesetzliches Recht</b> auf Umtausch, der Laden entscheidet. Deshalb ist eine höfliche Frage der beste Weg.']]);
 
 sprich('sprechen',{auftrag:'<p>Letzte Woche hast du einen Pullover gekauft. Zu Hause siehst du ein kleines Loch am Ärmel. Jetzt stehst du im Laden, die Verkäuferin schaut dich an.</p><p><b>Sag, was passiert ist, was du möchtest und was sie für dich tun soll.</b></p>',zeit:45,

@@ -169,7 +169,7 @@ function plan(todo){
     const P=DG.progress(d);
     return DG.tasks(DG.decks[d]).filter(t=>!t.typing||!t.it.extra||P.seen(t.cid)).map(({it,cid,typing})=>{
       const box=P.seen(cid)?P.box(cid):0, hard=d==='endungen'&&(it.c===3||it.pat==='stark');
-      return {d,id:it.id,w:typing,box,rank:P.weak(cid)?0:P.isDue(cid)?1:box?2+box:hard?2.5:2,r:Math.random()};
+      return {d,id:it.id,w:typing,box,rank:P.weak(cid)?0:P.isDue(cid)?1:box?2+box:hard||it.late?2.5:2,r:Math.random()};
     });
   });
   const used=new Set(), count={}, out=[], cap=Math.max(4,Math.ceil(N/DECKS.length)+1), key=c=>c.d+'/'+c.id; let typed=0;

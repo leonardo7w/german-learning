@@ -5,7 +5,9 @@ const draw=()=>{ const deck=Object.values(DG.decks)[0], bad=[], dirs=[...documen
     if(x.quiz){ const o=x.quiz.opts, t=o.map(y=>DG.plain(y.t).trim()); if(o.filter(y=>y.ok).length!==1||new Set(t).size!==t.length||t.some(y=>!y)) bad.push(it.id+' '+dir+': options '+t.join(' | ')); }
     if(/undefined|\bnull\b|NaN/.test([x.front,x.back,x.explain,x.say||'',x.why||''].join(' '))) bad.push(it.id+' '+dir+': „undefined“ in the text');
     if(x.type){ x.type.accept.forEach(a=>{ if(DG.judge(x.type,a)!=='ok') bad.push(it.id+' '+dir+': does not accept „'+a+'“'); }); if(DG.judge(x.type,'qqq')==='ok') bad.push(it.id+': accepts everything'); } }
-  const ids=deck.items.map(i=>i.id); if(new Set(ids).size!==ids.length) bad.push('a card id twice'); return {n,bad:[...new Set(bad)]}; };
+  const ids=deck.items.map(i=>i.id), has=new Set(ids), lists={late:deck.late?deck.late.split('|'):[],near:(((DG.challenge||{}).near||{})[deck.id]||[]).flat()}; if(has.size!==ids.length) bad.push('a card id twice');
+  for(const k in DG.answers||{}) lists[k]=Object.keys(DG.answers[k][deck.id]||{}); for(const k in lists) lists[k].forEach(i=>{ if(!has.has(i)) bad.push('„'+k+'“ names a card that does not exist: '+i); });
+  return {n,bad:[...new Set(bad)]}; };
 module.exports=async(t,T)=>{
   await require('./reden')(t,T);
   const games=PAGES.filter(f=>f.startsWith('games/')&&!/index|training/.test(f)), cards=games.filter(f=>/GAME\(DG\.decks\./.test(read(f)));

@@ -64,10 +64,10 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 
     <h3>4. Initiative oder Referendum? 🇨🇭</h3>
     <div class="duo">
-      <div class="c1"><span class="pill">INITIATIVE</span><p class="s">Wir möchten <mark>etwas ändern</mark>.</p><p class="en">Bürgerinnen und Bürger schlagen selbst etwas vor. Für die ganze Schweiz braucht es 100 000 Unterschriften in 18 Monaten.</p></div>
+      <div class="c1"><span class="pill">INITIATIVE</span><p class="s">Wir möchten <mark>etwas ändern</mark>.</p><p class="en">Bürgerinnen und Bürger schlagen selbst etwas vor. In der ganzen Schweiz geht es dabei um die Verfassung, und es braucht 100 000 Unterschriften in 18 Monaten.</p></div>
       <div class="c6"><span class="pill">REFERENDUM</span><p class="s">Wir sind <mark>gegen</mark> diesen Entscheid.</p><p class="en">Das Parlament hat etwas beschlossen, und das Volk soll das letzte Wort haben. Für die ganze Schweiz braucht es 50 000 Unterschriften in 100 Tagen.</p></div>
     </div>
-    <p class="en">Beides gibt es auch in Kantonen und Gemeinden, dort gelten eigene Zahlen.</p>
+    <p class="en">Beides gibt es auch in Kantonen und Gemeinden, dort gelten eigene Zahlen. Will das Parlament die Verfassung ändern, stimmt das Volk immer ab, auch ohne Unterschriften.</p>
   </div>
 
   <div class="card">
@@ -199,7 +199,7 @@ mc('partA',[
 ]);
 
 wr('partB',[
- ['Worüber stimmt Musterwil ab? Über einen ___ von 240 000 Franken.','Kredit','Der Kredit ist hier Geld, das die Gemeinde <b>ausgeben darf</b>. Niemand leiht sich etwas bei der Bank.'],
+ ['Worüber stimmt Musterwil ab? Über einen ___ von 240 000 Franken.','Kredit','Der Kredit ist hier Geld, das die Gemeinde <b>ausgeben darf</b>. Ein Kredit von der Bank ist nicht gemeint.'],
  ['Wer hat schon im September Ja gesagt? Das ___.','Gemeindeparlament|Parlament','24 zu 13 Stimmen: Das <b>Gemeindeparlament</b> hat zugestimmt. Deshalb konnte das Komitee überhaupt ein Referendum ergreifen.'],
  ['„Mehr, als wir erwartet haben“: Ein kleines Wort zeigt, dass das nicht die Zeitung sagt, sondern die Gemeindepräsidentin. Es heißt ___.','laut','<b>Laut</b> + Person: So nennt die Zeitung ihre Quelle.'],
  ['Das Komitee sagt, das Geld ___ dann bei den Spielplätzen. <span class="ctx">(fehlen · wie im Text)</span>','fehle','<b>fehle</b> ist Konjunktiv I: Die Zeitung gibt das Argument weiter, ohne selbst Ja oder Nein zu sagen.']
@@ -213,8 +213,8 @@ mc('partC',[
 ]);
 
 mc('partD',[
- ['Du möchtest auch im Winter in der Badi schwimmen. Was stimmst du?',['Nein','Ja'],1,'Die Frage lautet: Wollen Sie den Kredit <b>annehmen</b>? Mit <b>Ja</b> gibt es das Geld, und die Badi bleibt offen.'],
- ['Deine Nachbarin hat das Referendum unterschrieben, weil sie den Kredit zu hoch findet. Was stimmt sie wahrscheinlich?',['Ja, denn sie hat ja unterschrieben.','Nein, denn sie will den Kredit nicht.','Gar nichts, ihre Unterschrift zählt schon.'],1,'Die Unterschrift bedeutete nur: Ich möchte, dass wir abstimmen. Abgestimmt wird über den <b>Kredit</b>, und den will sie nicht.'],
+ ['Stell dir vor, du darfst abstimmen und möchtest auch im Winter in der Badi schwimmen. Wie stimmst du?',['mit Nein','mit Ja'],1,'Die Frage lautet: Wollen Sie den Kredit <b>annehmen</b>? Mit <b>Ja</b> gibt es das Geld, und die Badi bleibt offen.'],
+ ['Deine Nachbarin hat das Referendum unterschrieben, weil sie den Kredit zu hoch findet. Wie stimmt sie wahrscheinlich?',['Mit Ja, denn sie hat unterschrieben.','Mit Nein, denn sie will den Kredit nicht.','Gar nicht, ihre Unterschrift zählt schon.'],1,'Die Unterschrift bedeutete nur: Ich möchte, dass wir abstimmen. Abgestimmt wird über den <b>Kredit</b>, und den will sie nicht.'],
  ['Die Mehrheit sagt Nein. Was passiert laut dem Text?',['Die Badi bleibt im Winter geschlossen.','Das Parlament stimmt noch einmal ab.','Das Geld geht an die Spielplätze.'],0,'„<b>Ohne den Kredit</b> bleibt die Badi im Winter geschlossen.“ Dass das Geld dann zu den Spielplätzen geht, steht nirgends.'],
  ['Welcher Satz erklärt die Abstimmung neutral?',['Es geht darum, ob Musterwil 240 000 Franken fürs Baden verschwendet.','Es geht darum, ob Musterwil endlich etwas für die Familien tut.','Es geht darum, ob Musterwil die Winteröffnung der Badi bezahlt.'],2,'<b>Verschwendet</b> ist ein Urteil dagegen, <b>endlich etwas tut</b> ein Urteil dafür. „Bezahlt“ passt für beide Seiten.']
 ]);
@@ -223,7 +223,7 @@ wr('partD',[['Am Sonntagabend steht in der Zeitung: „58 Prozent stimmten mit N
 sprich('sprechen',{auftrag:'<p>In der Kaffeepause fragt eine Kollegin: „Worum geht es eigentlich bei dieser Badi?“ Sie hat nichts dazu gelesen.</p><p><b>Erklär ihr die Abstimmung in einer Minute: worum es geht, ein Argument dafür, ein Argument dagegen, was Ja und Nein bedeuten.</b> Deine eigene Meinung verrätst du nicht.</p>',zeit:60,
  hilfe:['Es geht darum, ob …','Die einen sagen, …','Die anderen finden, …','Wenn du Ja stimmst, …','Bei einem Nein …'],
  muster:'Also, es geht darum, ob die Badi auch im Winter offen bleibt, erst mal für drei Winter. Das kostet 240 000 Franken. Das Parlament war dafür, aber ein Komitee hat Unterschriften gesammelt, und deshalb stimmen jetzt alle ab. Die einen sagen, im Probewinter seien viele Leute gekommen und auch die Schulen könnten dann trainieren. Die anderen finden das zu teuer, vor allem wegen der Energie. Wenn du Ja stimmst, gibt es das Geld. Bei einem Nein ist im Winter zu.',
- achte:'Könnte deine Kollegin erraten, was du stimmen würdest? Wenn nicht, war es neutral.'});
+ achte:'Könnte deine Kollegin erraten, wie du stimmen würdest? Wenn nicht, war es neutral.'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -3,6 +3,7 @@
 const R=ROWS('id','q','a','d','en','note');
 DECK({
   id:'redemittel', kind:'cloze', tag:'Sätze fürs Büro',
+  late:'vergessenheit|referendum|entgegen|anlaesslich|zuzueglich|zugunsten|bock-auf|schwamm-drueber|so-ein-mist|grob-geschaetzt|ablehnung|in-verzug|beileid|das-du',
   title:'Redemittel fürs Büro',
   subtitle:'Ganze Sätze statt einzelner Wörter: Meetings, E-Mails, Standup und die festen Nomen-Verb-Verbindungen, die B2 von B1 trennen.',
   browseNote:'<b>Nomen-Verb-Verbindungen</b> kann man nicht wörtlich aus dem Englischen übersetzen: '+
@@ -54,7 +55,8 @@ DECK({
       ['stelle-antreten','Im März trete ich meine neue Stelle ___.','an',['ein','auf','zu'],'I’m starting my new job in March.'],
       ['zu-wort','Lea hat noch nichts gesagt. Alle sollen heute zu ___ kommen.','Wort',['Satz','Rede','Gespräch'],'Lea hasn’t said anything yet. Everyone should get a chance to speak today.'],
       ['schlange','Vor dem Museum mussten wir eine Stunde ___ stehen.','Schlange',['Reihe','Linie','Kette'],'We had to queue for an hour outside the museum.'],
-      ['in-der-lage','Leider sind wir nicht in der ___, den Termin zu verschieben.','Lage',['Zeit','Stelle','Stellung'],'Unfortunately we are not able to move the appointment.']
+      ['in-der-lage','Leider sind wir nicht in der ___, den Termin zu verschieben.','Lage',['Zeit','Stelle','Stellung'],'Unfortunately we are not able to move the appointment.'],
+      ['referendum','Ein Komitee hat das Referendum gegen den Kredit ___.','ergriffen',['begriffen','genommen','gestellt'],'A committee has called for a referendum against the loan.']
     ]),
     ...R('Im Meeting',[
       ['zurueckstellen','Können wir diesen Punkt kurz ___?','zurückstellen',['zurückrufen','aufstehen','abstellen'],'Can we park this point for a moment?'],
@@ -85,7 +87,10 @@ DECK({
       ['im-grossen-und-ganzen','Im Großen und ___ bin ich mit dem Ergebnis zufrieden.','Ganzen',['Kleinen','Guten','Vollen'],'On the whole I’m happy with the result.'],
       ['an-deiner-stelle','Ich an deiner ___ würde zuerst mit Mirjam reden.','Stelle',['Seite','Reihe','Rolle'],'If I were you, I’d talk to Mirjam first.'],
       ['bewusst','Der Vertrag läuft noch drei Monate? Das war mir nicht ___.','bewusst',['gewusst','erkannt','verstanden'],'The contract runs for another three months? I wasn’t aware of that.'],
-      ['kommt-darauf-an','„Wie lange dauert das?“ – „Das kommt darauf ___.“','an',['auf','ab','ein'],'“How long will that take?” – “It depends.”']
+      ['kommt-darauf-an','„Wie lange dauert das?“ – „Das kommt darauf ___.“','an',['auf','ab','ein'],'“How long will that take?” – “It depends.”'],
+      ['so-gesehen','Das stimmt, so ___ hast du recht.','gesehen',['geschaut','gezeigt','gewusst'],'That’s true, seen that way you are right.'],
+      ['liegt-bei','Der Anteil liegt ___ fünf Prozent.','bei',['an','zu','in'],'The share is five per cent.'],
+      ['mir-neu','Hunde sind im Büro verboten? Das ist mir ___!','neu',['jung','frisch','früh'],'Dogs aren’t allowed in the office? That’s news to me!']
     ]),
     ...R('Projekt & Vertrag',[
       ['dach-und-fach','Der Vertrag ist unter Dach und ___.','Fach',['Haus','Wand','Boden'],'The contract is signed and sealed.'],
@@ -103,7 +108,11 @@ DECK({
       ['grob-geschaetzt','Grob ___ kommen achtzig Leute.','geschätzt',['gemeint','geglaubt','gehofft'],'At a rough guess, eighty people are coming.'],
       ['verglichen-mit','___ mit dem Zug ist der Bus langsam.','Verglichen',['Vergleichen','Vergleich','Vergleichbar'],'Compared with the train, the bus is slow.'],
       ['abgesehen-von','___ vom Lärm ist die Wohnung ideal.','Abgesehen',['Angesehen','Abgeholt','Ausgesehen'],'Apart from the noise, the flat is ideal.'],
-      ['meines-wissens','___ Wissens fährt der letzte Zug um Mitternacht.','Meines',['Mein','Meinem','Meiner'],'To my knowledge, the last train leaves at midnight.']
+      ['meines-wissens','___ Wissens fährt der letzte Zug um Mitternacht.','Meines',['Mein','Meinem','Meiner'],'To my knowledge, the last train leaves at midnight.'],
+      ['besser-gesagt','Er ist ein Kollege, ___ gesagt ein Freund.','besser',['lieber','eher','mehr'],'He is a colleague, or rather a friend.'],
+      ['im-allgemeinen','Im ___ ist der Zug pünktlich.','Allgemeinen',['Gemeinsamen','Normalen','Üblichen'],'In general the train is on time.'],
+      ['am-ueberlegen','Rot oder blau? Ich bin noch am ___.','Überlegen',['Überlegung','Gedanken','Überlegt'],'Red or blue? I’m still thinking about it.'],
+      ['einem-passieren','Vergessen? Kein Problem, das kann ___ passieren.','einem',['man','einen','eins'],'You forgot? No problem, that can happen to anyone.']
     ]),
     ...R('E-Mails',[
       ['sehr-geehrte','Sehr ___ Damen und Herren','geehrte',['liebe','gute','hohe'],'Dear Sir or Madam'],

@@ -14,7 +14,7 @@
      f  find errors  [n,'f', title, 'text with [wrong>right>why]']
      p  pairs        [n,'p', question, [[left, right], …], why?]
      t  text         [n,'t', title, 'text with {right/wrong/wrong|why}']
-   Prompts may start with a situation: 'Du stehst draußen. ¦ Komm ___!'. Pictures are drawn by training-bilder.js.
+   Prompts of w and l may start with a situation: 'Du stehst draußen. ¦ Komm ___!'. Pictures are drawn by training-bilder.js.
    After changing content adjust the counts c in index.js.
 
    Repetition (own rule, the card games keep the boxes of engine.js; counted for the hub by STAND.wiederholen in ../fortschritt.js):

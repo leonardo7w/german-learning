@@ -256,7 +256,13 @@ DG.challenge={
       zustellen verschicken zusenden abgeben bringen
       sich-ausweisen sich-vorstellen sich-anmelden
       auslaufen ablaufen fehlen kündigen
-      bedürfen voraussetzen brauchen verlangen fordern`),
+      bedürfen voraussetzen brauchen verlangen fordern
+      antworten beantworten
+      drücken zudrücken anfassen klemmen
+      füllen gießen ausfüllen
+      wiederholen zusammenfassen betonen nachholen sagen
+      weglassen streichen löschen entfernen
+      drucken veröffentlichen`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig
       konsequent streng gründlich einheitlich

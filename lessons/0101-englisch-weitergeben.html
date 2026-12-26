@@ -48,7 +48,7 @@
     <h3>2. Wer sagt das: der Text oder du?</h3>
     <div class="duo">
       <div class="c2"><span class="pill">DER TEXT</span><p class="s"><mark>Der Anbieter schreibt, dass</mark> wir neue Schlüssel brauchen.</p><p class="en">Oder kurz: <b>Laut Mail</b> brauchen wir neue Schlüssel.</p></div>
-      <div class="c3"><span class="pill">DU</span><p class="s"><mark>So wie ich es verstehe,</mark> betrifft uns das nur beim Login.</p><p class="en">Jetzt wissen alle: Das ist deine Meinung und noch nicht sicher.</p></div>
+      <div class="c3"><span class="pill">DU</span><p class="s"><mark>So wie ich es verstehe,</mark> betrifft das nur unsere Webseite.</p><p class="en">Jetzt wissen alle: Das ist deine Meinung und noch nicht sicher.</p></div>
     </div>
 
     <h3>3. Was steht nicht drin?</h3>
@@ -87,7 +87,7 @@
   <div class="card">
     <h2><span class="n">C</span>Stimmt das so?</h2>
     <p>Das steht in einer technischen Dokumentation:</p>
-    <div class="brief" lang="en"><p><b>Backups.</b> A full backup is created every other day. Backups are kept for up to 30 days. They must not be stored on the same disk. Restoring a backup may take several hours. If in doubt, contact support before you start.</p></div>
+    <div class="brief" lang="en"><p><b>Backups.</b> A full backup is created every other day. Backups are kept for up to 30 days. They must not be stored on the same disk as the original data. Restoring a backup may take several hours. If in doubt, contact support before you start.</p></div>
     <p>Dein Kollege Goran gibt es auf Deutsch weiter. Hat er es richtig verstanden?</p>
     <div id="partC"></div>
   </div>
@@ -95,7 +95,7 @@
   <div class="card">
     <h2><span class="n">D</span>Szene: „Und was heißt das für uns?“</h2>
     <p>Jeden Samstag um sieben Uhr startet bei euch automatisch ein Export. Heute kommt diese Mail:</p>
-    <div class="brief" lang="en"><p><b>Planned maintenance</b></p><p>Hi there,</p><p>our servers will be down for maintenance on Saturday, 14 March, from 6 to 9 am. Scheduled jobs will not run during that time and have to be started again by hand. Your data will not be affected. We apologize for any inconvenience.</p></div>
+    <div class="brief" lang="en"><p><b>Planned maintenance</b></p><p>Hi there,</p><p>Our servers will be down for maintenance on Saturday, 13 March, from 6 to 9 am. Scheduled jobs will not run during that time and will have to be started manually afterwards. Your data will not be affected. We apologize for any inconvenience.</p></div>
     <p>Sandra aus deinem Team hat keine Zeit zum Lesen und fragt dich.</p>
     <div id="partD"></div>
   </div>
@@ -110,7 +110,7 @@
   <div class="card">
     <h2><span class="n">F</span>Schreib selbst</h2>
     <p>Diese Mail kommt von der Firma, die euer Ticketsystem betreibt:</p>
-    <div class="brief" lang="en"><p>Hi,</p><p>we take security seriously. From 1 June, everyone will need a second code from their phone to log in. Please install the free app by 25 May; this takes about five minutes. You don’t have to change your password. Users without the app will not be able to log in after 1 June.</p><p>Thanks for being part of our community!</p></div>
+    <div class="brief" lang="en"><p>Hi,</p><p>We take security seriously. From 1 June, everyone will need a second code from their phone to log in. Please install the free app by 25 May; this takes about five minutes. You don’t have to change your password. Users without the app will no longer be able to log in.</p><p>Thanks for being part of our community!</p></div>
     <div id="schreiben"></div>
   </div>
 
@@ -163,9 +163,9 @@ Aufwaermen('kette','tempo');
 
 // Dieselbe Mail in vier Zuständen
 steps('trip','stage',[
- ['c2','1. Das steht da','<span class="when">Die Mail des Anbieters</span><div class="brief klar" lang="en"><p>Dear customer,</p><p>We are thrilled to announce version 4 of our maps service! As part of our ongoing commitment to quality, version 3 will be switched off on 30 September. Please move to version 4 by then. You will need a new key; old keys must not be used with version 4. Your billing details will stay the same. We look forward to an exciting journey with you!</p></div>'],
+ ['c2','1. Das steht da','<span class="when">Die Mail des Anbieters</span><div class="brief klar" lang="en"><p>Dear customer,</p><p>We are thrilled to announce version 4 of our maps service! As part of our ongoing commitment to quality, version 3 will be switched off on 30 September. Please move to version 4 by then. You will need new keys; old keys will not work with version 4. Your billing details will stay the same. We look forward to an exciting journey with you!</p></div>'],
  ['c4','2. Wort für Wort','<span class="when">Was passiert, wenn du alles übersetzt</span><p class="s">„Wir sind begeistert, Version 4 unseres Kartendienstes anzukündigen! Als Teil unserer fortlaufenden Verpflichtung zur Qualität …“</p><p class="job">Nach zehn Sekunden hört niemand mehr zu. Das Wichtige kommt erst am Ende.</p>'],
- ['c3','3. Was zählt?','<span class="when">Was müssen wir wissen, was müssen wir tun?</span><div class="brief" lang="en"><p>Dear customer,</p><p>We are thrilled to announce version 4 of our maps service! As part of our ongoing commitment to quality, <mark>version 3 will be switched off on 30 September</mark>. <mark>Please move to version 4 by then.</mark> <mark>You will need a new key;</mark> old keys must not be used with version 4. Your billing details will stay the same. We look forward to an exciting journey with you!</p></div><p class="job">Drei Stellen. Der Rest ist Werbung oder bleibt, wie es ist.</p>'],
+ ['c3','3. Was zählt?','<span class="when">Was müssen wir wissen, was müssen wir tun?</span><div class="brief" lang="en"><p>Dear customer,</p><p>We are thrilled to announce version 4 of our maps service! As part of our ongoing commitment to quality, <mark>version 3 will be switched off on 30 September</mark>. <mark>Please move to version 4 by then.</mark> <mark>You will need new keys;</mark> old keys will not work with version 4. Your billing details will stay the same. We look forward to an exciting journey with you!</p></div><p class="job">Drei Stellen. Der Rest ist Werbung oder bleibt, wie es ist.</p>'],
  ['c1','4. Das sagst du','<span class="when">Zu deinem Team, in zwanzig Sekunden</span><p class="s">„{Es geht um} den Kartendienst. Der Anbieter schaltet die alte Version Ende September ab. {Für uns heißt das:} Wir müssen {bis dann} umstellen und brauchen neue Schlüssel. An der Rechnung ändert sich nichts.“</p><p class="job">Thema → was passiert → was wir tun müssen → bis wann.</p>']
 ]);
 
@@ -188,7 +188,7 @@ wr('partB',[
 // Teil C: Gorans Sätze zur Dokumentation oben
 [['Alle zwei Tage gibt es ein vollständiges Backup.',true,'<b>Stimmt.</b> <i lang="en">every other day</i> = alle zwei Tage, jeden zweiten Tag.'],
  ['Die Backups bleiben mindestens dreißig Tage da.',false,'<b>Stimmt nicht.</b> <i lang="en">up to 30 days</i> = <b>bis zu</b> dreißig Tage, also <b>höchstens</b> dreißig.'],
- ['Man muss sie nicht auf derselben Disk speichern.',false,'<b>Stimmt nicht.</b> <i lang="en">must not</i>: Man <b>darf</b> sie <b>nicht</b> auf derselben Disk speichern. Gorans Satz klingt, als wäre es egal.'],
+ ['Man muss sie nicht auf derselben Festplatte speichern wie die Daten.',false,'<b>Stimmt nicht.</b> <i lang="en">must not</i>: Man <b>darf</b> sie <b>nicht</b> dort speichern, wo die Daten sind. Gorans Satz klingt, als wäre es egal.'],
  ['Es kann ein paar Stunden dauern, bis alles wieder da ist.',true,'<b>Stimmt.</b> Goran kennt vielleicht das Wort „wiederherstellen“ nicht. Mit „bis alles wieder da ist“ versteht ihn trotzdem jeder.'],
  ['Wenn wir unsicher sind, sollen wir zuerst den Support fragen.',true,'<b>Stimmt.</b> <i lang="en">if in doubt</i> = im Zweifel, wenn man nicht sicher ist.']
 ].forEach(([satz,ok,why])=>makeMC($('partC'),{prompt:'Goran: „'+satz+'“',options:tf(ok),explain:why}));
@@ -209,10 +209,10 @@ sprich('sprechen',{auftrag:'<p>Zwei Kolleginnen stehen vor der Maschine und kön
  hilfe:['Es geht darum, wie man …','Alle drei Monate …','Man darf …','Das muss man …','Laut Anleitung …','Sonst …'],
  muster:'Also, es geht darum, wie man die Maschine sauber macht. Das müssen wir alle drei Monate tun. Ganz wichtig: Man darf keinen Essig nehmen. Und wenn es läuft, darf man sie nicht ausschalten. Laut Anleitung dauert das etwa vierzig Minuten, also am besten nicht direkt vor der Pause. Den Wassertank muss man nicht herausnehmen, der kann drinbleiben. Und wenn wir es vergessen, geht sie irgendwann kaputt. Welches Mittel man nehmen soll, steht hier leider nicht. Da frage ich nach.',
  achte:'Hast du „nicht dürfen“ und „nicht müssen“ richtig benutzt?'});
-schreib('schreiben',{auftrag:'<p>Dein Team soll wissen, was zu tun ist. <b>Schreib eine Nachricht für den Teamchat</b>, etwa 60 Wörter:</p><ul><li>Worum geht es?</li><li>Was müssen alle tun, und bis wann?</li><li>Was müssen sie nicht tun?</li><li>Was passiert, wenn jemand es vergisst?</li></ul>',ziel:60,
+schreib('schreiben',{auftrag:'<p>Dein Team soll wissen, was zu tun ist. <b>Schreib eine Nachricht für den Teamchat</b>, etwa 70 Wörter:</p><ul><li>Worum geht es?</li><li>Was müssen alle tun, und bis wann?</li><li>Was müssen sie nicht tun?</li><li>Was passiert, wenn jemand es vergisst?</li></ul>',ziel:70,
  anfang:['Hallo zusammen, es geht um …','Der Anbieter schreibt, dass …','Für uns heißt das: …','… müsst ihr nicht …','Wer das bis … nicht macht, …'],
- pruefe:['Steht das Wichtigste in den ersten zwei Sätzen?','Hast du „bis 25. Mai“ und „ab 1. Juni“ unterschieden?','Hast du die Werbung weggelassen, zum Beispiel „we take security seriously“?','Steht im dass-Satz und im wenn-Satz das Verb am Ende?'],
- muster:'<p>Hallo zusammen</p><p>Es geht um unser Ticketsystem. Ab dem 1. Juni braucht man beim Anmelden einen zweiten Code vom Handy.</p><p>Für uns heißt das: Bitte installiert bis zum 25. Mai die App. Sie kostet nichts, und es dauert laut Anbieter etwa fünf Minuten. Das Passwort müsst ihr nicht ändern. Wer die App nicht hat, kommt ab Juni nicht mehr ins System.</p><p>Ob es auch ohne Handy geht, steht nicht drin. Ich frage nach.</p><p>Liebe Grüße<br>Kim</p>'});
+ pruefe:['Steht das Wichtigste in den ersten zwei Sätzen?','Hast du „bis 25. Mai“ und „ab 1. Juni“ unterschieden?','Hast du die Werbung weggelassen, zum Beispiel „we take security seriously“?','Steht im Nebensatz das Verb am Ende, zum Beispiel nach „dass“, „wenn“, „wer“ oder „ob“?'],
+ muster:'<p>Hallo zusammen,</p><p>es geht um unser Ticketsystem. Ab dem 1. Juni braucht man beim Anmelden einen zweiten Code vom Handy.</p><p>Für uns heißt das: Bitte installiert bis zum 25. Mai die App. Sie kostet nichts, und es dauert laut Anbieter etwa fünf Minuten. Das Passwort müsst ihr nicht ändern. Wer die App nicht hat, kommt ab Juni nicht mehr ins System.</p><p>Ob die App auch auf älteren Handys läuft, steht nicht drin. Ich frage nach.</p><p>Liebe Grüße<br>Kim</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

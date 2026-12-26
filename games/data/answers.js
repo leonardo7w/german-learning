@@ -20,7 +20,7 @@ DG.answers={
 
   // Typing: other spellings and forms that are simply right.
   same:{
-    gender:words({Wort:'Worte',Thema:'Themata',Konto:'Kontos|Konti',Risiko:'Risikos',Stau:'Staue',Zins:'Zinse',Balkon:'Balkons',Lift:'Lifts',Referendum:'Referenda',Hochwasser:'Hochwässer',Visum:'Visen',Komma:'Kommata'}),
+    gender:words({Wort:'Worte',Thema:'Themata',Konto:'Kontos|Konti',Benutzerkonto:'Benutzerkontos|Benutzerkonti',Risiko:'Risikos',Stau:'Staue',Zins:'Zinse',Balkon:'Balkons',Lift:'Lifts',Referendum:'Referenda',Hochwasser:'Hochwässer',Visum:'Visen',Komma:'Kommata',Park:'Pärke|Parke'}),
     perfekt:words({liegen:'ist gelegen',sitzen:'ist gesessen',stehen:'ist gestanden'}),
     verbs:words({benutzen:'benützen','nützen':'nutzen'}),
     adjektive:words({'selbstständig':'selbständig',aufwendig:'aufwändig',schwindlig:'schwindelig'}),
@@ -77,7 +77,7 @@ DG.answers={
       'genau-genommen':'gesagt|betrachtet','verglichen-mit':'Im Vergleich','abgesehen-von':'Außer',hiermit:'Somit|Hierdurch',eingang:'Erhalt|Empfang',umstaende:'Absage|Unannehmlichkeiten|Umtriebe|Störung',
       zuzueglich:'plus|und|ohne|exklusive|mit',zugunsten:'für','anlaesslich':'Wegen|Aufgrund','was-fehlt':'ist','mir-ist-schlecht':'übel|schwindlig','beides-recht':'egal|gleich','sonst-noch-etwas':'mehr',
       wiederhoeren:'Wiedersehen',nachtraeglich:'noch|verspätet|zum Geburtstag','zum-wohl':'Wohlsein','das-du':'vorgeschlagen','nicht-gemeint':'gedacht|gewollt',abgemacht:'Einverstanden|Okay|Gut|Deal|Ausgemacht',
-      'stell-dir-vor':'Stelle','passt-schon':'Geht|Ist','so-ein-mist':'Pech|Ärger','bock-auf':'Lust'}),
+      'stell-dir-vor':'Stelle','passt-schon':'Geht|Ist','so-ein-mist':'Pech|Ärger','bock-auf':'Lust','so-gesehen':'betrachtet','liegt-bei':'unter|über|um|knapp','mir-neu':'unbekannt|fremd','besser-gesagt':'genauer|anders','im-allgemeinen':'Normalfall|Prinzip|Regelfall','am-ueberlegen':'Nachdenken','einem-passieren':'jedem|allen|mal'}),
     verbs:words({abgeben:'einreichen',mitteilen:'informieren|bekanntgeben|melden|berichten',verschicken:'versenden|schicken|abschicken',abschalten:'ausschalten|herunterfahren',
       austauschen:'ersetzen|auswechseln|umtauschen',senken:'reduzieren|verringern',erstatten:'zurückzahlen|zurückerstatten|rückerstatten',bitten:'fragen',
       stattfinden:'erfolgen',besichtigen:'ansehen|anschauen|besuchen',sperren:'absperren|blockieren','anschließen':'verbinden|einstecken',umtauschen:'tauschen|austauschen',
@@ -102,7 +102,7 @@ DG.answers={
       'sich-weigern':'verweigern|weigern|ablehnen',aufgeben:'aufhören','wählen':'auswählen|aussuchen|abstimmen',verschwenden:'vergeuden','zurückgeben':'zurückbringen|wiedergeben',reklamieren:'sich beschweren|beanstanden',
       entsorgen:'wegwerfen|beseitigen',trennen:'teilen|aufteilen|spalten','sich-melden':'melden|kontaktieren',hinterlassen:'lassen',auflegen:'aufhängen|einhängen','lügen':'anlügen','sich-auswirken':'auswirken|wirken',
       'sich-schämen':'schämen','sich-langweilen':'langweilen','sich-beruhigen':'beruhigen|sich abregen','sich-aufregen':'aufregen|sich ärgern',betreuen:'begleiten|sich kümmern um|pflegen',erziehen:'aufziehen|großziehen',
-      verschreiben:'verordnen','sich-erkälten':'erkälten','sich-verletzen':'verletzen','sich-abmelden':'abmelden','ankündigen':'mitteilen|bekanntgeben','einräumen':'zugeben|eingestehen',bestreiten:'abstreiten|leugnen',anregen:'vorschlagen',nachhaken:'nachfragen',
+      verschreiben:'verordnen','sich-erkälten':'erkälten','sich-verletzen':'verletzen','drücken':'pressen',beantworten:'antworten',weglassen:'auslassen|streichen','füllen':'auffüllen|befüllen','sich-abmelden':'abmelden','ankündigen':'mitteilen|bekanntgeben','einräumen':'zugeben|eingestehen',bestreiten:'abstreiten|leugnen',anregen:'vorschlagen',nachhaken:'nachfragen',
       missverstehen:'falsch verstehen',zusagen:'annehmen',kapieren:'verstehen|begreifen|checken',entgegenkommen:'entgegen kommen',wechseln:'tauschen|ändern|umsteigen',vertauschen:'verwechseln|tauschen','sich-aussperren':'aussperren',
       'liegen-lassen':'vergessen|zurücklassen','stehen-bleiben':'anhalten|stoppen|stehenbleiben|halten',schiefgehen:'misslingen',losgehen:'anfangen|beginnen|starten',weitermachen:'fortfahren|fortsetzen','gießen':'wässern|schütten|einschenken',
       anbraten:'braten',aufheben:'aufbewahren|behalten|aufnehmen','sich-gedulden':'gedulden|warten',abfahren:'losfahren|wegfahren',vorbeikommen:'vorbeischauen',eintreffen:'ankommen',untergehen:'sinken|versinken',

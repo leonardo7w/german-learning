@@ -49,5 +49,5 @@ The learner once saw these mistakes of ours as rules; bring the right version up
 ## Open questions
 - Is there an exam (Goethe, telc, TestDaF) with a date? It would change the plan.
 - How much of the workday is in German? It decides how urgent work vocabulary is.
-- Which topics of `docs/coverage-gaps.md` come next? Nothing of that list is built yet except the game for dative verbs.
-- Someone from Zurich should read the lesson „Schweizerdeutsch verstehen“ once.
+- Children and school, job search: does the learner need them? Nothing is built (`docs/coverage-gaps.md`).
+- Someone from Zurich should read „Schweizerdeutsch verstehen“ once, and a few statements in other lessons (list at the end of `docs/coverage-gaps.md`).

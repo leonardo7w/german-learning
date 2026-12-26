@@ -3,6 +3,7 @@
 const A=ROWS('id','a','sub','ex');
 DECK({
   id:'adjektive', kind:'meaning', tag:'Adjektive',
+  late:'gegenstandslos|dumpf|stechend|nüchtern|ansprechbar|untersagt|gestattet|leserlich|krass|nachtragend|imstande|zweiwöchig|behilflich|ordinär',
   // gründlich → oberflächlich. Not for zuverlässig → unzuverlässig: there the question already is the answer.
   cue:{dir:'opp',label:'Gegenteil',what:{quiz:'Was ist das Gegenteil?',type:'Schreib das Gegenteil'},at:[2,4],
     of:it=>{ const m=/Gegenteil: ([^·]+)/.exec(it.sub||''); if(!m) return null; const [a,...alt]=m[1].trim().split(', '); return a.endsWith(it.q)?null:{p:it.q,a,alt:alt.concat(it.opp||[])}; }},

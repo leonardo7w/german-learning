@@ -6,12 +6,14 @@ module.exports=async(t,T)=>{
   await t.each(only(LESSONS),T,async(p,f)=>{
     const slug=f.slice(13,-5), is=(c,m)=>T(c,f+': '+m); await p.addInitScript(own); await p.goto(t.url+f); await p.waitForTimeout(100);
     const keys=()=>p.evaluate(()=>Object.keys(localStorage).filter(k=>/lektion|verlauf/.test(k))); is(!(await keys()).length,'only opening the page already saves something');
-    const Q=await p.evaluate(()=>window.own().map(b=>({q:b.querySelector('.q-prompt').textContent.trim(),typed:!!b.querySelector('form.gap'),opts:[...b.querySelectorAll('.opts .opt')].map(o=>[o.textContent.trim(),!!(o.dataset.c||o.dataset.correct)])}))), n=Q.length;
+    const Q=await p.evaluate(()=>window.own().map(b=>({q:b.querySelector('.q-prompt').textContent.trim(),typed:!!b.querySelector('form.gap'),part:b.parentElement.id,opts:[...b.querySelectorAll('.opts .opt')].map(o=>[o.textContent.trim(),!!(o.dataset.c||o.dataset.correct)])}))), n=Q.length;
     is(n&&n<=MAX,n+' questions, at most '+MAX); is(n===+await p.textContent('#tot'),'the counter does not say '+n); is(Q.some(q=>q.typed),'no question where you type'); is(new Set(Q.map(q=>q.q)).size===n,'the same question twice (answers are found again by their text)');
     Q.forEach((q,i)=>{ if(!q.typed) is(q.opts.filter(o=>o[1]).length===1&&new Set(q.opts.map(o=>o[0])).size===q.opts.length,'question '+(i+1)+' needs exactly one right option and no option twice: '+q.opts.map(o=>o[0]).join(' | ')); });
     // the right option must not give itself away: not the longest nearly every time, not nearly always in the same place
     const mc=Q.filter(q=>q.opts.length>2).map(q=>({r:q.opts.findIndex(o=>o[1]),len:q.opts.map(o=>o[0].length)})), free=mc.filter(q=>Math.max(...q.len)-Math.min(...q.len)>5), long=free.filter(q=>q.len.every((l,i)=>i===q.r||l<q.len[q.r]));
     is(free.length<5||long.length/free.length<=.7,'the right option is the longest in '+long.length+' of '+free.length+' questions'); [0,1,2].forEach(i=>{ const k=mc.filter(q=>q.r===i).length; is(mc.length<6||k/mc.length<=.7,'the right option is number '+(i+1)+' in '+k+' of '+mc.length+' questions'); });
+    // right or wrong: no fixed rhythm (R F R F)
+    for(const part of new Set(Q.map(q=>q.part))){ const rf=Q.filter(q=>q.part===part&&q.opts.length===2&&/Richtig/.test(q.opts[0][0])&&/Falsch/.test(q.opts[1][0])).map(q=>q.opts[0][1]?'R':'F').join(''); is(rf.length<4||!/^(F?(RF)+R?)$/.test(rf),'part '+part+': right and wrong take turns ('+rf+')'); }
     // answer: every third one wrong; the last one stays open at first
     const play=list=>p.evaluate(list=>list.map(i=>{ const b=window.own()[i], good=i%3!==1, form=b.querySelector('form.gap');
       if(form){ if(good){ form.querySelector('.dunno').click(); } else{ form.querySelector('input').value='quatsch'; form.requestSubmit(); } return false; }

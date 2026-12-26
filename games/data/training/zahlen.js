@@ -6,10 +6,10 @@ TRAINING('zahlen',{levels:[[
   [4,'w','Der Film dauert anderthalb Stunden. ¦ Wie viele Minuten sind das?',['90 Minuten','30 Minuten','150 Minuten'],'anderthalb = eineinhalb = 1½.'],
   [5,'w','Letztes Jahr machten 15 Leute mit. Die Zahl hat sich verdoppelt. ¦ Wie viele sind es heute?',['30','17','45'],'sich verdoppeln = mal zwei. Mal drei heißt „sich verdreifachen“.'],
   [6,'w','Yoga ist alle zwei Wochen. ¦ Wie oft ist das in vier Wochen?',['zweimal','achtmal','viermal'],'alle zwei Wochen = jede zweite Woche.'],
-  [7,'w','🇨🇭 Am Regal steht: Fr. 3.80. ¦ Was sagt man an der Kasse?',['drei Franken achtzig','achtunddreißig Franken','drei achtzig Franken'],'Zuerst die Franken, dann „Franken“, dann die Rappen. Kurz geht auch: drei achtzig.'],
+  [7,'w','🇨🇭 In einem Shop aus Deutschland steht: 1.200 €. ¦ Wie schreibt man diese Zahl oft in der Schweiz?',['1’200','1.20','12.00'],'1.200 = tausendzweihundert. In der Schweiz trennt oft ein Apostroph die Tausender, der Punkt steht vor den Rappen.'],
   [8,'s','Unterschied oder Ergebnis?',{'der Unterschied':['um 5 Grad wärmer','um ein Drittel gesunken','um 200 Franken teurer'],'das Ergebnis':['auf 25 Grad gestiegen','auf null gesunken','auf 900 Franken erhöht']},'um = so groß ist der Unterschied. auf = dort steht die Zahl jetzt.']
 ],[
-  [101,'l','Gestern 80 Mails, heute 40 ¦ Die Zahl der Mails hat sich ___.','halbiert','sich halbieren = nur noch halb so viele.'],
+  [101,'l','Gestern 80 Mails, heute 40 ¦ Die Zahl der Mails hat sich ___. <small>(ein Verb, das genau sagt, wie stark)</small>','halbiert','sich halbieren = nur noch halb so viele.'],
   [102,'l','liegen ¦ Die Temperatur im Serverraum ___ im Moment bei 21 Grad.','liegt','liegen bei + Zahl: der Wert im Moment.'],
   [103,'l','Vorher 5 Franken, jetzt 6 ¦ Der Kaffee ist ___ einen Franken teurer geworden.','um','Ein Franken ist der Unterschied → um.'],
   [104,'l','Diese Woche ja, nächste Woche nein ¦ Der Kurs findet jede ___ Woche statt.','zweite|2.','jede zweite Woche = alle zwei Wochen.'],

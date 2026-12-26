@@ -3,6 +3,7 @@
 const S=ROWS('id','q','a','sub','ex');
 DECK({
   id:'schweiz', kind:'meaning', tag:'Schweizer Hochdeutsch',
+  late:'referenzzinssatz|varia|natel|goetti|gotte|estrich|cheminee|baumnuss|nuesslisalat|duzis',
   what:{quiz:'Wie heißt das in der Schweiz?',type:'Schreib das Schweizer Wort'},
   // Without English where Germany has its own word: das Fahrrad → das Velo.
   cue:{dir:'ch',label:'Deutschland → Schweiz',at:[0,1,2,3,4,5],
@@ -139,7 +140,8 @@ DECK({
       ['es-hat','es hat','there is, there are','D: es gibt','Hat es noch freie Plätze?'],
       ['lehrperson','die Lehrperson','teacher (gender-neutral)','D: die Lehrkraft','Unsere neue Lehrperson heisst Marco Steiner.'],
       ['duzis','Duzis machen','to start using “du”','D: jemandem das Du anbieten','Wollen wir Duzis machen? Ich bin Monika.'],
-      ['erst-noch','erst noch','on top of that, to boot','D: noch dazu, obendrein','Der Kaffee ist gut und erst noch gratis.']
+      ['erst-noch','erst noch','on top of that, to boot','D: noch dazu, obendrein','Der Kaffee ist gut und erst noch gratis.'],
+      ['badi','die Badi','open-air swimming pool','D: das Freibad','Im Sommer gehen wir nach der Arbeit in die Badi.']
     ])
   ]
 });

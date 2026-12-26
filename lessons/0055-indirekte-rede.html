@@ -190,8 +190,8 @@ const B=$('partB');
 // C — Finde den Fehler
 const C=$('partC');
 [
- ['Die Ministerin sagte, dass sie nichts davon gewusst habe.',true,'<b>Richtig.</b> Auch nach „dass“ kann der Konjunktiv I stehen, dann am Ende. Ohne „dass“: …, sie habe nichts davon gewusst.'],
  ['Er sagte, er sei den Bericht schon gelesen.',false,'<b>Falsch.</b> Es ist wie im Perfekt: Er hat gelesen → Er sagte, er <b>habe</b> den Bericht schon gelesen.'],
+ ['Die Ministerin sagte, dass sie nichts davon gewusst habe.',true,'<b>Richtig.</b> Auch nach „dass“ kann der Konjunktiv I stehen, dann am Ende. Ohne „dass“: …, sie habe nichts davon gewusst.'],
  ['Die Polizei teilte mit, es gebe keine Verletzten.',true,'<b>Richtig.</b> Die Form kommt vom Infinitiv „geben“: Es gibt keine Verletzten → es gebe keine Verletzten.'],
  ['Die Journalistin fragte, ob sei der Termin noch frei.',false,'<b>Falsch.</b> Nach „ob“ steht das Verb am Ende: …, ob der Termin noch frei <b>sei</b>.']
 ].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));

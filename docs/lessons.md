@@ -53,9 +53,12 @@ Take rules from a source you opened, and cite it in the lesson. In the cloud ses
 grammis.ids-mannheim.de, deutsch.lingolia.com, deutschegrammatik20.de, mein-deutschbuch.de, www.srf.ch, www.ch.ch, learngerman.dw.com, www.wirtschaftsdeutsch.de. Goethe,
 Wiktionary, Redensarten-Index and the Hueber PDFs refuse automated requests or lead elsewhere.
 
-On 26 December 2026 the central rule of nearly every lesson was compared with these pages (not „Hören im Meeting“ and „Lange Texte lesen“) and 14 statements were corrected.
+On 26 December 2026 the central rule of nearly every older lesson was compared with these pages (not „Hören im Meeting“ and „Lange Texte lesen“) and 14 statements were corrected;
+the 53 lessons added that day were written with an opened page for each rule, and a second reader checked them.
 Long lists were only sampled: verbs with preposition, noun-verb combinations, reflexive verbs with mir. Duden usually allows more than a textbook („wart!“ next to „warte!“, „trotz
 dem Regen“ in Switzerland), so check a form there before a question calls it wrong.
 
 **Still without a source:** „offline klären“; state verbs + Futur = usually an assumption; the Fugen-s and „-lich/-ig → -keit“ in „Wortbildung“; letter formulas in
-„Eine Beschwerde schreiben“; the dialect forms in „Schweizerdeutsch verstehen“; which idioms are too casual for work (Duden gives only the label).
+„Eine Beschwerde schreiben“; the dialect forms in „Schweizerdeutsch verstehen“; which idioms are too casual for work (Duden gives only the label). In the lessons of December 2026:
+„passt schon“ and the three groups in „Umgangssprache“, „Varia“ as the last item of an agenda, the order of the four questions in „Plural“, „daran sein, … zu“ in „Präsens“, learning aids
+such as „ch wie ein geflüstertes j“. The lesson words them softly.

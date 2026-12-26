@@ -43,6 +43,7 @@ const VERB={
 };
 DECK({
   id:'konnektoren', kind:'konn', tag:'Sätze verbinden',
+  late:'geschweige denn|insofern|beziehungsweise|darüber hinaus',
   title:'Konnektoren',
   subtitle:'weil, deshalb, trotzdem, denn … Wohin kommt danach das Verb? Tippe auf den richtigen Platz.',
   browseNote:'Drei Familien, drei Wortstellungen:<br><b>Position 0</b> (und, aber, denn, oder, sondern): … denn ich <b>bin</b> krank.<br>'+
@@ -60,7 +61,7 @@ DECK({
       ['da','sub','since, as','___ das Büro geschlossen ist, arbeiten wir von zu Hause.',['Denn','Deshalb','Trotzdem'],'Da'],
       ['deshalb','adv','therefore, that’s why','Der Test ist rot, ___ können wir nicht deployen.',['weil','denn','obwohl']],
       ['daher','adv','hence, therefore','Die Frist ist kurz, ___ brauchen wir Hilfe.',['denn','weil','dass']],
-      ['nämlich','adv','you see, namely','Ich kann nicht kommen. Ich bin ___ krank.',['denn','weil','obwohl'],undefined,'steht nie am Satzanfang, sondern nach dem Verb'],
+      ['nämlich','adv','you see, namely','Ich kann nicht kommen. Ich bin ___ krank.',['denn','weil','obwohl'],undefined,'steht nicht am Satzanfang, sondern nach dem Verb'],
       ['sodass','sub','so that (result)','Der Server war überlastet, ___ niemand arbeiten konnte.',['deshalb','denn','trotzdem']],
       ['folglich','adv','consequently','Der Vertrag läuft aus, ___ brauchen wir einen neuen.',['weil','denn','dass']]
     ]),

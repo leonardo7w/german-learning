@@ -5,6 +5,7 @@ DECK({
   id:'gender', kind:'gender', tag:'Substantive, Genus & Plural',
   title:'Der · Die · Das',
   steady:3,   // sure articles are left to Artikel-Blitz and the challenge; games/index.html counts the same way
+  late:'Schoß|Kapuze|Aufkleber|Kulanz|Kundschaft|Belegschaft|Befund|Schriftform|Rechtsmittelbelehrung|Einstufungstest|Prozentpunkt|Unterstrich|Doppelpunkt|Bindestrich|Silbe|Vorsilbe|Klammer|Aushang|Wortmeldung|Untertitel|Seilbahn|Verlängerungskabel|Akkuschrauber|Bohrmaschine|Rauchmelder|Dachterrasse|Geländer|Schlauch|Sperrung|Anwohner|Leine|Affe|Schildkröte|Lawine|Gletscher|Wärmepumpe|Sammelstelle|Umkleidekabine|Salbe|Pflichtenheft|Stundensatz|Inbetriebnahme|Krippe|Stipendium|Klausel|Aktie|Stimmzettel|Komitee|Vollmacht|Verstoß|Gründer|Milliarde',
   subtitle:'Neue Wörter mit Artikel und Plural. Die Farben helfen: der = blau, die = rot, das = grün.',
   tip:'Sitzt der Artikel, fragt das Spiel nur noch den Plural. Artikel auf Tempo übst du im <a href="blitz.html">Artikel-Blitz</a>.',
   browseNote:'Endungsregeln (lern das Muster, nicht jedes Wort): '+
@@ -94,7 +95,8 @@ DECK({
       ['Untertitel','der','Untertitel','subtitle','wie der Titel'],
       ['Kapitel','das','Kapitel','chapter'],
       ['Zeug','das',null,'stuff','umgangssprachlich'],
-      ['Quatsch','der',null,'nonsense','umgangssprachlich']
+      ['Quatsch','der',null,'nonsense','umgangssprachlich'],
+      ['Briefumschlag','der','Briefumschläge','envelope','CH meist: das Couvert']
     ]),
     ...N('Gefühle',[
       ['Freude','die','Freuden','joy, pleasure','-e → die · Freude an + Dat'],
@@ -253,7 +255,8 @@ DECK({
       ['Holzboden','der','Holzböden','wooden floor','wie der Boden'],
       ['Umbau','der','Umbauten','renovation, conversion'],
       ['Aushang','der','Aushänge','notice (on a board)'],
-      ['Flohmarkt','der','Flohmärkte','flea market','wie der Markt']
+      ['Flohmarkt','der','Flohmärkte','flea market','wie der Markt'],
+      ['Park','der','Parks','park','CH meist: die Pärke']
     ]),
     ...N('Reisen & Verkehr',[
       ['Auto','das','Autos','car'],
@@ -407,7 +410,8 @@ DECK({
       ['Entzündung','die','Entzündungen','inflammation','-ung → die'],
       ['Patient','der','Patienten','patient','n-Deklination: den Patienten'],
       ['Übelkeit','die',null,'nausea','-keit → die'],
-      ['Befund','der','Befunde','(medical) findings, result']
+      ['Befund','der','Befunde','(medical) findings, result'],
+      ['Lippe','die','Lippen','lip','-e → die']
     ]),
     ...N('Natur & Wetter',[
       ['Wetter','das',null,'weather','-er, aber das'],
@@ -477,7 +481,10 @@ DECK({
       ['Komma','das','Kommas','comma'],
       ['Bindestrich','der','Bindestriche','hyphen','wie der Strich'],
       ['Doppelpunkt','der','Doppelpunkte','colon','wie der Punkt'],
-      ['Abkürzung','die','Abkürzungen','abbreviation','-ung → die']
+      ['Abkürzung','die','Abkürzungen','abbreviation','-ung → die'],
+      ['Silbe','die','Silben','syllable','-e → die'],
+      ['Aussprache','die',null,'pronunciation','wie die Sprache'],
+      ['Punkt','der','Punkte','point; full stop']
     ]),
     ...N('Politik & Gesellschaft',[
       ['Initiative','die','Initiativen','initiative; popular initiative (vote)','-e → die'],
@@ -499,7 +506,10 @@ DECK({
       ['Öffentlichkeit','die',null,'(general) public','-keit → die'],
       ['Gleichberechtigung','die',null,'equal rights','-ung → die'],
       ['Umfrage','die','Umfragen','survey, poll','-e → die'],
-      ['Spende','die','Spenden','donation','-e → die']
+      ['Spende','die','Spenden','donation','-e → die'],
+      ['Vorlage','die','Vorlagen','proposal (put to the vote); template','-e → die'],
+      ['Komitee','das','Komitees','committee, campaign group'],
+      ['Kommentar','der','Kommentare','comment, opinion piece']
     ]),
     ...N('Wirtschaft & Recht',[
       ['Handel','der',null,'trade, commerce'],
@@ -644,7 +654,8 @@ DECK({
       ['Prozentpunkt','der','Prozentpunkte','percentage point','wie der Punkt'],
       ['Milliarde','die','Milliarden','billion (thousand million)','-e → die · die Billion = trillion'],
       ['Schritt','der','Schritte','step'],
-      ['Stand','der','Stände','status; stand (at a market)']
+      ['Stand','der','Stände','status; stand (at a market)'],
+      ['Verbindung','die','Verbindungen','connection','-ung → die']
     ]),
     ...N('Arbeit & Büro',[
       ['Stelle','die','Stellen','job, position','-e → die'],

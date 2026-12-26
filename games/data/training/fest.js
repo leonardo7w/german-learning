@@ -8,7 +8,7 @@ TRAINING('fest',{levels:[[
   [6,'w','Ich verstehe kein Englisch. ¦ Können Sie das bitte ___ Deutsch sagen?',['auf','im','zu'],'Die Sprache, in der jemand spricht → auf Deutsch.'],
   [7,'w','Wer ist dran? ¦ Sie sind ___ Reihe!',['an der','auf der','in die'],'Fest: an der Reihe sein.'],
   [8,'s','in oder auf?',{'in':['… der Zeitung','… dem Chat','… dem Vertrag'],'auf':['… dem Foto','… Seite zehn','… dem Bildschirm','… dem Plakat']},'Texte und Medien: in. Was man anschaut: auf.'],
-  [9,'s','Ich bin … ¦ zu oder an?',{'zu':['… Hause','… zweit','… Fuß'],'an':['… der Universität','… dem Schalter','… dem Computer']},'Feste Paare: zu. Man sitzt oder steht daran: an.'],
+  [9,'s','Ich bin …: zu oder an?',{'zu':['… Hause','… zweit','… Fuß'],'an':['… der Universität','… dem Schalter','… dem Computer']},'Feste Paare: zu. Man sitzt oder steht daran: an.'],
   [10,'p','Was gehört zusammen?',[['zum','ersten Mal'],['per','E-Mail'],['auf','jeden Fall'],['unter','anderem'],['bei der','Arbeit']],'Lern immer den ganzen Block.']
 ],[
   [101,'l','Das habe ich gestern ___ Fernsehen gesehen. <small>(ein Wort)</small>','im','Medien → im Fernsehen.'],

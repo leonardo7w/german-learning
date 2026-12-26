@@ -10,7 +10,8 @@
 <style>.zahl{font-size:1.9rem;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;line-height:1.1;margin:0!important}
 .bal{position:relative;height:18px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0} .bal i{display:block;height:100%;background:var(--c);border-radius:0 5px 5px 0}
 .bal b{position:absolute;top:0;bottom:0;width:2px;background:var(--bg)}
-#regler{width:100%;height:44px;margin:0;accent-color:var(--c2);cursor:pointer}
+.schieb{display:flex;gap:10px;align-items:center;margin:8px 0 12px} .schieb button{flex:none;width:44px;height:44px;font:inherit;font-size:1.3rem;font-weight:800;line-height:1;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
+#regler{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--c2);cursor:pointer}
 .takt{display:flex;gap:3px} .takt i{width:9px;height:14px;border-radius:2px;background:var(--line);flex:none} .takt i.an{background:var(--c)} .takt i:nth-child(8){margin-left:7px}
 .diagramm{display:block;width:100%;max-width:440px;margin:12px auto 4px;font-size:14px;fill:var(--ink)} .diagramm .m{fill:var(--muted)} .diagramm path{fill:var(--c2)} .diagramm line{stroke:var(--line);stroke-width:1.5}</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
@@ -34,9 +35,9 @@
 
   <div class="card">
     <h2><span class="n">i</span>Die Idee: Sag die Zahl, die man sich merkt</h2>
-    <p>Wie viele Gäste im Café zahlen mit dem Handy? Schieb den Regler langsam nach rechts und lies den Satz darunter mit. Achte auf die Stellen kurz vor und kurz nach der Hälfte.</p>
+    <p>Wie viele Gäste im Café zahlen mit dem Handy? Schieb den Regler langsam nach rechts und lies den Satz darunter mit. Mit − und + geht es in kleinen Schritten: Was passiert kurz vor und kurz nach der Hälfte?</p>
     <label for="regler"><b>Von 100 Gästen zahlen so viele mit dem Handy:</b></label>
-    <input id="regler" type="range" min="0" max="100" value="48">
+    <div class="schieb"><button type="button" data-schritt="-1" aria-label="ein Gast weniger">−</button><input id="regler" type="range" min="0" max="100" value="48"><button type="button" data-schritt="1" aria-label="ein Gast mehr">+</button></div>
     <div class="stage c2" id="bild" aria-live="polite" style="min-height:190px"></div>
     <div class="big-rule" style="margin-top:14px"><b>knapp</b> = ein bisschen weniger · <b>gut</b> = ein bisschen mehr<br><b>rund</b> = ungefähr, egal in welche Richtung</div>
     <div class="tip"><b>zahlt oder zahlen?</b> „Die Mehrheit der Gäste <b>zahlt</b> mit dem Handy“ und „Die Mehrheit der Gäste <b>zahlen</b> mit dem Handy“ sind beide richtig. Genauso bei „die Hälfte“ und „ein Drittel“.
@@ -69,8 +70,8 @@
     <p>Jedes Kästchen ist ein Tag, zusammen sind es zwei Wochen.</p>
     <table id="takte"></table>
     <div class="tip"><b>zweiwöchentlich</b> = alle zwei Wochen. <b>zweiwöchig</b> = zwei Wochen lang: eine zweiwöchige Reise.</div>
-    <div class="tip" style="margin-top:10px"><b>🇨🇭 Zahlen in der Schweiz:</b> Tausender trennt man oft mit einem Apostroph: <b>1’500 Franken</b>. Bei Preisen steht ein Punkt: <b>Fr. 12.50</b> oder <b>CHF 12.50</b>, gesprochen „zwölf Franken fünfzig“.
-      In Deutschland ist es umgekehrt: <b>1.500 €</b> sind tausendfünfhundert Euro, und beim Preis steht ein Komma: 12,50 €.</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Zahlen in der Schweiz:</b> Tausender trennt man oft mit einem Apostroph: <b>1’500 Franken</b>. Bei Preisen steht ein Punkt: <b>Fr. 12.50</b> oder <b>CHF 12.50</b>.
+      In Deutschland ist es oft umgekehrt: <b>1.500 €</b> sind tausendfünfhundert Euro, und beim Preis steht ein Komma: 12,50 €.</div>
   </div>
 
   <div class="card">
@@ -93,7 +94,7 @@
 
   <div class="card">
     <h2><span class="n">D</span>Szene: „Und was heißt das jetzt?“</h2>
-    <p>So viele Anfragen von Kunden hat euer Team bekommen. Im Mai kam die neue App, im Juni die ersten Korrekturen.</p>
+    <p>So viele Anfragen von Kunden hat euer Team bekommen. Im März kam die neue App, im Juni die ersten Korrekturen.</p>
     <svg class="diagramm" viewBox="0 0 320 206" role="img" aria-label="Kundenanfragen pro Monat: Januar 400, Februar 390, März 480, April 610, Mai 800, Juni 600"></svg>
     <div id="partD"></div>
   </div>
@@ -142,6 +143,7 @@
     <a href="https://www.duden.de/rechtschreibung/Prozentpunkt">Duden — Prozentpunkt</a> ·
     <a href="https://www.duden.de/rechtschreibung/Mehrheit">Duden — Mehrheit</a> ·
     <a href="https://grammis.ids-mannheim.de/fragen/3150">grammis — Verb nach „Mehrzahl“ und „Hälfte“</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/1626">grammis — Verb nach Prozenten</a> ·
     <a href="https://www.dwds.de/wb/all">DWDS — alle zwei Jahre</a> ·
     <a href="https://www.duden.de/rechtschreibung/zweiwoechentlich">Duden — zweiwöchentlich</a> ·
     <a href="https://www.duden.de/rechtschreibung/zweiwoechig">Duden — zweiwöchig</a> ·
@@ -166,15 +168,18 @@ function gesagt(p){   // [Wort davor, Menge, Verb im Singular?]
   if(p>97) return p<100?['fast','alle']:['','alle'];
   const b=BRUCH.reduce((x,y)=>Math.abs(y[0]-p)<Math.abs(x[0]-p)?y:x), d=p-b[0];
   if(Math.abs(d)<.5) return ['',b[1],b[2]];
-  return Math.abs(d)<=2?[d<0?'knapp':'gut',b[1],b[2]]:['rund',5*Math.round(p/5)+' Prozent'];
+  if(Math.abs(d)<=2) return [d<0?'knapp':'gut',b[1],b[2]];
+  return [p%5?'rund':'',5*Math.round(p/5)+' Prozent'];
 }
 const WARUM={knapp:'knapp: ein bisschen weniger',gut:'gut: ein bisschen mehr',rund:'rund: ungefähr so viel',nur:'nur: Das ist wenig.',fast:'fast: nicht ganz'};
 function zeig(){
   const p=+$('regler').value, [vor,menge,eins]=gesagt(p), wer=/niemand|alle/.test(menge)?'':' der Gäste', satz=(vor?vor+' ':'')+menge, gross=satz[0].toUpperCase()+satz.slice(1);
+  $('regler').setAttribute('aria-valuetext',p+' von 100');
   $('bild').innerHTML='<p class="zahl">'+p+' %</p><div class="bal" aria-hidden="true"><i style="width:'+p+'%"></i><b style="left:25%"></b><b style="left:50%"></b><b style="left:75%"></b></div>'+
-    '<p class="s"><mark>'+gross+'</mark>'+wer+' '+(eins?'zahlt':'zahlen')+' mit dem Handy.</p><p class="job">'+(WARUM[vor]||'Die Zahl passt fast genau.')+'</p>';
+    '<p class="s"><mark>'+gross+'</mark>'+wer+' '+(eins?'zahlt':'zahlen')+' mit dem Handy.</p><p class="job">'+(WARUM[vor]||(p===33||p===67?'Die Zahl passt fast genau.':'Die Zahl passt genau.'))+'</p>';
 }
 $('regler').addEventListener('input',zeig); zeig();
+document.querySelectorAll('[data-schritt]').forEach(b=>b.onclick=()=>{ $('regler').value=+$('regler').value+ +b.dataset.schritt; zeig(); });
 
 // Zwei Wochen als vierzehn Kästchen
 $('takte').innerHTML='<tr><th>So sagst du es</th><th>So sieht es aus</th></tr>'+[
@@ -198,7 +203,7 @@ wr('partB',[
  ['Die Zahl der Gäste ist von 200 ___ 250 gestiegen.','auf','von … <b>auf</b> …: Start und Ergebnis.'],
  ['Das Abo ist billiger geworden, von 60 auf 50 Franken. Der Preis ist also ___ 10 Franken gesunken.','um','10 Franken ist der Unterschied → <b>um</b>.'],
  ['Wir treffen uns am 3., am 17. und am 31. Mai, also alle ___ Wochen. <span class="ctx">(die Zahl)</span>','zwei|2','<b>alle zwei Wochen</b> = jede zweite Woche.'],
- ['Letzte Woche gab es 40 Fehler, diese Woche nur noch 20. Die Zahl hat sich ___.','halbiert','<b>sich halbieren</b>: Es sind nur noch halb so viele.']
+ ['Letzte Woche gab es 40 Fehler, diese Woche nur noch 20. Die Zahl hat sich ___. <span class="ctx">(ein Verb, das genau sagt, wie stark)</span>','halbiert','<b>sich halbieren</b>: Es sind nur noch halb so viele. „Verringert“ stimmt auch, sagt aber nicht, wie stark.']
 ]);
 
 rf('partC',[
@@ -213,21 +218,21 @@ mc('partD',[
 ]);
 wr('partD',[
  ['Im Februar waren es ___ 400 Anfragen. <span class="ctx">(ein bisschen weniger · ein Wort)</span>','knapp|fast|beinahe|nahezu','390 ist ein bisschen weniger als 400 → <b>knapp</b> 400. „Fast 400“ geht auch.'],
- ['Von Januar bis Mai hat sich die Zahl der Anfragen ___.','verdoppelt','400 → 800: <b>sich verdoppeln</b>. Hier fällt der Satz viel stärker auf als die zwei Zahlen.']
+ ['Von Januar bis Mai hat sich die Zahl der Anfragen ___. <span class="ctx">(ein Verb, das genau sagt, wie stark)</span>','verdoppelt','400 → 800: <b>sich verdoppeln</b>. Das merkt man sich leichter als die zwei Zahlen.']
 ]);
 mc('partD',[
  ['Vergleich den April mit dem Januar. Was stimmt?',['Es waren rund 50 Prozent mehr.','Es waren gut doppelt so viele.','Es waren rund 200 Prozent mehr.'],0,'Die Hälfte von 400 ist 200, und 400 + 200 = 600. 610 liegt gleich daneben → <b>rund 50 Prozent mehr</b>.'],
  ['Deine Chefin sagt: „Bitte in einem Satz.“ Was antwortest du?',['„400, 390, 480, 610, 800 und zuletzt 600.“','„Bis Mai doppelt so viele, seitdem ein Viertel weniger.“','„Im Mai ist die Zahl um 800 auf 600 gestiegen.“'],1,'Zwei Bewegungen, zwei Vergleiche. Von 800 auf 600 ist genau <b>ein Viertel weniger</b>. Die einzelnen Zahlen stehen ja schon an der Wand.']
 ]);
 
-sprich('sprechen',{auftrag:'<p>Schau auf die Grafik oben. <b>Erklär sie deinem Team</b> in vier bis fünf Sätzen: Worum geht es? Was ist bis Mai passiert, und warum? Was war im Juni? Benutz <b>knapp, gut oder rund</b> und mindestens einmal <b>um</b> oder <b>auf</b>.</p>',zeit:45,
+sprich('sprechen',{auftrag:'<p>Schau auf die Grafik oben. <b>Erklär sie deinem Team</b> in sechs bis sieben Sätzen: Worum geht es? Was ist bis Mai passiert, und warum? Was war im Juni? Benutz <b>knapp, gut oder rund</b> und mindestens einmal <b>um</b> oder <b>auf</b>.</p>',zeit:45,
  hilfe:['Hier sieht man …','Am Anfang lagen wir bei …','Bis Mai hat sich …','Im Juni ist die Zahl um … auf …','Das liegt an …'],
  muster:'Hier sieht man, wie viele Anfragen wir pro Monat bekommen haben. Am Anfang lagen wir bei rund vierhundert. Dann ging es nach oben, und bis Mai hat sich die Zahl verdoppelt, auf achthundert. Das liegt natürlich an der neuen App. Im Juni waren es wieder ein Viertel weniger, also sechshundert. Das ist schon besser, aber immer noch gut die Hälfte mehr als im Februar. Ich denke, im Juli sehen wir, ob die Korrekturen wirklich helfen.',
  achte:'Hast du verglichen, statt alle sechs Zahlen vorzulesen?'});
 sprich('sprechen2',{auftrag:'<p>Jemand fragt dich beim Mittagessen, wie deine Woche aussieht. <b>Erzähl ungefähr, ohne genaue Zahlen:</b> Wie oft bist du im Büro? Wie lange dauert dein Weg? Wie viel Zeit sitzt du in Sitzungen? Was machst du nur alle zwei Wochen?</p>',zeit:30,
  hilfe:['… Mal pro Woche','knapp / gut eine … Stunde','rund ein Drittel meiner Zeit','jeden zweiten …','alle zwei Wochen'],
  muster:'Also, im Büro bin ich dreimal pro Woche, meistens Dienstag bis Donnerstag. Der Weg dauert eine knappe halbe Stunde, das geht. Ich sitze schon viel in Sitzungen, so rund ein Drittel der Zeit. Sport mache ich jeden zweiten Tag, na ja, wenn es gut läuft. Und alle zwei Wochen treffe ich abends ein paar Leute zum Kochen.',
- achte:'Hast du mindestens dreimal ungefähr gesprochen, mit knapp, gut oder rund?'});
+ achte:'Hast du mindestens zweimal knapp, gut oder rund benutzt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

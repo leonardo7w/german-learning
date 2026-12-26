@@ -12,7 +12,7 @@ TRAINING('zudem',{levels:[[
   [101,'l','Das Museum war zu. ___ sind wir ins Kino gegangen. <small>(als Ersatz · ein Wort)</small>','Stattdessen|Dafür','Kein Museum, sondern Kino → stattdessen.'],
   [102,'l','Der Film war spannend, wobei er mir am Ende zu lang ___. <small>(sein · Präteritum)</small>','war','Nach „wobei“ steht das Verb am Ende.'],
   [103,'l','Die Lampe spart Strom. Zudem ___ länger als die alte. <small>(sie / halten · Präsens · zwei Wörter)</small>','hält sie','Nach „zudem“ kommt sofort das Verb, dann erst „sie“.'],
-  [104,'l','Nimm eine Jacke mit. Am Abend ___ dort kühl. <small>(es / werden / nämlich · Präsens · drei Wörter)</small>','wird es nämlich','Position 1 ist besetzt, dann kommt das Verb, dann „es“, dann „nämlich“.'],
+  [104,'l','Nimm eine Jacke mit. Am Abend ___ ziemlich kühl. <small>(es / werden / nämlich · Präsens · drei Wörter)</small>','wird es nämlich','Position 1 ist besetzt, dann kommt das Verb, dann „es“, dann „nämlich“.'],
   [105,'b','Früher hast du jeden Abend ferngesehen.','Stattdessen / gehe / ich / jetzt / eine Stunde / spazieren.','Stattdessen steht auf Position 1, danach kommt sofort das Verb.',['Stattdessen / gehe / ich / eine Stunde / jetzt / spazieren.']],
   [106,'b','Dein Urteil über den Sprachkurs: gut, aber …','Der Kurs / war / gut, / wobei / die Gruppe / zu groß / war.','Nach „wobei“ geht das Verb ans Ende.'],
   [107,'b','Du entschuldigst dich, weil du nicht telefonieren kannst.','Mein Handy / ist / nämlich / ins Wasser / gefallen.','Zuerst das Verb, dann „nämlich“.'],

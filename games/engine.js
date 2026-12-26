@@ -189,6 +189,7 @@
        konn     q = connector, t = word-order type, en, s = sentence with ___, d = [wrong…], note?, v? = see PLACE
        gen      anything; deck.make(it) must return the ask() object, deck.browse(box) the Liste HTML
      deck.tip = HTML below the options of the start screen. extra:true on a card: its typing task only comes when the learner chooses the topic.
+     deck.late = 'id|id|…': rarer words; as new cards they come after all the others.
      deck.steady = n: from box n on, the mixed round no longer asks the first task of a card.
      ----------------------------------------------------------------------- */
   const TWO_WAY=['an','auf','hinter','in','neben','über','unter','vor','zwischen'];
@@ -446,9 +447,10 @@
     }
   };
   window.DECK=cfg=>{
-    const extra=(table,it)=>((DG.answers||{})[table]||{})[cfg.id]&&DG.answers[table][cfg.id][it.id];
+    const extra=(table,it)=>((DG.answers||{})[table]||{})[cfg.id]&&DG.answers[table][cfg.id][it.id], late=new Set((cfg.late||'').split('|'));
     cfg.items.forEach(it=>{
       if(it.q==null) it.q=it.id;
+      if(late.has(it.id)) it.late=true;
       const eg=extra('hint',it), no=cfg.kind==='prep'&&extra('no',it);
       ['same','alt','opp'].forEach(k=>{ const v=extra(k,it); if(v) it[k]=v; });
       if(eg) it.eg=eg; if(no) it.no=(it.no||[]).concat(no);
@@ -479,8 +481,8 @@
     function pick(how,ahead){
       const all=shuffle(pool(how)), known=all.filter(box), out=[], later=[], used=new Set(); let write=0;
       const due=(ahead?known:known.filter(t=>P.isDue(t.cid))).sort((a,b)=>box(a)-box(b));
-      // A new plural or participle only comes when the word itself is known; then it goes before new words.
-      const fresh=ahead?[]:all.filter(t=>!box(t)&&(how||!t.typing||t.it.noquiz||P.box(t.it.id)>1)).sort((a,b)=>b.typing-a.typing);
+      // A new plural or participle only comes when the word itself is known; then it goes before new words. Rarer words come last.
+      const fresh=ahead?[]:all.filter(t=>!box(t)&&(how||!t.typing||t.it.noquiz||P.box(t.it.id)>1)).sort((a,b)=>b.typing-a.typing||!!a.it.late-!!b.it.late);
       for(const t of due.concat(fresh)){
         if(out.length===SIZE) break;
         let m=how||mode(t);

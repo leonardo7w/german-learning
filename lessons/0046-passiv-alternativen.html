@@ -183,8 +183,8 @@ const B=$('partB');
 // C — Finde den Fehler
 const C=$('partC');
 [
- ['Das Fenster lässt sich nicht zu öffnen.',false,'<b>Falsch.</b> Nach „sich lassen“ steht kein „zu“: Das Fenster lässt sich nicht <b>öffnen</b>. Mit „sein“ wäre „zu“ richtig: Das Fenster ist nicht zu öffnen.'],
  ['Deine Schrift ist kaum zu lesen.',true,'<b>Richtig.</b> „Sein + zu“ heißt hier „können“: Man kann sie kaum lesen. In dieser Bedeutung ist die Form auch im Alltag normal.'],
+ ['Das Fenster lässt sich nicht zu öffnen.',false,'<b>Falsch.</b> Nach „sich lassen“ steht kein „zu“: Das Fenster lässt sich nicht <b>öffnen</b>. Mit „sein“ wäre „zu“ richtig: Das Fenster ist nicht zu öffnen.'],
  ['Das Protokoll muss noch unterschreiben werden.',false,'<b>Falsch.</b> Vor „werden“ steht im Passiv das Partizip II: Das Protokoll muss noch <b>unterschrieben</b> werden.'],
  ['Der Termin hätte verschoben werden können.',true,'<b>Richtig.</b> hätte + Partizip II + werden + Modalverb. Es war möglich, aber es ist nicht passiert.']
 ].forEach(([p,ok,e])=>makeMC(C,{prompt:'„'+p+'“',options:tf(ok),explain:e}));

@@ -22,6 +22,7 @@ module.exports=async(t,T)=>{
     p.levels.flat().forEach(x=>{ const id=s.t+' '+x[0], no=m=>T(false,id+': '+m), all=JSON.stringify(x), gaps=(String(x[2]).match(/___/g)||[]).length, same=x[2]+JSON.stringify(x[3]);
       T(!nums.includes(x[0]),id+': number used twice'); nums.push(x[0]); if(seen.has(same)) no('same exercise twice'); seen.add(same);
       if((all.match(/„/g)||[]).length!==(all.match(/“/g)||[]).length) no('a quotation mark is missing');
+      if(!'wl'.includes(x[1])&&all.includes('¦')) no('„¦“ is shown as a character here, only w and l split at it');
       if(!'wlsbfpt'.includes(x[1])) return no('unknown kind '+x[1]); if('wlsb'.includes(x[1])&&!x[4]) no('no explanation');
       if(x[1]==='w'){ if(x[3].length<3||twice(x[3].map(norm))) no('needs three different options'); if(gaps>1) no('more than one gap'); }
       if(x[1]==='l'&&[].concat(x[3]).length!==gaps) no(gaps+' gaps, '+[].concat(x[3]).length+' answers');
