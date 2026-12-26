@@ -191,7 +191,7 @@
       <li>„Schreib mir fünf kurze Sätze ohne Partikel. Ich setze eine ein und erkläre, wie es jetzt klingt.“</li>
       <li>„Spiel einen Nachbarn im Treppenhaus. Ich stelle dir Fragen mit <i>denn</i> und <i>eigentlich</i>.“</li>
       <li>„Was ist der Unterschied zwischen <i>Komm mal!</i>, <i>Komm doch!</i> und <i>Komm schon!</i>?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -221,11 +221,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -234,7 +234,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -330,7 +330,7 @@ wr('partD',[['Oben hast du die Hände voll. Du rufst: „Philipp, halt mir ___ k
 mc('partD',[['Am Abend schreibst du für Elif eine E-Mail an die Hausverwaltung. Welcher Text passt?',['Der Lift ist ja seit Samstag kaputt. Schicken Sie doch mal jemanden!','Der Lift ist seit Samstag defekt. Ich bitte Sie, ihn bald zu reparieren.','Der Lift ist halt seit Samstag kaputt. Kommt denn niemand vorbei?'],1,'In einer offiziellen E-Mail lässt man die Partikeln weg. Mit „ja“, „halt“ und „doch mal“ klingt es wie ein Gespräch im Treppenhaus.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

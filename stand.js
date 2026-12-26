@@ -1,4 +1,4 @@
-/* Hub only: result of every lesson in its tile, the card „Dein Stand“ with up to three hints, export and import.
+/* Hub only: result of every lesson in its tile, the card „Dein Stand“ (first the way forward as a button, then up to two hints), export and import.
    Data and rules: fortschritt.js. The course (order, names, practice links) is read from the tiles of the page itself. */
 (()=>{
 'use strict';
@@ -9,6 +9,7 @@ const style=el('style','',`
 #stand{margin:18px 0 0;background:var(--bg,#fff);border:1px solid var(--line,#e6e9f2);border-radius:14px;padding:4px 18px;scroll-margin-top:12px}
 #stand h2{border:0;margin:12px 0 0;padding:0} #stand ul{list-style:none;margin:0;padding:0 0 6px}
 #stand li{padding:9px 0;border-bottom:1px solid var(--line,#e6e9f2);font-size:.97rem} #stand li:last-child{border:0} #stand li a{display:inline-block;font-weight:700;color:var(--accent,#1f5fb0);margin-right:16px;padding:4px 0}
+#stand li a.haupt{background:var(--accent,#1f5fb0);color:var(--on,#fff);text-decoration:none;border-radius:10px;padding:10px 18px;margin:7px 16px 3px 0;min-height:44px;line-height:1.5}
 #stand summary{cursor:pointer;font-weight:700;font-size:.95rem;color:var(--accent,#1f5fb0);padding:10px 0;min-height:44px} #stand ul+details{border-top:1px solid var(--line,#e6e9f2)}
 #stand details p{margin:0 0 10px;font-size:.93rem} #stand .fs-klein{color:var(--muted,#5b6172);font-size:.88rem} #stand .fs-klein:empty{display:none}
 #stand button{font:inherit;font-size:.93rem;font-weight:700;color:var(--accent,#1f5fb0);background:var(--bg,#fff);border:1.5px solid var(--accent,#1f5fb0);border-radius:10px;padding:8px 14px;min-height:44px;margin:0 8px 8px 0;cursor:pointer}
@@ -39,12 +40,12 @@ const liste=el('div'), msg=el('p','fs-klein'), mehr=el('details'); msg.setAttrib
 function zeigeListe(){
   liste.textContent=''; const e=S.empfehlung(S.lies,kurs); if(!e.length) return;
   liste.append(el('h2','','Dein Stand')); const ul=el('ul'); liste.append(ul);
-  e.forEach(x=>{ const li=el('li'), [a,b,c]=S.satz(x); li.append(a,el('b','',b),c||'',el('br')); x.links.forEach(([h,t])=>{ const l=el('a','',t+' →'); l.href=h; li.append(l); }); ul.append(li); });
+  e.forEach(x=>{ const li=el('li'), [a,b,c]=S.satz(x); li.append(a,el('b','',b),c||'',el('br')); x.links.forEach(([h,t],i)=>{ const l=el('a',x.weg&&!i?'haupt':'',t+' →'); l.href=h; li.append(l); }); ul.append(li); });
 }
 const zeige=()=>{ try{ zeigeKacheln(); zeigeTeile(); zeigeListe(); }catch(e){} };
 
 function bauen(){
-  if(!S.geht()){ box.append(el('p','fs-klein','Dein Browser speichert hier nichts. Du kannst alles benutzen, aber dein Lernstand geht beim Schließen verloren.')); return; }
+  if(!S.geht()){ box.append(liste,el('p','fs-klein','Dein Browser speichert hier nichts. Du kannst alles benutzen, aber dein Lernstand geht beim Schließen verloren.')); return; }
   const knopf=(t,fn,haupt)=>{ const b=el('button',haupt?'haupt':'',t); b.onclick=fn; return b; }, reihe=el('div'), wahl=el('input'); wahl.type='file'; wahl.hidden=true;
   mehr.append(el('summary','','Lernstand für deinen Lehrer speichern'),el('p','','Lade die Datei herunter und gib sie deinem Lehrer im Chat. Er sieht dann deine Ergebnisse und deine Fehler und sagt dir, was du üben solltest. Mit derselben Datei kannst du deinen Stand auch auf ein anderes Gerät holen.'),reihe,msg,
     el('p','fs-klein','Nichts wird automatisch verschickt. In der Datei stehen deine Antworten und deine Notizen zu den Lektionen.'),wahl);

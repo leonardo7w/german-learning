@@ -190,7 +190,7 @@
       <li>„Beschreib mir ein leeres Zimmer. Ich sage, was dort passiert sein <i>muss</i> und was passiert sein <i>könnte</i>.“</li>
       <li>„Erzähl mir drei Gerüchte über eine erfundene Firma. Ich gebe sie mit <i>soll</i> weiter.“</li>
       <li>„Wann klingt <i>dürfte</i> natürlich, und wann sage ich lieber <i>wahrscheinlich</i>?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -222,11 +222,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -235,7 +235,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -336,7 +336,7 @@ mc('partD',[
 wr('partD',[['Am Ende ist klar: Es war ein automatisches Update. „Zum Glück war es mitten in der Nacht. Am Tag ___ wir viele Kunden verlieren können.“ <span class="ctx">(Es ist nicht passiert · ein Wort)</span>','hätten','Möglich, aber nicht passiert → <b>hätten</b> … verlieren können.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

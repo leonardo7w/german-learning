@@ -35,7 +35,7 @@ DG.challenge={
       loesen2 klären beheben reparieren erledigen
       vorschlagen empfehlen raten vermuten
       verbieten ablehnen verhindern
-      verlangen zwingen fragen
+      verlangen fordern zwingen fragen
       zugeben bestätigen behaupten sagen sagen2
       zurückrufen telefonieren2 antworten melden2
       bringen mitbringen
@@ -92,7 +92,7 @@ DG.challenge={
       verlassen lassen gehen kündigen umziehen2
       wünschen hoffen verlangen
       sich-wohlfuehlen sich-fühlen genießen gefallen
-      bestehen verlangen schaffen gelingen
+      bestehen verlangen fordern schaffen gelingen
       senken sinken abnehmen sparen
       sperren schließen verhindern verbieten
       verschicken weiterleiten beilegen übertragen

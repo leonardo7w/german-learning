@@ -188,7 +188,7 @@
       <li>„Gib mir fünf Sätze mit <i>es</i> am Anfang. Ich stelle sie um.“</li>
       <li>„Frag mich, worum es in meinen letzten drei Filmen oder Büchern geht.“</li>
       <li>„Welches <i>es</i> ist das? Ich schicke dir Sätze aus einer E-Mail.“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -220,11 +220,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -233,7 +233,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -335,7 +335,7 @@ mc('partD',[
 wr('partD',[['Dann öffnet Frau Amsler das Paket und lacht: „Alles gut! Dabei handelt ___ sich um meine neue Zahnbürste. Sie ist wohl auf dem Weg angegangen.“ <span class="ctx">(ein Wort)</span>','es','<b>Es</b> handelt sich um: „Es“ gehört fest dazu, auch wenn „dabei“ vorn steht.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

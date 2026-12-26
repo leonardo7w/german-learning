@@ -40,10 +40,13 @@
   - Two small rounds, about 3 minutes. Eight formats: `detektiv` (who does what to whom), `fehler` (mistakes in a short text), `kette` (one noun through
     five steps), `ausreisser` (odd one out), `tempo` (45 seconds, or without a clock), `rueckwaerts` (find the question), `kiste` (gap story with
     a box of words), `bild` (picture: Wohin or Wo).
-  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=4"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
+  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=…"></script>` (with the `?v=` of the other lessons), then `Aufwaermen('kette','fehler');`. Give each lesson a
     **different pair**, not the one of its neighbours; the pairs are listed in the table of the teaching sequence.
-  - Unseen tasks come first (`localStorage` key `deutsch:aufwaermen`), so a second visit shows other content. "Noch eine Runde" plays a new format.
-  - It has its own result and does **not** count for the points of the lesson. A weak result links to the checkpoint of part 1.
+  - Unseen tasks come first (`localStorage` key `deutsch:aufwaermen`); a task counts as seen when the first answer of its round is given, not when it is drawn.
+    Up to half of a round are tasks that went wrong earlier and were not right twice since then (`offen()` reads the mistakes in `deutsch:verlauf:aufwaermen`,
+    so the ids passed to `merk()` must keep starting with the first field of the task). "Noch eine Runde" plays a new format.
+  - It has its own result and does **not** count for the points of the lesson. A weak result links to the checkpoint of part 1, which takes only the
+    lessons the user already knows (see "Practice stops").
   - Keep it fresh: add tasks to the lists at the top of the file (same one-right-answer rule as in the games) and raise `?v=` in all lessons.
   - Lektion 01–03 (they teach exactly this; the user wanted none in 02) have no warm-up.
 - **Mixed review:** it is practice, never a lesson. Point the user to the checkpoint of part 1 (`games/training.html?z=1`) or „Heute wiederholen“ between
@@ -73,9 +76,12 @@ exists only in the browser the user learns with. Then run:
   outcomes, and per missed question the text (marked words in `[ ]`), the answers given, the right one and when. Not recorded: flashcards and step displays inside lessons,
   time per question, right answers of the games.
 - **Rating:** three taps and a free text at the end of each lesson (difficulty, explanations clear, length), changeable at any time; one tap per level after a practice round.
-- **Hints on the hub** („Dein Stand“, at most three lines; rules at `empfehlung()` in `fortschritt.js`): *Das wackelt* = under 70 % right in the newest result with at least
-  8 answers (a whole lesson, or the last 12 answers of a practice stop or game; the newer of lesson and practice counts); *noch offen* = a lesson that was begun;
-  *heute fällig* = due practice exercises; *als Nächstes* = the next lesson, only when nothing else applies. Too little data = no line.
+- **Hints on the hub** („Dein Stand“, at most three lines; rules at `empfehlung()` in `fortschritt.js`). The **first line is always the way forward** and its first
+  link is a button: nothing used yet → *Fang hier an: Lektion 01*; the lesson used last has open questions → *noch N Fragen offen, Weitermachen*; it is finished and its
+  own practice pack is untouched → *Jetzt die Übung dazu* (second link: the next lesson; after a weak lesson its *Das wackelt* line stands here); otherwise *Als Nächstes* = the first lesson not begun after the one used last.
+  Below it at most two: *Heute wiederholen* = today's portion of practice exercises (see "Practice stops"; not shown when a round was finished today) and
+  *Das wackelt* = under 70 % right in the newest result with at least 8 answers (a whole lesson, or the last 12 answers of a practice stop or game; the newer of
+  lesson and practice counts; not for the lesson of the first line).
 
 Files: `fortschritt.js` (storage, rules, export and import; also used by the script), `lessons/merken.js` (lessons), `stand.js` (hub), hooks in `lessons/warmup.js` and in
 `DG.logAnswer(info)` of the games. The comments at the top of these files describe the format in full. In short:
@@ -84,7 +90,7 @@ Files: `fortschritt.js` (storage, rules, export and import; also used by the scr
 | --- | --- |
 | `deutsch:lektion:<slug>` | `a` answers of the current run by question, `alt` earlier runs `[from, to, right, answered, questions, seconds]`, `s` active seconds, `um` rating |
 | `deutsch:verlauf:<source>` | `d` right/wrong per day, `z` last 30 outcomes, `u` per part/level/mode, `m` missed questions; source = `lektion:<slug>`, `uebung:<topic>`, `karten:<deck>`, `spiel:<name>`, `aufwaermen` |
-| `deutschgame:*`, `deutsch:aufwaermen` | card boxes, due dates, stars; warm-up tasks already seen |
+| `deutschgame:*`, `deutsch:aufwaermen` | card boxes, due dates, stars, `deutschgame:training:heute` (day of the last finished round „Heute wiederholen“); warm-up tasks already seen |
 
 The file is `{format:"deutsch-lernstand", version:1, erstellt, daten:{key: value}}`. Loading it replaces everything, after a question, and can be undone.
 The user reset the progress when this was introduced (December 2026), so there is no code for older data.
@@ -113,7 +119,8 @@ The user reset the progress when this was introduced (December 2026), so there i
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=14`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=15`); boxes 1–5 come back after 0/1/3/7/21 days. This holds for the card games; the practice stops
+  use the same boxes with their own rule (see "Practice stops").
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
@@ -149,13 +156,22 @@ The user reset the progress when this was introduced (December 2026), so there i
   others (23, 27, 28, 53) lead to the game made for them. Each part of the course ends with a „Zwischenstopp“ (12 mixed exercises).
 - Three levels per pack: **Erkennen** (choose, sort, match), **Anwenden** (type, build sentences, find a mistake), **Profi** (whole texts, fine
   differences). Rounds of 8, star from 6 right. Preposition packs hold 33–34 exercises, most others 24; 1,388 in total.
+- **What comes back** (December 2026; before, every exercise returned after 1, 3, 7 and 21 days, about 120 repetitions per lesson against 12 per round: the pile
+  reached 327 after two weeks and nothing was ever repeated after a week). Now, in `note()` of `training.js`: right at first sight → box 5 = done. Wrong → box 1,
+  back from the **next day**; right then → box 4, once more a **week later**; right again → box 5; wrong at any time → box 1. Box 5 is never due; 21 days after its
+  last answer it may come as a **refresher**. „Heute wiederholen“ is one **portion of at most 12**: first the due ones (up to 8 from boxes 1–2, the rest 3–4, the
+  longest waiting first), free places are filled with refreshers (★★ and ★★★ before ★, the longest not seen first). Hub, overview and arcade tile show the size of
+  the portion with a time („12 Aufgaben, etwa 5 Minuten“), only when something is due; `STAND.wiederholen()` in `fortschritt.js` is the one place that counts.
+  A lesson costs about 12 later answers, so one round a day keeps up even with a lesson a day (checked with a day-by-day model in the review).
+- A checkpoint opened before the end of its part (`?z=1` from a weak warm-up) takes only the topics whose lesson is begun or whose pack was practised, if there
+  are three or more; it then gives no star.
 - **The user will ask to adjust the difficulty after trying the lessons.** Where to turn: add or move exercises in `games/data/training/<topic>.js`
   (levels are three plain lists); round length, star threshold and level names are constants at the top of `games/training.js`.
 - Files: `training.js` (engine; the comment at the top explains the seven exercise types `w l s b f p t`), `training-bilder.js` (drawings, the place
   atlas and the house for hin/her), `data/training/index.js` (order of the stops, names, counts), `data/training/<topic>.js`.
 - The number of an exercise is **permanent** (progress is stored as `<topic>.<number>` in `deutschgame:training`): new ones get a new number, and the
   counts `c:[…]` in `index.js` must be changed too. Stars are in `deutschgame:training:best`.
-- Addresses: `?t=<topic>`, `?z=<part>`, `?t=heute` (everything due), nothing = overview.
+- Addresses: `?t=<topic>`, `?z=<part>`, `?t=heute` (today's portion; refreshers only, if nothing is due), nothing = overview.
 
 `zeitmaschine.html` and `modalverben.html` share `games/vergleich.js` (tabs, practice rounds, deep links). A further
 comparison game needs a data file, its own views and `DG.compare({…})`.
@@ -203,9 +219,9 @@ The learning records and the score log above use the **first** numbers. How they
 | --- | --- | --- | --- | --- | --- |
 | | **Teil 1: Fälle & Endungen** | | | | |
 | 01 | Die vier Fälle | wer / wen / wem / wessen | – | `faelle`, gender, blitz | score not reported |
-| 02 | Präpositionen & Fälle | three groups, Wohin/Wo | – | `wechsel` | done, 27/28 |
-| 03 | Adjektivendungen | the signal appears exactly once | – | `endung`, endungen | done, 38/40 |
-| 04 | Artikelwörter | der-words, ein-words | kette + ausreisser | `artikel` | done, 19/26 |
+| 02 | Präpositionen & Fälle | three groups, Wohin/Wo | – | `wechsel` | done, 27/28 (old version) |
+| 03 | Adjektivendungen | the signal appears exactly once | – | `endung`, endungen | done, 38/40 (old version) |
+| 04 | Artikelwörter | der-words, ein-words | kette + ausreisser | `artikel` | done, 19/26 (old version) |
 | 05 | Pronomen & Objekte | person before thing, but a short pronoun jumps forward | ausreisser + kiste | `pronomen` | new |
 | 06 | n-Deklination | some masculine nouns take -(e)n everywhere except in the nominative singular | detektiv + bild | `ndekl` | new |
 | 07 | Vergleiche | so … wie, -er als, am -sten | fehler + tempo | `vergleich` | new |
@@ -274,6 +290,16 @@ The learning records and the score log above use the **first** numbers. How they
   suggest one lesson per session, then its practice stop (first star), and the checkpoint of the part or „Heute wiederholen“ in between.
 - **Model for new lessons:** `lessons/0031-bedingungen.html`: goal, shared warm-up, idea with a `steps(…)` stage, contrast pairs (`.duo`), one
   table, then A choose, B write (`makeGap`, accepts ae/oe/ue/ss), C find the mistake, D scene; about 17 questions besides the warm-up, 5+ to write.
+- **Rules for questions in lessons** (review of December 2026):
+  - A hint in grey never names the case or the ending. It gives the gender („(maskulin)“, „(das Team)“) or the base form („(erfahren)“), nothing that solves the question.
+  - Every lesson has at least one part in which the answer is typed (`wr`/`makeGap`), and the right answers of a part follow no rhythm (not R F R F, not A D A D).
+  - In German text for the learner: Nomen and Fall, not Substantiv and Kasus.
+  - All 58 lessons have the same helper block (`let score=0` … `const tf=`), copied from Lektion 05. Lessons 01–04, 23, 27 and 28 were changed to it in December 2026;
+    Lektion 03 was cut from 40 to 21 questions.
+  - The verdict in the score bar counts answered questions only and stays „—“ until five are answered (🏆 stark from 90 %, 💪 sicher from 75 %, 📈 auf gutem Weg
+    from 50 %, 🌱 weiter üben).
+  - Under the result, „Dein Rückblick“ (`merken.js`) shows the button „🎯 Jetzt üben: …“. Link and name come from the first 🎯 link of the box „Jetzt vertiefen“,
+    so a new lesson only needs that box.
 - The hub shows the ten parts closed; the part with the lesson used last is open (`stand.js`).
 - To insert a lesson later, renumber the files behind it, or add it as a new part at the end. Also change: the navigation of both neighbours, the
   label, the cheat sheet number, the hub, links in `games/`, `games/data/training/index.js`, and `404.html`.

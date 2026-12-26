@@ -180,7 +180,7 @@
       <li>„Hier ist ein Artikel, den ich lesen muss. Stell mir drei Fragen dazu, bevor ich ihn lese.“</li>
       <li>„Ich habe dieses Wort geraten: ___. Stimmt meine Idee?“</li>
       <li>„Gib mir einen Text mit Signalwörtern, und ich sage, was nach jedem Wort kommt.“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -212,11 +212,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -225,7 +225,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -340,7 +340,7 @@ wr('partD',[['Was fordert die Autorin? Die Stadt soll einen Teil der ___ bezahle
 mc('partD',[['Welcher Satz fasst den ganzen Artikel am besten zusammen?',['Der Leihladen hatte zu viele Verluste und musste deshalb schließen.','Man sollte keine Bohrmaschine kaufen, weil das schlecht für das Klima ist.','Der Leihladen läuft gut, aber er braucht neue Helfer und Unterstützung von der Stadt.'],2,'Dieser Satz passt zu Absatz 3 (Es fehlen Helfer) und Absatz 4 (Die Stadt soll mitzahlen). Der Laden ist <b>nicht</b> geschlossen, und gegen das Kaufen sagt die Autorin nichts.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

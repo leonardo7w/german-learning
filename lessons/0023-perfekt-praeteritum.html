@@ -63,8 +63,8 @@
     padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
   .score b{color:var(--ink);}
   .fcgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:8px;}
-  .fc{perspective:600px; height:86px; cursor:pointer;}
-  .fc-inner{position:relative; width:100%; height:100%; transition:transform .4s; transform-style:preserve-3d;}
+  .fc{font:inherit; color:inherit; background:none; border:0; padding:0; perspective:600px; height:86px; cursor:pointer;}
+  .fc-inner{display:block; position:relative; width:100%; height:100%; transition:transform .4s; transform-style:preserve-3d;}
   .fc.flip .fc-inner{transform:rotateY(180deg);}
   .fc-face{position:absolute; inset:0; backface-visibility:hidden; display:grid; place-items:center;
     border-radius:10px; border:1.5px solid var(--line); padding:6px; text-align:center; font-size:.9rem; font-weight:700;}
@@ -80,6 +80,11 @@
   .related a{color:var(--accent);}
   footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
   /* phones: tighter tables, and scroll inside the table rather than the page */
   @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
@@ -207,7 +212,7 @@
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>Partizip II bilden</h2>
+    <h2><span class="n">C</span>Schreib das Partizip II</h2>
     <p>Achte auf <b>-ieren</b>, untrennbare und trennbare Vorsilben.</p>
     <div id="partC"></div>
   </div>
@@ -236,7 +241,7 @@
       <li>„Gib mir 10 unregelmäßige Verben und frag mich das Partizip II ab.“</li>
       <li>„Lass uns ein Standup auf Deutsch simulieren — ich erzähle von gestern.“</li>
       <li>„Warum heißt es <i>ist gelaufen</i>, aber <i>hat gearbeitet</i>?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -267,105 +272,119 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
-  return p>=.9?'🏆 C1-reif':p>=.75?'💪 sicheres B2':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function rank(){if(answered<5)return '—';const p=score/answered;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
-function makeMC(container,q){
+function block(container,q){
   total++;totEl.textContent=total;
-  const block=document.createElement('div');block.className='q-block';
+  const el=document.createElement('div');el.className='q-block';
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
-  const opts=document.createElement('div');opts.className='opts';
-  const fb=document.createElement('div');fb.className='fb';
-  let done=false;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
   q.options.forEach(opt=>{
-    const b=document.createElement('button');b.className='opt';b.innerHTML=opt.label;
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
     if(opt.correct)b.dataset.c='1';
     b.onclick=()=>{
-      if(done)return;done=true;[...opts.children].forEach(c=>c.disabled=true);
-      if(opt.correct){b.classList.add('correct');score++;tally();fb.className='fb show ok';fb.innerHTML='✓ '+q.explain;}
-      else{b.classList.add('wrong');[...opts.children].forEach(c=>{if(c.dataset.c)c.classList.add('correct');});
-        fb.className='fb show no';fb.innerHTML='✗ '+q.explain;}
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
     };
     opts.appendChild(b);
   });
-  block.append(prompt,opts,fb);container.appendChild(block);
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
 }
-const art=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
-const tense=c=>[['perf','PERFEKT'],['prat','PRÄTERITUM']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c}));
-const aux=c=>['haben','sein'].map(x=>({label:'<span class="pill '+x+'">'+x+'</span>',correct:x===c}));
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
 const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const $=id=>document.getElementById(id);
 
 Aufwaermen('tempo','bild');
 
+const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
+const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
+const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
 // A — Perfekt oder Präteritum?
-const A=document.getElementById('partA');
 [
- ['Beim Mittagessen erzählst du einem Kollegen von gestern.','perf','Gespräch → <b>Perfekt</b>: „Ich habe gestern …“'],
  ['Du schreibst einen Projektbericht über das letzte Quartal.','prat','Bericht, erzählender Text → <b>Präteritum</b>: „Das Team lieferte …“'],
- ['Du sagst im Gespräch: „Ich ___ gestern sehr müde.“ <span class="ctx">(sein)</span>','prat','<b>sein</b> steht auch beim Sprechen im Präteritum: „Ich <b>war</b> müde.“'],
- ['Du sagst im Gespräch: „Ich ___ leider nicht kommen.“ <span class="ctx">(können)</span>','prat','Modalverben stehen am besten im Präteritum: „Ich <b>konnte</b> nicht kommen.“']
-].forEach(([p,c,e])=>makeMC(A,{prompt:p,options:tense(c),explain:e}));
+ ['Beim Mittagessen erzählst du einem Kollegen von gestern.','perf','Gespräch → <b>Perfekt</b>: „Ich habe gestern …“'],
+ ['Du schreibst einer Freundin im Chat, was du am Wochenende gemacht hast.','perf','Ein Chat ist geschrieben, aber er klingt wie ein Gespräch → <b>Perfekt</b>: „Wir sind wandern gegangen …“'],
+ ['Du sagst im Gespräch: „Ich ___ gestern sehr müde.“ <span class="ctx">(sein)</span>','prat','<b>sein</b> steht auch beim Sprechen im Präteritum: „Ich <b>war</b> müde.“']
+].forEach(([p,c,e])=>makeMC($('partA'),{prompt:p,options:[['perf','PERFEKT'],['prat','PRÄTERITUM']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c})),explain:e}));
 
-// B — haben oder sein?
-const B=document.getElementById('partB');
-[
+// B und E — haben oder sein?
+const hilfsverb=(id,list)=>list.forEach(([p,c,e])=>makeMC($(id),{prompt:p,options:['haben','sein'].map(x=>({label:'<span class="pill '+x+'">'+x+'</span>',correct:x===c})),explain:e}));
+hilfsverb('partB',[
  ['<b>gehen</b> — ich ___ gegangen','sein','Bewegung von A nach B → <b>sein</b>. ich bin gegangen.'],
- ['<b>machen</b> — ich ___ gemacht','haben','Verb mit Akkusativobjekt → <b>haben</b>. ich habe gemacht.'],
- ['<b>fahren</b> — ich ___ gefahren','sein','Bewegung → <b>sein</b>. ich bin gefahren.'],
+ ['<b>essen</b> — ich ___ gegessen','haben','Verb mit Akkusativobjekt → <b>haben</b>. ich habe gegessen.'],
  ['<b>lesen</b> — ich ___ gelesen','haben','Akkusativobjekt → <b>haben</b>. ich habe gelesen.'],
- ['<b>einschlafen</b> — ich ___ eingeschlafen','sein','Zustandsänderung → <b>sein</b>. ich bin eingeschlafen.'],
- ['<b>programmieren</b> — ich ___ programmiert','haben','Kein Weg, kein Zustandswechsel → <b>haben</b>. ich habe programmiert.']
-].forEach(([p,c,e])=>makeMC(B,{prompt:p,options:aux(c),explain:e}));
+ ['<b>fahren</b> — ich ___ nach Basel gefahren','sein','Bewegung von A nach B → <b>sein</b>. ich bin nach Basel gefahren.'],
+ ['<b>warten</b> — ich ___ gewartet','haben','Kein Weg, keine Zustandsänderung → <b>haben</b>. ich habe gewartet.'],
+ ['<b>einschlafen</b> — ich ___ eingeschlafen','sein','Zustandsänderung → <b>sein</b>. ich bin eingeschlafen.']
+]);
 
-// C — Partizip II
-const C=document.getElementById('partC');
-[
- ['machen → ich habe …',['gemacht','gemachen','machte'],'gemacht','Schwach: ge- + Stamm + -t → <b>gemacht</b>.'],
- ['sprechen → ich habe …',['gesprecht','gesprochen','gesprachen'],'gesprochen','Stark: ge- + neuer Vokal + -en → <b>gesprochen</b>.'],
- ['programmieren → ich habe …',['geprogrammiert','programmiert','programmieren'],'programmiert','Verben auf <b>-ieren</b> bekommen <u>kein</u> ge- → programmiert.'],
- ['besuchen → ich habe …',['gebesucht','besucht','besuchen'],'besucht','Untrennbare Vorsilbe <b>be-</b> → kein ge- → besucht.'],
- ['aufstehen → ich bin …',['geaufstanden','aufgestanden','aufstehen'],'aufgestanden','Trennbare Vorsilbe: ge- kommt in die <b>Mitte</b> → auf<b>ge</b>standen.'],
- ['arbeiten → ich habe …',['gearbeitet','gearbeit','gearbeiten'],'gearbeitet','Stamm auf -t → ein <b>-e-</b> dazwischen → gearbeit<b>e</b>t.']
-].forEach(([p,ch,c,e])=>makeMC(C,{prompt:p,options:art(ch,c),explain:e}));
+wr('partC',[
+ ['kaufen → ich habe ___','gekauft','Schwach: ge- + Stamm + -t → <b>gekauft</b>.'],
+ ['sprechen → ich habe ___','gesprochen','Stark: ge- + neuer Vokal + -en → <b>gesprochen</b>.'],
+ ['reparieren → ich habe ___','repariert','Verben auf <b>-ieren</b> bekommen <u>kein</u> ge- → repariert.'],
+ ['besuchen → ich habe ___','besucht','Untrennbare Vorsilbe <b>be-</b> → kein ge- → besucht.'],
+ ['aufstehen → ich bin ___','aufgestanden','Trennbare Vorsilbe: ge- kommt in die <b>Mitte</b> → auf<b>ge</b>standen.'],
+ ['arbeiten → ich habe ___','gearbeitet','Stamm auf -t → ein <b>-e-</b> dazwischen → gearbeit<b>e</b>t.']
+]);
 
-// D — Finde den Fehler
-const D=document.getElementById('partD');
-[
+rf('partD',[
  ['Ich habe gestern nach Bern gefahren.',false,'<b>Falsch.</b> „fahren“ ist Bewegung → sein: Ich <b>bin</b> nach Bern gefahren.'],
- ['Wir haben das Problem schnell gelöst.',true,'<b>Richtig.</b> „lösen“ hat ein Akkusativobjekt → haben.'],
  ['Ich habe den ganzen Tag geprogrammiert.',false,'<b>Falsch.</b> -ieren bekommt kein ge-: Ich habe <b>programmiert</b>.'],
- ['Sie ist um sieben Uhr aufgestanden.',true,'<b>Richtig.</b> Zustandsänderung → sein, und ge- steht in der Mitte.'],
- ['Ich habe gestern nicht kommen gekonnt.',false,'<b>Falsch.</b> Modalverben sagt man am besten im Präteritum: Ich <b>konnte</b> gestern nicht kommen. (Im Perfekt hieße es: nicht kommen <b>können</b>, nicht „gekonnt“.)']
-].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+ ['Wir haben das Problem schnell gelöst.',true,'<b>Richtig.</b> „lösen“ hat ein Akkusativobjekt → haben.'],
+ ['Ich habe gestern nicht kommen gekonnt.',false,'<b>Falsch.</b> Modalverben sagt man am besten im Präteritum: Ich <b>konnte</b> gestern nicht kommen. (Im Perfekt hieße es: nicht kommen <b>können</b>, nicht „gekonnt“.)'],
+ ['Sie ist um sieben Uhr aufgestanden.',true,'<b>Richtig.</b> Zustandsänderung → sein, und ge- steht in der Mitte.']
+]);
 
-// E — Szene: Standup
-const E=document.getElementById('partE');
+hilfsverb('partE',[
+ ['„Das Deployment ___ heute Nacht gelaufen.“','sein','„laufen“ = Bewegung/Verlauf → <b>ist</b> gelaufen.'],
+ ['„Gestern ___ ich den Bug behoben.“','haben','„beheben“ + Akkusativobjekt → <b>habe</b>. (Partizip: behoben, untrennbar → kein ge-.)'],
+ ['„Ich ___ lange mit dem Kunden telefoniert.“','haben','Kein Weg, keine Zustandsänderung → <b>habe</b> telefoniert.'],
+ ['„Danach ___ ich noch ins Review gegangen.“','sein','„gehen“ = Bewegung → <b>bin</b> gegangen.']
+]);
+
+// Karteikarten
 [
- ['„Gestern ___ ich den Bug behoben.“','haben','„beheben“ + Akkusativobjekt → habe. (Partizip: behoben, untrennbar → kein ge-.)'],
- ['„Das Deployment ___ heute Nacht gelaufen.“','sein','„laufen“ = Bewegung/Verlauf → ist gelaufen.'],
- ['„Ich ___ lange mit dem Kunden telefoniert.“','haben','-ieren, kein Weg → habe telefoniert.'],
- ['„Danach ___ ich noch ins Review gegangen.“','sein','„gehen“ = Bewegung → bin gegangen.']
-].forEach(([p,c,e])=>makeMC(E,{prompt:p,options:aux(c),explain:e}));
-
-// F — Karteikarten (Präteritum)
-const cards=[
  ['sein','war'],['haben','hatte'],['werden','wurde'],
  ['können','konnte'],['müssen','musste'],['es gibt','es gab']
-];
-const cg=document.getElementById('cards');
-cards.forEach(([f,b])=>{
-  const fc=document.createElement('div'); fc.className='fc';
-  fc.innerHTML='<div class="fc-inner"><div class="fc-face">'+f+'</div><div class="fc-face fc-back">'+b+'</div></div>';
-  fc.onclick=()=>fc.classList.toggle('flip'); cg.appendChild(fc);
+].forEach(([vorn,hinten])=>{
+  const fc=document.createElement('button');fc.type='button';fc.className='fc';fc.setAttribute('aria-label',vorn);
+  fc.innerHTML='<span class="fc-inner"><span class="fc-face">'+vorn+'</span><span class="fc-face fc-back">'+hinten+'</span></span>';
+  fc.onclick=()=>fc.setAttribute('aria-label',fc.classList.toggle('flip')?vorn+': '+hinten:vorn);
+  $('cards').appendChild(fc);
 });
-
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

@@ -188,7 +188,7 @@
       <li>„Gib mir jeden Tag ein langes Wort aus der Zeitung. Ich zerlege es und sage, was es heißt.“</li>
       <li>„Ich nenne dir ein Verb, und du fragst mich nach dem Nomen und nach dem Adjektiv mit <i>-bar</i>.“</li>
       <li>„Welche Wörter mit <i>miss-</i> brauche ich im Büro?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -219,11 +219,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -232,7 +232,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -333,7 +333,7 @@ wr('partD',[
 mc('partD',[['Plötzlich zeigt dein Handy eine Unwetterwarnung für den Nachmittag. Was macht ihr?',['Wir gehen zurück, denn es wird gefährlich.','Wir bleiben, denn das Wetter ändert sich nicht.','Wir bleiben, denn das Unwetter ist schon vorbei.'],0,'Hinten steht „Warnung“. Wovor? Vor einem <b>Unwetter</b>, also vor Sturm, viel Regen und Gewitter.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

@@ -204,7 +204,7 @@
       <li>„Gib mir fünf einfache Sätze aus dem Büro. Ich mache daraus Sätze fürs Protokoll.“</li>
       <li>„Ich muss einem Amt schreiben. Hilf mir, einen Antrag höflich zu formulieren.“</li>
       <li>„Wann klingt so ein Ausdruck zu steif, und wann passt er genau?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -236,11 +236,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -249,7 +249,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -347,7 +347,7 @@ makeGap(D,{prompt:'„Am Telefon sind wir mit der Stadt schnell zu einem guten E
 makeMC(D,{prompt:'<span class="ctx">Am Abend erzählst du deiner Nachbarin beim Kaffee davon. Was klingt natürlich?</span>',options:pick(['Wir haben uns für die Gartenstraße entschieden.','Bezüglich der Straße wurde eine Entscheidung getroffen.'],'Wir haben uns für die Gartenstraße entschieden.'),explain:'Beim Kaffee reicht das einfache Verb: <b>sich entscheiden für</b>. Der andere Satz ist auch richtiges Deutsch, aber er klingt nach Amt.'});
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

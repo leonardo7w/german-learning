@@ -189,7 +189,7 @@
       <li>„Ich erzähle dir meinen Morgen. Frag immer nach: Was hast du <i>vorher</i> gemacht, was <i>danach</i>?“</li>
       <li>„Gib mir zwei Ereignisse. Ich verbinde sie einmal mit <i>bevor</i> und einmal mit <i>nachdem</i>.“</li>
       <li>„Ich erzähle von meiner Kindheit. Achte nur auf <i>als</i> und <i>wenn</i>.“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -221,11 +221,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -234,7 +234,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -334,7 +334,7 @@ mc('partD',[['Die Frau am Telefon fragt: „Das Rohr ist also geplatzt, ___ Sie 
 wr('partD',[['„Ja, genau. Und wann bekomme ich das Geld?“ – „___ wir Ihre Fotos haben, überweisen wir es. Sie müssen keinen Tag warten.“ <span class="ctx">(sofort danach · ein Wort mit S)</span>','Sobald|Sowie','Zuerst die Fotos, und sofort danach das Geld → <b>sobald</b>.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

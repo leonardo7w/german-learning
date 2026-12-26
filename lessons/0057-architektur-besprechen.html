@@ -184,7 +184,7 @@
       <li>„Ich erkläre dir in vier Sätzen eine Entscheidung aus meinem Projekt. Korrigiere mein Deutsch.“</li>
       <li>„Spiel eine Chefin, die nicht aus der IT kommt, und frag nach: Was heißt das für uns?“</li>
       <li>„Welche englischen Wörter in meinem Text würde man auf Deutsch anders sagen?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -215,11 +215,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -228,7 +228,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -327,7 +327,7 @@ wr('partD',[['Du nennst auch das Risiko: „Wenn die Warteschlange selbst ___, b
 mc('partD',[['Am Nachmittag fragt die Zoodirektorin: „Und was habe ich davon?“ Sie kommt nicht aus der IT.',['„Wir haben jetzt eine Queue zwischen den Services.“','„Die Abhängigkeiten sind aufgelöst.“','„Auch an einem sonnigen Sonntag bekommt jeder sein Ticket.“'],2,'Sie will nicht wissen, <b>was</b> ihr gebaut habt, sondern <b>was sich ändert</b>.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

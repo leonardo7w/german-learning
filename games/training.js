@@ -17,8 +17,13 @@
    Prompts may start with a situation: 'Du stehst draußen. ¦ Komm ___!'. Pictures are drawn by training-bilder.js.
    After changing content adjust the counts c in index.js.
 
-   Storage: progress deck "training" (see engine.js) and deutschgame:training:best = {'hinher:0': best % of level ★, 'z2': …}.
-   The hub reads the same entry for its stars. */
+   Repetition (own rule, the card games keep the boxes of engine.js; counted for the hub by STAND.wiederholen in ../fortschritt.js):
+     right at first sight → box 5 = done. 21 days after its last answer it may fill a free place of „Heute wiederholen“ as a refresher.
+     wrong → box 1: back from the next day. Right then → box 4: once more a week later. Right again → box 5. Wrong at any time → box 1.
+     „Heute wiederholen“ is one portion of at most 12: the due ones first, free places get refreshers.
+
+   Storage: progress deck "training" (see engine.js), deutschgame:training:best = {'hinher:0': best % of level ★, 'z2': …} (the hub reads it
+   for its stars) and deutschgame:training:heute = {t: day of the last finished round „Heute wiederholen“}. */
 (()=>{
 'use strict';
 const CSS=`
@@ -26,7 +31,7 @@ const CSS=`
   h2.teil{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 8px;} h2.teil:first-child{margin-top:4px;}
   details.teil{border-bottom:1px solid var(--line);} details.teil summary{cursor:pointer;list-style:none;position:relative;padding:12px 30px 12px 0;} details.teil summary::-webkit-details-marker{display:none;} details.teil summary::after{content:'▾';position:absolute;right:6px;top:12px;color:var(--accent);font-weight:800;} details.teil[open] summary::after{content:'▴';}
   details.teil summary h2.teil{margin:0;} details.teil summary small{color:var(--muted);font-size:.86rem;font-weight:700;} details.teil[open]{padding-bottom:12px;}
-  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--on,#fff);font-weight:800;font-size:1.06rem;padding:13px;cursor:pointer;margin:0 0 14px;text-align:center;text-decoration:none;} .go small{display:block;font-weight:600;font-size:.86rem;}
+  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--on,#fff);font-weight:800;font-size:1.06rem;padding:13px;cursor:pointer;margin:0 0 14px;text-align:center;text-decoration:none;} .go small{display:block;font-weight:600;font-size:.86rem;} .go.leise{background:var(--field,#fff);color:var(--accent);border:1.5px solid var(--line);}
   .stop{display:flex;gap:12px;align-items:center;width:100%;text-align:left;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:12px;background:var(--field,#fff);padding:10px 13px;margin:0 0 8px;cursor:pointer;}
   .stop:hover{border-color:var(--accent);} .stop .ic{font-size:1.45rem;} .stop .in{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto;} .stop b{display:block;line-height:1.35;} .stop small{color:var(--muted);display:block;line-height:1.4;}
   .stop.next{border-color:var(--accent);background:var(--info,#f5f9ff);} .stop.zw{border-style:dashed;}
@@ -74,7 +79,16 @@ const packs={};
 window.TRAINING=(id,p)=>{ packs[id]=p; p.levels.forEach((l,i)=>l.forEach(x=>{ x.id=id+'.'+x[0]; x.lv=i; })); };
 const need=ids=>Promise.all(ids.filter(i=>!packs[i]).map(i=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='data/training/'+i+'.js?'+V; s.onload=ok; s.onerror=no; document.head.appendChild(s); })));
 const all=ids=>ids.flatMap(i=>packs[i].levels.flat());
-const dueIds=()=>{ const m=load('deutschgame:training',{})||{}; return Object.keys(m).filter(k=>byId[k.split('.')[0]]&&P.isDue(k)); };
+// What waits today: {faellig:[ids], alt:[ids of refreshers], n: size of the portion}
+const lage=()=>window.STAND?STAND.wiederholen(STAND.lies,t=>!!byId[t]):{faellig:[],alt:[],n:0};
+const dauer=n=>(n===1?'Eine Aufgabe':n+' Aufgaben')+', '+STAND.dauer(n);
+// One answer at first try. Practising ahead of its date changes nothing, and a mistake of today is not repaired today.
+function note(id,ok){
+  if(!ok) return P.set(id,1);
+  if(!P.seen(id)) return P.set(id,5);
+  if(!P.isDue(id)||P.box(id)===1&&P.due(id)===DG.day()) return;
+  P.set(id,P.box(id)<4?4:5);
+}
 
 let panel,$,root,keys=null,shown=0,round=null;
 const foot=(links,extra='')=>'<nav class="gamenav">'+links.join('')+'</nav><footer>'+extra+'Methode: aktives Abrufen und Wiederholen mit wachsenden Abständen.</footer>';
@@ -90,8 +104,8 @@ const top=()=>{ if(root.getBoundingClientRect().top<-140) panel.scrollIntoView({
 function overview(){
   page({title:'Üben, Schritt für Schritt 🎯',tag:'Zu den Lektionen',subtitle:'Zu jeder Lektion gehört eine Übung mit drei Stufen. Lies zuerst die Lektion, dann hol dir hier die Sterne.',
     footer:foot(['<a href="index.html">← Alle Spiele</a>','<a href="../index.html">⌂ Alle Lektionen</a>'])});
-  const d=dueIds().length, next=topics.find(s=>[0,1,2].some(i=>!star(s.t+':'+i))&&Object.keys(load('deutschgame:training',{})||{}).some(k=>k.startsWith(s.t+'.')))||topics.find(s=>!star(s.t+':0'));
-  draw((d?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+(d===1?'Eine Aufgabe ist':d+' Aufgaben sind')+' fällig</small></a>':'')+
+  const w=lage(), next=topics.find(s=>[0,1,2].some(i=>!star(s.t+':'+i))&&Object.keys(load('deutschgame:training',{})||{}).some(k=>k.startsWith(s.t+'.')))||topics.find(s=>!star(s.t+':0'));
+  draw((w.n?'<a class="go" href="?t=heute">🔁 Heute wiederholen<small>'+dauer(w.n)+'</small></a>':w.alt.length>=4?'<a class="go leise" href="?t=heute">🔁 Altes auffrischen<small>Heute ist nichts fällig. Wenn du magst: '+Math.min(MIX,w.alt.length)+' Aufgaben von früher.</small></a>':'')+
     teile.map(([z,name])=>{ const eig=topics.filter(s=>s.z===z), hat=eig.reduce((n,s)=>n+[0,1,2].filter(i=>star(s.t+':'+i)).length,0);
       return '<details class="teil"'+(z===(next||topics[0]).z?' open':'')+'><summary><h2 class="teil">Teil '+z+' · '+name+'</h2><small>'+(hat?hat+' von '+eig.length*3+' Sternen':eig.length+' Übungen')+'</small></summary>'+stops.filter(s=>s.z===z).map(s=>
       (s.t?'<a class="stop'+(s===next?' next':'')+'" href="?t='+s.t+'"><span class="ic" aria-hidden="true">'+s.ic+'</span><span class="in"><b>'+s.name+'</b><small>Zu Lektion '+nr(s.n)+' · '+s.d+'</small></span>'+say3(s.t)+'</a>'
@@ -116,7 +130,7 @@ function topic(s){
         return '<button type="button" class="stop'+(i===nx?' next':'')+'" data-l="'+i+'"><span class="st" aria-hidden="true">'+(star(s.t+':'+i)?'<i>'+'★'.repeat(i+1)+'</i>':'★'.repeat(i+1))+'</span><span class="in"><b>'+n+'</b><small>'+d+'<br>'+
           (seen?seen+' von '+pk.levels[i].length+' geübt'+(b!=null?' · beste Runde '+b+' %':''):pk.levels[i].length+' Aufgaben')+'</small></span></button>'; }).join('')+
       (s.more?'<p class="hint" style="margin:14px 0 6px">Dazu passt auch:</p><div class="more">'+s.more.map(([h,n])=>'<a href="'+h+'">'+n+'</a>').join('')+'</div>':'')+
-      '<div class="note">Acht Aufgaben pro Runde. Ab sechs richtigen bekommst du den Stern. Was du verfehlst, kommt später noch einmal, was du kannst, nach 1, 3, 7 und 21 Tagen.<br><b>Am Computer:</b> Zifferntasten für Antworten, Enter für „Weiter“.</div><div id="foot"></div>');
+      '<div class="note">Acht Aufgaben pro Runde. Ab sechs richtigen bekommst du den Stern. Was du verfehlst, kommt am nächsten Tag wieder und eine Woche später noch einmal. Was du gleich kannst, ist erledigt und kommt frühestens nach drei Wochen zur Auffrischung.<br><b>Am Computer:</b> Zifferntasten für Antworten, Enter für „Weiter“.</div><div id="foot"></div>');
     $('foot').appendChild(DG.muteButton());
     panel.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
     if(pk.explore) $('ex').onclick=()=>{ draw('<div class="bar2"><button type="button" class="skip" id="quit">← Zurück</button></div><div id="exp"></div>'); $('quit').onclick=menu; pk.explore[1]($('exp')); };
@@ -224,9 +238,9 @@ const both=l=>[l.map(x=>x[0]).join(' · '),l.map(x=>x[1]).join(' · ')];
 function result(card,ok,html,say,a,r){   // a given answer, r right answer
   const x=card.x, info={q:'uebung:'+x.id.split('.')[0],id:x[0],ok,neu:!card.retry,sub:x.lv+1,t:quiz(x[2]||'Bau den Satz'),a,r}; DG.logAnswer(info); ok?DG.sound.ok():DG.sound.bad();
   if(ok&&a&&MULTI.includes(x[1])&&window.STAND) STAND.log({...info,ok:false,neu:false});   // passed, but not without a mistake
-  if(!ok){ P.grade(x.id,false); if(!card.retry) round.missed.push(x); // comes back up to twice in the same round, so that every round ends
+  if(!ok){ note(x.id,false); if(!card.retry) round.missed.push(x); // comes back up to twice in the same round, so that every round ends
     const again=(card.retry||0)+1; if(again<3&&!MULTI.includes(x[1])) round.queue.splice(Math.min(round.i+4,round.queue.length),0,{x,retry:again}); }
-  else if(!card.retry){ round.right++; P.grade(x.id,true); }
+  else if(!card.retry){ round.right++; note(x.id,true); }
   if(!card.retry) round.done++;
   shown=Date.now(); $('after').innerHTML='<div class="fb show '+(ok?'ok':'no')+'" role="status"><b>'+(ok?'✓ Richtig!':'✗ Noch nicht.')+'</b>'+html+'</div><div class="btns"><button type="button" class="main" id="next">Weiter →</button></div>';
   if(DG.canSpeak&&say){ const b=document.createElement('button'); b.type='button'; b.className='say'; b.textContent='🔊 Anhören'; b.onclick=()=>DG.speak(DG.plain(say)); $('after').firstChild.appendChild(b); }
@@ -246,9 +260,10 @@ function finish(){
     if(won&&meta.next) btn.push(['Nochmal',meta.again],['Weiter zu '+'★'.repeat(meta.i+2)+' →',meta.next,1]);
     else if(won) btn.push(['Nochmal',meta.again],['Übersicht →',meta.back,1]);
     else btn.push(['Übersicht',meta.back],['Noch eine Runde →',meta.again,1]);
-  }else btn.push(['Alle Übungen',meta.back],['Noch eine Runde →',meta.again,1]);
+  }else if(meta.heute){ store('deutschgame:training:heute',{t:DG.day()}); btn.push(['Noch eine Runde',meta.again],['Fertig für heute →',()=>{ location.href='../index.html'; },1]); }
+  else btn.push(['Alle Übungen',meta.back],['Noch eine Runde →',meta.again,1]);
   draw('<div class="end">'+(meta.s?'<div class="stars">'+stars(meta.s.t)+'</div>':'')+'<div class="score">'+right+' / '+n+'</div>'+
-    (won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt bald wieder.'))+'</div>'+
+    (won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?(meta.key?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Gut geübt. Was du verfehlt hast, kommt morgen wieder.'):'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt morgen wieder.'))+'</div>'+
     (missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+missed.map(x=>'<div class="plain">'+short(x)+'</div>').join('')+'</div>':'')+
     '<div class="btns">'+btn.map(([t,,m],i)=>'<button type="button" data-i="'+i+'"'+(m?' class="main"':'')+'>'+t+'</button>').join('')+'</div>'+
     (won&&meta.s&&meta.i===2?'<p style="text-align:center;margin:14px 0 0;font-weight:700">'+follow(meta.s).replace('<a ','<a style="color:var(--accent)" ')+'</p>':'')+(meta.s&&window.STAND&&STAND.geht()?'<p class="hint wie" role="group" aria-label="Wie war diese Runde?">Diese Runde war: '+WIE.map(w=>'<button type="button" class="say" aria-pressed="false">'+w+'</button>').join(' ')+'</p>':''));
@@ -265,12 +280,21 @@ document.addEventListener('keydown',e=>{
 // ---- which page? ----
 const home=()=>{ location.href='training.html'; }, fail=()=>{ panel||page({title:'Üben 🎯',tag:'Zu den Lektionen',subtitle:'',footer:''}); draw('<p>Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.</p><a class="go" href="training.html">Alle Übungen</a>'); };
 const t=q.get('t'), z=+q.get('z');
-if(t==='heute'){ const go=()=>{ const ids=dueIds(); return need([...new Set(ids.map(i=>i.split('.')[0]))]).then(()=>{ const items=all(Object.keys(packs)).filter(x=>P.isDue(x.id));
-    mixed('Heute wiederholen 🔁','Aus allen Themen, die du schon geübt hast: zuerst das, was wackelt.',shuffle(shuffle(items).sort(low).slice(0,MIX)),{again:go,back:home}); }).catch(fail); }; go(); }
-else if(teile.some(x=>x[0]===z)){ const ids=topics.filter(s=>s.z===z).map(s=>s.t), go=()=>need(ids).then(()=>{
+if(t==='heute'){ const go=()=>{ const w=lage(), ids=w.faellig.concat(w.alt); return need([...new Set(ids.map(i=>i.split('.')[0]))]).then(()=>{
+    // due ones: up to 8 from boxes 1–2, the rest from 3–4, the longest waiting first; free places: refreshers, ★★ and ★★★ before ★, the longest not seen first
+    const by=Object.fromEntries(all(Object.keys(packs)).map(x=>[x.id,x])), have=l=>shuffle(l.map(i=>by[i]).filter(Boolean)), wait=(a,b)=>{ const x=P.due(a.id)||'', y=P.due(b.id)||''; return x<y?-1:x>y?1:0; };
+    const F=have(w.faellig).sort(wait), A=F.filter(x=>P.box(x.id)<=2), B=F.filter(x=>P.box(x.id)>2), nA=Math.min(A.length,Math.max(8,MIX-B.length)), items=A.slice(0,nA).concat(B.slice(0,MIX-nA));
+    const alt=have(w.alt).sort((a,b)=>((b.lv>0)-(a.lv>0))||wait(a,b)).slice(0,MIX-items.length);
+    const nur=!items.length&&alt.length>0;   // nothing is due, only refreshers: a round by choice, it does not count as today's portion
+    mixed(nur?'Altes auffrischen 🔁':'Heute wiederholen 🔁',nur?'Aufgaben, die du seit mindestens drei Wochen nicht gesehen hast.':'Zuerst das, was du verfehlt hast. Ist noch Platz, kommt Altes zur Auffrischung dazu.',shuffle(items.concat(alt)),{again:go,back:home,heute:!nur}); }).catch(fail); }; go(); }
+else if(teile.some(x=>x[0]===z)){
+  // Before the end of a part: only the topics whose lesson is begun or whose pack was practised (three or more, otherwise all). Then no star, it belongs to the whole part.
+  const alle=topics.filter(s=>s.z===z), box=load('deutschgame:training',{})||{}, begun=s=>{ const l=window.STAND&&STAND.lektion(STAND.lies,s.f.slice(5)); return !!l&&(l.fertig>0||l.alt.length>0); };
+  const kennt=alle.filter(s=>begun(s)||Object.keys(box).some(k=>k.startsWith(s.t+'.'))), teil=kennt.length>=3&&kennt.length<alle.length, name=teile.find(x=>x[0]===z)[1];
+  const ids=(teil?kennt:alle).map(s=>s.t), go=()=>need(ids).then(()=>{
     // one exercise per topic in turn, weak and due ones first, the easy level only when nothing else is left
     const per=shuffle(ids).map(i=>shuffle(packs[i].levels.flat()).sort((a,b)=>(P.isDue(b.id)-P.isDue(a.id))||((b.lv>0)-(a.lv>0)))), items=[]; for(let k=0;items.length<MIX;k++) per.forEach(l=>{ if(items.length<MIX&&l[k]) items.push(l[k]); });
-    mixed('Zwischenstopp Teil '+z+' 🏁','Zwölf Aufgaben quer durch „'+teile.find(x=>x[0]===z)[1]+'“.',shuffle(items),{key:'z'+z,again:go,back:home}); }).catch(fail); go(); }
+    mixed('Zwischenstopp Teil '+z+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,again:go,back:home}); }).catch(fail); go(); }
 else if(byId[t]) need([t]).then(()=>{ document.title='Üben — '+DG.plain(byId[t].name); topic(byId[t]); }).catch(fail);
 else overview();
 addEventListener('pageshow',e=>{ if(e.persisted&&!round) location.reload(); });

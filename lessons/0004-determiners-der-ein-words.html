@@ -68,6 +68,11 @@
   .related a{color:var(--accent);}
   footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
   /* phones: tighter tables, and scroll inside the table rather than the page */
   @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
@@ -78,13 +83,13 @@
   <a class="home" href="../index.html">← Hub</a>
   <div class="eyebrow">Lektion 04 · Grundlagen</div>
   <h1>Artikelwörter: dieser, jeder, kein, mein…</h1>
-  <p class="lead">Die kleinen Wörter vor dem Substantiv — <span class="de">dieser, jeder, welcher, alle,
+  <p class="lead">Die kleinen Wörter vor dem Nomen — <span class="de">dieser, jeder, welcher, alle,
   kein, mein, eigen</span>. Lern, zu welcher Familie jedes gehört, und die Endungen ergeben sich aus dem, was du schon kannst.</p>
 
   <div class="card">
     <p><b>Dein Ziel.</b> Diese Wörter sind im echten Deutsch überall — <span class="de">diese Woche,
     jeden Tag, mein eigenes Büro, alle Kollegen, welcher Zug</span>. Die gute Nachricht: Das ist keine
-    neue Grammatik, sondern dasselbe Kasus- und Endungssystem aus Lektion 01 und Lektion 03 in neuem Gewand.
+    neue Grammatik, sondern dieselben Fälle und Endungen wie in Lektion 01 und Lektion 03.
     Diese Lektion verbindet alles. ~20–25 Min.</p>
   </div>
 
@@ -132,7 +137,7 @@
       <b>dies-</b> oder <b>kein-/mein-</b> vorne dran.</p>
     <div class="tip">Numerus-Besonderheiten: <b>jeder</b> gibt es nur im Singular („jede/r“); der Plural
       ist <b>alle</b>. <span class="de">jeden Tag</span> → <span class="de">alle Tage</span>. Und
-      nach <b>alle / diese / meine / keine</b> im Plural bekommt das Adjektiv immer <b>-en</b>:
+      nach <b>alle / diese / meine / keine</b> im Plural bekommt das Adjektiv immer <b>‑en</b>:
       <span class="de">alle neu<b>en</b> Kollegen</span>.
       <br><b>euer</b> verliert vor einer Endung ein e: <span class="de">euer Büro</span>, aber <span class="de">eure Firma, mit eurem Chef</span>.</div>
   </div>
@@ -144,8 +149,8 @@
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>Wähle die Form des Artikelworts</h2>
-    <p>Dieselbe Kasus-Logik wie bei den Artikeln — nur an einem anderen Wort.</p>
+    <h2><span class="n">B</span>Schreib die Form des Artikelworts</h2>
+    <p>In Grau steht das Artikelwort in der Grundform. Welche Form passt in den Satz?</p>
     <div id="partB"></div>
   </div>
 
@@ -166,7 +171,7 @@
     <ul>
       <li>„Drill mich zu jeder/alle und Singular vs. Plural.“</li>
       <li>„Zeig mir der-Wörter + Adjektive in allen vier Fällen.“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
     <p>Die hier verwendeten Begriffe stehen im <a href="../glossary.html">Glossar</a>.</p>
   </div>
@@ -196,85 +201,101 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
-  return p>=.9?'🏆 C1-reif':p>=.75?'💪 sicheres B2':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function rank(){if(answered<5)return '—';const p=score/answered;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
-function makeMC(container,q){
+function block(container,q){
   total++;totEl.textContent=total;
-  const block=document.createElement('div');block.className='q-block';
+  const el=document.createElement('div');el.className='q-block';
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
-  const opts=document.createElement('div');opts.className='opts';
-  const fb=document.createElement('div');fb.className='fb';
-  let done=false;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
   q.options.forEach(opt=>{
-    const b=document.createElement('button');b.className='opt';b.innerHTML=opt.label;
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
     if(opt.correct)b.dataset.c='1';
     b.onclick=()=>{
-      if(done)return;done=true;[...opts.children].forEach(c=>c.disabled=true);
-      if(opt.correct){b.classList.add('correct');score++;tally();fb.className='fb show ok';fb.innerHTML='✓ '+q.explain;}
-      else{b.classList.add('wrong');[...opts.children].forEach(c=>{if(c.dataset.c)c.classList.add('correct');});
-        fb.className='fb show no';fb.innerHTML='✗ '+q.explain;}
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
     };
     opts.appendChild(b);
   });
-  block.append(prompt,opts,fb);container.appendChild(block);
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
 }
-const art=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
-const fam=c=>[['der','der-Wort'],['ein','ein-Wort']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c}));
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
 const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const $=id=>document.getElementById(id);
 
 Aufwaermen('kette','ausreisser');
 
+const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
+const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
+const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
 // A — einordnen
-const A=document.getElementById('partA');
 [
  ['<b>dieser</b>','der','„dieser“ dekliniert wie der/die/das → <b>der-Wort</b> (schwache Adjektive danach).'],
  ['<b>mein</b>','ein','Possessivartikel → <b>ein-Wort</b> (gemischte Adjektive danach).'],
- ['<b>jeder</b>','der','„jeder“ = der-Wort (Singular „jede/r“).'],
  ['<b>kein</b>','ein','„kein“ dekliniert genau wie „ein“ → <b>ein-Wort</b>.'],
- ['<b>welche</b>','der','„welcher“ (Frageartikel) ist ein der-Wort.'],
- ['<b>unser</b>','ein','Possessivartikel → <b>ein-Wort</b>.']
-].forEach(([p,c,e])=>makeMC(A,{prompt:p,options:fam(c),explain:e}));
+ ['<b>jeder</b>','der','„jeder“ = der-Wort (Singular „jede/r“).'],
+ ['<b>unser</b>','ein','Possessivartikel → <b>ein-Wort</b>.'],
+ ['<b>welche</b>','der','„welcher“ (Frageartikel) ist ein der-Wort.']
+].forEach(([p,c,e])=>makeMC($('partA'),{prompt:p,options:[['der','der-Wort'],['ein','ein-Wort']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c})),explain:e}));
 
-// B — Form des Artikelworts
-const B=document.getElementById('partB');
-[
- ['___ Kollege ist neu hier. <span class="ctx">(dieser · Nom mask)</span>',['dieser','diesen','diesem'],'dieser','der-Wort, Nom mask → <b>dieser</b> Kollege.'],
- ['Ich kenne ___ Frau nicht. <span class="ctx">(dieser · Akk fem)</span>',['diese','dieser','diesem'],'diese','Akk fem → <b>diese</b> Frau.'],
- ['Wir sprechen mit ___ Kunden. <span class="ctx">(dieser · Dat mask)</span>',['dieser','diesen','diesem'],'diesem','„mit“→Dat mask → <b>diesem</b> Kunden.'],
- ['Ich arbeite ___ Tag daran. <span class="ctx">(jeder · Akk mask)</span>',['jeder','jeden','jedem'],'jeden','jeden Tag — Akk mask → <b>jeden</b> (feste Zeitangabe).'],
- ['Ich habe ___ Zeit dafür. <span class="ctx">(kein · Akk fem)</span>',['kein','keine','keinen'],'keine','ein-Wort, Akk fem → <b>keine</b> Zeit.'],
- ['___ Mitarbeiter sind eingeladen. <span class="ctx">(alle · Nom Plural)</span>',['Aller','Alle','Allen'],'Alle','der-Wort, Nom Plural → <b>Alle</b> Mitarbeiter.']
-].forEach(([p,ch,c,e])=>makeMC(B,{prompt:p,options:art(ch,c),explain:e}));
+wr('partB',[
+ ['___ Büro ist zu klein für uns. <span class="ctx">(dieser · das Büro)</span>','Dieses','Subjekt → Nominativ, neutrum wie „das“ → <b>Dieses</b> Büro.'],
+ ['Ich kenne ___ Frau nicht. <span class="ctx">(dieser)</span>','diese','Wen kenne ich nicht? Akkusativ feminin wie „die“ → <b>diese</b> Frau.'],
+ ['Wir sprechen morgen mit ___ Team. <span class="ctx">(dieser · das Team)</span>','diesem','„mit“ → Dativ, neutrum wie „dem“ → <b>diesem</b> Team.'],
+ ['Ich arbeite ___ Tag daran. <span class="ctx">(jeder · der Tag)</span>','jeden','Zeitangaben ohne Präposition stehen im Akkusativ → <b>jeden</b> Tag.'],
+ ['Ich habe leider ___ Zeit dafür. <span class="ctx">(kein · die Zeit)</span>','keine','Was habe ich nicht? Akkusativ feminin → <b>keine</b> Zeit.'],
+ ['Ich danke ___ Kollegen für die Hilfe. <span class="ctx">(alle)</span>','allen','„danken“ + Dativ, Plural wie „den“ → <b>allen</b> Kollegen.']
+]);
 
-// C — Artikelwort + Adjektivendung
-const C=document.getElementById('partC');
-[
- ['dieser neu__ Kollege <span class="ctx">(der-Wort → schwach · Nom mask)</span>',['-e','-en','-er'],'-e','der-Wort → SCHWACH; Nom mask → <b>-e</b>. dieser neu<b>e</b> Kollege.'],
- ['mein neu__ Laptop <span class="ctx">(ein-Wort → gemischt · Nom mask)</span>',['-e','-en','-er'],'-er','ein-Wort → GEMISCHTe Lücke; Nom mask → <b>-er</b>. mein neu<b>er</b> Laptop.'],
- ['Das ist kein gut__ Argument. <span class="ctx">(ein-Wort → gemischt · Nom neutr)</span>',['-e','-es','-en'],'-es','Gemischte Lücke, neutr → <b>-es</b>. kein gut<b>es</b> Argument.'],
- ['Wir besprechen jeden neu__ Vorschlag. <span class="ctx">(der-Wort → schwach · Akk mask)</span>',['-e','-en','-er'],'-en','der-Wort → SCHWACH; Akk mask → <b>-en</b>. jeden neu<b>en</b> Vorschlag.'],
- ['alle neu__ Mitarbeiter <span class="ctx">(der-Wort → schwach · Nom Plural)</span>',['-e','-en','-er'],'-en','der-Wort → SCHWACH Plural → <b>-en</b>. alle neu<b>en</b> Mitarbeiter.'],
- ['in meinem eigen__ Büro <span class="ctx">(„eigen“ = Adjektiv! gemischt · Dat)</span>',['-e','-es','-en'],'-en','„eigen“ ist ein Adjektiv; ein-Wort→GEMISCHT, Dat → <b>-en</b>. mein<b>em</b> eigen<b>en</b> Büro.']
-].forEach(([p,ch,c,e])=>makeMC(C,{prompt:p,options:art(ch,c),explain:e}));
+mc('partC',[
+ ['Das ist mein neu___ Laptop. <span class="ctx">(der Laptop)</span>',['-e','-en','-er'],2,'ein-Wort → gemischte Lücke: „mein“ zeigt nichts, das Adjektiv zeigt „der“ → <b>‑er</b>. mein neu<b>er</b> Laptop.'],
+ ['Dieser neu___ Kollege kommt aus Bern.',['-e','-en','-er'],0,'der-Wort → schwach. „Dieser“ zeigt schon alles, Nominativ → <b>‑e</b>. dieser neu<b>e</b> Kollege.'],
+ ['Wir besprechen jeden neu___ Vorschlag.',['-e','-en','-er'],1,'der-Wort → schwach, Akkusativ maskulin → <b>‑en</b>. jeden neu<b>en</b> Vorschlag.'],
+ ['Das ist kein gut___ Argument. <span class="ctx">(das Argument)</span>',['-e','-es','-en'],1,'ein-Wort → gemischte Lücke: „kein“ zeigt nichts, das Adjektiv zeigt „das“ → <b>‑es</b>. kein gut<b>es</b> Argument.'],
+ ['Alle neu___ Mitarbeiter bekommen einen Ausweis.',['-e','-en','-er'],1,'der-Wort → schwach, im Plural immer <b>‑en</b>. alle neu<b>en</b> Mitarbeiter.'],
+ ['Ich arbeite gern in meinem eigen___ Büro.',['-e','-es','-en'],2,'„eigen“ ist ein Adjektiv. ein-Wort → gemischt, Dativ → <b>‑en</b>. in mein<b>em</b> eigen<b>en</b> Büro.']
+]);
 
-// D — Finde den Fehler
-const D=document.getElementById('partD');
-[
- ['Welche Farbe gefällt dir?',true,'<b>Richtig.</b> „welche“ der-Wort, Nom fem → welche Farbe.'],
- ['Diese Mann ist sehr kompetent.',false,'<b>Falsch.</b> mask Nom → <b>Dieser</b> Mann (nicht „Diese“).'],
- ['Jeden Tag nehme ich das Tram.',true,'<b>Richtig.</b> „jeden Tag“ — Akk mask, Zeitangabe.'],
- ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit“→Dat Plural → mit <b>meinen</b> Kollegen.'],
- ['Das ist mein eigenes Projekt.',true,'<b>Richtig.</b> „eigen“ = Adjektiv, gemischt neutr → eigen<b>es</b>.']
-].forEach(([p,ok,e])=>makeMC(D,{prompt:'„'+p+'“',options:tf(ok),explain:e}));
-
+rf('partD',[
+ ['Diese Mann ist sehr kompetent.',false,'<b>Falsch.</b> der Mann, Nominativ → <b>Dieser</b> Mann (nicht „Diese“).'],
+ ['Welche Farbe gefällt dir?',true,'<b>Richtig.</b> „welche“ ist ein der-Wort: die Farbe → welche Farbe.'],
+ ['Jeden Tag nehme ich das Tram.',true,'<b>Richtig.</b> „jeden Tag“ ist eine Zeitangabe → Akkusativ maskulin.'],
+ ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit“ → Dativ Plural: mit <b>meinen</b> Kollegen.'],
+ ['Das ist mein eigenes Projekt.',true,'<b>Richtig.</b> „eigen“ ist ein Adjektiv: das Projekt → mein eigen<b>es</b> Projekt.']
+]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

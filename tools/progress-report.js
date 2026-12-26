@@ -51,7 +51,7 @@ lessons.forEach(({k,l})=>{ const e=result(l), u=l.um||{}, m=minutes(l), n='lesso
   if(u.klar==='nein'||u.klar==='teilweise') sug.push('**Explain again: '+n+'**: explanations clear? '+en(u.klar)+(u.text?', see the note below':'')+'.');
   if(u.lang==='zu lang'||m>35) sug.push('**Shorten '+n+'**: '+(u.lang==='zu lang'?'rated too long':'')+(m?(u.lang==='zu lang'?', ':'')+'about '+m+' active minutes':'')+' (target 20–30).'); else if(u.lang==='zu kurz') sug.push('**More in '+n+'**: rated too short'+(m?', about '+m+' minutes':'')+'.'); });
 ratings.filter(x=>x.u!=='genau richtig').forEach(x=>sug.push('**'+(x.u==='zu schwer'?'Easier':'Harder')+': '+where(x.q)+', level '+'★'.repeat(+x.lv||1)+'**: rated '+en(x.u)+' ('+x.r[0]+'/'+(x.r[0]+x.r[1])+' right).'));
-hints.filter(x=>x.art==='offen').forEach(x=>sug.push('Lesson '+x.nr+' '+x.name+' was begun, '+x.n+' questions are still open.'));
+(hints.offen||[]).forEach(x=>sug.push('Lesson '+x.nr+' '+x.name+' was begun, '+x.n+' questions are still open.'));
 P(...(sug.length?sug.map(s=>'- '+s):['Nothing stands out'+(sum.antworten<30?': too little data yet':'')+'.']));
 
 if(lessons.length){ H('Lessons');

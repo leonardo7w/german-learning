@@ -1,6 +1,7 @@
 /* The warm-up at the start of a lesson: two short rounds on cases and endings, in eight different formats.
-   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=4"></script>, then Aufwaermen('kette','detektiv');
-   New content goes into POOL. Items that were not shown yet come first (localStorage 'deutsch:aufwaermen').
+   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js"></script> with its ?v= number, then Aufwaermen('kette','detektiv');
+   New content goes into POOL. Items that were not played yet come first (localStorage 'deutsch:aufwaermen'), together with
+   some that went wrong earlier (ledger of ../fortschritt.js), see fresh().
    The rounds do not count for the points of the lesson. */
 (()=>{
 const POOL={
@@ -101,22 +102,22 @@ const POOL={
     ['aus <b>der Küche</b>','Dativ','für <b>den Chef</b>','ohne <b>einen Plan</b>','um <b>die Ecke</b>','Akkusativ','„Aus“ gehört zu mit, nach, bei, seit, von und zu.'],
     ['Ich frage <b>dich</b>.','Akkusativ','Ich helfe <b>dir</b>.','Das gefällt <b>mir</b>.','Wir danken <b>Ihnen</b>.','Dativ','Helfen, gefallen und danken sind Dativ-Verben.'],
     ['nach <b>der Arbeit</b>','Dativ','wegen <b>des Regens</b>','trotz <b>der Kälte</b>','während <b>der Woche</b>','Genitiv','Dreimal „der“, aber nicht derselbe Fall: Die Präposition entscheidet.'],
-    ['Sie geht in <b>die Küche</b>.','Akkusativ','Es liegt in <b>dem Regal</b>.','Wir sitzen an <b>dem Tisch</b>.','Er wartet vor <b>der Tür</b>.','Dativ','Nur hier fragst du: Wohin?'],
-    ['Es steht unter <b>dem Bett</b>.','Dativ','Ich lege es auf <b>den Tisch</b>.','Wir fahren an <b>das Meer</b>.','Stell es neben <b>das Sofa</b>.','Akkusativ','Nur hier fragst du: Wo?'],
+    ['Sie geht in <b>die Küche</b>.','Akkusativ','Es liegt auf <b>dem Regal</b>.','Wir sitzen vor <b>dem Haus</b>.','Er wartet vor <b>der Tür</b>.','Dativ','Nur hier fragst du: Wohin?'],
+    ['Es steht unter <b>dem Bett</b>.','Dativ','Ich lege es auf <b>den Tisch</b>.','Wir fahren in <b>die Stadt</b>.','Stell es neben <b>das Sofa</b>.','Akkusativ','Nur hier fragst du: Wo?'],
     ['<b>Den Film</b> kenne ich.','Akkusativ','<b>Der Zug</b> kommt.','Hier wohnt <b>mein Bruder</b>.','Heute kocht <b>der Chef</b>.','Nominativ','Das Subjekt kann auch hinter dem Verb stehen.'],
-    ['<b>Der Arzt</b> ist da.','Nominativ','mit <b>der Kollegin</b>','von <b>der Lehrerin</b>','zu <b>der Haltestelle</b>','Dativ','Viermal „der“: maskulin im Nominativ, feminin im Dativ.'],
+    ['<b>Der Arzt</b> ist da.','Nominativ','mit <b>der Kollegin</b>','von <b>der Lehrerin</b>','bei <b>der Haltestelle</b>','Dativ','Viermal „der“: maskulin im Nominativ, feminin im Dativ.'],
     ['mit <b>den Kindern</b>','Dativ','für <b>den Vater</b>','durch <b>den Tunnel</b>','gegen <b>den Baum</b>','Akkusativ','Viermal „den“: maskulin im Akkusativ, Plural im Dativ.'],
     ['Er antwortet <b>mir</b>.','Dativ','Ich sehe <b>ihn</b>.','Sie ruft <b>uns</b> an.','Wir besuchen <b>euch</b>.','Akkusativ','„Uns“ und „euch“ sehen in beiden Fällen gleich aus. Das Verb entscheidet.'],
-    ['teilnehmen an <b>dem Kurs</b>','Dativ','warten auf <b>den Bus</b>','sich freuen auf <b>das Fest</b>','denken an <b>die Zukunft</b>','Akkusativ','Bei festen Paaren lernst du den Fall mit: an kann beides haben.'],
+    ['teilnehmen an <b>der Sitzung</b>','Dativ','warten auf <b>den Bus</b>','sich freuen auf <b>das Fest</b>','denken an <b>die Zukunft</b>','Akkusativ','Bei festen Paaren lernst du den Fall mit: an kann beides haben.'],
     ['sich kümmern um <b>den Hund</b>','Akkusativ','Angst vor <b>der Prüfung</b>','zufrieden mit <b>dem Ergebnis</b>','fragen nach <b>dem Weg</b>','Dativ','„Um“ steht immer mit Akkusativ.'],
     ['ohne <b>warmes Wasser</b>','Akkusativ','mit <b>gutem Wein</b>','bei <b>schlechtem Wetter</b>','aus <b>altem Holz</b>','Dativ','Ohne Artikel zeigt das Adjektiv den Fall: -em ist Dativ.'],
     ['gegen <b>die Regeln</b>','Akkusativ','mit <b>vielen Freunden</b>','seit <b>drei Wochen</b>','zwischen <b>den Häusern</b>','Dativ','Im Dativ Plural endet das Nomen fast immer auf -n.'],
     ['Ich gebe es <b>der Frau</b>.','Dativ','das Auto <b>meines Vaters</b>','die Farbe <b>der Wand</b>','am Ende <b>des Tages</b>','Genitiv','Wem gebe ich es? Bei den anderen fragst du: Wessen?'],
-    ['Wir treffen uns an <b>dem Abend</b>.','Dativ','Wir warten <b>den ganzen Tag</b>.','Sie kommt <b>nächsten Montag</b>.','Er schläft <b>jeden Nachmittag</b>.','Akkusativ','Zeitangaben ohne Präposition stehen meistens im Akkusativ.'],
+    ['Wir treffen uns an <b>einem Montag</b>.','Dativ','Wir warten <b>den ganzen Tag</b>.','Sie kommt <b>nächsten Montag</b>.','Er schläft <b>jeden Nachmittag</b>.','Akkusativ','Zeitangaben ohne Präposition stehen meistens im Akkusativ.'],
     ['gegenüber <b>dem Bahnhof</b>','Dativ','durch <b>die Stadt</b>','um <b>das Haus</b>','über <b>die Brücke</b> gehen','Akkusativ','„Gegenüber“ steht mit Dativ. Bei „über“ fragst du hier: Wohin?'],
     ['Ich höre <b>ihm</b> zu.','Dativ','Ich höre <b>ihn</b>.','Ich verstehe <b>sie</b> nicht.','Ich vermisse <b>dich</b>.','Akkusativ','Zuhören ist ein Dativ-Verb, hören nicht.'],
     ['Das ist <b>ein guter Plan</b>.','Nominativ','Ich habe <b>einen Termin</b>.','Er sucht <b>den Fehler</b>.','Sie liest <b>einen Roman</b>.','Akkusativ','Nach „sein“ steht der Nominativ.'],
-    ['aufgrund <b>des Wetters</b>','Genitiv','bei <b>dem Regen</b>','nach <b>dem Sturm</b>','seit <b>dem Winter</b>','Dativ','Formelle Präpositionen wie „aufgrund“ stehen meistens mit Genitiv.'],
+    ['aufgrund <b>des Wetters</b>','Genitiv','bei <b>dieser Hitze</b>','nach <b>dem Sturm</b>','seit <b>dem Winter</b>','Dativ','Formelle Präpositionen wie „aufgrund“ stehen meistens mit Genitiv.'],
     ['auf <b>der Straße</b> spielen','Dativ','auf <b>die Straße</b> laufen','in <b>den Keller</b> gehen','an <b>die Tafel</b> schreiben','Akkusativ','Nur hier fragst du: Wo?'],
     ['Sie setzt sich auf <b>den Stuhl</b>.','Akkusativ','Er sitzt auf <b>dem Stuhl</b>.','Das Bild hängt über <b>dem Bett</b>.','Der Hund schläft unter <b>dem Tisch</b>.','Dativ','Sich setzen ist eine Bewegung, sitzen nicht.'],
     ['der Name <b>des Hotels</b>','Genitiv','Ich vertraue <b>dem Arzt</b>.','Das passt <b>dem Chef</b> nicht.','Er folgt <b>dem Hund</b>.','Dativ','Wessen Name? Vertrauen, passen und folgen sind Dativ-Verben.'],
@@ -126,14 +127,14 @@ const POOL={
   tempo:[
     ['mit ___ Zug','der Zug','dem'],['für ___ Chef','der Chef','den'],['ohne ___ Brille','die Brille','die'],['bei ___ Nachbarin','die Nachbarin','der'],
     ['durch ___ Wald','der Wald','den'],['nach ___ Essen','das Essen','dem'],['von ___ Kollegin','die Kollegin','der'],['aus ___ Haus','das Haus','dem'],
-    ['gegen ___ Wand','die Wand','die'],['seit ___ Umzug','der Umzug','dem'],['zu ___ Ärztin','die Ärztin','der'],['um ___ Tisch','der Tisch','den'],
+    ['gegen ___ Wand','die Wand','die'],['seit ___ Umzug','der Umzug','dem'],['mit ___ Ärztin','die Ärztin','der'],['um ___ Tisch','der Tisch','den'],
     ['mit ___ Kindern','die Kinder, Plural','den'],['ohne ___ Schlüssel','der Schlüssel','den'],['Ich sehe ___ Berg.','der Berg','den'],['Ich helfe ___ Mann.','der Mann','dem'],
     ['___ Suppe ist kalt.','die Suppe','die'],['___ Kaffee ist heiß.','der Kaffee','der'],['Ich frage ___ Lehrerin.','die Lehrerin','die'],['Das gehört ___ Kind.','das Kind','dem'],
     ['Ich danke ___ Ärztin.','die Ärztin','der'],['___ Fenster ist offen.','das Fenster','das'],['Ich suche ___ Handy.','das Handy','das'],['Wir warten auf ___ Bus.','der Bus','den'],
     ['Er wohnt in ___ Stadt.','die Stadt','der'],['Sie geht in ___ Schule.','die Schule','die'],['Stell es auf ___ Tisch!','der Tisch','den'],['Es liegt auf ___ Tisch.','der Tisch','dem'],
-    ['Sie sitzt an ___ Fenster.','das Fenster','dem'],['Leg dich auf ___ Sofa!','das Sofa','das'],['Er steht hinter ___ Tür.','die Tür','der'],['___ Film gefällt mir.','der Film','der'],
+    ['Sie steht vor ___ Fenster.','das Fenster','dem'],['Leg dich auf ___ Sofa!','das Sofa','das'],['Er steht hinter ___ Tür.','die Tür','der'],['___ Film gefällt mir.','der Film','der'],
     ['Ich kenne ___ Film.','der Film','den'],['Ich glaube ___ Frau.','die Frau','der'],['Fahr mit ___ Velo!','das Velo','dem'],['Ich nehme ___ Zug.','der Zug','den'],
-    ['Wir reden über ___ Problem.','das Problem','das'],['Ich denke an ___ Urlaub.','der Urlaub','den'],['Sie träumt von ___ Meer.','das Meer','dem'],['Wer kümmert sich um ___ Hund?','der Hund','den'],
+    ['Wir reden über ___ Problem.','das Problem','das'],['Ich denke an ___ Urlaub.','der Urlaub','den'],['Sie träumt von ___ Reise.','die Reise','der'],['Wer kümmert sich um ___ Hund?','der Hund','den'],
     ['Wo ist ___ Fernbedienung?','die Fernbedienung','die'],['Ich treffe ___ Nachbarin.','die Nachbarin','die'],['neben ___ Freunden sitzen','die Freunde, Plural','den'],['Ich rufe ___ Kinder.','die Kinder, Plural','die']
   ],
   /* The answer is there. Which beginnings fit? [phrase, [fitting…], [not fitting…], why] */
@@ -242,18 +243,28 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const KEY='deutsch:aufwaermen'; let mem={};
 try{mem=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}};
-// n items of a format, the ones that were not shown yet first
+// numbers of the tasks that went wrong and were not right twice since then. The ids are the ones of merk().
+const offen=name=>{
+  let m={};try{m=JSON.parse(localStorage.getItem('deutsch:verlauf:aufwaermen')).m||{};}catch(e){}
+  const ids=Object.keys(m).filter(k=>k.startsWith(name+'.')&&!((m[k]||{}).g>=2)).map(k=>k.slice(name.length+1));
+  const passt=(p,id)=>name==='kette'?p.slice(1).some(s=>s[0]+' '+s[1]===id):name==='fehler'?p[1].includes('['+id):id===p[0]||id.startsWith(p[0]+' ');
+  return POOL[name].map((_,i)=>i).filter(i=>ids.some(id=>passt(POOL[name][i],id)));
+};
+// n tasks of a format: up to half of them went wrong earlier, the rest was not played yet. They count as played at the first answer.
+let gezogen=null;
 function fresh(name,n){
-  const all=POOL[name].map((_,i)=>i); let seen=(mem[name]||[]).filter(i=>i<all.length), left=shuffle(all.filter(i=>!seen.includes(i))).slice(0,n);
-  if(left.length<n){seen=[...left];left=left.concat(shuffle(all.filter(i=>!left.includes(i))).slice(0,n-left.length));}
-  mem[name]=[...new Set([...seen,...left])];save();
-  return left.map(i=>POOL[name][i]);
+  const all=shuffle(POOL[name].map((_,i)=>i)),seen=(mem[name]||[]).filter(i=>i<all.length),weg=offen(name),
+    alt=all.filter(i=>weg.includes(i)),neu=all.filter(i=>!seen.includes(i)).sort((a,b)=>weg.includes(b)-weg.includes(a));
+  const nun=[...new Set([...alt.slice(0,n>>1),...neu,...alt,...all])].slice(0,n),dann=[...new Set([...seen,...nun])];
+  gezogen=[name,dann.length<all.length?dann:nun];
+  return shuffle(nun).map(i=>POOL[name][i]);
 }
+const gespielt=()=>{if(gezogen){mem[gezogen[0]]=gezogen[1];gezogen=null;save();}};
 const say=(box,ok,html)=>{const f=add(box,'p','wu-fb '+(ok?'ok':'no'));f.setAttribute('role','status');f.innerHTML=(ok?'✓ ':'✗ ')+html;return f;};
 const go=(box,label,fn)=>{const b=add(box,'button','wu-go',label);b.onclick=fn;b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});return b;};
 // buttons with one right answer; the first option is the right one
 // → ledger of mistakes (../fortschritt.js, loaded at the end of the page): format, permanent-ish id, question, given and right answer
-const merk=(sub,id,ok,t,a,r,neu)=>{if(window.STAND)STAND.log({q:'aufwaermen',id:sub+'.'+id,sub,ok,t,a,r,neu});};
+const merk=(sub,id,ok,t,a,r,neu)=>{gespielt();if(window.STAND)STAND.log({q:'aufwaermen',id:sub+'.'+id,sub,ok,t,a,r,neu});};
 function choose(box,opts,cls,cb){
   const o=add(box,'div','wu-opts '+cls);
   shuffle(opts.map((h,i)=>[h,i])).forEach(([h,i])=>{const b=add(o,'button','',h);if(!i)b.dataset.c=1;
@@ -331,8 +342,8 @@ const PLAY={
     const SEC=45,start=add(st,'div');
     const run=timed=>{start.remove();
       const bar=timed?add(st,'div','wu-bar','<i></i>'):null,line=add(st,'p','wu-s'),hint=add(st,'p','wu-how'),keys=add(st,'div','wu-opts wu-fast'),miss=[];
-      let q,right=0,n=0,left=SEC*1000,last=performance.now(),hold=false,t;const deck=[];
-      const next=()=>{if(!deck.length)deck.push(...shuffle(POOL.tempo));q=deck.pop();line.textContent=q[0];hint.textContent='('+q[1]+')';hold=false;last=performance.now();[...keys.children].forEach(b=>{b.disabled=false;b.className='';});};
+      let q,right=0,n=0,left=SEC*1000,last=performance.now(),hold=false,t;const deck=[],weg=offen('tempo');
+      const next=()=>{if(!deck.length)deck.push(...shuffle(POOL.tempo).sort((a,b)=>weg.includes(POOL.tempo.indexOf(a))-weg.includes(POOL.tempo.indexOf(b))));q=deck.pop();line.textContent=q[0];hint.textContent='('+q[1]+')';hold=false;last=performance.now();[...keys.children].forEach(b=>{b.disabled=false;b.className='';});};
       const stop=()=>{clearInterval(t);keys.remove();line.remove();hint.remove();if(bar)bar.remove();
         const rec=mem.rekord||0;let m=`${right} richtig${timed?' in '+SEC+' Sekunden':' von '+n}.`;if(timed){if(right>rec){mem.rekord=right;save();m+=' Neuer Rekord! 🎉';}else m+=` Dein Rekord: ${rec}.`;}
         add(st,'p','wu-s',m);if(miss.length){add(st,'p','wu-how','Diese Artikel schaust du dir noch einmal an:');add(st,'ul','wu-sum',[...new Set(miss)].slice(0,6).map(x=>'<li>'+x+'</li>').join(''));}
@@ -367,7 +378,7 @@ window.Aufwaermen=(...names)=>{
   };
   const finish=()=>{
     const e=add(card,'div','wu-end'),ok=log.reduce((s,x)=>s+x[1],0),all=log.reduce((s,x)=>s+x[2],0),p=all?ok/all:0;
-    add(e,'p','',p>=.8?'<b>Aufgewärmt!</b> Die Fälle sitzen heute. Weiter geht’s mit der Lektion.':p>=.5?'<b>Aufgewärmt!</b> Lies die roten Erklärungen beim nächsten Mal langsam, dann wird es sicherer.':'<b>Die Fälle wackeln heute noch.</b> Nimm dir später fünf Minuten für die <a href="../games/training.html?z=1">Zwischenstopp Teil 1</a>.');
+    add(e,'p','',p>=.8?'<b>Aufgewärmt!</b> Die Fälle sitzen heute. Weiter geht’s mit der Lektion.':p>=.5?'<b>Aufgewärmt!</b> Lies die roten Erklärungen beim nächsten Mal langsam, dann wird es sicherer.':'<b>Die Fälle wackeln heute noch.</b> Nimm dir später fünf Minuten für den <a href="../games/training.html?z=1">Zwischenstopp von Teil 1</a>.');
     const b=add(e,'button','wu-go soft','Noch eine Runde');
     b.onclick=()=>{e.remove();const f=shuffle(Object.keys(PLAY).filter(x=>!played.includes(x)))[0]||shuffle(Object.keys(PLAY))[0];names=[f];round(f,0);};
   };

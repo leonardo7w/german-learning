@@ -125,7 +125,7 @@
       <div class="c2"><span class="pill">QUELLE</span><p class="s">Dem Bericht <mark>zufolge</mark> fiel der Strom aus.</p><p class="en">So steht es im Bericht. Danach, mit Dativ.</p></div>
     </div>
 
-    <h3>3. anstelle von oder zusätzlich nicht?</h3>
+    <h3>3. Tausch oder Ausnahme?</h3>
     <div class="duo">
       <div class="c5"><span class="pill">STATT</span><p class="s"><mark>Statt</mark> des Chefs kam seine Assistentin.</p><p class="en">Sie kam, er nicht. Ein Tausch.</p></div>
       <div class="c6"><span class="pill">AUSSER</span><p class="s"><mark>Außer</mark> dem Chef kamen alle.</p><p class="en">Alle kamen, nur er nicht. Eine Ausnahme, mit Dativ.</p></div>
@@ -186,7 +186,7 @@
       <li>„Übersetz mir einen Satz aus einem echten Brief in einfaches Deutsch.“</li>
       <li>„Ich schreibe eine E-Mail an die Verwaltung. Mach sie formeller, aber nicht steif.“</li>
       <li>„Gib mir fünf Nomen, und ich setze <i>aufgrund</i> davor.“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -216,11 +216,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -229,7 +229,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -323,7 +323,7 @@ mc('partD',[
 wr('partD',[['Deine Nachbarin hat kein Wort verstanden. Du sagst: „___ der Arbeiten gibt es am 4. März kein Wasser.“ <span class="ctx">(im Gespräch · fünf Buchstaben)</span>','Wegen','Dasselbe in normalem Deutsch → <b>wegen</b> der Arbeiten.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

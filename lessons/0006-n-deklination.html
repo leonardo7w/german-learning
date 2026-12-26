@@ -185,7 +185,7 @@
       <li>„Nenn mir zehn Berufe. Ich sage, ob sie im Akkusativ ein <i>‑n</i> bekommen.“</li>
       <li>„Erzähl mir von einem Kunden, einem Polizisten und einem Hund. Ich erzähle weiter.“</li>
       <li>„Warum heißt es <i>des Kollegen</i>, aber <i>des Namens</i>?“</li>
-      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+      <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
 
@@ -214,11 +214,11 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=5"></script>
+<script src="warmup.js?v=6"></script>
 <script>
-let score=0,total=0;
+let score=0,total=0,answered=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
-function rank(){if(total===0)return '—';const p=score/total;
+function rank(){if(answered<5)return '—';const p=score/answered;
   return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
 function tally(){scEl.textContent=score;rankEl.textContent=rank();}
 function block(container,q){
@@ -227,7 +227,7 @@ function block(container,q){
   const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
   const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
   el.append(prompt);container.appendChild(el);
-  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+  return {el,fb,done(ok,html){answered++;if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
 }
 // Auswahl: options = [{label,correct}]
 function makeMC(container,q){
@@ -325,7 +325,7 @@ wr('partD',[['Zum Glück kommt jetzt auch der Tierpfleger, ___ Brandt. Er hat ei
 mc('partD',[['Fünf Minuten später ist alles vorbei. Am Montag ist in der Zeitung ein Foto ___, mit einer Polizeimütze auf dem Kopf.',['des Affens','des Affen','des Affe'],1,'Wessen Foto? Genitiv → des <b>Affen</b>, ohne ‑s. Nur Wörter wie „Name“ bekommen ‑ns.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=2"></script>
-<script src="merken.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
+<script src="merken.js?v=3"></script>
 </body>
 </html>

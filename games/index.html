@@ -151,11 +151,12 @@
     Teil des Deutsch-Lernbereichs.
   </footer>
 </div>
-<script src="../fortschritt.js?v=2"></script>
+<script src="../fortschritt.js?v=3"></script>
 <script>
 // Reads what engine.js stores (format documented there).
 const P='deutschgame:';
 const load=k=>{try{return JSON.parse(localStorage.getItem(P+k))||{};}catch(e){return {};}};
+const zahl=k=>{try{return +localStorage.getItem(P+k)||0;}catch(e){return 0;}};   // blocked storage throws
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const day=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -167,14 +168,17 @@ function render(){
   const today=day();
   document.querySelectorAll('.tile').forEach(t=>{
     const {id,status,steady}=t.dataset, old=t.querySelector('.prog'); if(old) old.remove(); if(!id&&!status) return;
-    const boxes=id?load(id):{}, dates=load(id+':due'), n=+localStorage.getItem(P+id+':n')||0, s=status?load(status+':status'):{};
+    const boxes=id?load(id):{}, dates=load(id+':due'), n=zahl(id+':n'), s=status?load(status+':status'):{};
     // "#fam" (verb-tresor, sorting) and "#blitz" (Ganz Ohr, reading) are extras, not repetitions.
-    const keys=Object.keys(boxes).filter(k=>!/#(fam|blitz)$/.test(k)), due=keys.filter(k=>(dates[k]||'')<=today&&!(steady&&!k.includes('#')&&boxes[k]>=steady)).length;
+    const keys=Object.keys(boxes).filter(k=>!/#(fam|blitz)$/.test(k)); let due=keys.filter(k=>(dates[k]||'')<=today&&!(steady&&!k.includes('#')&&boxes[k]>=steady)).length;
+    // The practice stops have their own rule: a portion of at most 12, only when something is due and no round was finished today (STAND.wiederholen).
+    const w=id==='training'?STAND.wiederholen(STAND.lies):null; if(w) due=w.erledigt?0:w.n;
     const pct=s.pct!=null?+s.pct||0:n?100*keys.reduce((sum,k)=>sum+Math.min(boxes[k]-1,3),0)/(3*n):null;
     if(id==='training') t.href='training.html'+(due?'?t=heute':''); else if(!keys.length&&!s.text&&status!=='challenge') return;   // not played yet: no line
     let text=esc(s.text||'');
     if(status==='challenge') text=(load('challenge:days')[today]?'✓ Heute geschafft · ':'<b>Heute noch offen</b>'+(text?' · Zuletzt am ':''))+text;
-    if(due) text='<b>'+due+' fällig</b>'+(text?' · '+text:'');
+    if(due) text=w?'<b>'+(due===1?'Eine Aufgabe':due+' Aufgaben')+'</b> · '+STAND.dauer(due):'<b>'+due+' fällig</b>'+(text?' · '+text:'');
+    else if(w&&w.erledigt) text='✓ Heute geschafft';
     const p=document.createElement('div'); p.className='prog';
     p.innerHTML=(pct===null?'':'<span class="track"><i style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></i></span>')+(text||'Heute nichts fällig'); t.append(p);
   });

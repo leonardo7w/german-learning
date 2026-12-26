@@ -11,7 +11,7 @@ TRAINING('wechsel',{levels:[[
   [9,'w','Ich war heute bei ___ Ärztin.',['der','die','den'],'bei + Dativ, feminin → der.']
 ],[
   [101,'l','Stell die Flasche bitte in ___ Kühlschrank. <small>(der Kühlschrank)</small>','den','stellen: Wohin? → Akkusativ.'],
-  [102,'l','Die Flasche steht schon in ___ Kühlschrank. <small>(der Kühlschrank)</small>','dem','stehen: Wo? → Dativ.'],
+  [102,'l','Die Flasche steht schon ___ Kühlschrank. <small>(in · der Kühlschrank)</small>','im|in dem','stehen: Wo? → Dativ. Aus „in dem“ wird fast immer „im“.'],
   [103,'l','Wir treffen uns vor ___ Kirche. <small>(die Kirche)</small>','der','sich treffen: Wo? → Dativ.'],
   [104,'l','Ohne ___ Kaffee geht bei mir nichts. <small>(ein Kaffee)</small>','einen','ohne + Akkusativ → einen.'],
   [105,'l','Seit ___ Umzug wohnt sie neben ___ Bäckerei. <small>(der Umzug, eine Bäckerei)</small>',['dem','einer'],'seit + Dativ. Neben: Wo? → Dativ.'],

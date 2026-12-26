@@ -80,9 +80,10 @@ const CSS=`
 .mk-reihe button{font:inherit;font-size:.92rem;line-height:1.25;flex:1;min-width:0;min-height:44px;padding:6px 4px;color:inherit;background:var(--field,#fff);border:1.5px solid var(--edge,var(--line,#e6e9f2));border-radius:10px;cursor:pointer}
 .mk-reihe button[aria-pressed=true]{border-color:var(--accent,#1f5fb0);color:var(--accent,#1f5fb0);font-weight:700;box-shadow:inset 0 0 0 1px var(--accent,#1f5fb0)}
 .mk textarea{font:inherit;font-size:1rem;display:block;width:100%;min-height:52px;margin-top:5px;padding:8px 10px;color:inherit;background:var(--field,#fff);border:1.5px solid var(--edge,var(--line,#e6e9f2));border-radius:10px;resize:vertical}
+.mk-ueben{display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:10px 0 18px;text-align:center;font-weight:700;text-decoration:none} .mk-ueben[hidden]{display:none}
 .mk-klein{font-size:.88rem;color:var(--muted,#5b6172)} .mk-erg a{display:inline-block;padding:3px 6px;font-weight:700}`;
 const FRAGEN=[['schwer','Wie schwer war die Lektion?',['zu leicht','genau richtig','zu schwer']],['klar','Waren die Erklärungen klar?',['ja','teilweise','nein']],['lang','Wie war die Länge?',['zu kurz','genau richtig','zu lang']]];
-let da, erg, box, info, feld;
+let da, erg, ueben, box, info, feld;
 const hin=b=>{ b.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
 const knopf=(text,fn)=>{ const b=el('button','',text); b.onclick=fn; return b; };
 function voll(){ if(info) info.textContent='Dein Browser hat keinen Platz mehr. Diese Antworten werden nicht gespeichert.'; }
@@ -93,7 +94,7 @@ function vonVorn(){
 }
 function zeige(){
   if(!erg) return; const l=bloecke(), f=l.filter(fertig), r=f.filter(gut).length, falsch=f.filter(b=>!gut(b)), offen=l.filter(b=>!fertig(b));
-  erg.textContent=''; if(!f.length) return;
+  erg.textContent=''; if(ueben) ueben.hidden=!f.length; if(!f.length) return;
   erg.append(el('span','',offen.length?'Noch '+offen.length+(offen.length===1?' Frage ist':' Fragen sind')+' offen, '+r+' von '+f.length+' waren richtig. ':r+' von '+l.length+' Fragen waren richtig. '));
   if(falsch.length&&falsch.length<=12){ erg.append(document.createTextNode('Deine Fehler:')); falsch.forEach((b,i)=>{ const a=el('a','',String(i+1)); a.href='#'; a.setAttribute('aria-label','Zu Fehler '+(i+1)); a.onclick=e=>{ e.preventDefault(); hin(b); }; erg.append(' ',a); }); }
 }
@@ -115,12 +116,14 @@ function bauen(){
   }
   // at the end: result and rating
   box=el('div','card mk'); box.id='rueckblick'; box.append(el('h2','','Dein Rückblick'),erg=el('p','mk-erg'));
+  const ziel=[...document.querySelectorAll('a[href*="games/"]')].find(a=>a.textContent.startsWith('🎯'));   // the practice of this lesson, from the box „Jetzt vertiefen“ further down
+  if(ziel){ ueben=el('a','mk-ueben',ziel.textContent.replace('🎯','🎯 Jetzt üben:')); ueben.href=ziel.getAttribute('href'); box.append(ueben); }
   FRAGEN.forEach(([f,t,w])=>{ const d=el('div','mk-reihe'), s=el('span'); d.setAttribute('role','group'); d.setAttribute('aria-label',t); d.append(el('b','',t),s);
     w.forEach(x=>{ const b=el('button','',x); b.dataset.f=f; b.onclick=()=>{ const an=b.getAttribute('aria-pressed')!=='true'; umfrage(u=>{ if(an) u[f]=x; else delete u[f]; }); chips(); gemerkt(); }; s.append(b); }); box.append(d); });
   const lab=el('label','mk-reihe'); lab.append(el('b','','Was war unklar? (freiwillig)')); feld=el('textarea'); feld.maxLength=600; feld.rows=2; lab.append(feld); box.append(lab);
   let t; const sichern=()=>{ clearTimeout(t); const w=feld.value.trim(), u=(lies()||{}).um||{}; if((u.text||'')===w) return; umfrage(u=>{ if(w) u.text=w; else delete u.text; }); gemerkt(); };
   feld.oninput=()=>{ clearTimeout(t); t=setTimeout(sichern,600); }; feld.onblur=sichern; addEventListener('pagehide',sichern);
-  info=el('p','mk-klein','Ein Tipp pro Zeile genügt. Damit passt dein Lehrer die nächsten Lektionen an.'); info.setAttribute('role','status');
+  info=el('p','mk-klein','Wähle in jeder Zeile eine Antwort. Damit passt dein Lehrer die nächsten Lektionen an.'); info.setAttribute('role','status');
   const mehr=el('p','mk-klein'), a=el('a','','Lernstand speichern'); a.href='../index.html#stand'; mehr.append('Alles bleibt in diesem Browser, bis du es selbst weitergibst: ',a,'.'); box.append(info,mehr);
   const ask=document.querySelector('.ask'); if(ask) ask.before(box); else document.querySelector('.wrap').append(box);
   chips(); zeige();

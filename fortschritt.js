@@ -109,35 +109,63 @@ function ergebnis(get,q){
 }
 const quelleVon=href=>{ const t=/training\.html\?t=([\w-]+)/.exec(href||''); return t?'uebung:'+t[1]:Object.keys(SPIELE).find(k=>(href||'').endsWith(SPIELE[k][1])&&k!=='spiel:challenge'); };
 
-/* What to do next. kurs = [{slug,nr,name,href,ueb:[[href,label],…]},…] in the order of the course.
-   Rules: 1. „wackelt“: less than 70 % right in the newest result with at least 8 answers (lesson: whole run, practice: last 12 answers).
-             So a good practice round after a weak lesson removes the hint.
-          2. a lesson that was begun and still has open questions (then not also „wackelt“)   3. practice exercises that are due today
-          4. if nothing else: the first lesson not begun yet, once one is finished.   Too little data → no hint. */
+/* Practice stops: what comes back today. The rule itself is in games/training.js:
+     box 1–4 and its date reached = due (a mistake made today waits until tomorrow)
+     box 5 = done; from its date on (21 days after the last answer) it may fill a free place of the portion as a refresher
+   passt(topic) limits the count to the topics of the course. → {faellig:[ids], alt:[ids of possible refreshers], n: size of today's portion, 0 if nothing is due,
+   erledigt: a round „Heute wiederholen“ was finished today (deutschgame:training:heute = {t:day})} */
+const PORTION=12;
+function wiederholen(get,passt,heute=tag()){
+  const box=get(SPIEL+'training')||{}, due=get(SPIEL+'training:due')||{}, faellig=[], alt=[];
+  Object.keys(box).forEach(i=>{ const b=zahl(box[i]), d=String(due[i]||''); if(passt&&!passt(i.split('.')[0])||d>heute) return; if(b>=5) alt.push(i); else if(b>1||d<heute) faellig.push(i); });
+  return {faellig,alt,n:faellig.length?Math.min(PORTION,faellig.length+alt.length):0,erledigt:String((get(SPIEL+'training:heute')||{}).t||'')===heute};
+}
+const dauer=n=>n>=10?'etwa 5 Minuten':n>=5?'etwa 3 Minuten':'ein bis zwei Minuten';
+
+/* What to do next: at most three lines. kurs = [{slug,nr,name,href,ueb:[[href,label],…]},…] in the order of the course.
+   First line = the way forward (weg:true, the hub shows its first link as a button), one of:
+     start    nothing used yet → lesson 01
+     offen    the lesson used last still has open questions
+     ueben    the lesson used last is finished and its own practice pack is untouched (second link: the next lesson);
+              if that lesson went badly, its „wackelt“ line stands here instead (links: the practice, the lesson)
+     weiter   the first lesson not begun after the one used last; course finished → no line
+   Below it: heute   = a portion of practice exercises is due (see wiederholen) and no round was finished today
+             wackelt = less than 70 % right in the newest result with at least 8 answers (lesson: whole run, practice: last 12 answers);
+                       a good practice round after a weak lesson removes the hint. Not for the lesson of the first line.
+   liste.alle = every „wackelt“, liste.offen = every lesson with open questions (both for the reports). */
 function empfehlung(get,kurs,heute=tag()){
   const gezeigt=new Set(), wackelt=[], neuer=(a,b)=>a.zu<b.zu?1:-1;
-  const dazu=(name,quellen,links)=>{ quellen.forEach(q=>gezeigt.add(q)); const e=quellen.map(q=>ergebnis(get,q)).filter(Boolean).sort(neuer)[0]; if(e&&e.r/e.n<WACKELT) wackelt.push({art:'wackelt',name,r:e.r,n:e.n,q:e.q,zu:e.zu,links}); };
+  const dazu=(name,quellen,links,slug)=>{ quellen.forEach(q=>gezeigt.add(q)); const e=quellen.map(q=>ergebnis(get,q)).filter(Boolean).sort(neuer)[0]; if(e&&e.r/e.n<WACKELT) wackelt.push({art:'wackelt',name,r:e.r,n:e.n,q:e.q,zu:e.zu,links,slug}); };
   kurs.forEach(k=>{
     const ueb=k.ueb.filter(([h])=>quelleVon(h)), eigene=['lektion:'+k.slug,...ueb.map(([h])=>quelleVon(h))], lesen=[k.href,'Lektion '+k.nr];
-    dazu(k.name,eigene,ueb.length?[[ueb[0][0],'Üben'],lesen]:[lesen]);
+    dazu(k.name,eigene,ueb.length?[[ueb[0][0],'Üben'],lesen]:[lesen],k.slug);
   });
   dazu('Fälle und Endungen',['aufwaermen'],[['games/training.html?z=1','Üben']]);
   Object.keys(SPIELE).filter(q=>q.startsWith('karten:')&&!gezeigt.has(q)).forEach(q=>dazu(SPIELE[q][0],[q],[['games/'+SPIELE[q][1],'Üben']]));
   wackelt.sort((a,b)=>a.r/a.n-b.r/b.n||neuer(a,b));
-  const stand=kurs.map(k=>[k,lektion(get,k.slug)]), rest=[];
-  const offen=stand.filter(([,l])=>l&&l.fertig&&l.fertig<l.n).sort((a,b)=>neuer(a[1],b[1]))[0];
-  if(offen) rest.push({art:'offen',name:offen[0].name,nr:offen[0].nr,n:offen[1].n-offen[1].fertig,links:[[offen[0].href,'Weitermachen']]});
-  const topics=new Set(kurs.flatMap(k=>k.ueb.map(([h])=>(/\?t=([\w-]+)/.exec(h)||[])[1]))), box=get(SPIEL+'training')||{}, due=get(SPIEL+'training:due')||{};
-  const n=Object.keys(box).filter(i=>topics.has(i.split('.')[0])&&(due[i]||'')<=heute).length;
-  if(n) rest.push({art:'heute',n,links:[['games/training.html?t=heute','Heute wiederholen']]});
-  const zeigen=wackelt.filter(x=>!(offen&&x.q==='lektion:'+offen[0].slug)), liste=zeigen.slice(0,3-rest.length).concat(rest);   // one line per lesson
-  const weiter=stand.some(([,l])=>l&&l.n&&l.fertig>=l.n)&&stand.find(([,l])=>!l);
-  if(!liste.length&&weiter) liste.push({art:'weiter',name:weiter[0].name,nr:weiter[0].nr,links:[[weiter[0].href,'Anfangen']]});
-  liste.alle=wackelt; return liste;
+  const stand=kurs.map(k=>[k,lektion(get,k.slug)]), da=l=>!!l&&(l.fertig>0||l.alt.length>0), liste=[];
+  const offen=stand.filter(([,l])=>l&&l.fertig&&l.fertig<l.n).sort((a,b)=>neuer(a[1],b[1])).map(([k,l])=>({art:'offen',name:k.name,nr:k.nr,n:l.n-l.fertig,slug:k.slug,links:[[k.href,'Weitermachen']]}));
+  const zuletzt=stand.filter(([,l])=>da(l)).sort((a,b)=>neuer(a[1],b[1]))[0];
+  let weg=null;
+  if(!zuletzt){ if(kurs[0]) weg={art:'start',name:kurs[0].name,nr:kurs[0].nr,links:[[kurs[0].href,'Anfangen']]}; }
+  else{
+    const [k,l]=zuletzt, nach=stand.slice(kurs.indexOf(k)+1).find(([,x])=>!da(x))||stand.find(([,x])=>!da(x)), pack=k.ueb.find(([h])=>/training\.html\?t=[\w-]+/.test(h)), t=pack&&/\?t=([\w-]+)/.exec(pack[0])[1];
+    if(l.fertig&&l.fertig<l.n) weg=offen.find(x=>x.slug===k.slug);
+    else if(t&&!get(VERLAUF+'uebung:'+t)&&!Object.keys(get(SPIEL+'training')||{}).some(i=>i.startsWith(t+'.')))   // a weak lesson says so, its links are the practice and the lesson
+      weg=wackelt.find(x=>x.slug===k.slug)||{art:'ueben',name:pack[1],nr:k.nr,slug:k.slug,links:[[pack[0],'Üben']].concat(nach?[[nach[0].href,'gleich weiter mit Lektion '+nach[0].nr]]:[])};
+    else if(nach) weg={art:'weiter',name:nach[0].name,nr:nach[0].nr,links:[[nach[0].href,'Anfangen']]};
+  }
+  if(weg) liste.push(Object.assign({weg:true},weg));
+  const topics=new Set(kurs.flatMap(k=>k.ueb.map(([h])=>(/\?t=([\w-]+)/.exec(h)||[])[1]))), w=wiederholen(get,t=>topics.has(t),heute);
+  if(w.n&&!w.erledigt) liste.push({art:'heute',n:w.n,links:[['games/training.html?t=heute','Starten']]});
+  liste.push(...wackelt.filter(x=>!(weg&&weg.slug&&x.slug===weg.slug)).slice(0,3-liste.length));   // one line per lesson
+  liste.alle=wackelt; liste.offen=offen; return liste;
 }
 const satz=e=>e.art==='wackelt'?['Das wackelt: ',e.name,', zuletzt '+e.r+' von '+e.n+' richtig.']:
   e.art==='offen'?['Lektion '+e.nr+', ',e.name,': noch '+e.n+(e.n===1?' Frage':' Fragen')+' offen.']:
-  e.art==='heute'?['Heute fällig: ',e.n+(e.n===1?' Aufgabe':' Aufgaben'),' aus deinen Übungen.']:['Als Nächstes: Lektion '+e.nr+', ',e.name,'.'];
+  e.art==='heute'?['Heute wiederholen: ',e.n===1?'eine Aufgabe':e.n+' Aufgaben',', '+dauer(e.n)+'.']:
+  e.art==='ueben'?['Lektion '+e.nr+' ist geschafft. Jetzt die Übung dazu: ',e.name,'.']:
+  e.art==='start'?['Fang hier an: Lektion '+e.nr+', ',e.name,'.']:['Als Nächstes: Lektion '+e.nr+', ',e.name,'.'];
 
 // Totals over all sources: {antworten, richtig, tage, zuletzt}
 function summe(get,keys){
@@ -155,7 +183,7 @@ function fehler(get,keys){
 function kurzbericht(get,keys,kurs){
   const s=summe(get,keys), z=['Lernstand Deutsch, '+jetzt(),s.antworten+' Antworten an '+s.tage+(s.tage===1?' Tag':' Tagen')+', '+s.richtig+' richtig, zuletzt am '+(datum(s.zuletzt)||'?')], l=[];
   kurs.forEach(k=>{ const x=lektion(get,k.slug); if(!x) return; const u=x.um||{}, a=x.alt[x.alt.length-1], teil=[];
-    if(x.fertig) teil.push(x.richtig+' von '+x.n+' richtig'+(x.fertig<x.n?' ('+(x.n-x.fertig)+' offen)':'')); if(a) teil.push('früher '+a.r+' von '+a.g+(x.alt.length>1?' ('+x.alt.length+' Durchgänge)':'')); if(x.s>59) teil.push(Math.round(x.s/60)+' Min.');
+    if(x.fertig) teil.push(x.richtig+' von '+x.fertig+' richtig'+(x.fertig<x.n?' ('+(x.n-x.fertig)+' offen)':'')); if(a) teil.push('früher '+a.r+' von '+a.g+(x.alt.length>1?' ('+x.alt.length+' Durchgänge)':'')); if(x.s>59) teil.push(Math.round(x.s/60)+' Min.');
     [['schwer','Schwierigkeit'],['klar','Erklärungen klar'],['lang','Länge']].forEach(([f,n])=>{ if(u[f]) teil.push(n+': '+u[f]); }); if(u.text) teil.push('Unklar: „'+u.text+'“');
     if(teil.length) l.push('- '+k.nr+' '+k.name+': '+teil.join(', ')); });
   if(l.length) z.push('','Lektionen',...l);
@@ -213,6 +241,6 @@ async function laden(file,msg,fertig){
   }catch(e){ msg.textContent=(e&&e.message||'Diese Datei konnte nicht gelesen werden.')+(/unverändert/.test(e&&e.message)?'':' Dein Stand ist unverändert.'); }
 }
 
-const STAND={LEKTION,VERLAUF,SPIELE,GENUG,geht,lies,schreib,schluessel,klar,frageText,flucht,tag,jetzt,datum,log,werte,lektion,ergebnis,empfehlung,satz,summe,fehler,quelleVon,quellenName,kurzbericht,paket,text,speichern,kannTeilen,teilen,pruefe,frage,ersetze,laden};
+const STAND={LEKTION,VERLAUF,SPIELE,GENUG,PORTION,geht,lies,schreib,schluessel,klar,frageText,flucht,tag,jetzt,datum,log,werte,lektion,ergebnis,wiederholen,dauer,empfehlung,satz,summe,fehler,quelleVon,quellenName,kurzbericht,paket,text,speichern,kannTeilen,teilen,pruefe,frage,ersetze,laden};
 if(typeof module==='object'&&module.exports) module.exports=STAND; else window.STAND=STAND;
 })();

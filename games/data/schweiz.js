@@ -39,7 +39,7 @@ DECK({
       ['weggli','das Weggli','bread roll','D: das Brötchen','Zum Frühstück esse ich ein Weggli.'],
       ['gipfeli','das Gipfeli','croissant','D: das Croissant, das Hörnchen','Ich bringe Gipfeli für alle mit.'],
       ['nuesslisalat','der Nüsslisalat','lamb’s lettuce','D: der Feldsalat','Im Winter esse ich gern Nüsslisalat.'],
-      ['peperoni','die Peperoni','bell pepper','D: die Paprika · in D ist Peperoni scharf!','Die roten Peperoni sind süß.'],
+      ['peperoni','die Peperoni','bell pepper','D: die Paprika · in D ist Peperoni scharf!','Die roten Peperoni sind süss.'],
       ['rahm','der Rahm','cream','D: die Sahne','Nehmen Sie Rahm in den Kaffee?'],
       ['baumnuss','die Baumnuss','walnut','D: die Walnuss','Der Kuchen enthält Baumnüsse.'],
       ['znueni','das Znüni','mid-morning snack','Pause gegen neun Uhr','Um halb zehn machen wir Znüni.'],
