@@ -272,9 +272,9 @@ The learning records and the score log above use the **first** numbers. How they
 - The hub shows the ten parts closed; the part with the lesson used last is open (`stand.js`).
 - To insert a lesson later, renumber the files behind it, or add it as a new part at the end. Also change: the navigation of both neighbours, the
   label, the cheat sheet number, the hub, links in `games/`, `games/data/training/index.js`, and `404.html`.
-- **The grammar of B1, B2 and C1 is covered since December 2026** (the user asked for the missing topics; levels follow common textbooks, they are not official). Written by
-  several authors, then every exercise was checked by a second reader who looked for a second right answer. Still thin: longer listening with real voices, free writing with
-  feedback in the chat, more texts to read, exam training. Ideas for later: Behörden and Mietrecht vocabulary, phone calls, small talk, a second reading and listening lesson.
+- **The main grammar of B1, B2 and C1 has a lesson since December 2026** (the user asked for the missing topics; levels follow common textbooks, they are not official). Written by
+  several authors, then every exercise was checked by a second reader who looked for a second right answer. A second comparison with textbook contents and exam formats found
+  topics that are still missing or thin: see "Coverage gaps" below, and do not tell the user that everything is covered.
 - Someone from Zurich should read lesson 59 once: the dialect forms were checked against search results only, and spelling is not standardised.
 - From own knowledge, no source found: accusative „es“ never first in the sentence, the verb directly after „andererseits“, a participle in first place implying a contrast,
   which idioms are too casual for work, „deployt“ (next to „gedeployt“), „offline klären“, „erhalten“ as more formal than „bekommen“ (a tendency), Swiss mails without a comma
@@ -283,6 +283,54 @@ The learning records and the score log above use the **first** numbers. How they
   signs (Lektion 27). Prepositions: „am Computer“ next to „auf dem Computer“, „auf der Website“ (common usage, no rule found), „nach Mallorca“ but
   „auf Mallorca“ (therefore not asked in the exercises), and the modal sense of durch and ohne. The percentages in the game „Vermuten“ come from one university handout and are marked as rough there.
 - Page fetches are blocked in the cloud session, so facts in all lessons since December 2026 (06–59 without 24, 28, 29) were confirmed through search results, not by opening the cited pages.
+
+## Coverage gaps (audit of 26 December 2026)
+The user asked which B1–C1 topics are still missing, before starting the new course. Compared with: the contents of Aspekte neu B2 and C1, C-Grammatik (Schubert) and two C1
+exercise grammars, the Goethe B2 and C1 exam descriptions, the Goethe B1 word list, the eleven fide Handlungsfelder and the CEFR Companion Volume. Search results only, the
+pages could not be opened, so not every item was confirmed line by line. Nothing is built yet; the user will choose. „0 hits“ = the word appears in no lesson, no practice
+pack and not in the connector deck. Open from before this audit: free writing with feedback in the chat, exam training, Behörden and Mietrecht vocabulary.
+
+**Grammar, missing**
+- Indefinite pronouns and pronouns that stand alone (B1–B2): man → einen/einem, jemand/niemand with endings, irgend-, einer/keiner/welche, meiner/meins. Only jemand ↔ niemand as a pair in 19.
+- Verbs with a bare infinitive in the Perfekt (B1+–B2): „habe ihn kommen sehen“, „habe es reparieren lassen“, „bin sitzen geblieben“; the other meanings of lassen. 31 and 35 have the present only.
+- Other ways to say a modal verb (B2–C1): in der Lage / imstande / verpflichtet / berechtigt / gezwungen sein, es ist erforderlich / gestattet / untersagt, haben + zu; scheinen, drohen, pflegen + zu.
+- Infinitive of the past and of the passive (C1): „nichts gewusst zu haben“, „ohne gefragt zu werden“.
+- Participle clauses and fixed participle phrases (C1): „In Zürich angekommen, …“, verglichen mit, genau genommen, wie besprochen, abgesehen von.
+- Apposition (C1): „mit Herrn Meier, dem Leiter der Abteilung,“ (same case). Never explained.
+- Commenting and grading words (B2): vermutlich, angeblich, offenbar, anscheinend/scheinbar, immerhin, jedenfalls, ohnehin, übrigens; ziemlich, recht, äußerst, kaum; erst/nur/schon/bereits. 51 has only nur and sogar.
+- Connectors with 0 hits: es sei denn, vorausgesetzt, je nachdem, wobei, selbst wenn, wenn auch, geschweige denn, insofern, beziehungsweise, darüber hinaus.
+
+**Grammar, thin**
+- Dative verbs and verbs like gefallen, fehlen, gelingen, einfallen: exercises in 01, 05, 06 and a group in the verb deck, no lesson, no practice pack. Still the user's main source of case errors.
+- Genitive made by the learner (-s/-es, names, „von“ instead, „trotz schlechten Wetters“): one table row in 01, otherwise only after prepositions (17) and for reading (49, 50).
+- Plural: every noun card has it, the patterns are never explained; foreign plurals (Themen, Risiken, Konten) are missing.
+- Adjective endings after viele/einige/mehrere against alle/beide/manche: one line in 03, never practised as a contrast.
+- der/die/das as a pronoun („Den kenne ich“), derselbe / der gleiche, derjenige, einander: only in passing.
+- Noun-verb combinations: 16 in lesson 36; lists for B2–C1 have 60 and more.
+- Passive: „bekommen“ + participle („Ich bekomme es geliefert“) was not found; passive in Konjunktiv only in 35.
+- Reference words in the learner's own writing (dies, dabei, Letzteres, synonyms): 53 trains finding them, nothing trains using them.
+
+**Skills and kinds of text**
+- Summary of a text or a meeting, and minutes (C1). Never a task; „Protokoll“ is only a setting (36, 38, 54).
+- Numbers, charts and trends (B2–C1): 57 has three lines (um / von … auf, steigen, sinken). Missing: fractions, per cent, sich verdoppeln, der Anteil beträgt, rund / knapp / gut, Swiss formats (1'000, Fr. 12.50).
+- Formal mails besides the complaint (B2, the „formelle Nachricht“ of the Goethe exams): enquiry, moving an appointment, cancelling (flat, subscription, insurance), objection.
+- Phone calls and small talk with Duzen/Siezen, invitations, congratulations: phrases in the Redemittel deck, no lesson.
+- Telling what happened, orally (B1–B2): zuerst, dann, plötzlich, schließlich, inzwischen.
+- Feedback and criticism (code review comments, retrospective), planning together, finding a compromise (B2 speaking tasks). 57 covers only disagreeing.
+- Mediation (CEFR 2020, B2–C1): passing on English material in German for colleagues. Nothing yet.
+- Application, interview, salary talk, Arbeitszeugnis (B2 for work): nothing yet. Ask first whether the user needs it.
+- Still one lesson each for reading and listening. Kinds of text to add: letter from an office, rental contract, newspaper comment, voting booklet; real voices, several speakers.
+
+**Vocabulary**
+- Size: 1,118 cards (612 nouns, 323 verbs, 97 adjectives, 86 Swiss words); the Goethe B1 list alone has about 2,400 entries. No deck for adverbs and other small words.
+- Topics missing or small against the Goethe B1 topics and the fide fields: education and training, media, free time and culture, politics and society (voting, Gemeinde, Kanton),
+  environment, economy and finance, law and contracts, family and children, shopping and services. Health has 33 nouns, Behörden & Geld 35.
+- Words that are easily confused, and false friends that are not adjectives: kennen/wissen, erst/nur, ändern/wechseln/tauschen, benutzen/verwenden/nutzen, verbringen/ausgeben, bekommen, eventuell.
+- Verbs of saying for reports (betonen, einräumen, bestreiten, hinweisen auf) and abbreviations in letters (bzw., ggf., d. h., i. d. R., inkl., zzgl., z. H., i. A.): not taught.
+
+**Sound and spelling**
+- Pronunciation: no lesson. Word stress (also foreign words), long and short vowels, ü/ö, ch, r, hard endings, sentence melody. The CEFR has own scales for it.
+- Spelling and commas: only side notes (09, 20, 31). No lesson on commas, capital letters, one word or two, hyphens with English words (Code-Review), ß/ss.
 
 ## Lesson UX conventions (added per user request)
 - **Text size:** the user found 16px too big on the phone and asked for a size "a bit larger than the one on WhatsApp messages" (about 11px there,
