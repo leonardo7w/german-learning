@@ -262,7 +262,11 @@ DG.challenge={
       füllen gießen ausfüllen
       wiederholen zusammenfassen betonen nachholen sagen
       weglassen streichen löschen entfernen
-      drucken veröffentlichen`),
+      drucken veröffentlichen
+      anregen ansprechen
+      beauftragen auffordern anfordern
+      ausschließen verwerfen weglassen
+      umstellen umsteigen übertragen auslagern`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig
       konsequent streng gründlich einheitlich
@@ -303,7 +307,7 @@ DG.challenge={
       erleichtert zufrieden dankbar
       wütend enttäuscht
       neidisch eifersüchtig misstrauisch
-      verlegen peinlich schüchtern irritiert
+      verlegen schüchtern irritiert
       zuversichtlich selbstbewusst wahrscheinlich
       hartnäckig ehrgeizig konsequent
       bescheiden zurückhaltend schüchtern
@@ -347,7 +351,12 @@ DG.challenge={
       krass beeindruckend merkwürdig genial erheblich
       schmal winzig gering
       nachtragend neidisch misstrauisch eifersüchtig hartnäckig
-      satt zufrieden`),
+      satt zufrieden
+      besorgt gerührt betroffen
+      berechtigt gestattet gerecht
+      untersagt gesperrt
+      verständnisvoll sensibel
+      leserlich eindeutig nachvollziehbar`),
     schweiz:lists(`
       aufenthaltsbewilligung niederlassungsbewilligung
       krankenkasse grundversicherung

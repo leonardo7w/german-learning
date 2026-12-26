@@ -139,7 +139,7 @@ DECK({
       ['zuzueglich','Die Miete beträgt 2100 Franken ___ Nebenkosten.','zuzüglich',['zugunsten','anlässlich','entgegen'],'The rent is 2100 francs plus service charges.','kurz: zzgl.'],
       ['zugunsten','Wir verkaufen Kuchen ___ des Tierheims.','zugunsten',['zuzüglich','bezüglich','hinsichtlich'],'We are selling cakes in aid of the animal shelter.','+ Genitiv'],
       ['anlaesslich','___ des Jubiläums gibt es ein Essen für alle.','Anlässlich',['Zulasten','Mangels','Binnen'],'To mark the anniversary, there will be a meal for everyone.','+ Genitiv'],
-      ['entgegen','___ dem Plan sind wir erst im Juli fertig.','Entgegen',['Gegenüber','Zuliebe','Samt'],'Contrary to the plan, we won’t be finished until July.','+ Dativ']
+      ['entgegen','___ dem Plan sind wir erst im Juli fertig.','Entgegen',['Gemäß','Zuliebe','Samt'],'Contrary to the plan, we won’t be finished until July.','+ Dativ']
     ]),
     ...R('Standup & Technik',[
       ['behoben','Gestern habe ich den Fehler ___.','behoben',['gehoben','erhoben','angehoben'],'Yesterday I fixed the bug.'],
@@ -179,7 +179,7 @@ DECK({
       ['keine-ahnung','Davon habe ich leider keine ___.','Ahnung',['Idee','Meinung','Wissen'],'I’m afraid I have no idea about that.'],
       ['langsamer','Könnten Sie bitte etwas ___ sprechen?','langsamer',['langsam','langsame','am langsamsten'],'Could you speak a bit more slowly, please?'],
       ['hochdeutsch','Könnten Sie bitte ___ mit mir sprechen?','Hochdeutsch',['Hochdeutsche','hochdeutscher','auf Hochdeutsche'],'Could you speak Standard German with me, please?'],
-      ['am-apparat','„Kann ich bitte Frau Keller sprechen?“ – „Am ___.“','Apparat',['Anruf','Gerät','Ohr'],'“May I speak to Ms Keller, please?” – “Speaking.”'],
+      ['am-apparat','„Kann ich bitte Frau Keller sprechen?“ – „Am ___.“','Apparat',['Anruf','Anschluss','Ohr'],'“May I speak to Ms Keller, please?” – “Speaking.”'],
       ['besetzt','Ich erreiche ihn nicht, es ist ständig ___.','besetzt',['beschäftigt','gesperrt','bestellt'],'I can’t reach him, the line is always busy.'],
       ['verwaehlt','„Hier ist nicht die Praxis.“ – „Oh, dann habe ich mich ___.“','verwählt',['verlaufen','verfahren','versprochen'],'“This is not the doctor’s practice.” – “Oh, I must have dialled the wrong number.”'],
       ['durchstellen','Können Sie mich bitte zu Frau Keller ___?','durchstellen',['umstellen','feststellen','einstellen'],'Could you put me through to Ms Keller, please?'],

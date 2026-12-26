@@ -3,7 +3,7 @@
 const S=ROWS('id','q','a','sub','ex');
 DECK({
   id:'schweiz', kind:'meaning', tag:'Schweizer Hochdeutsch',
-  late:'referenzzinssatz|varia|natel|goetti|gotte|estrich|cheminee|baumnuss|nuesslisalat|duzis',
+  late:'referenzzinssatz|varia|natel|goetti|gotte|estrich|cheminee|baumnuss|nuesslisalat|duzis|morgenessen',
   what:{quiz:'Wie heißt das in der Schweiz?',type:'Schreib das Schweizer Wort'},
   // Without English where Germany has its own word: das Fahrrad → das Velo.
   cue:{dir:'ch',label:'Deutschland → Schweiz',at:[0,1,2,3,4,5],
@@ -44,13 +44,13 @@ DECK({
       ['peperoni','die Peperoni','bell pepper','D: die Paprika · in D ist Peperoni scharf!','Die roten Peperoni sind süss.'],
       ['rahm','der Rahm','cream','D: die Sahne','Nehmen Sie Rahm in den Kaffee?'],
       ['baumnuss','die Baumnuss','walnut','D: die Walnuss','Der Kuchen enthält Baumnüsse.'],
-      ['znueni','das Znüni','mid-morning snack','Pause gegen neun Uhr','Um halb zehn machen wir Znüni.'],
+      ['znueni','das Znüni','mid-morning snack','Pause gegen neun Uhr · auch: der Znüni','Um halb zehn machen wir Znüni.'],
       ['nachtessen','das Nachtessen','dinner, evening meal','D: das Abendessen','Wir laden euch zum Nachtessen ein.'],
       ['apero','der Apéro','drinks reception','D: der Umtrunk','Nach der Sitzung gibt es einen Apéro.'],
       ['aktion','die Aktion','special offer','D: das Sonderangebot','Der Käse ist diese Woche in Aktion.'],
       ['grillieren','grillieren','to barbecue','D: grillen','Am Samstag grillieren wir am See.'],
-      ['morgenessen','das Morgenessen','breakfast','D: das Frühstück · gesprochen: Zmorge','Das Morgenessen gibt es ab sieben Uhr.'],
-      ['zvieri','das Zvieri','afternoon snack','Pause gegen vier Uhr','Zum Zvieri essen die Kinder einen Apfel.'],
+      ['morgenessen','das Morgenessen','breakfast','D: das Frühstück · gesprochen: Zmorge · geschrieben oft auch: Frühstück','Das Morgenessen gibt es ab sieben Uhr.'],
+      ['zvieri','das Zvieri','afternoon snack','Pause gegen vier Uhr · auch: der Zvieri','Zum Zvieri essen die Kinder einen Apfel.'],
       ['reservation','die Reservation','reservation, booking','D: die Reservierung','Haben Sie eine Reservation?']
     ]),
     ...S('Wohnen',[
@@ -128,7 +128,7 @@ DECK({
       ['vorgaengig','vorgängig','beforehand, in advance','D: vorher, im Voraus','Bitte melden Sie sich vorgängig an.'],
       ['detailhandel','der Detailhandel','retail trade','D: der Einzelhandel','Sie macht eine Lehre im Detailhandel.'],
       ['varia','die Varia','any other business','D: Verschiedenes · nur Plural','Das besprechen wir unter Varia.'],
-      ['combox','die Combox','voicemail','D: die Mailbox','Sprechen Sie mir bitte auf die Combox.']
+      ['combox','die Combox','voicemail','D: die Mailbox · eigentlich ein Produktname von Swisscom','Sprechen Sie mir bitte auf die Combox.']
     ]),
     ...S('Menschen & Alltag',[
       ['gruezi','Grüezi','hello (formal)','D: Guten Tag','Grüezi, was darf es sein?'],
