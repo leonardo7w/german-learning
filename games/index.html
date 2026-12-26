@@ -192,7 +192,7 @@ render();
 addEventListener('pageshow',e=>{ if(e.persisted) render(); });
 
 // Export and import of everything, see ../fortschritt.js.
-document.getElementById('save').onclick=()=>STAND.speichern();
+document.getElementById('save').onclick=()=>{ if(STAND.schluessel().length) STAND.schreib('deutsch:gesichert',{t:STAND.tag(),n:STAND.summe(STAND.lies,STAND.schluessel()).antworten}); STAND.speichern(); };   // the day of the backup, shown on the hub (stand.js)
 document.getElementById('restore').onclick=()=>file.click();
 file.onchange=()=>{ const f=file.files[0]; file.value=''; if(f) STAND.laden(f,msg,render); };
 </script>

@@ -93,6 +93,11 @@
   @media (hover:none){button.opt kbd{display:none}}
   button.opt.correct{background:var(--good-bg);border-color:var(--good)!important;color:var(--good)!important;}
   button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)!important;color:var(--bad)!important;}
+  /* der/die/das and haben/sein are colours to remember, and red and green are two of them: such options keep their own colour after the answer.
+     Right = filled with its colour and ✓, a wrong tap = grey, dashed, struck through and ✗. Used as class="opt tint" style="--t:var(--die)". */
+  button.opt.tint{border-color:var(--t);color:var(--t);}
+  button.opt.tint.correct{background:var(--t);border-color:var(--t)!important;color:var(--on,#fff)!important;} button.opt.tint.correct kbd{color:inherit;}
+  button.opt.tint.wrong{background:none;border-style:dashed;border-color:var(--muted)!important;color:var(--muted)!important;text-decoration:line-through;}
   .place{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:1.2rem;font-weight:600;line-height:1.35;margin:10px 0 4px;}
   .place .all{flex-basis:100%;text-align:center;} .place .part{display:inline-flex;gap:6px;align-items:center;} .place button{min-width:46px;min-height:44px;padding:4px 10px;border:2px dashed var(--edge,#9aa6c4);border-radius:10px;background:var(--field,#fff);color:var(--faint,#6d748a);font-weight:800;cursor:pointer;touch-action:manipulation;}
   .place button:hover:enabled{border-color:var(--accent);} .place button:disabled{cursor:default;opacity:1;} .place button.rest{display:none;}
@@ -588,11 +593,11 @@
     const FB='<div class="fb" id="fb" role="status" aria-live="polite"></div>';
     function showQuiz(card,x){
       const z=x.quiz;
-      screen(bar(card)+prompt(z.what,z,x.long)+'<div class="opts'+(z.row?' row':'')+'" id="opts">'+z.opts.map((o,i)=>'<button type="button" class="opt"'+(o.tint?' style="border-color:var(--'+o.tint+');color:var(--'+o.tint+')"':'')+'><kbd>'+(i+1)+'</kbd>'+o.t+'</button>').join('')+'</div>'+FB,true);
+      screen(bar(card)+prompt(z.what,z,x.long)+'<div class="opts'+(z.row?' row':'')+'" id="opts">'+z.opts.map((o,i)=>'<button type="button" class="opt'+(o.tint?' tint" style="--t:var(--'+o.tint+')"':'"')+'><kbd>'+(i+1)+'</kbd>'+o.t+'</button>').join('')+'</div>'+FB,true);
       const buttons=[...$('opts').children];
       const choose=i=>{
         const o=z.opts[i]; if(!o||buttons[i].disabled) return;
-        buttons.forEach((b,j)=>{ b.disabled=true; if(z.opts[j].ok) b.classList.add('correct'); }); if(!o.ok) buttons[i].classList.add('wrong');
+        buttons.forEach((b,j)=>{ b.disabled=true; if(z.opts[j].ok){ b.classList.add('correct'); b.append(' ✓'); } }); if(!o.ok){ buttons[i].classList.add('wrong'); buttons[i].append(' ✗'); }   // a sign, not colour alone
         grade(card,o.ok,'quiz',z.what+' '+z.prompt+(z.sub&&cfg.kind!=='konn'?' ('+z.sub+')':''),o.t,z.opts.find(y=>y.ok).t);
         const why=!o.ok&&x.why?x.why(o.t):''; feedback(o.ok,x.explain+(why?'<br>'+why:''),x.say);
       };

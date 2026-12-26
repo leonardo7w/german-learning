@@ -61,12 +61,58 @@ if(lessons.length){ H('Lessons');
 const practice=quellen.filter(q=>q.startsWith('uebung:')); const best=get('deutschgame:training:best')||{};
 if(practice.length){ H('Practice stops'); table(['Topic','Right','Last 12','Levels','Best round','Rating','Last'],practice.map(q=>{ const v=hist(q), t=totals(v), id=q.slice(7); return [where(q).replace(/^Practice /,''),t.r+'/'+t.n+' ('+pct(t.r,t.n)+')',last(v),subs(v,k=>'★'.repeat(+k||1)),[0,1,2].map(i=>best[id+':'+i]!=null?'★'.repeat(i+1)+' '+(+best[id+':'+i]||0)+' %':'').filter(Boolean).join(', ')||'–',ratings.filter(x=>x.q===q).map(x=>'★'.repeat(+x.lv||1)+' '+en(x.u)).join(', ')||'–',since(v.zu)]; })); }
 
+{ // what waits in „Heute wiederholen“ (rule: games/training.js, counted by STAND.wiederholen)
+  const w=S.wiederholen(get,null,today), box=get('deutschgame:training')||{}, due=get('deutschgame:training:due')||{}, seen=Object.keys(box).length;
+  if(seen){ const old=w.faellig.map(i=>String(due[i]||'')).filter(Boolean).sort()[0];
+    P('','Repetition: '+seen+' exercises seen, '+Object.values(box).filter(b=>+b>=5).length+' done (box 5). Due today: **'+w.faellig.length+'**'+(old?' (the oldest since '+old+')':'')+
+      ', refreshers ready (done, not seen for three weeks): '+w.alt.length+'.'+(w.faellig.length>36?' More than three portions wait: the learner does not keep up, suggest „Heute wiederholen“ before new lessons.':'')); } }
+
 const other=quellen.filter(q=>!/^(lektion|uebung):/.test(q));
 if(other.length){ H('Warm-ups, cards and games'); table(['Source','Right','Last 12','Detail','Last'],other.map(q=>{ const v=hist(q), t=totals(v); return [where(q),t.r+'/'+t.n+' ('+pct(t.r,t.n)+')',last(v),subs(v),since(v.zu)]; })); }
 const decks=Object.keys(S.SPIELE).filter(q=>get('deutschgame:'+q.split(':')[1])&&q.startsWith('karten:')).map(q=>{ const id=q.split(':')[1], b=get('deutschgame:'+id), due=get('deutschgame:'+id+':due')||{}, c=Object.keys(b); return [S.SPIELE[q][0],c.length,c.filter(i=>b[i]>=4).length,c.filter(i=>b[i]===1).length,c.filter(i=>(due[i]||'')<=today).length]; }).filter(r=>r[1]);
 if(decks.length){ P('','Card boxes (4 and 5 = mastered, 1 = last answer wrong):',''); table(['Deck','Seen','Mastered','Box 1','Due'],decks); }
 
+/* ---- which case was taken for which ----
+   Only what the form says. FORM = forms with one possible case. OFFEN = forms that fit two cases (den: accusative singular or dative plural; der, die, das, ihr …):
+   pairs with one of them are listed as they are, without a guess. An answer counts when its first word, or the word after a preposition, is such a form, or when it names a case. */
+const FORM={ich:'N',du:'N',er:'N',wir:'N',wer:'N', mich:'A',dich:'A',ihn:'A',wen:'A',einen:'A',jeden:'A',ins:'A',ans:'A',aufs:'A',fürs:'A',durchs:'A',ums:'A',
+  mir:'D',dir:'D',ihm:'D',ihnen:'D',wem:'D',dem:'D',einem:'D',diesem:'D',jedem:'D',welchem:'D',meinem:'D',deinem:'D',seinem:'D',ihrem:'D',unserem:'D',eurem:'D',keinem:'D',im:'D',am:'D',vom:'D',beim:'D',zum:'D',zur:'D',
+  des:'G',eines:'G',wessen:'G',meines:'G',deines:'G',seines:'G',ihres:'G',unseres:'G',keines:'G'};
+const OFFEN=new Set('der die das den ein eine einer dieser diese dieses diesen jeder jede jedes welcher welche welches welchen mein meine meinen meiner dein deine deinen deiner sein seine seinen seiner ihr ihre ihren ihrer unser unsere unseren unserer euer eure euren eurer kein keine keinen keiner alle allen aller sie es uns euch'.split(' '));
+const PRAEP=new Set('aus bei mit nach seit von zu gegenüber außer durch für gegen ohne um in an auf über unter vor hinter neben zwischen wegen trotz während statt bis entlang'.split(' '));
+const KURZ={im:'in',am:'an',vom:'von',beim:'bei',zum:'zu',zur:'zu',ins:'in',ans:'an',aufs:'auf',fürs:'für',durchs:'durch',ums:'um'};   // the preposition inside a short form
+const NAME={nominativ:'N',akkusativ:'A',dativ:'D',genitiv:'G'}, FALL={N:'Nominativ',A:'Akkusativ',D:'Dativ',G:'Genitiv'};
+// → {c: case or '' if the form is open, w: the form, p: preposition inside the answer, name: the answer names a case}, or null if the answer is no such form
+function kasus(a){
+  const w=String(a||'').toLowerCase().replace(/[.,!?;:„“"]/g,' ').trim().split(/\s+/).filter(Boolean); if(!w.length||w.length>4) return null;
+  const n=w.filter(x=>NAME[x]); if(n.length===1&&w.every(x=>NAME[x]||/^(nom|akk|dat|gen)$/.test(x))) return {c:NAME[n[0]],w:FALL[NAME[n[0]]],name:true};
+  const p=PRAEP.has(w[0])&&w.length>1?w[0]:'', f=w[p?1:0], zeig=(p?p+' ':'')+f; return FORM[f]?{c:FORM[f],w:zeig,p:p||KURZ[f]||''}:OFFEN.has(f)?{c:'',w:zeig,p}:null;
+}
+// Not a question of case: der/die/das of a noun (gender), and answers with different prepositions (ins Büro for aus dem Büro: the preposition was the mistake).
+const genus=x=>x.q==='karten:gender'||x.q==='spiel:blitz'||/^Der, die oder das\?/.test(x.t);
+const vorLuecke=(t,k)=>{ const teil=String(t||'').split('___'); if(k+1>=teil.length) return ''; const m=teil[k].toLowerCase().match(/([a-zäöüß]+)\s*$/); return m&&PRAEP.has(m[1])?m[1]:''; };
+const misch={}, offenePaare={};
+mistakes.filter(x=>!genus(x)).forEach(x=>x.gab.forEach(([,a,r])=>{ const A=String(a||'').split(' · '), R=String(r||'').split(' · '); if(A.length!==R.length) return;
+  A.forEach((g,k)=>{ const G=kasus(g), W=kasus(R[k]); if(!G||!W||G.w===W.w||!G.name!==!W.name||(G.p||'')!==(W.p||'')) return;
+    if(G.c&&W.c){ if(G.c===W.c) return; const key=G.c+W.c, m=misch[key]=misch[key]||{n:0,name:0,p:{},b:{},q:new Set()}; m.n++; if(G.name) m.name++; const pr=G.name?'':W.p||vorLuecke(x.t,k); if(pr) m.p[pr]=(m.p[pr]||0)+1; if(!G.name){ const b=G.w+' → '+W.w; m.b[b]=(m.b[b]||0)+1; } m.q.add(where(x.q)); }
+    else{ const b=G.w+' → '+W.w; offenePaare[b]=(offenePaare[b]||0)+1; } }); }));
+const zaehl=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+(n>1?' ×'+n:'')).join(', ');
+if(Object.keys(misch).length||Object.keys(offenePaare).length){ H('Cases mixed up');
+  P('Counted from the given and the right answer of every recorded mistake, only where the form leaves no doubt (dem, einem, ihm, mir, des …) or the learner named a case.');
+  if(Object.keys(misch).length){ P(''); table(['Given','Right','Times','Of these: case named','Directly after a preposition','Forms','Where'],Object.entries(misch).sort((a,b)=>b[1].n-a[1].n).map(([k,m])=>[FALL[k[0]],FALL[k[1]],m.n,m.name||'–',zaehl(m.p)||'–',zaehl(m.b)||'–',[...m.q].slice(0,3).join('; ')+(m.q.size>3?'; …':'')])); }
+  if(Object.keys(offenePaare).length) P('','Forms that fit two cases (den, der, die, das, ihr …), as given → right, not interpreted: '+zaehl(offenePaare)+'.'); }
+
+/* ---- mistakes in sentences with a dative verb ----
+   The verb stands in the question; whether it caused the mistake has to be read. Only verbs whose forms are not easily taken for another word. */
+const DATIV={helfen:/\b(helfe|hilfst|hilft|helfen|helft|half|halfen|geholfen)\b|\bHilf\b/,danken:/\b(dankst|dankt|danken|dankte|dankten|gedankt)\b|\b[Ii]ch danke\b/,antworten:/\b(antworte|antwortest|antwortet|antworten|antwortete|geantwortet)\b/,
+  gratulieren:/\bgratulier/i,gefallen:/\b(gefällt|gefiel|gefielen|gefallt)\b|\bha(t|be|st|ben|bt)\b[^.!?]*\bgefallen\b/,'gehören':/\bgehör(t|en|st|te|ten)\b(?! zu\b)/,'zuhören':/\bzuhör|\bzugehört|\bhör\w* (\w+ ){0,3}zu\b/,
+  zustimmen:/zustimm|zugestimmt|\bstimm\w* (\w+ ){0,4}zu\b/,widersprechen:/widersprech|widersprich|widersprochen|widersprach/,vertrauen:/\bvertrau(e|st|t|en|te)\b/,begegnen:/\bbegegn/,verzeihen:/\bverzeih|\bverzieh/,
+  schaden:/\bschade(t|n|st|te)\b/,'nützen':/\bnütz(t|en|e|te)\b/,gelingen:/\bgeling|\bgelang|\bgelungen/,wehtun:/\btu(t|n|st) (\w+ ){0,3}weh\b|wehtun|wehgetan/,schmecken:/\bschmeck/,folgen:/\b(folge|folgst|folgt|folgen|folgte|gefolgt)\b/,fehlen:/\b(fehlt|fehlen|fehlte|fehlten|gefehlt)\b/};
+const mitVerb=mistakes.filter(x=>x.g<2).map(x=>{ const t=x.t.replace(/\[|\]/g,'')+' '+x.r; const v=Object.keys(DATIV).filter(k=>DATIV[k].test(t)&&!(k==='gehören'&&/\bha(t|be|st|ben|bt)\b[^.!?]*\bgehört\b/.test(t))); return v.length?{x,v}:null; }).filter(Boolean);
+
 const line=x=>'- '+x.t+'\n  given: '+x.gab.map(([d,a,r])=>(a?'**'+a+'**':'(no answer)')+(r!==x.r?' for '+r:'')+' '+S.datum(d)).join(', ')+' · right: **'+x.r+'**'+(x.n>x.gab.length?' · '+x.n+' times wrong':'')+(x.g?' · right '+x.g+'× since':'')+' `'+x.q.replace(/^(uebung|lektion):/,'')+(x.q.startsWith('uebung:')?'.'+x.id:'')+'`';
+if(mitVerb.length){ H('Mistakes in sentences with a dative verb'); const n={}; mitVerb.forEach(({v})=>v.forEach(k=>n[k]=(n[k]||0)+1));
+  P(mitVerb.length+' open mistakes have one of these verbs in the question: '+zaehl(n)+'. The verb is in the sentence; read whether it caused the mistake.','',...mitVerb.slice(0,ALL?1e4:10).map(({x})=>line(x))); if(!ALL&&mitVerb.length>10) P('- … '+(mitVerb.length-10)+' more (`--all`)'); }
 if(pairs.length){ H('The same confusion again and again'); P('Given → right, three times or more, over all lessons and games:','',...pairs.map(([k,c])=>'- **'+k+'** ×'+c.n+' ('+[...c.q].slice(0,3).join('; ')+(c.q.size>3?'; …':'')+')')); }
 if(repeated.length){ H('Repeated mistakes'); P('Missed at least twice and not answered correctly twice since then.','',...repeated.slice(0,ALL?1e4:25).map(line)); if(!ALL&&repeated.length>25) P('','… and '+(repeated.length-25)+' more (`--all`).'); }
 const single=mistakes.filter(x=>!repeated.includes(x)&&(ALL||x.g<2));

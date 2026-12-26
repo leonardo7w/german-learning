@@ -55,6 +55,9 @@
   .ueb.zw{border-radius:12px; border-style:dashed; margin:6px 0 18px;}
   .note{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:11px 14px; border-radius:6px;
     font-size:.9rem; color:var(--tip-ink,#6b5a2a); margin-top:18px;}
+  .suche{margin:12px 0;} .suche input{font:inherit; font-size:1rem; width:100%; min-height:44px; padding:9px 14px; color:var(--ink); background:var(--field,#fff); border:1.5px solid var(--edge,#cfd5e6); border-radius:12px;}
+  .suche input:focus{outline:2px solid var(--accent); outline-offset:1px;} .suche .hint{margin:7px 2px 0;} .suche .hint:empty{display:none;} .suche .hint a{color:var(--accent); font-weight:700;}
+  .weg{display:none !important;}
   footer{margin-top:30px; color:var(--muted); font-size:.8rem; text-align:center;}
   footer a{color:var(--accent);}
 </style>
@@ -72,61 +75,62 @@
 
   <h2 class="top" id="lektionen">Lektionen</h2>
   <nav class="jump" aria-label="Direkt zu"><a href="#spiele">🎮 Spiele</a><a href="#spickzettel">📎 Spickzettel</a></nav>
+  <div class="suche"><input type="search" id="suche" placeholder="Suchen: trotzdem, Passiv, aufgrund …" aria-label="Lektionen und Spickzettel durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><p class="hint" id="suchinfo" role="status"></p></div>
   <p class="hint">Zehn Teile, und die Reihenfolge ist auch der Weg: erst die Lektion, dann gleich die Übung darunter. Jede Übung hat drei Stufen und bis zu drei Sterne.</p>
 
   <details class="teil" id="teil1">
     <summary><h2>Teil 1 · Fälle &amp; Endungen</h2><span class="hint">Das Fundament: Ohne Kasus keine Endung.</span><small class="hint">Lektion 01–08<b></b></small></summary>
 
-    <a class="tile" href="lessons/0001-the-four-cases.html">
+    <a class="tile" href="lessons/0001-the-four-cases.html" data-w="Nominativ Akkusativ Dativ Genitiv Kasus wer wen wem wessen helfen danken geben des">
       <span class="num">LEKTION 01</span>
       <h3>Die vier Fälle</h3>
       <p>der / den / dem / des: den Fall erkennen und den richtigen Artikel wählen. Mit Karteikarten und Büro-Szene.</p>
     </a>
     <a class="ueb" href="games/training.html?t=faelle" data-k="faelle"><span>🎯 Üben: Die vier Fälle</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0002-prepositions-and-cases.html">
+    <a class="tile" href="lessons/0002-prepositions-and-cases.html" data-w="mit bei nach seit von zu aus für durch gegen ohne um liegen stehen hängen setzen sitzen">
       <span class="num">LEKTION 02</span>
       <h3>Präpositionen &amp; ihre Fälle</h3>
       <p>Akkusativ, Dativ und die 9 Wechselpräpositionen mit dem Schalter Wohin? / Wo?. Mit legen/liegen, stellen/stehen und ersten festen Paaren.</p>
     </a>
     <a class="ueb" href="games/training.html?t=wechsel" data-k="wechsel"><span>🎯 Üben: Wohin oder wo?</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0003-adjective-endings.html">
+    <a class="tile" href="lessons/0003-adjective-endings.html" data-w="Adjektiv Endung schwach gemischt stark">
       <span class="num">LEKTION 03</span>
       <h3>Adjektivendungen</h3>
       <p>Der gut<b>e</b>, ein gut<b>er</b>, gut<b>er</b> Code: die eine Regel dahinter.</p>
     </a>
     <a class="ueb" href="games/training.html?t=endung" data-k="endung"><span>🎯 Üben: gut, guter, gutes</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0004-determiners-der-ein-words.html">
+    <a class="tile" href="lessons/0004-determiners-der-ein-words.html" data-w="welcher alle Possessivartikel unser Plural eigener">
       <span class="num">LEKTION 04</span>
       <h3>Artikelwörter: dieser, jeder, kein, mein …</h3>
       <p>der-Wörter und ein-Wörter und die „eigen“-Falle. Verbindet Fälle, Artikel und Adjektivendungen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=artikel" data-k="artikel"><span>🎯 Üben: Artikelwörter</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0005-pronomen-und-objekte.html">
+    <a class="tile" href="lessons/0005-pronomen-und-objekte.html" data-w="mir dir mich dich ihr ihnen Ihnen Pronomen es">
       <span class="num">LEKTION 05</span>
       <h3>Pronomen und zwei Objekte</h3>
       <p>Ich gebe meinem Kollegen den Schlüssel, ich gebe <b>ihn ihm</b>: welches Pronomen du brauchst und was zuerst kommt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=pronomen" data-k="pronomen"><span>🎯 Üben: ihm, ihr, es</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0006-n-deklination.html">
+    <a class="tile" href="lessons/0006-n-deklination.html" data-w="Kunde Nachbar Name Herr Student">
       <span class="num">LEKTION 06</span>
       <h3>n-Deklination: den Kollegen, dem Herrn</h3>
       <p>Manche Nomen bekommen fast überall ein <b>-n</b>. Woran du sie erkennst, und warum es „Fragen Sie Herr<b>n</b> Frei“ heißt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=ndekl" data-k="ndekl"><span>🎯 Üben: den Kollegen, dem Herrn</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0007-komparativ-und-superlativ.html">
+    <a class="tile" href="lessons/0007-komparativ-und-superlativ.html" data-w="Komparativ Superlativ besser am besten lieber mehr wie je">
       <span class="num">LEKTION 07</span>
       <h3>Vergleiche: größer als, am größten</h3>
       <p><b>So groß wie</b>, <b>größer als</b>, <b>am größten</b>: Dinge vergleichen, mit allen Ausnahmen und den richtigen Endungen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=vergleich" data-k="vergleich"><span>🎯 Üben: größer als, am größten</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0008-adjektive-als-nomen.html">
+    <a class="tile" href="lessons/0008-adjektive-als-nomen.html" data-w="Bekannter Angestellter Jugendlicher nichts Neues Großschreibung">
       <span class="num">LEKTION 08</span>
       <h3>Adjektive als Nomen</h3>
       <p>Ein Bekannt<b>er</b>, die Angestellt<b>en</b>, etwas Gut<b>es</b>: groß geschrieben wie ein Nomen, aber mit Adjektivendung.</p>
@@ -139,42 +143,42 @@
   <details class="teil" id="teil2">
     <summary><h2>Teil 2 · Präpositionen</h2><span class="hint">Etwa A2 bis B2. Orte, Wege, Zeit und Gründe, bis zu den Wörtern in Briefen vom Amt.</span><small class="hint">Lektion 09–16<b></b></small></summary>
 
-    <a class="tile" href="lessons/0009-wo-und-wohin.html">
+    <a class="tile" href="lessons/0009-wo-und-wohin.html" data-w="wohin auf an Meer Schweiz">
       <span class="num">LEKTION 09</span>
       <h3>Wo und wohin? in, nach, zu, an, auf</h3>
       <p><b>Nach</b> Italien, <b>in die</b> Schweiz, <b>zum</b> Arzt, <b>ans</b> Meer: Welche Präposition passt zu welchem Ort? Mit sechs kleinen Bildern.</p>
     </a>
     <a class="ueb" href="games/training.html?t=wohin" data-k="wohin"><span>🎯 Üben: in, nach, zu, an, auf</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0010-woher-aus-von.html">
+    <a class="tile" href="lessons/0010-woher-aus-von.html" data-w="von der vom aus dem">
       <span class="num">LEKTION 10</span>
       <h3>Woher? aus oder von</h3>
       <p>Du warst <b>in</b> der Küche, also kommst du <b>aus</b> der Küche. Eine Regel, mit der du fast jedes Mal richtig liegst.</p>
     </a>
     <a class="ueb" href="games/training.html?t=woher" data-k="woher"><span>🎯 Üben: aus oder von</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0011-hin-und-her.html">
+    <a class="tile" href="lessons/0011-hin-und-her.html" data-w="hinaus herein rauf runter rein rüber rausgehen">
       <span class="num">LEKTION 11</span>
       <h3>hin und her: hinein, heraus, raus</h3>
       <p>Aus dem Haus, hinaus, raus, draußen: wann du welches Wort brauchst, und warum es darauf ankommt, wo du stehst.</p>
     </a>
     <a class="ueb" href="games/training.html?t=hinher" data-k="hinher"><span>🎯 Üben: hin und her</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0012-weg-und-lage.html">
+    <a class="tile" href="lessons/0012-weg-und-lage.html" data-w="entlang gegenüber vorbei durch über bis">
       <span class="num">LEKTION 12</span>
       <h3>Weg und Lage</h3>
       <p><b>Durch</b> den Park, <b>um</b> den Park, <b>am</b> Park <b>vorbei</b>: Die Präposition zeichnet den Weg. Mit einer Karte als Szene.</p>
     </a>
     <a class="ueb" href="games/training.html?t=weg" data-k="weg"><span>🎯 Üben: Weg und Lage</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0013-zeit-praepositionen.html">
+    <a class="tile" href="lessons/0013-zeit-praepositionen.html" data-w="während nach innerhalb ab bis zu Uhr Datum">
       <span class="num">LEKTION 13</span>
       <h3>Zeit: um, am, im, seit, vor, ab, bis</h3>
       <p>Punkt oder Strecke? Am Zeitstrahl siehst du, warum es <b>vor</b> drei Jahren, aber <b>seit</b> drei Jahren heißt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=zeit" data-k="zeit"><span>🎯 Üben: Zeit</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0014-grund-und-zweck.html">
+    <a class="tile" href="lessons/0014-grund-und-zweck.html" data-w="wegen für zum aus vor">
       <span class="num">LEKTION 14</span>
       <h3>Grund und Zweck</h3>
       <p><b>Aus</b> Angst weglaufen, <b>vor</b> Angst zittern: in zwei Wörtern sagen, wofür du sonst einen weil-Satz brauchst.</p>
@@ -188,7 +192,7 @@
     </a>
     <a class="ueb" href="games/training.html?t=fest" data-k="fest"><span>🎯 Üben: Feste Ausdrücke</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0016-formelle-praepositionen.html">
+    <a class="tile" href="lessons/0016-formelle-praepositionen.html" data-w="Genitiv wegen trotz während innerhalb bezüglich anstelle infolge anhand">
       <span class="num">LEKTION 16</span>
       <h3>Formelle Präpositionen</h3>
       <p>Aufgrund, laut, gemäß, hinsichtlich: Briefe vom Amt schnell verstehen und selbst professionell antworten.</p>
@@ -201,42 +205,42 @@
   <details class="teil" id="teil3">
     <summary><h2>Teil 3 · Satzbau: Grundlagen</h2><span class="hint">Etwa B1. Wo steht das Verb, und wie werden aus zwei Sätzen einer?</span><small class="hint">Lektion 17–22<b></b></small></summary>
 
-    <a class="tile" href="lessons/0017-satzmitte.html">
+    <a class="tile" href="lessons/0017-satzmitte.html" data-w="Wortstellung Satzbau tekamolo Zeit Ort">
       <span class="num">LEKTION 17</span>
       <h3>Position 2 und die Satzmitte</h3>
       <p>Das Verb bleibt auf Platz 2, alles andere bewegt sich darum herum. Und in welcher Reihenfolge wann, warum, wie und wo stehen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=satzmitte" data-k="satzmitte"><span>🎯 Üben: Position 2 und Satzmitte</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0018-nicht-und-kein.html">
+    <a class="tile" href="lessons/0018-nicht-und-kein.html" data-w="Verneinung Negation sondern noch nicht nicht mehr">
       <span class="num">LEKTION 18</span>
       <h3>nicht und kein</h3>
       <p>Ich habe <b>keine</b> Zeit, ich komme <b>nicht</b>: was du womit verneinst und wo „nicht“ im Satz steht.</p>
     </a>
     <a class="ueb" href="games/training.html?t=nicht" data-k="nicht"><span>🎯 Üben: nicht oder kein</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0019-weil-dass-ob.html">
+    <a class="tile" href="lessons/0019-weil-dass-ob.html" data-w="Komma Nebensatz Verb am Ende">
       <span class="num">LEKTION 19</span>
       <h3>Nebensätze: weil, dass, ob</h3>
       <p>Das kleine Wort am Anfang schickt das Verb ans Ende. Auch wenn der Nebensatz zuerst kommt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=nebensatz" data-k="nebensatz"><span>🎯 Üben: weil, dass, ob</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0020-zeitsaetze.html">
+    <a class="tile" href="lessons/0020-zeitsaetze.html" data-w="während seitdem sobald solange bis nachdem ob">
       <span class="num">LEKTION 20</span>
       <h3>Zeitsätze: als, wenn, bevor, nachdem</h3>
       <p>Was war zuerst, was passiert gleichzeitig? Am Zeitstrahl siehst du, welches Wort passt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=zeitsatz" data-k="zeitsatz"><span>🎯 Üben: als, wenn, bevor, nachdem</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0021-deshalb-und-trotzdem.html">
+    <a class="tile" href="lessons/0021-deshalb-und-trotzdem.html" data-w="obwohl weil denn darum trotzdem aber">
       <span class="num">LEKTION 21</span>
       <h3>deshalb, trotzdem, denn</h3>
       <p>Weil es regnet, … Es regnet, <b>deshalb</b> … Zwei Fakten, drei Arten, sie zu verbinden, und jede hat ihre Wortstellung.</p>
     </a>
     <a class="ueb" href="games/training.html?t=deshalb" data-k="deshalb"><span>🎯 Üben: deshalb, trotzdem, denn</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0022-relativsaetze.html">
+    <a class="tile" href="lessons/0022-relativsaetze.html" data-w="deren dessen dem denen Relativpronomen die das">
       <span class="num">LEKTION 22</span>
       <h3>Relativsätze: der Mann, den ich kenne</h3>
       <p>Das Genus kommt vom Nomen davor, der Fall aus dem Satz danach: der, den, dem, mit dem, dessen.</p>
@@ -249,7 +253,7 @@
   <details class="teil" id="teil4">
     <summary><h2>Teil 4 · Verben: Grundlagen</h2><span class="hint">Etwa B1. Formen, die du jeden Tag brauchst.</span><small class="hint">Lektion 23–26<b></b></small></summary>
 
-    <a class="tile" href="lessons/0023-perfekt-praeteritum.html">
+    <a class="tile" href="lessons/0023-perfekt-praeteritum.html" data-w="Vergangenheit war hatte gegangen gemacht">
       <span class="num">LEKTION 23</span>
       <h3>Perfekt &amp; Präteritum</h3>
       <p>Perfekt zum Sprechen, Präteritum zum Schreiben, plus die Ausnahmen war, hatte, konnte. Partizip II, haben oder sein, Standup-Szene.</p>
@@ -257,21 +261,21 @@
     <a class="ueb" href="games/perfekt.html"><span>🎯 Üben: Perfekt &amp; Präteritum</span><em>→</em></a>
     <a class="ueb" href="games/tresor.html"><span>🎯 Üben: Verb-Tresor</span><em>→</em></a>
 
-    <a class="tile" href="lessons/0024-trennbare-verben.html">
+    <a class="tile" href="lessons/0024-trennbare-verben.html" data-w="Vorsilbe Präfix">
       <span class="num">LEKTION 24</span>
       <h3>Trennbare und untrennbare Verben</h3>
       <p><b>Auf</b>stehen trennt sich, ver<b>steh</b>en nicht: Die Betonung entscheidet. Und was Vorsilben wie be-, ver-, um- und ab- bedeuten.</p>
     </a>
     <a class="ueb" href="games/training.html?t=trennbar" data-k="trennbar"><span>🎯 Üben: Trennbare Verben</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0025-reflexive-verben.html">
+    <a class="tile" href="lessons/0025-reflexive-verben.html" data-w="reflexiv mich mir dich dir sich">
       <span class="num">LEKTION 25</span>
       <h3>Reflexive Verben</h3>
       <p>Ich wasche <b>mich</b>, ich wasche <b>mir</b> die Hände: wann Akkusativ, wann Dativ, und wo „sich“ im Satz steht.</p>
     </a>
     <a class="ueb" href="games/training.html?t=reflexiv" data-k="reflexiv"><span>🎯 Üben: Reflexive Verben</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0026-imperativ.html">
+    <a class="tile" href="lessons/0026-imperativ.html" data-w="Befehl bitte">
       <span class="num">LEKTION 26</span>
       <h3>Imperativ: auffordern und bitten</h3>
       <p>Komm! Kommt! Kommen Sie! Drei Formen und sechs Töne, vom Schild bis zur sehr höflichen Bitte.</p>
@@ -284,49 +288,49 @@
   <details class="teil" id="teil5">
     <summary><h2>Teil 5 · Verben: Aufbau</h2><span class="hint">Etwa B1 bis B2. Hier geht es darum, was du mit dem Verb sagen willst.</span><small class="hint">Lektion 27–33<b></b></small></summary>
 
-    <a class="tile" href="lessons/0027-zeitformen-im-vergleich.html">
+    <a class="tile" href="lessons/0027-zeitformen-im-vergleich.html" data-w="Präsens Futur Plusquamperfekt Vergangenheit Zukunft werden">
       <span class="num">LEKTION 27</span>
       <h3>Zeitformen im Vergleich</h3>
       <p>Ein Satz, sechs Zeitformen, vom Präsens bis zum Futur II: Was ändert sich, und was willst du damit sagen?</p>
     </a>
     <a class="ueb" href="games/zeitmaschine.html"><span>🎯 Üben: Zeitmaschine</span><em>→</em></a>
 
-    <a class="tile" href="lessons/0028-modalverben-im-vergleich.html">
+    <a class="tile" href="lessons/0028-modalverben-im-vergleich.html" data-w="können dürfen müssen sollen wollen möchten">
       <span class="num">LEKTION 28</span>
       <h3>Modalverben im Vergleich</h3>
       <p>Darf nicht oder muss nicht, soll oder sollte, konnte oder hätte können? Ein Satz mit sechs Modalverben, jetzt, gestern und im Rückblick.</p>
     </a>
     <a class="ueb" href="games/modalverben.html"><span>🎯 Üben: Modal-Mischpult</span><em>→</em></a>
 
-    <a class="tile" href="lessons/0029-verben-mit-praeposition.html">
+    <a class="tile" href="lessons/0029-verben-mit-praeposition.html" data-w="davon damit darüber womit worüber wofür Präpositionalpronomen">
       <span class="num">LEKTION 29</span>
       <h3>Verben mit Präposition: darauf, worauf</h3>
       <p>Ich warte <b>darauf</b>, ich warte <b>auf ihn</b>: Sache oder Person? Und wie ein ganzer Satz nach „darauf“ passt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=darauf" data-k="darauf"><span>🎯 Üben: darauf, worauf, auf ihn</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0030-infinitiv-mit-zu.html">
+    <a class="tile" href="lessons/0030-infinitiv-mit-zu.html" data-w="um zu ohne zu statt zu damit brauchen lassen">
       <span class="num">LEKTION 30</span>
       <h3>Infinitiv mit „zu“</h3>
       <p>Wann „zu“ und wann ein dass-Satz? Dazu um … zu, ohne … zu, statt … zu und die Verben, die kein „zu“ brauchen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=zu" data-k="zu"><span>🎯 Üben: Infinitiv mit „zu“</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0031-bedingungen.html">
+    <a class="tile" href="lessons/0031-bedingungen.html" data-w="Konjunktiv II würde wäre falls Konditional">
       <span class="num">LEKTION 31</span>
       <h3>Bedingungen: Was wäre, wenn …?</h3>
       <p>Wenn ich Zeit habe, hätte oder gehabt hätte: ein Satz, drei Wirklichkeiten. Mit einem Datenbank-Ausfall als Szene.</p>
     </a>
     <a class="ueb" href="games/training.html?t=wenn" data-k="wenn"><span>🎯 Üben: Bedingungen</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0032-wuensche-und-als-ob.html">
+    <a class="tile" href="lessons/0032-wuensche-und-als-ob.html" data-w="Konjunktiv II würde könnte">
       <span class="num">LEKTION 32</span>
       <h3>Wünsche, Höflichkeit und „als ob“</h3>
       <p>Hätte ich doch …! Ich wünschte, … Er tut so, als ob … Der Konjunktiv II für alles, was nicht ganz wirklich ist.</p>
     </a>
     <a class="ueb" href="games/training.html?t=wunsch" data-k="wunsch"><span>🎯 Üben: Wünsche und „als ob“</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0033-passiv.html">
+    <a class="tile" href="lessons/0033-passiv.html" data-w="werden worden von durch">
       <span class="num">LEKTION 33</span>
       <h3>Passiv</h3>
       <p>Nicht wer, sondern was passiert: wird geprüft, wurde geprüft, ist geprüft worden. Und der Unterschied zu „ist geprüft“.</p>
@@ -339,35 +343,35 @@
   <details class="teil" id="teil6">
     <summary><h2>Teil 6 · Verben: Richtung C1</h2><span class="hint">Etwa B2 bis C1. Die Sprache von Briefen, Berichten und Nachrichten.</span><small class="hint">Lektion 34–38<b></b></small></summary>
 
-    <a class="tile" href="lessons/0034-passiv-alternativen.html">
+    <a class="tile" href="lessons/0034-passiv-alternativen.html" data-w="lassen sich lassen sein zu man bar">
       <span class="num">LEKTION 34</span>
       <h3>Passiv mit Modalverb und Alternativen</h3>
       <p>Muss geprüft werden, lässt sich prüfen, ist zu prüfen, ist prüfbar: So klingen Vorschriften, Briefe und Berichte.</p>
     </a>
     <a class="ueb" href="games/training.html?t=passiv2" data-k="passiv2"><span>🎯 Üben: Passiv-Alternativen</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0035-nomen-verb-verbindungen.html">
+    <a class="tile" href="lessons/0035-nomen-verb-verbindungen.html" data-w="Funktionsverbgefüge Nomen Verb">
       <span class="num">LEKTION 35</span>
       <h3>Nomen-Verb-Verbindungen</h3>
       <p>Eine Entscheidung <b>treffen</b>, zur Verfügung <b>stehen</b>, in Frage <b>kommen</b>: feste Paare für Büro und Behörden.</p>
     </a>
     <a class="ueb" href="games/training.html?t=nomenverb" data-k="nomenverb"><span>🎯 Üben: Nomen-Verb-Verbindungen</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0036-partizipien-als-adjektive.html">
+    <a class="tile" href="lessons/0036-partizipien-als-adjektive.html" data-w="Partizip I Partizip II">
       <span class="num">LEKTION 36</span>
       <h3>Partizipien als Adjektive</h3>
       <p>Die steigend<b>en</b> und die gestiegen<b>en</b> Kosten: lange Beschreibungen verstehen und selbst bauen, mit den richtigen Endungen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=partizip" data-k="partizip"><span>🎯 Üben: Partizipien als Adjektive</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0037-indirekte-rede.html">
+    <a class="tile" href="lessons/0037-indirekte-rede.html" data-w="Konjunktiv I sei habe sagen">
       <span class="num">LEKTION 37</span>
       <h3>Indirekte Rede: Konjunktiv I</h3>
       <p>Er sagt, er <b>habe</b> nichts gewusst: weitergeben, was andere gesagt haben, wie in Nachrichten und Protokollen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=indirekt" data-k="indirekt"><span>🎯 Üben: Indirekte Rede</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0038-vermutungen.html">
+    <a class="tile" href="lessons/0038-vermutungen.html" data-w="dürfte könnte müsste soll angeblich wohl vermutlich">
       <span class="num">LEKTION 38</span>
       <h3>Vermutungen mit Modalverben</h3>
       <p>Er <b>muss</b> krank sein, sie <b>dürfte</b> im Zug sitzen, er <b>will</b> nichts gewusst haben: Wie sicher bist du, und wer sagt das?</p>
@@ -380,28 +384,28 @@
   <details class="teil" id="teil7">
     <summary><h2>Teil 7 · Satzbau: Aufbau</h2><span class="hint">Etwa B2. Genauer verbinden: Mittel, Folge, Gegensatz.</span><small class="hint">Lektion 39–42<b></b></small></summary>
 
-    <a class="tile" href="lessons/0039-indem-sodass-damit.html">
+    <a class="tile" href="lessons/0039-indem-sodass-damit.html" data-w="dadurch so dass um zu dadurch dass">
       <span class="num">LEKTION 39</span>
       <h3>indem, sodass, damit</h3>
       <p>Mittel, Folge oder Ziel? Drei Wörter, mit denen du erklärst, wie etwas geht und was dabei herauskommt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=indem" data-k="indem"><span>🎯 Üben: indem, sodass, damit</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0040-zweiteilige-konnektoren.html">
+    <a class="tile" href="lessons/0040-zweiteilige-konnektoren.html" data-w="entweder oder weder noch sowohl als auch nicht nur sondern auch einerseits andererseits">
       <span class="num">LEKTION 40</span>
       <h3>zwar … aber, je … desto</h3>
       <p>Konnektoren aus zwei Teilen: abwägen, aufzählen, ausschließen, und wo danach das Verb steht.</p>
     </a>
     <a class="ueb" href="games/training.html?t=zweiteilig" data-k="zweiteilig"><span>🎯 Üben: zwar … aber, je … desto</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0041-relativsaetze-mit-was-und-wo.html">
+    <a class="tile" href="lessons/0041-relativsaetze-mit-was-und-wo.html" data-w="worüber womit wer das was">
       <span class="num">LEKTION 41</span>
       <h3>Relativsätze mit was, wo und wer</h3>
       <p><b>Alles, was</b> du brauchst, <b>dort, wo</b> du es suchst: Relativsätze ohne ein normales Nomen davor.</p>
     </a>
     <a class="ueb" href="games/training.html?t=relativ2" data-k="relativ2"><span>🎯 Üben: alles, was · dort, wo</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0042-das-wort-es.html">
+    <a class="tile" href="lessons/0042-das-wort-es.html" data-w="es gibt">
       <span class="num">LEKTION 42</span>
       <h3>Das Wort „es“</h3>
       <p>Es gibt, es geht um, es freut mich, dass …: wann „es“ stehen muss und wann es verschwindet.</p>
@@ -421,14 +425,14 @@
     </a>
     <a class="ueb" href="games/training.html?t=adjpraep" data-k="adjpraep"><span>🎯 Üben: stolz auf, Interesse an</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0044-wortbildung.html">
+    <a class="tile" href="lessons/0044-wortbildung.html" data-w="Komposita Zusammensetzung Fugen-s ung heit keit">
       <span class="num">LEKTION 44</span>
       <h3>Wortbildung: lange Wörter knacken</h3>
       <p>Der letzte Teil entscheidet: über den Artikel und über die Bedeutung. So verstehst du Wörter, die du noch nie gesehen hast.</p>
     </a>
     <a class="ueb" href="games/training.html?t=wortbildung" data-k="wortbildung"><span>🎯 Üben: Wörter bauen</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0045-modalpartikeln.html">
+    <a class="tile" href="lessons/0045-modalpartikeln.html" data-w="eben halt eigentlich denn schon wohl Partikel">
       <span class="num">LEKTION 45</span>
       <h3>Modalpartikeln: doch, mal, ja</h3>
       <p>Komm! Komm <b>mal</b>! Komm <b>doch</b>! Kleine Wörter, die den Ton machen und dein Deutsch natürlich klingen lassen.</p>
@@ -448,35 +452,35 @@
   <details class="teil" id="teil9">
     <summary><h2>Teil 9 · Stil: Richtung C1</h2><span class="hint">Etwa C1. Schreiben und lesen wie in Berichten, Verträgen und Zeitungen.</span><small class="hint">Lektion 47–51<b></b></small></summary>
 
-    <a class="tile" href="lessons/0047-formelle-konnektoren.html">
+    <a class="tile" href="lessons/0047-formelle-konnektoren.html" data-w="demnach somit dennoch falls sofern hingegen während">
       <span class="num">LEKTION 47</span>
       <h3>Formelle Konnektoren</h3>
       <p>Folglich, hingegen, sofern, zumal: die Verbinder aus Berichten und Verträgen, jeder mit seinem Partner aus dem Alltag.</p>
     </a>
     <a class="ueb" href="games/training.html?t=konnektor" data-k="konnektor"><span>🎯 Üben: folglich, hingegen, sofern</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0048-nominalstil.html">
+    <a class="tile" href="lessons/0048-nominalstil.html" data-w="Genitiv Nominalisierung">
       <span class="num">LEKTION 48</span>
       <h3>Nominalstil und Verbalstil</h3>
       <p>Weil die Kosten steigen, <b>wegen des Anstiegs der Kosten</b>: Sätze in Nomen verwandeln und wieder zurück.</p>
     </a>
     <a class="ueb" href="games/training.html?t=nominal" data-k="nominal"><span>🎯 Üben: Nominalstil und Verbalstil</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0049-lange-nomengruppen.html">
+    <a class="tile" href="lessons/0049-lange-nomengruppen.html" data-w="Partizip Attribut">
       <span class="num">LEKTION 49</span>
       <h3>Lange Nomengruppen verstehen</h3>
       <p>Die vom Kunden seit Mai mehrmals geforderte Änderung: Artikel finden, Nomen finden, von hinten auspacken.</p>
     </a>
     <a class="ueb" href="games/training.html?t=nomengruppe" data-k="nomengruppe"><span>🎯 Üben: Lange Sätze knacken</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0050-betonung-und-wortstellung.html">
+    <a class="tile" href="lessons/0050-betonung-und-wortstellung.html" data-w="Vorfeld nicht sondern">
       <span class="num">LEKTION 50</span>
       <h3>Betonung durch Wortstellung</h3>
       <p><b>Den Vertrag</b> habe ich gelesen, die Rechnung nicht: Was vorn steht, bekommt Gewicht.</p>
     </a>
     <a class="ueb" href="games/training.html?t=betonung" data-k="betonung"><span>🎯 Üben: Was steht vorn?</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0051-locker-oder-formell.html">
+    <a class="tile" href="lessons/0051-locker-oder-formell.html" data-w="Register Stil Siezen Duzen Sie du">
       <span class="num">LEKTION 51</span>
       <h3>Locker, neutral, formell</h3>
       <p>Eine Nachricht, drei Töne: im Chat, an die Kollegin, ans Amt. Was passt zu wem?</p>
@@ -496,42 +500,42 @@
     </a>
     <a class="ueb" href="games/training.html?t=lesen" data-k="lesen"><span>🎯 Üben: Texte knacken</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0053-hoeren-im-meeting.html">
+    <a class="tile" href="lessons/0053-hoeren-im-meeting.html" data-w="Listening Zahlen Besprechung">
       <span class="num">LEKTION 53</span>
       <h3>Hören im Meeting</h3>
       <p>Wer macht was bis wann? Kurze Stücke zum Anhören, mit Signalwörtern, Zahlen und dem Deutsch, das man schnell spricht.</p>
     </a>
     <a class="ueb" href="games/diktat.html"><span>🎯 Üben: Ganz Ohr</span><em>→</em></a>
 
-    <a class="tile" href="lessons/0054-beschwerde-schreiben.html">
+    <a class="tile" href="lessons/0054-beschwerde-schreiben.html" data-w="E-Mail Reklamation Brief">
       <span class="num">LEKTION 54</span>
       <h3>Eine Beschwerde schreiben</h3>
       <p>Was ist passiert, was willst du, bis wann? Eine klare, höfliche E-Mail, Baustein für Baustein.</p>
     </a>
     <a class="ueb" href="games/training.html?t=beschwerde" data-k="beschwerde"><span>🎯 Üben: Beschwerde</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0055-stellungnahme-schreiben.html">
+    <a class="tile" href="lessons/0055-stellungnahme-schreiben.html" data-w="Argument Meinung Aufsatz">
       <span class="num">LEKTION 55</span>
       <h3>Stellung nehmen</h3>
       <p>Meinung, Gründe, Gegenargument, Fazit: ein Plan, mit dem du zu jedem Thema schreiben kannst.</p>
     </a>
     <a class="ueb" href="games/training.html?t=stellungnahme" data-k="stellungnahme"><span>🎯 Üben: Stellungnahme</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0056-praesentieren-und-diskutieren.html">
+    <a class="tile" href="lessons/0056-praesentieren-und-diskutieren.html" data-w="Präsentation Vortrag Diskussion widersprechen">
       <span class="num">LEKTION 56</span>
       <h3>Präsentieren und diskutieren</h3>
       <p>Durch den Vortrag führen, Zeit gewinnen, höflich widersprechen, auch wenn du die Antwort nicht weißt.</p>
     </a>
     <a class="ueb" href="games/training.html?t=vortrag" data-k="vortrag"><span>🎯 Üben: Präsentieren und diskutieren</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0057-architektur-besprechen.html">
+    <a class="tile" href="lessons/0057-architektur-besprechen.html" data-w="Software IT Schnittstelle">
       <span class="num">LEKTION 57</span>
       <h3>Architektur besprechen</h3>
       <p>Schnittstelle, Abhängigkeit, Ausfall: eine Entscheidung auf Deutsch erklären und verteidigen.</p>
     </a>
     <a class="ueb" href="games/training.html?t=architektur" data-k="architektur"><span>🎯 Üben: Software-Architektur</span><i aria-hidden="true">★★★</i></a>
 
-    <a class="tile" href="lessons/0058-schweizerdeutsch-verstehen.html">
+    <a class="tile" href="lessons/0058-schweizerdeutsch-verstehen.html" data-w="Mundart Dialekt Züri">
       <span class="num">LEKTION 58</span>
       <h3>Schweizerdeutsch verstehen</h3>
       <p>Huus, Ziit, gsi, öppis: Laute und Wörter wiedererkennen. Du musst es nicht sprechen, nur verstehen.</p>
@@ -694,6 +698,6 @@ document.querySelectorAll('[data-k]').forEach(a=>{const k=a.dataset.k,i=a.queryS
 sterne();addEventListener('stand',sterne);   // stand.js fires it after an import
 </script>
 <script src="fortschritt.js?v=3"></script>
-<script src="stand.js?v=4"></script>
+<script src="stand.js?v=5"></script>
 </body>
 </html>

@@ -83,6 +83,8 @@
   .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
   .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
   @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* bigger touch areas, the layout stays as it is */
+  .home,.lessonnav a,button.opt{position:relative} .lessonnav{row-gap:18px} .home::after,.lessonnav a::after{content:"";position:absolute;inset:-13px -6px} button.opt::after{content:"";position:absolute;inset:-5px}
   /* phones: tighter tables, and scroll inside the table rather than the page */
   @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
 </style>
@@ -256,15 +258,18 @@ function makeMC(container,q){
 }
 // Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
 const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+// Groß geschrieben, aber klein getippt? Am Satzanfang zählt es nicht.
+const gross=(p,a,x)=>{const w=x.trim().split(/\s+/),vorn=/(^|[.!?:„–→])\s*$/.test(p.replace(/<[^>]+>/g,'').split('___')[0]);
+  return a.split(' ').filter((y,i)=>!(vorn&&!i)&&/^\p{Lu}/u.test(y)&&/^\p{Ll}/u.test(w[i]||''));};
 function makeGap(container,q){
   const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
   f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
   const [inp,go,no]=f.children;
   const solve=give=>{
     if(inp.disabled)return;
-    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    const passt=give?[]:q.answers.filter(a=>norm(a)===norm(inp.value)),ok=passt.length>0,g=ok?gross(q.prompt,passt[0],inp.value):[];
     inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
-    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+    done(ok,(!ok?'Richtig ist: <b>'+q.answers[0]+'</b>. ':g.length?'Achte auf '+(g.length>1?'die großen':'den großen')+' Anfangsbuchstaben: '+g.map(x=>'<b>'+x+'</b>').join(', ')+'. ':'')+q.explain);
   };
   f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
   no.onclick=()=>solve(true);
@@ -337,6 +342,6 @@ makeGap(D,{prompt:'„Und ___ waren Sie nicht zufrieden?“ – „Mit den viele
 tally();
 </script>
 <script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=3"></script>
+<script src="merken.js?v=4"></script>
 </body>
 </html>

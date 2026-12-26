@@ -39,18 +39,23 @@ const DET={
   schwach:[['d','','0123'],['dies','','0123'],['jed','s','12'],['all','p','012']],
   gemischt:[['ein','s','0123'],['mein','','0123'],['unser','','0123'],['kein','','012']]
 };
+/* Two dative frames have a dative verb instead of a preposition (the learner's weak spot: the case after helfen, zustimmen, vertrauen …).
+   A frame may be [sentence, nouns]: it is only used with these nouns (first form in NOUNS), because the sentence must make sense with every one
+   of them and with each of its adjectives. Read all combinations again when a noun or an adjective is added. */
+const ZU=['Der Chef stimmt {} zu.','Vertrag Termin Entwurf Auftrag Plan Lösung Konzept Projekt Verträge Termine Lösungen Projekte Anforderungen'];
+const TRAU=['Ich vertraue {}.','Vertrag Plan Lösung Schnittstelle Datenbank Programm Netzwerk Konzept Gerät Verträge Lösungen'];
 const RELS={ // sentence frames per case; {} = the gap, V = ist/sind
   mass:[['Das V {}.'],['Wir brauchen {}.','Ohne {} geht es nicht.'],['Mit {} geht alles besser.'],['Trotz {} war der Abend langweilig.']],
-  der:[['Wo V {}?','Hier V {}.'],['Ich suche {}.','Ich brauche das für {}.'],['Ich bin mit {} zufrieden.','Bei {} gab es Probleme.'],['Wegen {} arbeiten wir heute länger.','Trotz {} gab es Probleme.']],
-  ein:[['Das V {}.'],['Wir brauchen {}.','Ich brauche das für {}.'],['Ich bin mit {} zufrieden.','Bei {} gab es Probleme.'],['Wegen {} arbeiten wir heute länger.','Trotz {} gab es Probleme.']]
+  der:[['Wo V {}?','Hier V {}.'],['Ich suche {}.','Ich brauche das für {}.'],['Ich bin mit {} zufrieden.','Bei {} gab es Probleme.',ZU,TRAU],['Wegen {} arbeiten wir heute länger.','Trotz {} gab es Probleme.']],
+  ein:[['Das V {}.'],['Wir brauchen {}.','Ich brauche das für {}.'],['Ich bin mit {} zufrieden.','Bei {} gab es Probleme.',ZU,TRAU],['Wegen {} arbeiten wir heute länger.','Trotz {} gab es Probleme.']]
 };
-const OWN={jed:[[],['Wir prüfen {}.'],['Bei {} gab es Probleme.'],[]],all:[['Das V {}.'],['Wir prüfen {}.'],['Bei {} gab es Probleme.'],[]],
+const OWN={jed:[[],['Wir prüfen {}.'],['Bei {} gab es Probleme.',ZU,TRAU],[]],all:[['Das V {}.'],['Wir prüfen {}.'],['Bei {} gab es Probleme.',ZU,TRAU],[]],
   mein:[null,['Ich suche {}.','Ich brauche das für {}.'],null,null],unser:[null,['Ich suche {}.','Ich brauche das für {}.'],null,null],
-  kein:[null,['Wir brauchen {}.','Ich finde {}.'],['Bei {} gab es Probleme.'],null]};
+  kein:[null,['Wir brauchen {}.','Ich finde {}.'],['Bei {} gab es Probleme.',ZU,TRAU],null]};
 const WHY=[
   s=>/^Das/.test(s)?'nach „sein“ → Nominativ':'Subjekt (wer/was?) → Nominativ',
   s=>/Ohne/.test(s)?'„ohne“ → Akkusativ':/für/.test(s)?'„für“ → Akkusativ':'direktes Objekt (wen/was?) → Akkusativ',
-  s=>/[Mm]it /.test(s)?'„mit“ → Dativ':'„bei“ → Dativ',
+  s=>/stimmt /.test(s)?'„zustimmen“ ist ein Dativ-Verb → Dativ':/vertraue /.test(s)?'„vertrauen“ ist ein Dativ-Verb → Dativ':/[Mm]it /.test(s)?'„mit“ → Dativ':'„bei“ → Dativ',
   s=>/Wegen/.test(s)?'„wegen“ → Genitiv':'„trotz“ → Genitiv'
 ];
 const any=a=>a[Math.random()*a.length|0], gi=g=>'mfnp'.indexOf(g);
@@ -69,7 +74,7 @@ function make(it){
   const adj=any(noun[3].split(' '));
   const stem=pat==='stark'?'':any(DET[pat].filter(d=>(d[1]===''||(d[1]==='p')===(g==='p'))&&d[2].includes(c)))[0];
   const frames=(OWN[stem]&&OWN[stem][c])||RELS[mass?'mass':pat==='schwach'?'der':'ein'][c];
-  const frame=any(frames).replace('V',g==='p'?'sind':'ist');
+  const frame=[].concat(any(frames.filter(f=>typeof f==='string'||f[1].split(' ').includes(noun[0]))))[0].replace('V',g==='p'?'sind':'ist');
   const right=phrase(pat,stem,adj,c,g), n=noun[c===2?1:c===3?2:0];
   // Wrong answers: the same words in other cells, plus the right determiner with a wrong adjective ending.
   const wrong=new Set();

@@ -81,9 +81,9 @@
 <body>
 <div id="app"></div>
 <script src="../fortschritt.js?v=3"></script>
-<script src="engine.js?v=15"></script>
-<script src="data/answers.js?v=15"></script>
-<script src="data/gender.js?v=15"></script>
+<script src="engine.js?v=16"></script>
+<script src="data/answers.js?v=16"></script>
+<script src="data/gender.js?v=16"></script>
 <script>
 (()=>{
 'use strict';
@@ -418,7 +418,7 @@ function drill(items){
     if(!queue.length) return done();
     const card=queue.shift(), it=card.it, x=DG.ask(deck,it); let open=true;
     panel.innerHTML='<div class="q-prompt">'+x.quiz.prompt+'</div><p class="q-sub"><span lang="en">'+it.en+'</span></p><div class="opts row">'+
-      ARTS.map((a,i)=>'<button type="button" class="opt" style="color:var(--'+a+');border-color:var(--'+a+')"><kbd>'+(i+1)+'</kbd>'+a+'</button>').join('')+
+      ARTS.map((a,i)=>'<button type="button" class="opt tint" style="--t:var(--'+a+')"><kbd>'+(i+1)+'</kbd>'+a+'</button>').join('')+
       '</div><div class="fb" id="fb" role="status"></div><div id="next"></div><div class="counter">'+(card.retry?'<span class="re">↻ nochmal</span> · ':'')+
       (queue.length?'danach noch '+(queue.length===1?'1 Wort':queue.length+' Wörter'):'letztes Wort')+'</div><div style="text-align:center"><button type="button" class="skip" id="back">Zurück zum Ergebnis</button></div>';
     const opt=[...panel.querySelectorAll('.opt')];

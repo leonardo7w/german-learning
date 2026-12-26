@@ -53,18 +53,18 @@
 <body>
 <div id="app"></div>
 <script src="../fortschritt.js?v=3"></script>
-<script src="engine.js?v=15"></script>
-<script src="data/answers.js?v=15"></script>
-<script src="data/gender.js?v=15"></script>
-<script src="data/verbs.js?v=15"></script>
-<script src="data/verb-prepositions.js?v=15"></script>
-<script src="data/perfekt.js?v=15"></script>
-<script src="data/adjektive.js?v=15"></script>
-<script src="data/konnektoren.js?v=15"></script>
-<script src="data/redemittel.js?v=15"></script>
-<script src="data/schweiz.js?v=15"></script>
-<script src="data/endungen.js?v=15"></script>
-<script src="data/challenge.js?v=15"></script>
+<script src="engine.js?v=16"></script>
+<script src="data/answers.js?v=16"></script>
+<script src="data/gender.js?v=16"></script>
+<script src="data/verbs.js?v=16"></script>
+<script src="data/verb-prepositions.js?v=16"></script>
+<script src="data/perfekt.js?v=16"></script>
+<script src="data/adjektive.js?v=16"></script>
+<script src="data/konnektoren.js?v=16"></script>
+<script src="data/redemittel.js?v=16"></script>
+<script src="data/schweiz.js?v=16"></script>
+<script src="data/endungen.js?v=16"></script>
+<script src="data/challenge.js?v=16"></script>
 <script>
 /* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
    Storage (deutschgame:challenge:…):
@@ -366,13 +366,13 @@ function choice(cur,x){
   const box=$('play'); box.className='opts'+(x.row?' row':'');
   const choose=i=>{
     const o=x.opts[i]; if(!o||calm()||box.children[i].disabled) return;
-    [...box.children].forEach((b,j)=>{ b.disabled=true; if(x.opts[j].ok) b.classList.add('correct'); });
-    if(!o.ok) box.children[i].classList.add('wrong');
+    [...box.children].forEach((b,j)=>{ b.disabled=true; if(x.opts[j].ok){ b.classList.add('correct'); b.append(' ✓'); } });
+    if(!o.ok){ box.children[i].classList.add('wrong'); box.children[i].append(' ✗'); }
     done(cur,x,o.ok?1:0,o.ok?'':x.why(o),o.t);
   };
   x.opts.forEach((o,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<kbd>'+(i+1)+'</kbd>'+o.t;
-    if(o.tint) b.style.borderColor=b.style.color='var(--'+o.tint+')';
+    if(o.tint){ b.classList.add('tint'); b.style.setProperty('--t','var(--'+o.tint+')'); }   // keeps the colour of the article after the answer, see engine.js
     b.onclick=()=>choose(i); box.appendChild(b);
   });
   keys=e=>{ if(/^[1-9]$/.test(e.key)){ choose(+e.key-1); return true; } };

@@ -40,6 +40,7 @@ const CSS=`
   .read{display:block;font-weight:700;color:var(--accent);text-decoration:none;background:var(--info,#f5f9ff);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:0 0 12px;}
   .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;} .bar2 .skip{min-height:40px;} .bar2 .re{color:var(--warm);}
   .steps{height:6px;background:var(--off,#e9ecf5);border-radius:6px;overflow:hidden;margin:2px 0 12px;} .steps i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--das));}
+  .runde>.home{visibility:hidden;} .runde>.gamenav,.runde>footer{display:none;}
   .task{color:var(--muted);font-size:.86rem;font-weight:700;text-align:center;margin:0 0 6px;}
   .ctx{text-align:center;color:var(--muted);margin:0 0 4px;font-size:.98rem;} .q-prompt small{font-weight:600;color:var(--muted);font-size:.86em;}
   .q-prompt input{width:var(--w);max-width:100%;padding:6px 8px;margin:3px 0;line-height:1.4;border:1.5px solid var(--edge,#cfd5e6);border-radius:9px;font-weight:700;text-align:center;font-size:1.06rem;}
@@ -94,10 +95,19 @@ let panel,$,root,keys=null,shown=0,round=null;
 const foot=(links,extra='')=>'<nav class="gamenav">'+links.join('')+'</nav><footer>'+extra+'Methode: aktives Abrufen und Wiederholen mit wachsenden Abständen.</footer>';
 function page(cfg){
   ({root,panel,$}=DG.page(cfg));
+  const h=root.querySelector('.home'); if(h){ h.href='../index.html'; h.textContent='← Alle Lektionen'; }   // the practice stops belong to the course
   // The second tap of a double tap must not hit a button of the screen that just appeared.
   panel.addEventListener('click',e=>{ if(Date.now()-shown<250){ e.preventDefault(); e.stopPropagation(); } },true);
 }
 const draw=html=>{ keys=null; shown=Date.now(); panel.innerHTML=html; };
+/* During a round only „Beenden“ leads out: the links around the panel are hidden, so that a slip of the finger does not cost the round.
+   A round of a topic also gets its own history entry: the back gesture then ends the round like „Beenden“ and the learner stays on the page of the topic.
+   Mixed rounds (today, checkpoint) are the whole page, there „back“ leads to where the learner came from. */
+let eintrag=false, eigene=0;   // eigene: our own history.back() calls that are still on their way
+const imSpiel=on=>{ if(root) root.classList.toggle('runde',on); };
+const eintragWeg=()=>{ if(eintrag){ eintrag=false; eigene++; history.back(); } };
+addEventListener('popstate',()=>{ if(eigene){ eigene--; return; } if(eintrag&&round){ eintrag=false; round.meta.back(); } });
+try{ if(history.state&&history.state.runde) history.back(); }catch(e){}   // reloaded in the middle of a round: drop the old entry
 const top=()=>{ if(root.getBoundingClientRect().top<-140) panel.scrollIntoView({block:'start'}); };
 
 // ---- overview ----
@@ -123,7 +133,7 @@ function topic(s){
   page({title:s.name+' '+s.ic,tag:'Übung zu Lektion '+nr(s.n),subtitle:s.d+(/[?!…]$/.test(s.d)?'':'.'),
     footer:foot(['<a href="training.html">← Alle Übungen</a>','<a href="../index.html">⌂ Alle Lektionen</a>',follow(s)])});
   const menu=()=>{
-    round=null; const pk=packs[s.t], nx=[0,1,2].find(i=>!star(s.t+':'+i));
+    round=null; imSpiel(false); eintragWeg(); const pk=packs[s.t], nx=[0,1,2].find(i=>!star(s.t+':'+i));
     draw('<a class="read" href="'+lesson(s)+'">📖 Lektion '+nr(s.n)+': '+s.lt+'</a>'+
       (pk.explore?'<button type="button" class="stop" id="ex"><span class="ic" aria-hidden="true">🔎</span><span class="in"><b>'+pk.explore[0]+'</b><small>Zum Ausprobieren, ohne Punkte</small></span></button>':'')+
       LEVEL.map(([n,d],i)=>{ const b=best()[s.t+':'+i], seen=pk.levels[i].filter(x=>P.seen(x.id)).length;
@@ -146,10 +156,18 @@ function mixed(title,sub,items,meta){
 
 // ---- a round ----
 const MULTI='sfpt';
-function start(items,meta){ round={items,meta,queue:items.map(x=>({x})),i:0,right:0,done:0,missed:[]}; ask(); }
+function start(items,meta){
+  round={items,meta,queue:items.map(x=>({x})),i:0,right:0,done:0,missed:[]}; imSpiel(true);
+  if(meta.s&&!eintrag){ try{ history.pushState({runde:1},''); eintrag=true; }catch(e){} }
+  ask();
+}
 const gapped=(s,a)=>{ let i=0; return s.replace(/___/g,()=>'<b>'+a[i++]+'</b>'); };
 const body=s=>{ const k=s.indexOf(' ¦ '); return k<0?['',s]:[s.slice(0,k),s.slice(k+3)]; };
 const quiz=s=>s.replace(/___/g,'<span class="gap">&nbsp;</span>');
+/* A typed answer is right in small letters too (phone keyboards), but German writes nouns and „Sie/Ihnen“ with a capital: the words to point out.
+   Same rule and wording as makeGap in the lessons. vor = text before the gap, a = accepted answer, x = typed; the first word of a sentence is left out. */
+const gross=(vor,a,x,erste)=>{ const w=x.trim().split(/\s+/), vorn=(erste?/(^|[.!?:„–→])\s*$/:/[.!?:„–→]\s*$/).test(vor);
+  return a.split(' ').filter((y,i)=>!(vorn&&!i)&&/^\p{Lu}/u.test(y)&&/^\p{Ll}/u.test(w[i]||'')); };
 function ask(){
   if(DG.canSpeak) speechSynthesis.cancel();
   if(round.i>=round.queue.length) return finish();
@@ -175,7 +193,8 @@ const TYPES={
     const ins=[...el.querySelectorAll('input')]; ins[0].focus({preventScroll:true});
     const solve=give=>{ if(ins[0].disabled) return; const hit=ins.map((b,i)=>!give&&sol[i].some(a=>norm(a)===norm(b.value))), ok=hit.every(Boolean), seen=sol.map((a,i)=>hit[i]?a.find(y=>norm(y)===norm(ins[i].value)):a[0]);
       ins.forEach((b,i)=>{ b.disabled=true; b.classList.add(hit[i]?'ok':'no'); }); el.querySelector('.btns').remove();
-      result(card,ok,'<p class="full">'+gapped(main.replace(/<small>.*?<\/small>/g,''),seen)+'</p><p>'+x[4]+'</p>',gapped(main.replace(/<small>.*?<\/small>/g,''),seen),give?'':ins.map(b=>DG.esc(b.value)).join(' · '),sol.map(a=>a[0]).join(' · ')); };
+      const vor=main.replace(/<[^>]+>/g,'').split('___'), klein=ok?ins.flatMap((b,i)=>gross(vor[i]||'',seen[i],b.value,!i)):[];
+      result(card,ok,'<p class="full">'+gapped(main.replace(/<small>.*?<\/small>/g,''),seen)+'</p>'+(klein.length?'<p>Achte auf '+(klein.length>1?'die großen':'den großen')+' Anfangsbuchstaben: '+klein.map(y=>'<b>'+y+'</b>').join(', ')+'.</p>':'')+'<p>'+x[4]+'</p>',gapped(main.replace(/<small>.*?<\/small>/g,''),seen),give?'':ins.map(b=>DG.esc(b.value)).join(' · '),sol.map(a=>a[0]).join(' · ')); };
     $('dunno').onclick=()=>solve(true);
     $('f').onsubmit=e=>{ e.preventDefault(); const empty=ins.find(b=>!b.value.trim()); empty?empty.focus():solve(false); };
   },
@@ -249,18 +268,20 @@ function result(card,ok,html,say,a,r){   // a given answer, r right answer
 }
 // One exercise in short, for the list at the end.
 const short=x=>{ const [,m]=body(x[2]), clean=s=>s.replace(/<small>.*?<\/small>/g,'');
-  return x[1]==='w'?(m.includes('___')?gapped(m,[x[3][0]]):x[3][0])+'<small>'+x[4]+'</small>':x[1]==='l'?gapped(clean(m),[].concat(x[3]).map(a=>a.split('|')[0]))+'<small>'+x[4]+'</small>':
+  return x[1]==='w'?(m.includes('___')?gapped(m,[x[3][0]]):DG.plain(m)+' → <b>'+x[3][0]+'</b>')+'<small>'+x[4]+'</small>':x[1]==='l'?gapped(clean(m),[].concat(x[3]).map(a=>a.split('|')[0]))+'<small>'+x[4]+'</small>':
     x[1]==='b'?x[3].replace(/ \/ /g,' ').replace(/ ,/g,',')+'<small>'+x[4]+'</small>':DG.plain(x[2])+(x[1]!=='f'&&x[1]!=='t'&&x[4]?'<small>'+x[4]+'</small>':''); };
 function finish(){
   const {right,items,missed,meta}=round, n=items.length, pct=Math.round(100*right/n), won=pct>=STAR, had=meta.key&&star(meta.key);
   if(meta.key){ const b=best(); if(!(b[meta.key]>=pct)){ b[meta.key]=pct; store(BEST,b); } }
   if(won) DG.sound.win();
+  imSpiel(false); eintragWeg();
   const btn=[];
   if(meta.s){
     if(won&&meta.next) btn.push(['Nochmal',meta.again],['Weiter zu '+'★'.repeat(meta.i+2)+' →',meta.next,1]);
     else if(won) btn.push(['Nochmal',meta.again],['Übersicht →',meta.back,1]);
     else btn.push(['Übersicht',meta.back],['Noch eine Runde →',meta.again,1]);
   }else if(meta.heute){ store('deutschgame:training:heute',{t:DG.day()}); btn.push(['Noch eine Runde',meta.again],['Fertig für heute →',()=>{ location.href='../index.html'; },1]); }
+  else if(won&&meta.weiter) btn.push(['Noch eine Runde',meta.again],['Weiter: Lektion '+nr(meta.weiter.n)+' →',()=>{ location.href=lesson(meta.weiter); },1]);   // checkpoint passed: the next part
   else btn.push(['Alle Übungen',meta.back],['Noch eine Runde →',meta.again,1]);
   draw('<div class="end">'+(meta.s?'<div class="stars">'+stars(meta.s.t)+'</div>':'')+'<div class="score">'+right+' / '+n+'</div>'+
     (won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?(meta.key?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Gut geübt. Was du verfehlt hast, kommt morgen wieder.'):'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt morgen wieder.'))+'</div>'+
@@ -294,7 +315,7 @@ else if(teile.some(x=>x[0]===z)){
   const ids=(teil?kennt:alle).map(s=>s.t), go=()=>need(ids).then(()=>{
     // one exercise per topic in turn, weak and due ones first, the easy level only when nothing else is left
     const per=shuffle(ids).map(i=>shuffle(packs[i].levels.flat()).sort((a,b)=>(P.isDue(b.id)-P.isDue(a.id))||((b.lv>0)-(a.lv>0)))), items=[]; for(let k=0;items.length<MIX;k++) per.forEach(l=>{ if(items.length<MIX&&l[k]) items.push(l[k]); });
-    mixed('Zwischenstopp Teil '+z+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,again:go,back:home}); }).catch(fail); go(); }
+    mixed('Zwischenstopp Teil '+z+' 🏁',teil?'Zwölf Aufgaben aus den '+kennt.length+' Lektionen von „'+name+'“, die du schon kennst. Den Stern gibt es am Ende des Teils.':'Zwölf Aufgaben quer durch „'+name+'“.',shuffle(items),{key:teil?'':'z'+z,again:go,back:home,weiter:teil?null:stops.find(s=>s.z===z+1)}); }).catch(fail); go(); }
 else if(byId[t]) need([t]).then(()=>{ document.title='Üben — '+DG.plain(byId[t].name); topic(byId[t]); }).catch(fail);
 else overview();
 addEventListener('pageshow',e=>{ if(e.persisted&&!round) location.reload(); });

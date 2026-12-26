@@ -74,14 +74,14 @@ addEventListener('storage',e=>{ if(e.key===KEY||e.key===null){ zurueck(); zeige(
 // ---- texts on the page ----
 const CSS=`
 .mk-da{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line,#e6e9f2);border-radius:12px;background:var(--bg,#fff);font-size:.95rem}
-.mk-da button,.mk-klein button{font:inherit;font-weight:700;color:var(--accent,#1f5fb0);background:none;border:0;padding:6px 0;min-height:32px;margin-right:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mk-da button,.mk-klein button{font:inherit;font-weight:700;color:var(--accent,#1f5fb0);background:none;border:0;padding:6px 0;min-height:44px;margin-right:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .mk h2{margin-top:0} .mk p{margin:.3em 0}
 .mk-reihe{display:block;margin:12px 0 0} .mk-reihe b{display:block;font-size:.92rem;margin-bottom:5px} .mk-reihe>span{display:flex;gap:7px}
 .mk-reihe button{font:inherit;font-size:.92rem;line-height:1.25;flex:1;min-width:0;min-height:44px;padding:6px 4px;color:inherit;background:var(--field,#fff);border:1.5px solid var(--edge,var(--line,#e6e9f2));border-radius:10px;cursor:pointer}
 .mk-reihe button[aria-pressed=true]{border-color:var(--accent,#1f5fb0);color:var(--accent,#1f5fb0);font-weight:700;box-shadow:inset 0 0 0 1px var(--accent,#1f5fb0)}
 .mk textarea{font:inherit;font-size:1rem;display:block;width:100%;min-height:52px;margin-top:5px;padding:8px 10px;color:inherit;background:var(--field,#fff);border:1.5px solid var(--edge,var(--line,#e6e9f2));border-radius:10px;resize:vertical}
 .mk-ueben{display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:10px 0 18px;text-align:center;font-weight:700;text-decoration:none} .mk-ueben[hidden]{display:none}
-.mk-klein{font-size:.88rem;color:var(--muted,#5b6172)} .mk-erg a{display:inline-block;padding:3px 6px;font-weight:700}`;
+.mk-klein{font-size:.88rem;color:var(--muted,#5b6172)} .mk-erg{margin:.7em 0} .mk-erg a{display:inline-block;position:relative;min-width:30px;padding:8px 6px;text-align:center;font-weight:700} .mk-erg a::after{content:"";position:absolute;inset:-4px -2px}`;
 const FRAGEN=[['schwer','Wie schwer war die Lektion?',['zu leicht','genau richtig','zu schwer']],['klar','Waren die Erklärungen klar?',['ja','teilweise','nein']],['lang','Wie war die Länge?',['zu kurz','genau richtig','zu lang']]];
 let da, erg, ueben, box, info, feld;
 const hin=b=>{ b.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };

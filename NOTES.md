@@ -64,6 +64,9 @@ exists only in the browser the user learns with. Then run:
 
 - **Privacy: this repository and the site are public.** Keep the export and the report outside the repository (`.gitignore` blocks the usual file name).
   Never commit an export, a report or anything the user typed as free text without asking first. Scores in the log below are fine, as before.
+- The report also has: **Cases mixed up** (given case → right case, counted only where the form leaves no doubt: dem, einem, ihm, mir, des … or a named case;
+  den, der, die, das, ihr fit two cases and are listed as raw pairs; der/die/das of a noun and answers with another preposition are left out), **Mistakes in
+  sentences with a dative verb** (the verb is in the question, read whether it caused the mistake) and one line on the practice exercises that are due.
 - **From the report to the workspace:**
   - *Score log*: copy the prepared lines, one per finished lesson, with slug and date. Only new results, no daily activity.
   - *Learning records*: only for evidence that changes what to teach next (see the format file of the skill). "Understood" needs the lesson **and** the practice
@@ -91,6 +94,7 @@ Files: `fortschritt.js` (storage, rules, export and import; also used by the scr
 | `deutsch:lektion:<slug>` | `a` answers of the current run by question, `alt` earlier runs `[from, to, right, answered, questions, seconds]`, `s` active seconds, `um` rating |
 | `deutsch:verlauf:<source>` | `d` right/wrong per day, `z` last 30 outcomes, `u` per part/level/mode, `m` missed questions; source = `lektion:<slug>`, `uebung:<topic>`, `karten:<deck>`, `spiel:<name>`, `aufwaermen` |
 | `deutschgame:*`, `deutsch:aufwaermen` | card boxes, due dates, stars, `deutschgame:training:heute` (day of the last finished round „Heute wiederholen“); warm-up tasks already seen |
+| `deutsch:gesichert` | `{t: day of the last saved file, n: answers at that time}`, written by both save buttons; the hub shows one quiet line from it |
 
 The file is `{format:"deutsch-lernstand", version:1, erstellt, daten:{key: value}}`. Loading it replaces everything, after a question, and can be undone.
 The user reset the progress when this was introduced (December 2026), so there is no code for older data.
@@ -119,7 +123,7 @@ The user reset the progress when this was introduced (December 2026), so there i
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=15`); boxes 1–5 come back after 0/1/3/7/21 days. This holds for the card games; the practice stops
+- Shared Leitner engine (`games/engine.js`, currently `v=16`); boxes 1–5 come back after 0/1/3/7/21 days. This holds for the card games; the practice stops
   use the same boxes with their own rule (see "Practice stops").
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
@@ -133,7 +137,7 @@ The user reset the progress when this was introduced (December 2026), so there i
   | `konnektoren.html` | `konn` | 49 connector gaps, 33 of them also „Wohin mit dem Verb?“ (list `VERB`) |
   | `redemittel.html` | `cloze` | 77 phrases for meetings, e-mail, phone, offices |
   | `schweiz.html` | `meaning` | 86 Swiss Standard German words, 56 of them also asked with the word from Germany (`cue`) |
-  | `endungen.html` | `gen` | 48 adjective-ending cells, sentences are generated |
+  | `endungen.html` | `gen` | 48 adjective-ending cells, sentences are generated; two of the dative frames have a dative verb (zustimmen, vertrauen) and a list of the nouns they make sense with |
 
 - Other games (built on the `DG` toolkit in `engine.js`; each file explains its data format at the top):
 
@@ -165,6 +169,11 @@ The user reset the progress when this was introduced (December 2026), so there i
   A lesson costs about 12 later answers, so one round a day keeps up even with a lesson a day (checked with a day-by-day model in the review).
 - A checkpoint opened before the end of its part (`?z=1` from a weak warm-up) takes only the topics whose lesson is begun or whose pack was practised, if there
   are three or more; it then gives no star.
+- During a round the links around the panel are hidden and only „Beenden“ leads out. A round of a topic has its own history entry, so the back gesture ends
+  the round and the learner stays on the page of the topic; „Heute wiederholen“ and checkpoints are the whole page, there „back“ leaves. After a passed
+  checkpoint the main button leads to the first lesson of the next part. The top link of the practice pages is „← Alle Lektionen“.
+- Typed answers (type `l`): small letters count as right; a noun or „Ihnen“ typed small gets „Achte auf den großen Anfangsbuchstaben: …“ (`gross()`, the same
+  rule and wording as in the lessons, not at the start of a sentence).
 - **The user will ask to adjust the difficulty after trying the lessons.** Where to turn: add or move exercises in `games/data/training/<topic>.js`
   (levels are three plain lists); round length, star threshold and level names are constants at the top of `games/training.js`.
 - Files: `training.js` (engine; the comment at the top explains the seven exercise types `w l s b f p t`), `training-bilder.js` (drawings, the place
@@ -186,6 +195,9 @@ comparison game needs a data file, its own views and `DG.compare({…})`.
   the line shown on their arcade tile. The history of mistakes is kept separately, see "Learner data". **Never rename a card id**: it loses that card's progress.
 - **Bump `?v=N` in every game file whenever engine.js or a file in `data/` changes**
   (browsers cache it aggressively — this already caused a stale-"undefined" bug once).
+- **Colours that carry meaning** (der blue, die red, das green; haben, sein): such options are `class="opt tint" style="--t:var(--die)"` and keep their
+  colour after the answer (right = filled, a wrong tap = grey, dashed, struck through), because red and green would otherwise say „wrong“ and „right“.
+  Every quiz marks right and wrong with ✓ and ✗ too, never by colour alone.
 - Every quiz question must have exactly one right answer. Check new distractors for near-synonyms;
   in `prep`, list other valid prepositions in the `no` field, and in `aux` use `noquiz` for
   sitzen/stehen/liegen (haben in Germany, sein in Switzerland).
@@ -296,11 +308,20 @@ The learning records and the score log above use the **first** numbers. How they
   - In German text for the learner: Nomen and Fall, not Substantiv and Kasus.
   - All 58 lessons have the same helper block (`let score=0` … `const tf=`), copied from Lektion 05. Lessons 01–04, 23, 27 and 28 were changed to it in December 2026;
     Lektion 03 was cut from 40 to 21 questions.
+  - Right/wrong questions: no fixed right-wrong rhythm; vary the order from lesson to lesson (RFFR, FFRR, RRFF …), at most half of the lessons may alternate strictly.
+  - Capital letters: an answer typed with a small first letter counts as right, plus „Achte auf den großen Anfangsbuchstaben: …“, but not at the start of a
+    sentence (`gross()` in the lesson helper block, the same rule in exercise type `l`).
   - The verdict in the score bar counts answered questions only and stays „—“ until five are answered (🏆 stark from 90 %, 💪 sicher from 75 %, 📈 auf gutem Weg
     from 50 %, 🌱 weiter üben).
   - Under the result, „Dein Rückblick“ (`merken.js`) shows the button „🎯 Jetzt üben: …“. Link and name come from the first 🎯 link of the box „Jetzt vertiefen“,
     so a new lesson only needs that box.
 - The hub shows the ten parts closed; the part with the lesson used last is open (`stand.js`).
+- **Search on the hub** (`#suche`, `suchen()` in `stand.js`): from two letters on it shows only the lesson tiles (with their practice rows) and cheat sheet links
+  whose text contains the word; ä may be typed as ä, ae or a, ß as ss. An empty field brings everything back, also which parts were open. It reads title and
+  teaser; further words that are not in the text go into `data-w="obwohl deren"` on the tile or the cheat sheet link. Give a new lesson such words too.
+- **Backup:** under the box „Lernstand für deinen Lehrer speichern“ one quiet line says when the file was last saved, after two weeks and 100 new answers
+  also how many came since; never saved → a line only from 100 answers on. The hub asks the browser once to keep the data (`navigator.storage.persist()`;
+  in Firefox, which asks the user, only when a file is saved).
 - To insert a lesson later, renumber the files behind it, or add it as a new part at the end. Also change: the navigation of both neighbours, the
   label, the cheat sheet number, the hub, links in `games/`, `games/data/training/index.js`, and `404.html`.
 - **The main grammar of B1, B2 and C1 has a lesson since December 2026** (the user asked for the missing topics; levels follow common textbooks, they are not official). Written by
@@ -391,6 +412,8 @@ categories of speech acts in Profile deutsch)
   lines, and never uses a bare hex colour for text, backgrounds, borders or drawings (names: top of `farben.css`; the seven accents are `--c1` … `--c6`, `--accent`).
   Emoji in drawings get the class `emo` (light outline in dark). `404.html` has its own small copy. Printing always stays light. Checked in desktop Chromium only.
 - Every lesson has **prev/next navigation** + "All lessons" (hub) link at the bottom, and a top Hub link.
+- **Touch areas:** small links and options in the lessons get a larger hit area through `::after`, so the layout stays as it is. Aim for 44 px; when links wrap
+  onto several rows at least 36 px.
 - File mentions are **real hyperlinks**, including to the **.md files** (Glossary.md, Mission.md) and
   the HTML cheat sheets — no more plain-text/`<code>` references.
 - The hub (index.html) **Workspace** section links the rendered HTML docs (mission/glossary/resources.html).
