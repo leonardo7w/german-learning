@@ -143,7 +143,7 @@
 
   <div class="card">
     <h2><span class="n">iii</span>So erkennst du die Gruppe</h2>
-    <p>Alle sind maskulin, und die meisten sind Personen oder Tiere.</p>
+    <p>Fast alle sind maskulin (Ausnahme: das Herz, dem Herzen), und die meisten sind Personen oder Tiere.</p>
     <table>
       <tr><th>Woran?</th><th>Beispiele</th><th>Wen?</th></tr>
       <tr class="c2"><td><mark>‑e</mark></td><td>Kollege, Kunde, Junge, Experte, Neffe, Löwe, Affe</td><td>den Neffen</td></tr>
@@ -288,8 +288,8 @@ const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',
 
 // Die acht Felder: Singular links, Plural rechts; volle Felder haben ein ‑n, das aktuelle Feld ist deutlich
 const F={Kunde:['der Kunde','die Kunden','den Kunden','die Kunden','dem Kunden','den Kunden','des Kunden','der Kunden'],Chef:['der Chef','die Chefs','den Chef','die Chefs','dem Chef','den Chefs','des Chefs','der Chefs']};
-const felder=(w,hier)=>`<div aria-hidden="true" style="display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 6px;align-items:center;font-size:.86rem;margin-bottom:10px"><span></span><small style="color:var(--muted)">eine Person</small><small style="color:var(--muted)">mehrere</small>`+
-  ['Wer?','Wen?','Wem?','Wessen?'].map((q,r)=>`<small style="color:var(--muted)">${q}</small>`+[0,1].map(k=>{const i=r*2+k,n=/en$/.test(F[w][i]);
+const felder=(w,hier)=>`<div aria-hidden="true" style="display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 6px;align-items:center;font-size:.86rem;margin-bottom:10px"><span></span><small style="color:var(--muted);font-size:.8rem">eine Person</small><small style="color:var(--muted);font-size:.8rem">mehrere</small>`+
+  ['Wer?','Wen?','Wem?','Wessen?'].map((q,r)=>`<small style="color:var(--muted);font-size:.8rem">${q}</small>`+[0,1].map(k=>{const i=r*2+k,n=/en$/.test(F[w][i]);
     return `<span style="border:2px solid var(--${n?'c2':'c4'});border-radius:8px;padding:2px 8px;font-weight:700;${n?'background:var(--c2);color:var(--bg)':'color:var(--c4)'};${hier.includes(i)?'':'opacity:.3'}">${F[w][i]}</span>`;}).join('')).join('')+'</div>';
 steps('trip','stage',[
  ['c4','Wer?',felder('Kunde',[0])+'<p class="s">Der {Kunde} wartet.</p><p class="job">Eine Person, Nominativ: das einzige Feld ohne ‑n.</p>'],
@@ -330,7 +330,7 @@ wr('partD',[['Zum Glück kommt jetzt auch der Tierpfleger, ___ Brandt. Er hat ei
 mc('partD',[['Fünf Minuten später ist alles vorbei. Am Montag ist in der Zeitung ein Foto ___, mit einer Polizeimütze auf dem Kopf.',['des Affens','des Affen','des Affe'],1,'Wessen Foto? Genitiv → des <b>Affen</b>, ohne ‑s. Nur Wörter wie „Name“ bekommen ‑ns.']]);
 tally();
 </script>
-<script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=4"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="merken.js?v=5"></script>
 </body>
 </html>

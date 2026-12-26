@@ -197,7 +197,7 @@
   <footer>
     Quellen:
     <a href="https://learngerman.dw.com/en/overview">Deutsche Welle</a> ·
-    <a href="https://deutsch.lingolia.com/en/grammar/declensions/declension-articles">Lingolia — Determiners</a> ·
+    <a href="https://deutsch.lingolia.com/de/grammatik/nomen/artikel">Lingolia — Artikel</a> ·
     <a href="https://www.goethe.de/en/spr/ueb.html">Goethe-Institut</a>.
     <br>Lektion 0004 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
@@ -269,7 +269,6 @@ const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',
  ['<b>mein</b>','ein','Possessivartikel → <b>ein-Wort</b> (gemischte Adjektive danach).'],
  ['<b>kein</b>','ein','„kein“ dekliniert genau wie „ein“ → <b>ein-Wort</b>.'],
  ['<b>jeder</b>','der','„jeder“ = der-Wort (Singular „jede/r“).'],
- ['<b>unser</b>','ein','Possessivartikel → <b>ein-Wort</b>.'],
  ['<b>welche</b>','der','„welcher“ (Frageartikel) ist ein der-Wort.']
 ].forEach(([p,c,e])=>makeMC($('partA'),{prompt:p,options:[['der','der-Wort'],['ein','ein-Wort']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c})),explain:e}));
 
@@ -285,7 +284,6 @@ wr('partB',[
 mc('partC',[
  ['Das ist mein neu___ Laptop. <span class="ctx">(der Laptop)</span>',['-e','-en','-er'],2,'ein-Wort → gemischte Lücke: „mein“ zeigt nichts, das Adjektiv zeigt „der“ → <b>‑er</b>. mein neu<b>er</b> Laptop.'],
  ['Dieser neu___ Kollege kommt aus Bern.',['-e','-en','-er'],0,'der-Wort → schwach. „Dieser“ zeigt schon alles, Nominativ → <b>‑e</b>. dieser neu<b>e</b> Kollege.'],
- ['Wir besprechen jeden neu___ Vorschlag.',['-e','-en','-er'],1,'der-Wort → schwach, Akkusativ maskulin → <b>‑en</b>. jeden neu<b>en</b> Vorschlag.'],
  ['Das ist kein gut___ Argument. <span class="ctx">(das Argument)</span>',['-e','-es','-en'],1,'ein-Wort → gemischte Lücke: „kein“ zeigt nichts, das Adjektiv zeigt „das“ → <b>‑es</b>. kein gut<b>es</b> Argument.'],
  ['Alle neu___ Mitarbeiter bekommen einen Ausweis.',['-e','-en','-er'],1,'der-Wort → schwach, im Plural immer <b>‑en</b>. alle neu<b>en</b> Mitarbeiter.'],
  ['Ich arbeite gern in meinem eigen___ Büro.',['-e','-es','-en'],2,'„eigen“ ist ein Adjektiv. ein-Wort → gemischt, Dativ → <b>‑en</b>. in mein<b>em</b> eigen<b>en</b> Büro.']
@@ -295,12 +293,11 @@ rf('partD',[
  ['Diese Mann ist sehr kompetent.',false,'<b>Falsch.</b> der Mann, Nominativ → <b>Dieser</b> Mann (nicht „Diese“).'],
  ['Welche Farbe gefällt dir?',true,'<b>Richtig.</b> „welche“ ist ein der-Wort: die Farbe → welche Farbe.'],
  ['Jeden Tag nehme ich das Tram.',true,'<b>Richtig.</b> „jeden Tag“ ist eine Zeitangabe → Akkusativ maskulin.'],
- ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit“ → Dativ Plural: mit <b>meinen</b> Kollegen.'],
- ['Das ist mein eigenes Projekt.',true,'<b>Richtig.</b> „eigen“ ist ein Adjektiv: das Projekt → mein eigen<b>es</b> Projekt.']
+ ['Ich spreche mit meine Kollegen.',false,'<b>Falsch.</b> „mit“ → Dativ Plural: mit <b>meinen</b> Kollegen.']
 ]);
 tally();
 </script>
-<script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=4"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="merken.js?v=5"></script>
 </body>
 </html>

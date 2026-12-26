@@ -1,7 +1,7 @@
 /* Practice for lesson 46. Exercise types and rules: see training.js. */
 TRAINING('idiom',{levels:[[
   [1,'p','Was bedeutet das?',[['Schwein haben','Glück haben'],['auf dem Schlauch stehen','etwas gerade nicht begreifen'],['den Faden verlieren','nicht mehr wissen, was man sagen wollte'],['die Nase voll haben','genug von etwas haben'],['ein Auge zudrücken','nicht so streng sein']],'Merk dir das Bild und die Bedeutung zusammen.'],
-  [2,'p','Welches Wort fehlt?',[['um den heißen … herumreden','Brei'],['zwei Fliegen mit einer … schlagen','Klappe'],['etwas auf die lange … schieben','Bank'],['den Nagel auf den … treffen','Kopf'],['alles unter einen … bringen','Hut']],'Die Form ist fest, kein Wort lässt sich austauschen.'],
+  [2,'p','Welches Wort fehlt?',[['um den heißen … herumreden','Brei'],['zwei Fliegen mit einer … schlagen','Klappe'],['etwas auf die lange … schieben','Bank'],['den Nagel auf den … treffen','Kopf'],['alles unter einen … bringen','Hut']],'Die Form ist ziemlich fest. Lern immer das ganze Paket.'],
   [3,'s','Wo passt es?',{'auch in einer Sitzung':['den Faden verlieren','etwas unter einen Hut bringen','ins kalte Wasser springen'],'nur unter Freunden':['Das geht mir auf den Keks.','Das ist nicht mein Bier.','Ich habe die Nase voll!']},'„Keks“, „Bier“ und „Nase voll“ klingen vor Kunden schnell unhöflich.'],
   [4,'w','Ben war zu spät am Bahnhof, aber der Zug hatte Verspätung. ¦ Ben hat ___ gehabt.',['Schwein','Bier','Bahnhof'],'Schwein haben = Glück haben, ohne Artikel.'],
   [5,'w','Der Brief ist voller Juristendeutsch. ¦ Ich verstehe nur ___.',['Bahnhof','Brei','Schlauch'],'nur Bahnhof verstehen = gar nichts verstehen.'],

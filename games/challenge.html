@@ -52,19 +52,20 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=3"></script>
-<script src="engine.js?v=16"></script>
-<script src="data/answers.js?v=16"></script>
-<script src="data/gender.js?v=16"></script>
-<script src="data/verbs.js?v=16"></script>
-<script src="data/verb-prepositions.js?v=16"></script>
-<script src="data/perfekt.js?v=16"></script>
-<script src="data/adjektive.js?v=16"></script>
-<script src="data/konnektoren.js?v=16"></script>
-<script src="data/redemittel.js?v=16"></script>
-<script src="data/schweiz.js?v=16"></script>
-<script src="data/endungen.js?v=16"></script>
-<script src="data/challenge.js?v=16"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="engine.js?v=17"></script>
+<script src="data/answers.js?v=17"></script>
+<script src="data/gender.js?v=17"></script>
+<script src="data/verbs.js?v=17"></script>
+<script src="data/verb-prepositions.js?v=17"></script>
+<script src="data/perfekt.js?v=17"></script>
+<script src="data/adjektive.js?v=17"></script>
+<script src="data/konnektoren.js?v=17"></script>
+<script src="data/redemittel.js?v=17"></script>
+<script src="data/schweiz.js?v=17"></script>
+<script src="data/endungen.js?v=17"></script>
+<script src="data/dativ.js?v=17"></script>
+<script src="data/challenge.js?v=17"></script>
 <script>
 /* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
    Storage (deutschgame:challenge:…):
@@ -75,11 +76,11 @@
      q quiz (flag 1 = English → German) · t typing · r „Richtig oder falsch?“ (flag 1 = true statement) · m four pairs (id = list) */
 const KEY='deutschgame:challenge:', N=20, LIMIT=5*60e3, MILES=[7,14,30,60,100], GAP='<span class="gap">&nbsp;</span>';
 const PAGE={gender:'gender.html',verbs:'verbs.html',verbprep:'verb-prepositions.html',perfekt:'perfekt.html',adjektive:'adjektive.html',
-  konnektoren:'konnektoren.html',redemittel:'redemittel.html',schweiz:'schweiz.html',endungen:'endungen.html'};
+  konnektoren:'konnektoren.html',redemittel:'redemittel.html',schweiz:'schweiz.html',endungen:'endungen.html',dativ:'dativ.html'};
 const DECKS=Object.keys(PAGE).filter(d=>DG.decks[d]);
 // Decks with „Richtig oder falsch?“ and the question. The others don't have it: a „wrong“ sentence could still be correct German.
 const TRUE={gender:'Stimmt der Artikel?',verbs:'Stimmt die Übersetzung?',adjektive:'Stimmt die Übersetzung?',schweiz:'Stimmt die Übersetzung?',
-  verbprep:'Stimmen Präposition und Fall?',konnektoren:'Ist dieser Satz richtig?',endungen:'Stimmen die Endungen?'};
+  verbprep:'Stimmen Präposition und Fall?',konnektoren:'Ist dieser Satz richtig?',endungen:'Stimmen die Endungen?',dativ:'Stimmt der Fall?'};
 const INDEX={}; DECKS.forEach(d=>INDEX[d]=new Map(DG.decks[d].items.map(it=>[it.id,it])));
 const item=(d,id)=>INDEX[d]&&INDEX[d].get(id), any=a=>a[Math.random()*a.length|0], en=s=>'<span lang="en">'+s+'</span>';
 const bare=s=>s.replace(/^(der|die|das|sich) /i,'');
@@ -275,7 +276,7 @@ function mend(){
 
 // ---- screens ----
 const {root,panel}=DG.page({id:'challenge',title:'Tages-Challenge',tag:'Jeden Tag · alles gemischt',
-  subtitle:'Fünf Minuten am Tag, gemischt aus allen neun Kartenspielen. Zuerst kommt, was bei dir noch wackelt.',
+  subtitle:'Fünf Minuten am Tag, gemischt aus allen zehn Kartenspielen. Zuerst kommt, was bei dir noch wackelt.',
   footer:'<div id="more"></div><div class="tools" id="tools"></div><nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="endungen.html">Endungs-Trainer →</a></nav>'+
     '<footer>Deine Antworten zählen auch in den Kartenspielen.</footer>'});
 const $=id=>document.getElementById(id), more=$('more');

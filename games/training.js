@@ -319,5 +319,5 @@ else if(teile.some(x=>x[0]===z)){
 else if(byId[t]) need([t]).then(()=>{ document.title='Üben — '+DG.plain(byId[t].name); topic(byId[t]); }).catch(fail);
 else overview();
 addEventListener('pageshow',e=>{ if(e.persisted&&!round) location.reload(); });
-DG.training={packs,need,topics,TYPES};
+DG.training={packs,need,topics,TYPES,get now(){ const c=round&&round.queue[round.i]; return c&&c.x; }};   // now = the exercise on the screen, for tools/test
 })();

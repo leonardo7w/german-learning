@@ -1,7 +1,7 @@
 /* Learning record of the whole site: what was answered, which mistakes were made, how lessons were rated.
    Everything stays in localStorage of this browser. Nothing is ever sent anywhere; the learner exports a file by hand.
    Loaded before engine.js (games), before merken.js (lessons) and before stand.js (hub); tools/progress-report.js loads it in node.
-   Documentation of the format: NOTES.md, section "Learner data". Keys:
+   Documentation of the format: docs/learner-data.md. Keys:
 
      deutsch:lektion:<slug>    state of one lesson (written by lessons/merken.js); slug = file name without the number
      deutsch:verlauf:<source>  history of one source, written by STAND.log():
@@ -20,7 +20,7 @@ const MAX={fehler:80,antworten:6,tage:400,letzte:30};
 const GENUG=8, FENSTER=12, WACKELT=.7;   // rules of the recommendations, see empfehlung()
 
 // Page and name of the games. Lessons and practice stops are named by the hub (or games/data/training/index.js in the report).
-const SPIELE={'karten:endungen':['Endungs-Trainer','endungen.html'],'karten:gender':['Der · Die · Das','gender.html'],'karten:perfekt':['Perfekt & Präteritum','perfekt.html'],
+const SPIELE={'karten:dativ':['Wem oder wen?','dativ.html'],'karten:endungen':['Endungs-Trainer','endungen.html'],'karten:gender':['Der · Die · Das','gender.html'],'karten:perfekt':['Perfekt & Präteritum','perfekt.html'],
   'karten:verbprep':['Verben + Präpositionen','verb-prepositions.html'],'karten:konnektoren':['Konnektoren','konnektoren.html'],'karten:verbs':['Verb-Labor','verbs.html'],
   'karten:redemittel':['Redemittel fürs Büro','redemittel.html'],'karten:schweiz':['Schweiz-Wortschatz','schweiz.html'],'karten:adjektive':['Adjektive & falsche Freunde','adjektive.html'],
   'spiel:zeitmaschine':['Zeitmaschine','zeitmaschine.html'],'spiel:modalverben':['Modal-Mischpult','modalverben.html'],'spiel:satzbau':['Satzbau','satzbau.html'],'spiel:tresor':['Verb-Tresor','tresor.html'],
@@ -184,7 +184,7 @@ function kurzbericht(get,keys,kurs){
   const s=summe(get,keys), z=['Lernstand Deutsch, '+jetzt(),s.antworten+' Antworten an '+s.tage+(s.tage===1?' Tag':' Tagen')+', '+s.richtig+' richtig, zuletzt am '+(datum(s.zuletzt)||'?')], l=[];
   kurs.forEach(k=>{ const x=lektion(get,k.slug); if(!x) return; const u=x.um||{}, a=x.alt[x.alt.length-1], teil=[];
     if(x.fertig) teil.push(x.richtig+' von '+x.fertig+' richtig'+(x.fertig<x.n?' ('+(x.n-x.fertig)+' offen)':'')); if(a) teil.push('früher '+a.r+' von '+a.g+(x.alt.length>1?' ('+x.alt.length+' Durchgänge)':'')); if(x.s>59) teil.push(Math.round(x.s/60)+' Min.');
-    [['schwer','Schwierigkeit'],['klar','Erklärungen klar'],['lang','Länge']].forEach(([f,n])=>{ if(u[f]) teil.push(n+': '+u[f]); }); if(u.text) teil.push('Unklar: „'+u.text+'“');
+    [['schwer','Schwierigkeit'],['klar','Erklärungen klar'],['lang','Länge']].forEach(([f,n])=>{ if(u[f]) teil.push(n+': '+u[f]); }); if(u.text) teil.push('Unklar: „'+u.text+'“'); if(u.satz) teil.push('Eigene Sätze: „'+u.satz+'“');
     if(teil.length) l.push('- '+k.nr+' '+k.name+': '+teil.join(', ')); });
   if(l.length) z.push('','Lektionen',...l);
   const e=empfehlung(get,kurs); if(e.alle.length) z.push('','Das wackelt',...e.alle.map(x=>'- '+x.name+': '+x.r+' von '+x.n+' richtig ('+quellenName(x.q,kurs)+', '+datum(x.zu)+')'));
@@ -195,7 +195,7 @@ function kurzbericht(get,keys,kurs){
 // ---- export and import ----
 function paket(){
   const daten={}; schluessel().forEach(k=>{ try{ daten[k]=JSON.parse(localStorage.getItem(k)); }catch(e){} });
-  return {format:FORMAT,version:VERSION,erstellt:jetzt(),hinweis:'Lernstand der Deutsch-Seite. Für den Lehrer: NOTES.md, Abschnitt "Learner data"; Auswertung mit: node tools/progress-report.js <Datei>',daten};
+  return {format:FORMAT,version:VERSION,erstellt:jetzt(),hinweis:'Lernstand der Deutsch-Seite. Für den Lehrer: docs/learner-data.md; Auswertung mit: node tools/progress-report.js <Datei>',daten};
 }
 const text=()=>JSON.stringify(paket(),null,1);
 function speichern(){   // download

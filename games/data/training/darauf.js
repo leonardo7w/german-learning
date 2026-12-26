@@ -6,7 +6,7 @@ TRAINING('darauf',{levels:[[
   [4,'w','___ denkst du? – An meine Oma.',['An wen','Woran','An wem'],'Eine Person → an wen (Akkusativ).'],
   [5,'p','Verb und Präposition',[['sich interessieren','für'],['träumen','von'],['teilnehmen','an'],['sich verlieben','in'],['sich kümmern','um']],'Lern das Verb immer mit seiner Präposition.'],
   [6,'s','Mit oder ohne „r“?',{'da-':['für','mit','von'],'dar-':['auf','über','an']},'Beginnt die Präposition mit einem Vokal, kommt ein „r“ dazwischen: darauf.'],
-  [7,'s','Sache oder Person?',{'Sache':['darüber','womit','davon'],'Person':['über ihn','mit wem','von ihr']},'da- und wo- gibt es nur für Sachen.'],
+  [7,'s','Sache oder Person?',{'Sache':['darüber','womit','dafür'],'Person':['über ihn','mit wem','von ihr']},'da- und wo- benutzt man normalerweise nur für Sachen. Bei Gruppen geht auch „davon“: zehn Gäste, davon zwei Kinder.'],
   [8,'w','Ich freue mich ___, dass du kommst.',['darauf','auf','auf es'],'Vor einem dass-Satz steht darauf, dafür, davon …']
 ],[
   [101,'l','sprechen über ¦ ___ sprecht ihr gerade? – Über das Wetter. <small>(ein Wort)</small>','Worüber|Über was','Eine Sache → worüber. „Über was“ hört man im Gespräch.'],

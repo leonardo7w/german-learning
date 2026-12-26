@@ -153,8 +153,8 @@
       <tr><td>sich setzen</td><td><b>setz dich</b></td><td><b>setzt euch</b></td><td><b>setzen</b> Sie <b>sich</b></td></tr>
       <tr><td>sein</td><td><b>sei</b></td><td><b>seid</b></td><td><b>seien</b> Sie</td></tr>
     </table>
-    <div class="tip"><b>Mit oder ohne -e?</b> Nach <b>-t</b> und <b>-d</b> und bei Verben wie „öffnen“ und „rechnen“ brauchst du ein -e: warte, rede, öffne.
-      Bei vielen anderen geht beides: frag oder frage. Nur bei e → i steht nie ein -e: gib, nimm, lies.</div>
+    <div class="tip"><b>Mit oder ohne -e?</b> Nach <b>-t</b> und <b>-d</b> nimmst du am besten ein -e: warte, rede. Im Gespräch hörst du auch „wart“ und „red“. Bei Verben wie „öffnen“ und „rechnen“ brauchst du das -e: öffne, rechne.
+      Bei vielen anderen geht beides: frag oder frage. Bei e → i steht normalerweise kein -e: gib, nimm, lies. In Texten liest du aber „siehe Seite 5“.</div>
     <div class="tip" style="margin-top:10px"><b>Auf Schildern</b> steht oft nur der Infinitiv: „Bitte nicht stören“, „Tür schließen“. Er spricht alle an, ohne du und ohne Sie.</div>
   </div>
 
@@ -310,7 +310,7 @@ const B=$('partB');
 [
  ['___ einen Schirm mit, es regnet gleich! <span class="ctx">(mitnehmen · du)</span>',['Nimm'],'Du nimmst mit → <b>Nimm</b> … mit. Das „mit“ steht am Ende, und ein -e gibt es hier nicht.'],
  ['___ bitte langsamer, hier spielen Kinder! <span class="ctx">(fahren · du)</span>',['Fahr','Fahre'],'Du fährst, aber im Imperativ ohne Umlaut: <b>Fahr</b>.'],
- ['___ bitte kurz, ich bin gleich so weit. <span class="ctx">(warten · du)</span>',['Warte'],'Nach -t brauchst du ein -e: wart<b>e</b>.'],
+ ['___ bitte kurz, ich bin gleich so weit. <span class="ctx">(warten · du)</span>',['Warte','Wart'],'Nach -t steht meistens ein -e: wart<b>e</b>. „Wart“ ist auch richtig.'],
  ['___ bitte leise, das Baby schläft. <span class="ctx">(sein · ihr)</span>',['Seid'],'„sein“ ist unregelmäßig: sei (du), <b>seid</b> (ihr), seien Sie.'],
  ['Beeil ___, der Zug fährt in fünf Minuten! <span class="ctx">(sich beeilen · du)</span>',['dich'],'Das „du“ fällt weg, aber das Reflexivpronomen bleibt: Beeil <b>dich</b>!']
 ].forEach(([p,a,e])=>makeGap(B,{prompt:p,answers:a,explain:e}));
@@ -334,7 +334,7 @@ const D=$('partD');
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 tally();
 </script>
-<script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=4"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="merken.js?v=5"></script>
 </body>
 </html>

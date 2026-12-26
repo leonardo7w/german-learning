@@ -4,11 +4,11 @@
 DG.kurs={
 teile:[[1,'Fälle &amp; Endungen'],[2,'Präpositionen'],[3,'Satzbau: Grundlagen'],[4,'Verben: Grundlagen'],[5,'Verben: Aufbau'],[6,'Verben: Richtung C1'],[7,'Satzbau: Aufbau'],[8,'Wortschatz &amp; Ton'],[9,'Stil: Richtung C1'],[10,'Lesen, Hören, Schreiben, Sprechen']],
 stops:[
-  {n:1,z:1,f:'0001-the-four-cases',t:'faelle',name:'Die vier Fälle',ic:'🧭',d:'Wer, wen, wem, wessen',c:[14,14,10],lt:'Die vier Fälle',more:[['gender.html','Der · Die · Das'],['blitz.html','Artikel-Blitz']]},
+  {n:1,z:1,f:'0001-the-four-cases',t:'faelle',name:'Die vier Fälle',ic:'🧭',d:'Wer, wen, wem, wessen',c:[14,14,10],lt:'Die vier Fälle',more:[['dativ.html','Wem oder wen?'],['gender.html','Der · Die · Das'],['blitz.html','Artikel-Blitz']]},
   {n:2,z:1,f:'0002-prepositions-and-cases',t:'wechsel',name:'Wohin oder wo?',ic:'🔀',d:'Akkusativ oder Dativ nach der Präposition',c:[9,9,9],lt:'Präpositionen'},
   {n:3,z:1,f:'0003-adjective-endings',t:'endung',name:'gut, guter, gutes',ic:'🎨',d:'Die Endung am Adjektiv',c:[8,9,8],lt:'Adjektivendungen',more:[['endungen.html','🎯 Endungs-Trainer']]},
   {n:4,z:1,f:'0004-determiners-der-ein-words',t:'artikel',name:'Artikelwörter',ic:'🏷️',d:'dieser, jeder, kein, mein in allen Fällen',c:[8,8,8],lt:'Artikelwörter'},
-  {n:5,z:1,f:'0005-pronomen-und-objekte',t:'pronomen',name:'ihm, ihr, es',ic:'🎁',d:'Ich gebe es ihm: Pronomen und Reihenfolge',c:[8,8,8],lt:'Pronomen &amp; Objekte'},
+  {n:5,z:1,f:'0005-pronomen-und-objekte',t:'pronomen',name:'ihm, ihr, es',ic:'🎁',d:'Ich gebe es ihm: Pronomen und Reihenfolge',c:[8,8,8],lt:'Pronomen &amp; Objekte',more:[['dativ.html','Wem oder wen?']]},
   {n:6,z:1,f:'0006-n-deklination',t:'ndekl',name:'den Kollegen, dem Herrn',ic:'🦁',d:'Nomen, die ein -n bekommen',c:[8,8,8],lt:'n-Deklination'},
   {n:7,z:1,f:'0007-komparativ-und-superlativ',t:'vergleich',name:'größer als, am größten',ic:'⚖️',d:'so … wie, -er als, am -sten',c:[8,8,8],lt:'Vergleiche'},
   {n:8,z:1,f:'0008-adjektive-als-nomen',t:'adjnomen',name:'der Bekannte, etwas Gutes',ic:'👥',d:'Adjektive, die zum Nomen werden',c:[8,8,8],lt:'Adjektive als Nomen',more:[['challenge.html','📅 Tages-Challenge']]},
