@@ -3,54 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 106 — Formelle Mails</title>
+<title>Lektion 106 — Formelle Mails: anfragen, verschieben, erinnern</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+.mail{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px;line-height:1.55}
+.mail .kopf{margin:0 0 8px;padding:0 0 7px;border-bottom:1px solid var(--line);font-weight:700}
+.antw{margin:12px 0 0 12%;padding:9px 13px;border:2px solid var(--c);border-radius:14px 14px 3px 14px}
+.antw small{display:block;color:var(--muted);font-size:.86rem;font-weight:700}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 106 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 106 · Schreiben: Die formelle Mail</div>
+  <h1>Eine Mail, auf die man gern antwortet</h1>
+  <p class="lead">Du willst etwas wissen, einen Termin verschieben oder freundlich nachhaken. Eine gute formelle Mail macht es der anderen Person leicht:
+  Sie kann <span class="de">mit einem Satz antworten</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Die Hausverwaltung schickt einen Techniker, aber genau dann sitzt du in einem Workshop. Danach schreibst du so eine Mail in fünf Minuten:
+    anfragen, verschieben, erinnern. Solche Nachrichten kommen auch in B2-Prüfungen vor. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Denk zuerst an die Antwort</h2>
+    <p>Drei Mails, drei Anliegen. Tippe die Knöpfe der Reihe nach an und lies auch die Antwort: Sie ist jedes Mal kurz, weil die Mail gut fragt.</p>
+    <div class="trip" id="trip" role="group" aria-label="Anliegen wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Mach es der anderen Person leicht.</b><br>Frag so genau, dass ein Satz als Antwort genügt.<br>Ein Thema pro Mail. Und wenn du auf etwas wartest: ein Datum.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Viermal dasselbe Anliegen</h2>
+
+    <h3>1. Der Betreff</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">SAGT NICHTS</span><p class="s">Frage</p><p class="en">Diese Mail öffnet man zuletzt, und später findet man sie nicht wieder.</p></div>
+      <div class="c1"><span class="pill">SAGT ALLES</span><p class="s">Wohnung <mark>Birkenstraße 12</mark>: Einzug schon im Mai?</p><p class="en">Thema und Nummer, Ort oder Datum.</p></div>
+    </div>
+
+    <h3>2. Die Frage</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">ZU OFFEN</span><p class="s">Ich hätte gern mehr Informationen zur Wohnung.</p><p class="en">Was soll Frau Keller jetzt schreiben? Alles?</p></div>
+      <div class="c1"><span class="pill">GENAU</span><p class="s">Ist die Wohnung <mark>schon ab 1. Mai</mark> frei?</p><p class="en">Ja oder nein. Das geht in zehn Sekunden.</p></div>
+    </div>
+
+    <h3>3. Der Termin</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">NUR ABGESAGT</span><p class="s">Am Dienstag kann ich leider nicht.</p><p class="en">Und jetzt? Die Praxis muss den nächsten Schritt machen.</p></div>
+      <div class="c2"><span class="pill">MIT VORSCHLAG</span><p class="s">Am Dienstag kann ich leider nicht. <mark>Ginge es auch</mark> am Mittwoch oder Donnerstag?</p><p class="en">Zwei Vorschläge, und die Praxis muss nur noch wählen.</p></div>
+    </div>
+
+    <h3>4. Die Erinnerung</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">VORWURF</span><p class="s">Sie haben mir <mark>immer noch nicht</mark> geantwortet!</p><p class="en">Vielleicht ist deine Mail nur untergegangen. Jetzt ist die Stimmung schlecht.</p></div>
+      <div class="c3"><span class="pill">ERINNERUNG</span><p class="s"><mark>Darf ich Sie</mark> an meine Mail vom 3. Mai <mark>erinnern</mark>?</p><p class="en">Freundlich, und mit dem Datum findet man die Mail sofort.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Dein Baukasten</h2>
+    <table>
+      <tr><th>Anliegen</th><th>So fängst du an</th></tr>
+      <tr class="c1"><td><mark>anfragen</mark></td><td>Ich interessiere mich <b>für</b> …<br>Ich hätte eine Frage <b>zu</b> …<br>Könnten Sie mir bitte sagen, <b>ob</b> …?</td></tr>
+      <tr class="c2"><td><mark>verschieben</mark></td><td>Leider kann ich den Termin am … nicht <b>wahrnehmen</b>.<br>Könnten wir ihn <b>auf</b> Donnerstag <b>verschieben</b>?<br>Ginge es auch …? Mir würde … passen.</td></tr>
+      <tr class="c3"><td><mark>erinnern</mark></td><td>Ich komme <b>auf</b> meine Mail vom … <b>zurück</b>.<br>Darf ich Sie <b>an</b> … erinnern?<br>Vermutlich ist meine Mail untergegangen.</td></tr>
+      <tr class="c5"><td><mark>bitten</mark></td><td>Ich wäre Ihnen dankbar, <b>wenn</b> Sie … könnten.</td></tr>
+      <tr class="c6"><td><mark>Schluss</mark></td><td>Vielen Dank für Ihre Hilfe.<br>Freundliche Grüße</td></tr>
+    </table>
+    <div class="tip"><b>Die Frage steckt in einer Frage.</b> Dann geht das Verb ans Ende: „Wann <b>ist</b> die Besichtigung?“ → „Könnten Sie mir sagen, wann die Besichtigung <b>ist</b>?“
+      Das kennst du aus „<a href="0028-weil-dass-ob.html">weil, dass, ob</a>“.</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Alle Mails hier gehen an Leute in der Schweiz.</b> Nach „Guten Tag Frau Keller“ steht meistens kein Komma, und du schreibst groß weiter. Diese Anrede passt fast immer. „Sehr geehrte Frau Keller“ ist noch formeller.
+      Am Schluss steht „Freundliche Grüße“, in der Schweiz mit ss: Grüsse. Danach kommt nie ein Komma, anders als im Englischen. Mehr zum Ton steht in „<a href="0085-locker-oder-formell.html">Locker oder formell?</a>“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz macht es leicht?</h2>
+    <p>Höflich sind fast alle. Aber nur auf einen kann man sofort antworten.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Lauter Sätze, die du immer wieder brauchst.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Kann das so raus?</h2>
+    <p>Lies wie vor dem Senden. Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Der Backofen</h2>
+    <p>Dein Backofen wird nicht mehr heiß. Frau Keller von der Hausverwaltung schreibt: „Der Techniker kommt am Mittwoch, 10. März, um 9 Uhr zu Ihnen.“ Genau dann hast du einen Workshop.</p>
     <div id="partD"></div>
   </div>
 
@@ -67,7 +121,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Spiel die Hausverwaltung und antworte auf meine Mail. Wenn etwas unklar ist, frag nach.“</li>
+      <li>„Hier ist eine Mail von mir, ohne Namen. Kann man darauf mit einem Satz antworten?“</li>
+      <li>„Ich warte seit drei Wochen auf eine Antwort. Hilf mir, das zweite Mal etwas deutlicher zu schreiben.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -77,6 +133,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=mails" class="los">🎯 Ich hätte eine Frage →</a>
+    <p class="auch">Passt auch: <a href="../games/redemittel.html">Redemittel fürs Büro</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -84,11 +141,20 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0107-beschwerde-schreiben.html">Eine Beschwerde schreiben →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0106-formelle-mails-cheatsheet.html">Spickzettel: Formelle Mails</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0106-formelle-mails-cheatsheet.html">Spickzettel: Formelle Mails</a> ·
+    <a href="0085-locker-oder-formell.html">Locker oder formell?</a> ·
+    <a href="0036-imperativ.html">Auffordern und bitten</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.srf.ch/audio/ratgeber/briefe-und-mails-zeitgemaess-schreiben?id=cc4a8ca5-290f-41a6-82bb-fbd78a84a2dc">SRF — Briefe und Mails zeitgemäss schreiben</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.srf.ch/audio/ratgeber/briefe-und-mails-zeitgemaess-schreiben?id=cc4a8ca5-290f-41a6-82bb-fbd78a84a2dc">SRF — Anrede und Gruß in der Schweiz</a> ·
+    <a href="https://grammis.ids-mannheim.de/rechtschreibung/6202">grammis — Zeichen nach der Anrede</a> ·
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Die-Gru%C3%9Fformel-in-Brief-und-E-Mail">Duden — Die Grußformel</a> ·
+    <a href="https://deutschegrammatik20.de/konjunktiv/der-gebrauch-des-konjunktivs-ii/">Deutsche Grammatik 2.0 — Höfliche Bitte</a> ·
+    Duden: <a href="https://www.duden.de/rechtschreibung/wahrnehmen">wahrnehmen</a>,
+    <a href="https://www.duden.de/rechtschreibung/zurueckkommen">zurückkommen auf</a>,
+    <a href="https://www.duden.de/rechtschreibung/erinnern">erinnern an</a>.
     <br>Lektion 0106 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -99,20 +165,60 @@
 <script>
 Aufwaermen('ausreisser','tempo');
 
+// Eine Mail und die Antwort darauf
+const mail=(betreff,text,antwort,tipp)=>'<div class="mail"><p class="kopf">Betreff: '+betreff+'</p>'+text+'</div><p class="antw"><small>Die Antwort</small>'+antwort+'</p><p>'+tipp+'</p>';
+steps('trip','stage',[
+ ['c1','anfragen',mail('Abendkurs B2 ab August: noch Plätze frei?','Guten Tag<br>Ich interessiere mich für Ihren Abendkurs B2. {Hat der Kurs am Dienstag noch einen freien Platz?}<br>Vielen Dank für Ihre Auskunft.<br>Freundliche Grüße<br>Ben Lang','„Ja, zwei Plätze sind noch frei.“','Eine genaue Frage. Kennst du keinen Namen, genügt „Guten Tag“.')],
+ ['c2','verschieben',mail('Termin vom 4. Mai verschieben, Ben Lang','Guten Tag Frau Seiler<br>Leider kann ich am Dienstag, 4. Mai, um 8.30 Uhr nicht zu Ihnen kommen. {Ginge es auch am Mittwoch oder Donnerstag, jeweils vor 10 Uhr?}<br>Entschuldigen Sie bitte die Umstände.<br>Freundliche Grüße<br>Ben Lang','„Mittwoch, 5. Mai, um 8.30 Uhr ist frei.“','Welcher Termin, was geht nicht, was ginge? Den Grund musst du nicht nennen.')],
+ ['c3','erinnern',mail('Kellerschlüssel: meine Mail vom 3. Mai','Guten Tag Herr Frei<br>Ich komme auf meine Mail vom 3. Mai zurück. Darin habe ich Sie um einen zweiten Kellerschlüssel gebeten. {Könnten Sie mir bis Freitag sagen, wann ich ihn abholen kann?}<br>Vielen Dank für Ihre Hilfe.<br>Freundliche Grüße<br>Ben Lang','„Entschuldigung! Der Schlüssel liegt ab morgen für Sie bereit.“','Sag noch einmal kurz, worum es geht. So muss niemand die alte Mail suchen.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du suchst einen Sprachkurs. Der Betreff:',['Eine kurze Frage an Sie','Gibt es im August einen Abendkurs C1?','Bitte unbedingt noch heute lesen'],1,'Thema, Monat und Niveau stehen schon im Betreff. „Eine kurze Frage“ kann alles sein, und Druck macht niemanden schneller.'],
+ ['Du hast ein Inserat für eine Wohnung gelesen und hast einen Hund.',['Sind in der Wohnung Hunde erlaubt?','Könnten Sie mir bitte mehr über die Wohnung erzählen?','Ihre Wohnung gefällt mir und meinem Hund sehr gut.'],0,'<b>Ja oder nein</b>, fertig. „Mehr erzählen“ macht viel Arbeit, und der letzte Satz fragt gar nichts.'],
+ ['Am Dienstag hast du Physiotherapie, aber es geht nicht.',['Am Dienstag klappt es bei mir leider doch nicht. Bitte melden Sie sich.','Der Dienstag ist für mich im Moment wirklich sehr schwierig.','Leider kann ich am Dienstag nicht. Hätten Sie am Donnerstag oder Freitag etwas frei?'],2,'Absagen <b>und</b> zwei Vorschläge machen. So muss die Praxis nur noch in den Kalender schauen.'],
+ ['Vor zehn Tagen hast du um einen Kellerschlüssel gebeten. Niemand hat geantwortet.',['Offenbar interessiert es bei Ihnen niemanden, dass mir ein Kellerschlüssel fehlt.','Darf ich Sie an meine Mail vom 3. Mai erinnern? Der Kellerschlüssel fehlt mir noch.','Ich wollte nur kurz fragen, ob es vielleicht schon etwas Neues gibt.'],1,'Datum, Sache, freundlicher Ton. Der erste Satz ist ein Vorwurf. Beim letzten weiß niemand, was du meinst.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Darf ich Sie ___ unser Gespräch vom Montag erinnern?“ <span class="ctx">(ein Wort)</span>','an','jemanden erinnern <b>an</b> + Akkusativ.'],
+ ['„Könnten wir das Gespräch ___ nächste Woche verschieben?“ <span class="ctx">(ein Wort)</span>','auf','etwas verschieben <b>auf</b> + Akkusativ: auf Donnerstag, auf nächste Woche, auf den 6. Mai.'],
+ ['„Wann findet der Kurs statt?“ → „Könnten Sie mir bitte sagen, wann der Kurs ___?“ <span class="ctx">(ein Wort)</span>','stattfindet','Die Frage steckt jetzt in einer anderen Frage. Das Verb steht am Ende und ist wieder ein Wort: <b>stattfindet</b>.'],
+ ['„Ich wäre Ihnen dankbar, ___ Sie mir bis Freitag antworten könnten.“ <span class="ctx">(ein Wort)</span>','wenn|falls','Eine feste, sehr höfliche Bitte: Ich wäre Ihnen dankbar, <b>wenn</b> Sie … könnten.'],
+ ['„Leider kann ich den Termin am Montag nicht ___.“ <span class="ctx">(= ich kann nicht kommen · beginnt mit „wahr…“)</span>','wahrnehmen','einen Termin <b>wahrnehmen</b> = zu einem Termin kommen. Nur in formellen Mails, im Gespräch sagst du: Ich kann nicht kommen.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich hätte eine Frage zu Ihrem Inserat.',true,'<b>Richtig.</b> Eine Frage <b>zu</b> + Dativ. „Ich hätte“ klingt freundlicher als „ich habe“.'],
+ ['Könnten Sie mir bitte sagen, wo ist der Eingang?',false,'<b>Falsch.</b> Das Verb steht am Ende: …, wo der Eingang <b>ist</b>?'],
+ ['Freundliche Grüße,<br>Ben Lang',false,'<b>Falsch.</b> Nach dem Gruß steht kein Komma, anders als im Englischen. Der Name kommt einfach in die nächste Zeile.'],
+ ['Könnten wir den Termin von Montag auf Mittwoch verschieben?',true,'<b>Richtig.</b> <b>Von</b> … <b>auf</b> …: der alte und der neue Termin in einem Satz.']
+]);
+
+mc('partD',[
+ ['Du antwortest Frau Keller. Wie fängst du an?',['Am 10. März geht es nicht, da habe ich einen sehr wichtigen Workshop.','Ich schreibe Ihnen, weil ich heute Ihre Mail bekommen und gelesen habe.','Vielen Dank für die schnelle Hilfe. Leider kann ich am 10. März nicht zu Hause sein.'],2,'Ein kurzer Dank, dann sofort das Problem. Der erste Satz klingt hart, der zweite sagt nichts Neues.']
+]);
+wr('partD',[
+ ['„Wäre es möglich, den Termin auf Donnerstag oder Freitag ___?“ <span class="ctx">(verschieben · zwei Wörter)</span>','zu verschieben','Wäre es möglich, … <b>zu</b> + Infinitiv? Sehr höflich, und die zwei Tage helfen Frau Keller.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Frau Keller schreibt: „Am Freitag kann der Techniker ab 14 Uhr kommen. Passt Ihnen das?“ Es passt dir gut.',['Vielen Dank, Freitag ab 14 Uhr passt mir gut. Ich bin zu Hause.','Vielen Dank für Ihre freundliche Nachricht. Ich melde mich dann bei Ihnen.','Freitag wäre für mich vielleicht auch eine Möglichkeit.'],0,'Sag klar Ja und wiederhole <b>Tag und Uhrzeit</b>. Bei den anderen Sätzen wartet Frau Keller weiter.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
-schreib('schreiben',{auftrag:'<p>TODO</p>',ziel:100,anfang:['TODO'],pruefe:['TODO','TODO','TODO'],muster:'<p>TODO</p>'});
+wr('partD',[
+ ['Am Freitag kommt niemand. Du bleibst freundlich: „Vermutlich gab es ein ___.“ <span class="ctx">(= jemand hat etwas falsch verstanden · beginnt mit „Miss…“)</span>','Missverständnis','„Vermutlich gab es ein <b>Missverständnis</b>“: Du nennst das Problem und gibst niemandem die Schuld.']
+]);
+mc('partD',[
+ ['Wie hörst du auf, damit bald jemand kommt?',['Ich hoffe sehr, dass so etwas bei Ihnen nicht noch einmal vorkommt.','Könnten Sie mir bitte bis Dienstag einen neuen Termin nennen?','Bitte melden Sie sich bei Gelegenheit einmal wieder bei mir.'],1,'Eine Bitte mit <b>Datum</b>. „Bei Gelegenheit“ kann auch in drei Wochen sein.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Du willst sicher sein und rufst Frau Keller auch noch an. Sie geht nicht ans Telefon, aber es piept: Du sprichst auf die Combox (🇨🇭 = der Anrufbeantworter).</p><p><b>Sag, wer du bist, welcher Termin nicht geht und wann es besser passt.</b> Am Ende bittest du um einen Rückruf.</p>',zeit:40,
+ hilfe:['Guten Tag Frau Keller, hier ist …','Es geht um den Termin am …','Leider kann ich da nicht, weil …','Ginge es auch am … oder am …?','Rufen Sie mich doch bitte kurz zurück.'],
+ muster:'Guten Tag Frau Keller, hier ist Ben Lang aus der Birkenstraße zwölf. Es geht um den Techniker für meinen Backofen, der am Mittwoch, dem zehnten März, kommen soll. Leider bin ich da den ganzen Tag in einem Workshop. Ginge es auch am Donnerstag oder am Freitag, am liebsten am Nachmittag? Rufen Sie mich doch bitte kurz zurück. Vielen Dank und auf Wiederhören!',
+ achte:'Weiß Frau Keller nach dem ersten Satz schon, wer du bist und worum es geht?'});
+schreib('schreiben',{auftrag:'<p>Am Dienstag, 4. Mai, um 18 Uhr hast du bei einer Sprachschule einen Einstufungstest. An diesem Abend musst du aber arbeiten. <b>Schreib an Frau Baumann von der Schule:</b></p><ul><li>Verschieb den Test und schlag zwei andere Tage vor.</li><li>Frag, wie lange der Test dauert.</li><li>Frag, ob du etwas mitbringen musst.</li></ul>',ziel:80,
+ anfang:['Leider kann ich den Termin am … nicht wahrnehmen, weil …','Könnten wir den Test auf … verschieben?','Könnten Sie mir auch sagen, wie lange …?','Entschuldigen Sie bitte die Umstände.'],
+ pruefe:['Der Betreff nennt die Sache und das Datum.','Frau Baumann kann auf jede Frage mit einem Satz antworten.','Es gibt zwei Vorschläge für einen neuen Termin.','Nach „ob“ und „wie lange“ steht das Verb am Ende.','„Sie“, „Ihnen“ und „Ihr“ sind groß. Nach dem Gruß steht kein Komma.'],
+ muster:'<p><b>Betreff: Einstufungstest vom 4. Mai verschieben, Ben Lang</b></p><p>Guten Tag Frau Baumann</p><p>Leider kann ich den Einstufungstest am Dienstag, 4. Mai, um 18 Uhr nicht wahrnehmen, weil ich an diesem Abend arbeiten muss. Könnten wir ihn auf Mittwoch oder Donnerstag verschieben? Mir würde es an beiden Tagen ab 17 Uhr passen.</p><p>Könnten Sie mir auch sagen, wie lange der Test dauert und ob ich etwas mitbringen muss?</p><p>Entschuldigen Sie bitte die Umstände, und vielen Dank für Ihre Hilfe.</p><p>Freundliche Grüße<br>Ben Lang</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

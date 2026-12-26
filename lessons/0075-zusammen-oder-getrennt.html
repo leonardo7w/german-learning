@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 75 — Zusammen oder getrennt</title>
+<title>Lektion 75 — Zusammen oder getrennt: Projektteam, IT-Abteilung, Rad fahren</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.bau{display:flex; flex-wrap:wrap; align-items:stretch; margin:2px 0 10px; font-weight:700; font-size:1.15rem;}
+.bau b{padding:7px 9px; border:2px solid var(--c); background:var(--field,#fff);}
+.bau b+b{margin-left:-2px;} .bau i{display:flex; align-items:center; width:16px; justify-content:center; font-style:normal; color:var(--c);}
+.bau b:first-child{border-radius:9px 0 0 9px;} .bau b:last-child{border-radius:0 9px 9px 0;}
+.bau.zwei{gap:18px;} .bau.zwei b{border-radius:9px; margin:0;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,78 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 75 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 75 · Rechtschreibung</div>
+  <h1>Ein Wort, zwei Wörter oder Bindestrich?</h1>
+  <p class="lead">Projektteam, IT-Abteilung, Rad fahren: Einmal klebt alles zusammen, einmal steht ein Strich dazwischen, einmal bleibt eine Lücke. <span class="de">Zwei Fragen reichen: Ist es ein Nomen oder ein Verb? Und was steht davor?</span></p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> In deinen Mails, Titeln und Tickets steht keine falsche Lücke mehr. Du weißt auch, wo es zwei richtige Lösungen gibt und du nicht lange suchen musst. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Kleber, Strich oder Lücke</h2>
+    <p>Wörter sind wie Bausteine. Tippe an, wie man sie verbindet.</p>
+    <div class="trip" id="trip" role="group" aria-label="Verbindung wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Nomen + Nomen hat nie eine Lücke.</b><br>Normal: zusammen. Mit Abkürzung oder Zahl: Bindestrich.<br><b>Nomen + Verb hat meistens eine Lücke:</b> Rad fahren.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Wann der Bindestrich hilft</h2>
+    <table>
+      <tr><th>Was steht im Wort?</th><th>Beispiele</th></tr>
+      <tr class="c4"><td><mark>eine Abkürzung</mark></td><td>die IT-Abteilung, die PDF-Datei</td></tr>
+      <tr class="c4"><td><mark>ein einzelner Buchstabe</mark></td><td>die S-Bahn, die E-Mail</td></tr>
+      <tr class="c4"><td><mark>eine Ziffer</mark></td><td>20-jährig, die 3-Zimmer-Wohnung</td></tr>
+      <tr class="c4"><td><mark>eine ganze Wortgruppe</mark></td><td>das Open-Source-Projekt, die <span style="white-space:nowrap">E-Mail-Adresse</span></td></tr>
+    </table>
+    <p>Bei Gruppen steht der Strich <b>zwischen allen Teilen</b>, nicht nur vor dem letzten.</p>
+    <div class="duo">
+      <div class="c5"><span class="pill">ZWEI ENGLISCHE NOMEN</span><p class="s">der Code<mark>-</mark>Review oder der Codereview</p><p class="en">Beides geht. Nur die Lücke geht nicht.</p></div>
+      <div class="c3"><span class="pill">STRICH AM ENDE</span><p class="s">die Vor<mark>-</mark> und Nachteile</p><p class="en">Hier fehlt ein Teil: Vorteile und Nachteile.</p></div>
+    </div>
+    <div class="tip"><b>Allein mit Lücke:</b> „Open Source“ und „Social Media“ beginnen mit einem Adjektiv, darum bleibt die Lücke. Kommt noch ein Nomen dazu, brauchst du überall Striche: <b>Social-Media-Team</b>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Verben: Was steht davor?</h2>
+    <div class="duo">
+      <div class="c1"><span class="pill">KLEINES WORT + VERB</span><p class="s">Ich will <mark>zurückkommen</mark>.</p><p class="en">Genauso: mitnehmen, vorbeikommen, weitermachen. Auch mit „zu“: <b>zurückzukommen</b>.</p></div>
+      <div class="c2"><span class="pill">NOMEN + VERB</span><p class="s">Ich will <mark>Rad fahren</mark>.</p><p class="en">Genauso: Auto fahren, Tennis spielen, Schlange stehen.</p></div>
+      <div class="c2"><span class="pill">VERB + VERB</span><p class="s">Ich will <mark>einkaufen gehen</mark>.</p><p class="en">Genauso: spazieren gehen, schwimmen lernen.</p></div>
+      <div class="c2"><span class="pill">… + SEIN</span><p class="s">Ich will <mark>dabei sein</mark>.</p><p class="en">Mit „sein“ immer zwei Wörter: da sein, zurück sein.</p></div>
+    </div>
+    <div class="tip"><b>Bitte merken:</b> <b>teilnehmen, stattfinden</b> und <b>leidtun</b> sind ein Wort. Bei <b>kennenlernen</b> ist beides richtig, auch „kennen lernen“. Der Duden empfiehlt ein Wort.</div>
+    <h3>Und als Nomen?</h3>
+    <p>Mit Artikel wird aus dem Verb ein Nomen, und dann klebt alles zusammen: Ich will <b>Rad fahren</b>. Aber: <b>Das Radfahren</b> macht mir Spaß. Beim <b>Autofahren</b> höre ich Musik.
+      Den großen Buchstaben erklärt <a href="0074-gross-oder-klein.html">„Groß oder klein“</a>.</p>
+    <div class="tip"><b>🇨🇭 Auf Schweizer Schildern:</b> Straßen und Seen mit einem Ort im Namen sind ein Wort, zum Beispiel <b>Baslerstrasse</b> und <b>Genfersee</b>. In Deutschland schreibt man „Basler Straße“ und „Genfer See“.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welche Schreibung ist richtig?</h2>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Verbinde die Teile</h2>
+    <p>Schreib die beiden Teile in die Lücke: zusammen, mit Bindestrich oder getrennt. Achte auch auf den großen Buchstaben.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Stimmt das so?</h2>
+    <p>Ist im Satz alles richtig geschrieben?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Nora kommt ins Team</h2>
+    <p>Du schreibst im Team-Chat die Begrüßung für eine neue Kollegin. Alle lesen mit.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +104,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir zehn Paare wie <i>Kunde + Gespräch</i> oder <i>WLAN + Passwort</i>, und ich verbinde sie.“</li>
+      <li>„Welche Wörter aus meinem Beruf kommen aus dem Englischen, und wie schreibt man sie im Deutschen?“</li>
+      <li>„Warum schreibt man <i>frei sprechen</i> und <i>freisprechen</i>? Was ist der Unterschied?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +123,16 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0076-kommas.html">Kommas →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0075-zusammen-oder-getrennt-cheatsheet.html">Spickzettel: Zusammen oder getrennt</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0075-zusammen-oder-getrennt-cheatsheet.html">Spickzettel: Zusammen oder getrennt</a> ·
+    <a href="0067-wortbildung.html">Wortbildung</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/getrennt-und-zusammenschreibung">Duden: Getrennt- und Zusammenschreibung</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/getrennt-und-zusammenschreibung">Duden — Getrennt- und Zusammenschreibung</a> ·
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/bindestrich">Duden — Bindestrich</a> ·
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/fremdwoerter">Duden — Fremdwörter</a> ·
+    <a href="https://www.duden.de/rechtschreibung/kennenlernen">Duden — kennenlernen</a>.
     <br>Lektion 0075 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +143,56 @@
 <script>
 Aufwaermen('kette','kiste');
 
+// Bausteine: b = Teil, i = Bindestrich, .zwei = mit Lücke
+steps('trip','stage',[
+ ['c1','Projekt + Team','<div class="bau"><b>Projekt</b><b>team</b></div><p class="job">zusammen</p><p class="s">Das {Projektteam} hat Hunger.</p><p>Nomen + Nomen ist ein neues Wort. Der zweite Teil verliert den großen Buchstaben.</p>'],
+ ['c4','IT + Abteilung','<div class="bau"><b>IT</b><i>-</i><b>Abteilung</b></div><p class="job">mit Bindestrich</p><p class="s">Ruf die {IT-Abteilung} an.</p><p>IT ist eine Abkürzung. Ohne Strich könnte man das Wort schlecht lesen.</p>'],
+ ['c4','3 + Zimmer + Wohnung','<div class="bau"><b>3</b><i>-</i><b>Zimmer</b><i>-</i><b>Wohnung</b></div><p class="job">mit Bindestrich, und zwar überall</p><p class="s">Wir suchen eine {3-Zimmer-Wohnung}.</p><p>Mit dem Zahlwort geht es auch ganz zusammen: Dreizimmerwohnung.</p>'],
+ ['c1','zurück + kommen','<div class="bau"><b>zurück</b><b>kommen</b></div><p class="job">zusammen</p><p class="s">Wann willst du {zurückkommen}?</p><p>„Zurück“ gehört fest zum Verb. Nur im Hauptsatz gehen die Teile auseinander: Ich komme bald zurück.</p>'],
+ ['c2','Rad + fahren','<div class="bau zwei"><b>Rad</b><b>fahren</b></div><p class="job">mit Lücke</p><p class="s">Heute will ich {Rad fahren}.</p><p>Nomen und Verb bleiben meistens zwei Wörter. Das Nomen ist weiter groß.</p>'],
+ ['c1','das + Rad + fahren','<div class="bau"><b>Rad</b><b>fahren</b></div><p class="job">zusammen, denn jetzt ist alles ein Nomen</p><p class="s">Das {Radfahren} fehlt mir im Winter.</p><p>Der Artikel „das“ macht aus zwei Wörtern eins.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Das ___ trifft sich um neun in der Küche.',['Projekt Team','Projektteam','Projekt-team'],1,'Nomen + Nomen ohne Lücke: <b>Projektteam</b>. Und nach einem Bindestrich müsste ein Nomen groß sein.'],
+ ['Der Drucker geht wieder, die ___ war da.',['IT-Abteilung','ITabteilung','IT Abteilung'],0,'Mit einer Abkürzung brauchst du den Strich: <b>IT-Abteilung</b>.'],
+ ['Kannst du nach der Arbeit kurz ___?',['vorbei kommen','vorbei-kommen','vorbeikommen'],2,'Kleines Wort + Verb → ein Wort: <b>vorbeikommen</b>. Mit Bindestrich schreibt man solche Verben nie.'],
+ ['Am Sonntag wollen wir am Rhein ___.',['radfahren','Rad fahren','Rad-fahren'],1,'Nomen + Verb → zwei Wörter: <b>Rad fahren</b>.'],
+ ['Im Inserat steht: „Schöne ___ mit Balkon“.',['3-Zimmer-Wohnung','3-Zimmer Wohnung','3 Zimmer-Wohnung'],0,'Der Strich steht zwischen allen Teilen: <b>3-Zimmer-Wohnung</b>.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Im Schrank liegt noch ___. <span class="ctx">(Drucker · Papier)</span>','=Druckerpapier|Drucker-Papier','Nomen + Nomen → ein Wort: <b>Druckerpapier</b>.'],
+ ['Wann möchtest du aus Portugal ___? <span class="ctx">(zurück · kommen)</span>','=zurückkommen','Kleines Wort + Verb → <b>zurückkommen</b>, mit zwei k.'],
+ ['Vor dem Museum mussten wir eine Stunde ___. <span class="ctx">(Schlange · stehen)</span>','=Schlange stehen','Nomen + Verb → zwei Wörter: <b>Schlange stehen</b>.'],
+ ['Ich schicke dir den Vertrag als ___. <span class="ctx">(PDF · Datei)</span>','=PDF-Datei','Abkürzung + Nomen → Bindestrich: <b>PDF-Datei</b>.'],
+ ['Beim ___ darf man nicht telefonieren. <span class="ctx">(Auto · fahren)</span>','=Autofahren','„Beim“ macht daraus ein Nomen, und das hat keine Lücke: beim <b>Autofahren</b>.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich möchte im Herbst an einem Kochkurs teil nehmen.',false,'<b>Falsch.</b> „Teilnehmen“ ist ein Wort: an einem Kochkurs <b>teilnehmen</b>.'],
+ ['Wir haben uns bei einer Freundin kennengelernt.',true,'<b>Richtig.</b> „Kennen gelernt“ wäre auch erlaubt, aber der Duden empfiehlt ein Wort.'],
+ ['Die Vor- und Nachteile stehen auf Seite drei.',true,'<b>Richtig.</b> Der Strich nach „Vor“ zeigt: Hier fehlt ein Teil, nämlich „teile“.'],
+ ['Am Freitag kann ich leider nicht dabeisein.',false,'<b>Falsch.</b> Mit „sein“ sind es immer zwei Wörter: nicht <b>dabei sein</b>.']
+]);
+
+mc('partD',[
+ ['„Ab Montag leitet Nora Frei unser ___.“',['Open Source Projekt','Open-Source Projekt','Open-Source-Projekt'],2,'Drei Teile, ein Nomen → Striche überall: <b>Open-Source-Projekt</b>.']
+]);
+wr('partD',[
+ ['„Am ersten Tag möchten wir alle zusammen ___.“ <span class="ctx">(essen · gehen)</span>','=essen gehen','Verb + Verb → zwei Wörter: <b>essen gehen</b>.'],
+ ['„Eure Fragen zum ___ könnt ihr Nora direkt stellen.“ <span class="ctx">(Code · Review)</span>','=Code-Review|Codereview','Zwei englische Nomen → <b>Code-Review</b> oder Codereview. Nur mit Lücke ist es nach der Regel falsch.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Nora fragt: „Im Kalender steht: Apéro an der Baslerstrasse 12. Ist das ein Tippfehler?“ Was antwortest du?',['Ja, es müssen zwei Wörter sein.','Nein, in der Schweiz ist es ein Wort.','Ja, da fehlt ein Bindestrich.'],1,'In der Schweiz schreibt man solche Straßennamen zusammen: <b>Baslerstrasse</b>. In Deutschland wären es zwei Wörter: Basler Straße.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{
+ auftrag:'<p>Eine Kollegin gestaltet die Einladung für euer Fest und ruft dich an. Bei drei Wörtern ist sie nicht sicher:</p><p><b>Sommer + Fest · IT + Abteilung · Rad + fahren</b> („Vor dem Essen wollen wir …“)</p><p>Sag ihr am Telefon, wie man die Wörter schreibt und warum.</p>',
+ zeit:45,
+ hilfe:['… schreibst du zusammen, das ist ein Wort.','Da kommt ein Bindestrich dazwischen, weil …','Das sind zwei Wörter, und … ist groß.','Pass auf: Mit Artikel wäre es …'],
+ muster:'Also, „Sommerfest“ schreibst du zusammen, das ist ein ganz normales Nomen aus zwei Nomen. Bei „IT-Abteilung“ kommt ein Bindestrich dazwischen, weil IT eine Abkürzung ist. Und „Rad fahren“ sind zwei Wörter, das Rad groß, das Verb klein. Nur wenn du „das Radfahren“ schreibst, mit Artikel, dann ist es ein Wort. Lies mir den Satz am Ende noch einmal vor, dann schauen wir zusammen.',
+ achte:'Hast du bei jedem Wort klar gesagt: zusammen, getrennt oder mit Bindestrich?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

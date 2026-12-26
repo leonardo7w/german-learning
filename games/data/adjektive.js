@@ -50,7 +50,23 @@ DECK({
       ['enttäuscht','disappointed','+ von (Dat) / über (Akk)','Ich bin vom Ergebnis enttäuscht.'],
       ['erschöpft','exhausted','Gegenteil: ausgeruht','Nach der Wanderung war ich völlig erschöpft.'],
       ['zufrieden','satisfied, content','Gegenteil: unzufrieden · + mit (Dat)','Wir sind mit der Lösung zufrieden.'],
-      ['dankbar','grateful','Gegenteil: undankbar · + für (Akk)','Ich bin dankbar für jede Hilfe.']
+      ['dankbar','grateful','Gegenteil: undankbar · + für (Akk)','Ich bin dankbar für jede Hilfe.'],
+      ['erleichtert','relieved','+ über (Akk)','Ich bin erleichtert, dass alles gut gegangen ist.'],
+      ['wütend','angry, furious','+ auf (Akk)','Sie ist wütend auf ihren Bruder.'],
+      ['neidisch','envious','+ auf (Akk)','Er ist neidisch auf ihren Erfolg.'],
+      ['eifersüchtig','jealous','+ auf (Akk)','Der große Bruder ist eifersüchtig auf das Baby.'],
+      ['einsam','lonely','','Ohne Freunde fühlt man sich in einer neuen Stadt schnell einsam.'],
+      ['verlegen','embarrassed, self-conscious','','Das Kompliment machte ihn verlegen.'],
+      ['peinlich','embarrassing','Es ist mir peinlich = ich schäme mich','Ich habe seinen Namen vergessen. Das war mir peinlich.'],
+      ['besorgt','worried, concerned','+ um (Akk)','Die Eltern sind besorgt um ihren Sohn.'],
+      ['misstrauisch','suspicious, distrustful','Gegenteil: vertrauensvoll','Bei so günstigen Angeboten werde ich misstrauisch.'],
+      ['zuversichtlich','confident, optimistic','Gegenteil: pessimistisch','Wir sind zuversichtlich, dass wir den Termin schaffen.'],
+      ['hartnäckig','persistent, stubborn','','Sie fragte so hartnäckig nach, bis sie eine Antwort bekam.'],
+      ['bescheiden','modest','Gegenteil: überheblich','Er ist sehr bescheiden und spricht nie über seine Erfolge.'],
+      ['mutig','brave, courageous','Gegenteil: feige','Es war mutig, dem Chef zu widersprechen.'],
+      ['verständnisvoll','understanding, sympathetic','','Mein Chef war sehr verständnisvoll, als mein Kind krank war.'],
+      ['ernst','serious','etwas ernst nehmen','Wir müssen diese Warnung ernst nehmen.'],
+      ['gerührt','moved, touched','+ von (Dat)','Sie war von dem Geschenk so gerührt, dass sie weinte.']
     ]),
     ...A('Arbeit & Leistung',[
       ['zuständig','responsible, in charge','+ für (Akk)','Wer ist für die Datenbank zuständig?'],
@@ -73,7 +89,28 @@ DECK({
       ['gemeinsam','joint, together','Gegenteil: einzeln','Wir finden gemeinsam eine Lösung.'],
       ['selbstständig','independent, self-employed','Gegenteil: unselbstständig · angestellt','Sie arbeitet sehr selbstständig.'],
       ['überfordert','overwhelmed, out of one’s depth','Gegenteil: unterfordert','Am Anfang war ich völlig überfordert.'],
-      ['ausgelastet','working at full capacity','','Das Team ist im Moment voll ausgelastet.']
+      ['ausgelastet','working at full capacity','','Das Team ist im Moment voll ausgelastet.'],
+      ['befristet','temporary, fixed-term','Gegenteil: unbefristet','Mein Vertrag ist auf ein Jahr befristet.'],
+      ['berufstätig','working, employed','','Beide Eltern sind berufstätig.'],
+      ['kurzfristig','at short notice, short-term','Gegenteil: langfristig','Die Sitzung wurde kurzfristig abgesagt.'],
+      ['langfristig','long-term','Gegenteil: kurzfristig','Langfristig sparen wir damit Geld.'],
+      ['schriftlich','written, in writing','Gegenteil: mündlich','Bitte kündigen Sie schriftlich.'],
+      ['mündlich','oral, verbal','Gegenteil: schriftlich','Die mündliche Prüfung dauert zwanzig Minuten.'],
+      ['freiwillig','voluntary','Gegenteil: obligatorisch, verpflichtend','Die Teilnahme ist freiwillig.'],
+      ['kostenlos','free of charge','Gegenteil: kostenpflichtig','Der Eintritt ist für Kinder kostenlos.'],
+      ['reibungslos','smooth, without a hitch','','Die Migration ist reibungslos verlaufen.'],
+      ['einwandfrei','flawless, perfect','Gegenteil: mangelhaft','Das Gerät funktioniert wieder einwandfrei.'],
+      ['bisherig','previous, existing (until now)','nur vor dem Nomen','Unser bisheriger Anbieter war zu teuer.'],
+      ['fachlich','technical, subject-related','','Fachlich ist sie sehr stark, aber sie erklärt zu schnell.']
+    ]),
+    ...A('Gesundheit & Umwelt',[
+      ['ansteckend','contagious, infectious','','Bleib lieber zu Hause, du bist noch ansteckend.'],
+      ['schmerzhaft','painful','Gegenteil: schmerzlos','Die Spritze war kaum schmerzhaft.'],
+      ['schwindlig','dizzy','mir ist schwindlig · auch: schwindelig','Mir ist schwindlig, ich muss mich setzen.'],
+      ['empfindlich','sensitive, delicate','Gegenteil: unempfindlich · + gegen (Akk)','Ich bin sehr empfindlich gegen Lärm.'],
+      ['schädlich','harmful','Gegenteil: unschädlich, harmlos','Zu viel Sonne ist schädlich für die Haut.'],
+      ['umweltfreundlich','environmentally friendly','Gegenteil: umweltschädlich','Die Bahn ist umweltfreundlicher als das Flugzeug.'],
+      ['erneuerbar','renewable','','Sonne und Wind sind erneuerbare Energien.']
     ]),
     ...A('Technik & Software',[
       ['fehlerhaft','faulty, buggy','Gegenteil: fehlerfrei','Die Eingabe ist fehlerhaft.'],
@@ -119,7 +156,16 @@ DECK({
       ['abhängig','dependent','Gegenteil: unabhängig · + von (Dat)','Das ist vom Wetter abhängig.'],
       ['ähnlich','similar','Gegenteil: verschieden','Die beiden Lösungen sind sehr ähnlich.'],
       ['entscheidend','decisive, crucial','','Das ist der entscheidende Punkt.'],
-      ['gegenseitig','mutual, each other','','Wir helfen uns gegenseitig.']
+      ['gegenseitig','mutual, each other','','Wir helfen uns gegenseitig.'],
+      ['hervorragend','excellent, outstanding','','Das Essen in diesem Lokal ist hervorragend.'],
+      ['angemessen','appropriate, adequate','Gegenteil: unangemessen','Ist der Preis angemessen?'],
+      ['mühsam','laborious, tedious','Gegenteil: mühelos','Es war mühsam, alle Daten von Hand einzugeben.'],
+      ['gerecht','fair, just','Gegenteil: ungerecht','Ich finde diese Regel nicht gerecht.'],
+      ['riesig','huge','Gegenteil: winzig','Das neue Büro ist riesig.'],
+      ['winzig','tiny','Gegenteil: riesig','In der Altstadt haben wir in einem winzigen Zimmer gewohnt.'],
+      ['öffentlich','public','Gegenteil: privat','Ich fahre mit den öffentlichen Verkehrsmitteln.'],
+      ['gemütlich','cosy, comfortable','Gegenteil: ungemütlich','Hier ist es warm und gemütlich.'],
+      ['volljährig','of age, legally adult','Gegenteil: minderjährig','Mit 18 ist man volljährig.']
     ])
   ].map(it=>({...it,q:it.id}))
 });

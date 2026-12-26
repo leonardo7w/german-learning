@@ -1,6 +1,29 @@
-/* Practice for „betonen, einräumen“. Exercise types and rules: see training.js. */
+/* Practice for „betonen, einräumen, bestreiten“. Exercise types and rules: see training.js. */
 TRAINING('sagen',{levels:[[
-  [1,'w','TODO ___',['richtig','falsch','auch falsch'],'TODO']
+  [1,'p','Wer sagt so etwas?',[['„Ja, leider, das war ich.“','einräumen'],['„Nein, das stimmt nicht!“','bestreiten'],['„Das ist besonders wichtig!“','betonen'],['„Ab Mai gibt es etwas Neues.“','ankündigen'],['„Ja, das ist richtig.“','bestätigen']],'Das Verb zeigt, wie jemand etwas gesagt hat.'],
+  [2,'w','„Ich habe das Glas nicht kaputt gemacht!“, ruft Leo. ¦ Leo ___, dass er das Glas kaputt gemacht hat.',['bestreitet','bestätigt','betont'],'„Nein!“ → bestreiten. Das „nicht“ steckt schon im Verb.'],
+  [3,'w','„Ja, wir haben zu spät reagiert“, sagt der Direktor ungern. ¦ Der Direktor ___, dass die Bank zu spät reagiert hat.',['räumt ein','bestreitet','kündigt an'],'Etwas Unangenehmes zugeben → einräumen.'],
+  [4,'w','Ein Mann erzählt, er spreche elf Sprachen. Niemand hat ihn je eine Fremdsprache sprechen hören. ¦ Er ___, dass er elf Sprachen spricht.',['behauptet','räumt ein','kündigt an'],'Es gibt keinen Beweis → behaupten.'],
+  [5,'w','„Im Herbst eröffnen wir ein zweites Café.“ ¦ Die Besitzerin ___ ein zweites Café an.',['kündigt','teilt','weist'],'Es kommt noch → ankündigen: Sie kündigt etwas an.'],
+  [6,'w','Welcher Satz ist richtig?',['Wie der Verein mitteilte, fällt das Spiel aus.','Wie der Verein mitteilte, das Spiel fällt aus.','Wie der Verein mitteilte, dass das Spiel ausfällt.'],'„Wie der Verein mitteilte“ steht auf Platz 1, danach kommt sofort das Verb.'],
+  [7,'s','Ja, nein oder neutral?',{'„Ja, das stimmt.“':['bestätigen','einräumen','zugeben'],'„Nein.“':['bestreiten','widersprechen'],'einfach eine Information':['mitteilen','informieren']},'„Einräumen“ und „zugeben“ heißen: Ja, aber es ist mir unangenehm.'],
+  [8,'w','Du glaubst es, hast aber nicht nachgesehen. ¦ ___, ist der Eintritt für Kinder frei.',['Soweit ich weiß','Wie ich bestreite','Wie ich ankündige'],'Soweit ich weiß = ich glaube es, ohne Garantie.']
 ],[
+  [101,'l','hinweisen, Präteritum ¦ Der Schaffner wies ___ hin, dass der Zug in Bern geteilt wird.','darauf','hinweisen auf → vor „dass“: darauf.'],
+  [102,'l','bestreiten, Präteritum ¦ Der Fahrer ___, dass er bei Rot gefahren war.','bestritt','bestreiten, bestritt, hat bestritten.'],
+  [103,'l','einräumen, Perfekt ¦ Die Firma hat ___, dass E-Mails verloren gegangen sind.','eingeräumt','Trennbar: räumt ein, hat eingeräumt.'],
+  [104,'l','die Eltern ¦ Die Schule teilte ___ Eltern mit, dass die Turnhalle geschlossen bleibt.','den','WEM? → Dativ Plural: den Eltern.'],
+  [105,'l','Ein formeller Brief ¦ Meines ___ ist die Rechnung schon bezahlt.','Wissens','Fest: meines Wissens, im Genitiv.'],
+  [106,'b','Aus der Zeitung','Wie die Polizei mitteilte, / wurde / bei dem Unfall / niemand / verletzt.','Nach dem Komma kommt sofort das Verb, ohne „dass“.',['Wie die Polizei mitteilte, / wurde / niemand / bei dem Unfall / verletzt.']],
+  [107,'b','Ganz wichtig','Die Trainerin / betont, / dass / alle Kinder / mitspielen / dürfen.','Im dass-Satz steht das konjugierte Verb am Ende.'],
+  [108,'f','Drei Fehler','Das Restaurant bleibt zu. [Wie der Wirt sagt, er muss>Wie der Wirt sagt, muss er>Nach „Wie …“ kommt der Hauptsatz mit dem Verb zuerst.] die Küche renovieren. Er weist [auf hin>darauf hin>Vor „dass“ steht „darauf“.], dass Gutscheine ein Jahr länger gelten. [Meinen Wissens>Meines Wissens>Fest, im Genitiv.] dauert der Umbau bis Juni.']
 ],[
+  [201,'t','Aus einem Polizeibericht','In der Nacht verschwanden aus einem Keller vier Velos. Die Polizei {teilte/räumte/wies|Eine neutrale Information → mitteilen} am Morgen mit, dass sie einen jungen Mann befragt. Er {bestreitet/bestätigt/betont|Er sagt: „Nein!“ → bestreiten}, dass er in dem Haus war. Eine Nachbarin {behauptet/bestreitet/kündigt|Sie sagt es, ein Beweis fehlt → behaupten} aber, dass sie ihn gesehen hat. Die Verwaltung {räumt/weist/teilt|Unangenehm für sie → einräumen} ein, dass das Schloss seit Wochen kaputt war.'],
+  [202,'w','„Der Präsident bestreitet nicht, dass Fehler passiert sind.“ ¦ Was sagt der Präsident?',['Es sind Fehler passiert.','Es sind keine Fehler passiert.','Niemand kennt die Fehler.'],'bestreiten = „Das stimmt nicht“. Nicht bestreiten = „Ja, das stimmt.“'],
+  [203,'w','Wer schreibt so, dass man an der Aussage zweifelt?',['Die Firma behauptet, das Gerät sei sicher.','Die Firma bestätigt, dass das Gerät sicher ist.','Die Firma teilt mit, dass das Gerät sicher ist.'],'„Behaupten“ lässt offen, ob es stimmt.'],
+  [204,'f','Drei Fehler im Protokoll','Frau Arslan teilt [die Gruppe>der Gruppe>WEM? → Dativ.] mit, dass der Test verschoben ist. Herr Vogel [räumt an>räumt ein>Fest: einräumen.], dass er die Liste zu spät geschickt hat. Er bestreitet aber, dass er das Datum [nicht falsch>falsch>„Bestreiten“ enthält das „nicht“ schon.] notiert hat. Das Datum in der Liste stimmt.'],
+  [205,'l','Bericht über Nina ¦ Nina: „Nein, ich habe den Schlüssel nicht verloren!“ → Nina ___, dass sie den Schlüssel verloren hat. <small>(Präsens)</small>','bestreitet|leugnet|verneint','„Nein“ → bestreiten. Das „nicht“ fällt weg.'],
+  [206,'w','„Wie bestätigt wurde, findet das Konzert statt.“ ¦ Was wusste man vorher?',['Man hatte schon davon gehört, war aber nicht sicher.','Niemand hatte vorher etwas von dem Konzert gehört.','Alle dachten, das Konzert sei schon vorbei.'],'Bestätigen kann man nur etwas, das schon jemand gesagt oder gefragt hat.'],
+  [207,'b','Eine höfliche Erinnerung','Wir möchten / Sie / darauf / hinweisen, / dass / Ihr Ausweis / bald / abläuft.','hinweisen auf → darauf hinweisen, dass …'],
+  [208,'t','Eine Kollegin erzählt','Also, {soweit/wie/dass|soweit ich weiß = ich glaube es, ohne Garantie} ich weiß, bleibt die Kantine offen. {Wie/Dass/Soweit|Wie die Chefin sagte, + Verb: Hier ist die Chefin die Quelle.} die Chefin heute gesagt hat, wird sie nur kleiner. Sie hat {betont/bestritten/behauptet|Das ist ihr wichtig → betonen}, dass alle Köche bleiben, das war ihr sehr wichtig. Und sie hat {angekündigt/bestritten/eingeräumt|Es kommt noch → ankündigen}, dass es ab März mehr Gerichte ohne Fleisch gibt.']
 ]]});

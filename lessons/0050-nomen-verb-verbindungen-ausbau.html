@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.trip .was{display:inline-block;font-size:.8rem;font-weight:400;line-height:1.25}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +17,99 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 50 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 50 · Verben &amp; Wortschatz</div>
+  <h1>Etwas in Gang bringen</h1>
+  <p class="lead">Eine Regel <span class="de">tritt</span> in Kraft. Jemand <span class="de">setzt</span> sie in Kraft. Danach <span class="de">ist</span> sie in Kraft.
+  Das Nomen bleibt gleich, aber das Verb verrät, was gerade passiert.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> In der Lektion <a href="0049-nomen-verb-verbindungen.html">„Nomen-Verb-Verbindungen“</a> hast du sechzehn feste Paare gelernt. Hier kommt
+    der Trick dahinter: Ein Nomen und drei Verben geben drei Ausdrücke. So verstehst du Briefe von Verwaltung und Versicherung schneller, und im
+    Statusbericht sagst du genau, was läuft und was nicht. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: ein Nomen, drei Blicke</h2>
+    <p>Wähle oben ein Nomen und darunter ein Verb. Mit drei Nomen bekommst du neun Ausdrücke.</p>
+    <div class="trip" id="nomen" role="group" aria-label="Nomen wählen"></div>
+    <div class="trip" id="blick" role="group" aria-label="Verb wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Das <b>Nomen</b> sagt, worum es geht.<br>Das <b>Verb</b> sagt: Es beginnt, jemand löst es aus, oder es ist schon so.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Paare, die alles entscheiden</h2>
+
+    <h3>1. Passiert es, oder macht es jemand?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">GERATEN</span><p class="s">Wir <mark>sind</mark> mit den Tests <mark>in Verzug geraten</mark>.</p><p class="en">Wir sind jetzt zu spät dran. Niemand wollte das.</p></div>
+      <div class="c4"><span class="pill">NEHMEN</span><p class="s">Wir <mark>haben</mark> die Tests <mark>in Angriff genommen</mark>.</p><p class="en">Wir haben damit angefangen, und zwar mit Absicht.</p></div>
+    </div>
+    <p class="en">„Geraten“ passt meistens zu Dingen, die niemand will: in Verzug, unter Druck, in Streit, in Vergessenheit geraten.</p>
+
+    <h3>2. Ja oder nein, ohne zu sagen, von wem</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">FINDEN</span><p class="s">Der Vorschlag <mark>findet</mark> viel <mark>Zustimmung</mark>.</p><p class="en">Viele Leute stimmen zu.</p></div>
+      <div class="c6"><span class="pill">STOSSEN AUF</span><p class="s">Der Vorschlag <mark>stößt auf Ablehnung</mark>.</p><p class="en">Viele Leute lehnen ihn ab.</p></div>
+    </div>
+    <p class="en">Der Vorschlag tut hier nichts. Mit ihm passiert etwas, wie im Passiv: Er wird abgelehnt.</p>
+
+    <h3>3. Normal oder amtlich?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">NORMAL</span><p class="s">Ich <mark>schreibe wegen</mark> Ihres Briefs vom 3. Mai.</p><p class="en">Das passt in fast jede E-Mail.</p></div>
+      <div class="c3"><span class="pill">AMTLICH</span><p class="s">Ich <mark>nehme Bezug auf</mark> Ihr Schreiben vom 3. Mai.</p><p class="en">Das passt in einen Brief an Amt, Versicherung oder Verwaltung. „Bezug nehmen auf“ steht mit dem Akkusativ.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Zwölf Ausdrücke, die sich lohnen</h2>
+    <table>
+      <tr><th>Was passiert?</th><th>Fester Ausdruck</th><th>Einfach gesagt</th></tr>
+      <tr class="c2"><td rowspan="2"><mark>es passiert</mark></td><td>in Verzug geraten</td><td>zu spät dran sein</td></tr>
+      <tr><td>in Vergessenheit geraten</td><td>vergessen werden</td></tr>
+      <tr class="c4"><td rowspan="3"><mark>jemand löst es aus</mark></td><td>etwas in Angriff nehmen</td><td>mit etwas anfangen</td></tr>
+      <tr><td>etwas zur Diskussion stellen</td><td>vorschlagen, dass alle darüber reden</td></tr>
+      <tr><td>sich mit jemandem in Verbindung setzen</td><td>jemanden anrufen oder ihm schreiben</td></tr>
+      <tr class="c1"><td rowspan="3"><mark>es wird gemacht</mark></td><td>Zustimmung finden</td><td>Leute stimmen zu</td></tr>
+      <tr><td>auf Ablehnung stoßen</td><td>abgelehnt werden</td></tr>
+      <tr><td>Anwendung finden</td><td>angewendet werden, gelten</td></tr>
+      <tr class="c3"><td rowspan="4"><mark>offiziell handeln</mark></td><td>Bezug nehmen auf + Akk.</td><td>sich auf etwas beziehen</td></tr>
+      <tr><td>etwas in Anspruch nehmen</td><td>etwas nutzen, das man bekommen kann</td></tr>
+      <tr><td>Maßnahmen ergreifen</td><td>etwas tun, damit ein Problem verschwindet</td></tr>
+      <tr><td>Einsprache erheben gegen + Akk. 🇨🇭</td><td>offiziell Nein sagen (in Deutschland: Einspruch)</td></tr>
+    </table>
+    <div class="tip"><b>Meistens ohne Artikel:</b> in Kraft, unter Druck, in Gang, in Anspruch. „In die Kraft treten“ gibt es nicht. Ein Adjektiv geht
+      manchmal: unter <b>großem</b> Druck stehen.</div>
+    <div class="tip" style="margin-top:10px"><b>Du musst nicht alles selbst benutzen.</b> Verstehen reicht oft. Fürs Sprechen lohnen sich vor allem „in Gang bringen“,
+      „unter Druck stehen“, „in Verzug geraten“ und „sich in Verbindung setzen“. Noch mehr Ausdrücke stehen auf dem Spickzettel.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das passende Verb</h2>
+    <p>Such das Verb aus und schreib es in der richtigen Form: <b>ergreifen · geraten · nehmen · setzen · stellen · treten</b>.
+      Jedes passt höchstens einmal, eines bleibt übrig.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Arbeiten von zu Hause</h2>
+    <p>Deine Firma hat eine neue Regel für das Homeoffice. Am Montag kommt eine E-Mail an alle, und im Team wird viel geredet.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +121,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir ein Nomen wie <i>Druck</i> oder <i>Gang</i>. Ich bilde drei Sätze, und du korrigierst sie.“</li>
+      <li>„Hier ist ein Brief von meiner Versicherung. Welche festen Ausdrücke stehen darin, und was heißen sie einfach gesagt?“</li>
+      <li>„Mein Statusbericht klingt zu locker. Hilf mir, drei feste Ausdrücke einzubauen.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +133,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=nomenverb-zwei" class="los">🎯 in Kraft treten, Bezug nehmen →</a>
+    <p class="auch">Passt auch: <a href="../games/redemittel.html">Redemittel fürs Büro</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +141,18 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0051-sich-bewusst-sein.html">sich bewusst sein →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0050-nomen-verb-verbindungen-ausbau-cheatsheet.html">Spickzettel: Nomen-Verb: Ausbau</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0050-nomen-verb-verbindungen-ausbau-cheatsheet.html">Spickzettel: Nomen-Verb: Ausbau</a> ·
+    <a href="0049-nomen-verb-verbindungen.html">Nomen-Verb-Verbindungen</a> ·
+    <a href="0044-passiv.html">Passiv</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/spezielle-verben/feste-nomen-verb-verbindungen-funktionsverbgefuege/restbedeutung-funktionsverben/">Deutsche Grammatik 2.0 — Was das Verb noch bedeutet</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/514">Grammis — Beginn, Ursache, Dauer</a> ·
+    <a href="https://deutschegrammatik20.de/deutsche-grammatik-inhaltsverzeichnis-3/grammatikliste-pdf/liste-funktionsverbgefuge/">Deutsche Grammatik 2.0 — Liste mit Beispielen</a> ·
+    Duden: <a href="https://www.duden.de/rechtschreibung/Kraft_Energie">Kraft</a>, <a href="https://www.duden.de/rechtschreibung/Gang_Bewegung">Gang</a>,
+    <a href="https://www.duden.de/rechtschreibung/Verzug">Verzug</a>, <a href="https://www.duden.de/rechtschreibung/Bezug">Bezug</a>,
+    <a href="https://www.duden.de/rechtschreibung/Einsprache">Einsprache</a>.
     <br>Lektion 0050 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +163,60 @@
 <script>
 Aufwaermen('bild','kiste');
 
+// Ein Nomen, drei Blicke: zwei Reihen Knöpfe, eine Bühne
+const BLICK=[['c2','es beginnt'],['c4','jemand löst es aus'],['c1','es ist so']];
+const NOMEN=[
+ ['Kraft',['treten','setzen','sein'],'in Kraft',[
+  ['Die neue Regel {tritt} am 1. Januar {in Kraft}.','Ab dann gilt sie. Wer das entschieden hat, steht hier nicht.'],
+  ['Die Direktorin {setzt} die neue Regel am 1. Januar {in Kraft}.','Jetzt gibt es eine Person, die es macht. Die Regel ist das Akkusativobjekt.'],
+  ['Die neue Regel {ist} seit Januar {in Kraft}.','Sie gilt schon. Und wenn sie weiter gilt, <b>bleibt</b> sie in Kraft.']]],
+ ['Druck',['geraten','setzen','stehen'],'unter Druck',[
+  ['Das Team {gerät} wegen der Frist {unter Druck}.','Vorher war es ruhig, jetzt wird es stressig.'],
+  ['Der Kunde {setzt} das Team {unter Druck}.','Er macht den Druck, zum Beispiel mit drei Anrufen am Tag.'],
+  ['Das Team {steht} seit Wochen {unter Druck}.','Ein Zustand: Es geht schon länger so.']]],
+ ['Gang',['kommen','bringen','sein'],'in Gang',[
+  ['Die Vorbereitungen {kommen} langsam {in Gang}.','Am Anfang passiert wenig, dann läuft es immer besser.'],
+  ['Mira {bringt} die Vorbereitungen {in Gang}.','Ohne Mira würde noch nichts laufen.'],
+  ['Die Vorbereitungen {sind} schon {im Gang}.','Alle arbeiten daran. Achtung, hier sagt man meistens „<b>im</b> Gang“.']]]
+];
+let n=0,v=0;
+const knoepfe=(id,liste,wahl)=>{ $(id).innerHTML=''; liste.forEach(([c,name],i)=>{ const b=document.createElement('button'); b.type='button'; b.className=c; b.textContent=name; b.setAttribute('aria-pressed','false'); b.onclick=()=>{ wahl(i); zeig(); }; $(id).append(b); }); };
+function zeig(){ const [,verben,rahmen,saetze]=NOMEN[n];
+  [['nomen',n],['blick',v]].forEach(([id,x])=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===x)));
+  [...$('blick').children].forEach((b,i)=>b.innerHTML=verben[i]+'<br><span class="was">'+BLICK[i][1]+'</span>');
+  $('stage').className='stage '+BLICK[v][0]; $('stage').innerHTML=mark('<p class="s">'+saetze[v][0]+'</p><p class="job">'+BLICK[v][1][0].toUpperCase()+BLICK[v][1].slice(1)+': '+(rahmen==='in Gang'&&v===2?'im Gang':rahmen)+' '+verben[v]+'</p><p>'+saetze[v][1]+'</p>'); }
+knoepfe('nomen',NOMEN.map(x=>['c5',x[0]]),i=>n=i); knoepfe('blick',BLICK,i=>v=i); zeig();
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['An der Tür zum Parkhaus hängt eine Ordnung. Sie gilt schon seit drei Monaten.',['Die Parkordnung tritt in Kraft.','Die Parkordnung ist in Kraft.'],1,'Seit drei Monaten gilt sie → ein Zustand: <b>in Kraft sein</b>. „Tritt in Kraft“ heißt: Sie beginnt erst.'],
+ ['Ein Kunde ruft jeden Tag an und droht: „Sonst kündige ich!“ Was erzählst du über ihn?',['Er setzt uns unter Druck.','Er steht unter Druck.'],0,'Der Kunde macht den Druck → <b>setzen</b>. Vielleicht steht er auch selbst unter Druck, aber das weißt du nicht.'],
+ ['Am Tisch sagt lange niemand etwas. Dann erzählt Nadja von ihrem kaputten Koffer, und plötzlich reden alle.',['Nadja hat das Gespräch in Gang gebracht.','Nadja ist mit dem Gespräch in Verzug geraten.'],0,'Nadja ist der Grund, dass es beginnt → <b>in Gang bringen</b>. „In Verzug geraten“ heißt: zu spät dran sein.'],
+ ['Du hast vorgeschlagen, alle Meetings am Freitag zu streichen. Fast das ganze Team ist dafür.',['Mein Vorschlag stößt auf Ablehnung.','Mein Vorschlag findet Zustimmung.'],1,'Die Leute sagen Ja → <b>Zustimmung finden</b>. Bei „auf Ablehnung stoßen“ sagen sie Nein.'],
+ ['Das neue Buchungssystem sollte im Mai fertig sein. Jetzt ist Juli, und ihr arbeitet immer noch daran.',['Wir haben die Arbeit gerade in Angriff genommen.','Wir sind mit der Arbeit in Verzug geraten.'],1,'Mai ist vorbei, ihr seid zu spät → <b>in Verzug geraten</b>. „In Angriff nehmen“ heißt: Ihr fangt erst an.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Das neue Gesetz ___ am 1. März in Kraft. <span class="ctx">(Präsens)</span>','tritt','Ab dann gilt es → in Kraft <b>treten</b>: ich trete, es <b>tritt</b>.'],
+ ['Wir wollen das Dach reparieren. Am Montag ___ wir die Arbeit in Angriff. <span class="ctx">(Präsens)</span>','nehmen','In Angriff <b>nehmen</b> = anfangen, und zwar mit einem Plan.'],
+ ['Früher kannte jedes Kind dieses Lied. Heute ist es in Vergessenheit ___. <span class="ctx">(Perfekt)</span>','geraten|gekommen','Es passiert, niemand will es → <b>geraten</b>. Das Partizip sieht aus wie der Infinitiv, und das Perfekt steht mit „sein“.'],
+ ['Haben Sie Fragen? Dann ___ Sie sich bitte mit der Hausverwaltung in Verbindung. <span class="ctx">(Bitte)</span>','setzen','Sich in Verbindung <b>setzen</b> mit + Dativ = anrufen oder schreiben. So steht es in vielen Briefen.'],
+ ['Die Stadt muss endlich Maßnahmen gegen den Lärm ___. <span class="ctx">(Infinitiv)</span>','ergreifen|treffen','Maßnahmen <b>ergreifen</b> = etwas gegen ein Problem tun. „Maßnahmen treffen“ ist auch richtig.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Die Hausordnung setzt am 1. April in Kraft.',false,'<b>Falsch.</b> Die Hausordnung macht nichts selbst, sie beginnt zu gelten: Sie <b>tritt</b> in Kraft. Oder mit Person: Die Verwaltung setzt sie in Kraft.'],
+ ['Ich nehme Bezug auf Ihrem Schreiben vom 12. Juni.',false,'<b>Falsch.</b> „Bezug nehmen auf“ steht mit dem Akkusativ: auf <b>Ihr</b> Schreiben.'],
+ ['Der Plan ist bei den Nachbarn auf Ablehnung gestoßen.',true,'<b>Richtig.</b> Die Nachbarn haben ihn abgelehnt. „Auf etwas stoßen“ bildet das Perfekt mit „sein“.'],
+ ['Kurz vor der Abgabe stehen alle unter großem Druck.',true,'<b>Richtig.</b> Ein Zustand → unter Druck <b>stehen</b>. Das Adjektiv „groß“ darf hier dazwischen.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">In der E-Mail steht:</span> „Für den Arbeitsplatz zu Hause können Sie einmal 300 Franken in Anspruch nehmen.“ <span class="ctx">Was heißt das für dich?</span>',['Du musst einmal 300 Franken bezahlen.','Du kannst einmal 300 Franken bekommen.','Du verdienst jeden Monat 300 Franken mehr.'],1,'<b>In Anspruch nehmen</b> = etwas nutzen, das man bekommen kann. Die Firma bietet dir das Geld an.'],
+ ['<span class="ctx">Weiter unten steht:</span> „Die Regel wurde in zwei Teams getestet und ___ dort breite Zustimmung.“',['fand','stellte','nahm'],0,'Die Leute waren dafür → Zustimmung <b>finden</b>. Mit der Regel passiert etwas, sie tut selbst nichts.'],
+ ['<span class="ctx">Bruno möchte lieber drei Tage zu Hause arbeiten, nicht nur zwei. Er schreibt der Chefin:</span> „Darf ich das am Donnerstag zur Diskussion ___?“',['stehen','kommen','stellen'],2,'Bruno löst es aus, er schlägt das Thema vor → <b>stellen</b>. Danach steht es zur Diskussion.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['<span class="ctx">Die Chefin antwortet:</span> „Gern. Aber die Regel ist seit August in ___, und bis Dezember ändern wir nichts.“ <span class="ctx">(= Sie gilt schon.)</span>','Kraft','In <b>Kraft</b> sein = gelten. Auf „Treten“ und „Setzen“ folgt der Zustand mit „sein“.']]);
+sprich('sprechen',{auftrag:'<p>Montag, neun Uhr. Deine Abteilungsleiterin fragt: „Wie steht es um euer Projekt?“ Erzähl ihr kurz: Was ist schon im Gang? Womit seid ihr in Verzug, und warum? Mit wem hast du dich in Verbindung gesetzt?</p><p>Benutz mindestens drei feste Ausdrücke. Das Projekt kannst du erfinden.</p>',zeit:45,
+ hilfe:['Die … ist schon im Gang.','Mit … sind wir leider etwas in Verzug geraten, weil …','Ich habe mich mit … in Verbindung gesetzt.','Wir stehen im Moment …','Eine Sache würde ich gern zur Diskussion stellen: …'],
+ muster:'Also, die Umstellung ist im Gang, zwei Abteilungen arbeiten schon mit dem neuen System. Mit den Tests sind wir leider etwas in Verzug geraten, weil zwei Leute krank waren. Ich habe mich am Freitag mit dem Anbieter in Verbindung gesetzt, und ab Mittwoch hilft er uns. Im Moment stehen wir schon ein bisschen unter Druck, aber der Termin im Juni bleibt. Und eine Sache würde ich am Donnerstag gern zur Diskussion stellen: Brauchen wir den alten Server wirklich noch?',
+ achte:'Kommt am Ende des Ausdrucks immer das ganze Verb, zum Beispiel „in Verbindung <b>gesetzt</b>“?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

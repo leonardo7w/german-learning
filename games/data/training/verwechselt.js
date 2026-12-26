@@ -1,6 +1,29 @@
 /* Practice for „Ort, Platz, Stelle“. Exercise types and rules: see training.js. */
 TRAINING('verwechselt',{levels:[[
-  [1,'w','TODO ___',['richtig','falsch','auch falsch'],'TODO']
+  [1,'s','Welches Wort fehlt?',{'Ort':['Zeit und …','ein … in den Bergen','der … auf der Karte'],'Platz':['genug … im Koffer','ein … am Fenster'],'Stelle':['eine … bei der Bank','eine schwierige … im Text']},'Ort: Karte. Platz: Da passt jemand oder etwas hin. Stelle: genau hier, oder die Arbeit.'],
+  [2,'p','Was bedeutet das Wort wirklich?',[['eventuell','vielleicht'],['also','deshalb'],['die Rente','Geld im Alter'],['der Chef','Er leitet das Team.'],['bekommen','Jemand gibt mir etwas.']],'Diese Wörter sehen aus wie englische, bedeuten aber etwas anderes.'],
+  [3,'w','Im Theater ¦ Wir sitzen in der dritten Reihe und haben sehr gute ___.',['Plätze','Orte','Stellen'],'Hier sitzt man → Platz.'],
+  [4,'w','Beim Arzt ¦ „Wo tut es weh?“ – „___, direkt unter dem Knie.“',['An dieser Stelle','An diesem Ort','An diesem Platz'],'Du zeigst mit dem Finger darauf → Stelle.'],
+  [5,'w','Das Paket ist seit zwei Wochen unterwegs. Es klingelt. ¦ „___! Da ist es!“',['Endlich','Schließlich','Eventuell'],'Lange gewartet und froh → endlich.'],
+  [6,'w','Welcher Satz passt auf ein Schild im Kino?',['Platz für 120 Personen','Platz für 120 Leute','Platz für 120 Mensch'],'Ein Schild mit einer Zahl → Personen. „Leute“ ist zu locker, und „Mensch“ hat hier keinen Plural.'],
+  [7,'w','„Wir spenden jedes Jahr 200 Franken.“ Was heißt das?',['Wir geben das Geld für einen guten Zweck.','Wir geben das Geld für schöne Dinge aus.','Wir legen das Geld auf die Bank.'],'spenden = etwas geben und nichts dafür bekommen.'],
+  [8,'w','„Ich habe also keine Zeit.“ Was bedeutet „also“ hier?',['deshalb','auch','immer'],'also = deshalb. Das englische Wort heißt auf Deutsch „auch“.']
 ],[
+  [101,'l','Ort, Platz oder Stelle? ¦ Rück ein bisschen, dann habe ich auch noch ___ auf dem Sofa.','Platz','Freier Raum → Platz, hier ohne Artikel.'],
+  [102,'l','Ort, Platz oder Stelle? (Plural) ¦ In der Zeitung stehen heute drei freie ___ für Elektriker.','Stellen','Arbeit mit Vertrag → die Stelle, die Stellen.'],
+  [103,'l','endlich oder schließlich? ¦ Du darfst mir ruhig alles sagen. Wir sind ___ Freunde!','schließlich','Ein klarer Grund → schließlich.'],
+  [104,'l','Leute oder Personen? ¦ Tisch für vier ___ reserviert <small>(auf einem Schild)</small>','Personen','Ein Schild mit einer Zahl → Personen.'],
+  [105,'l','Falscher Freund ¦ Meine Kollegin ist gestern Mutter ___. <small>(nicht „bekommen“ · Partizip II)</small>','geworden','become = werden: Sie ist Mutter geworden.'],
+  [106,'b','Im Restaurant ist fast alles besetzt.','Ist / der Platz / neben Ihnen / noch / frei?','Hier kann jemand sitzen → Platz.',['Ist / neben Ihnen / der Platz / noch / frei?']],
+  [107,'b','Ihr habt lange diskutiert. Was war das Ergebnis?','Wir / haben / uns / schließlich / für die kleine Wohnung / entschieden.','Am Ende, nach langem Hin und Her → schließlich.',['Wir / haben / uns / für die kleine Wohnung / schließlich / entschieden.']],
+  [108,'f','Zwei falsche Wörter in einer Nachricht','Liebe Eva, ich habe zwei [Orte>Plätze>Dort sitzt man → Platz] in der ersten Reihe reserviert. Mein Bruder kommt eventuell mit, er weiß es noch nicht. Er hat endlich eine neue [Platz>Stelle>Arbeit mit Vertrag → Stelle] gefunden, das feiern wir am Samstag!']
 ],[
+  [201,'t','Eine neue Wohnung','Nach acht Monaten haben wir {endlich/eventuell/also|lange gewartet und froh → endlich} eine Wohnung! Sie liegt in einem kleinen {Ort/Platz/Raum|Dorf oder kleine Stadt → Ort} bei Baden. Im Wohnzimmer haben wir {Platz/Ort/Stelle|freier Raum → Platz} für ein Klavier. Nur im Bad ist eine feuchte {Stelle/Person/Miete|Ein Punkt an der Wand → Stelle}. Die {Miete/Rente/Spende|Geld für die Wohnung → Miete} ist auch in Ordnung.'],
+  [202,'f','Drei falsche Freunde in einem Brief','Liebe Tante Ruth, stell dir vor: Jonas will Koch [bekommen>werden>become = werden]! Er hat schon eine Lehrstelle in Bern. Sein Zimmer dort ist klein, und die [Rente>Miete>Geld für die Wohnung → Miete] ist hoch. Am Wochenende kocht er für uns, und backen kann er [also>auch>also = deshalb]. Kommst du uns bald besuchen? Deine Klara'],
+  [203,'w','„Wir haben den Fehler schließlich gefunden.“ und „Wir haben den Fehler endlich gefunden!“ Was ist der Unterschied?',['Bei „endlich“ hörst du, dass alle froh sind.','Bei „schließlich“ war der Fehler größer.','Bei „endlich“ haben sie sofort Erfolg gehabt.'],'Beide sagen: Es hat lange gedauert. Nur „endlich“ zeigt das Gefühl.'],
+  [204,'w','Welcher Satz ist richtig?',['Die neue Person im Team heißt Marco, und sie kommt aus Lugano.','Die neue Leute im Team heißt Marco und kommt aus Lugano.','Der neue Person im Team heißt Marco, und er kommt aus Lugano.'],'„Person“ ist immer feminin, auch bei einem Mann. „Leute“ gibt es nur im Plural.'],
+  [205,'w','Deine Chefin schreibt: „Wir müssen den Termin eventuell verschieben.“ Was machst du?',['Du wartest noch ab, denn es ist nicht sicher.','Du streichst den Termin sofort.','Du sagst allen, dass der Termin am Ende später ist.'],'eventuell = vielleicht. Noch ist nichts entschieden.'],
+  [206,'w','In einem Brief der Verwaltung ¦ „Bei allfälligen Problemen rufen Sie bitte den Hauswart an.“',['Falls es Probleme gibt, rufe ich an.','Es gibt schon Probleme, also rufe ich an.','Ich rufe an, damit es keine Probleme gibt.'],'allfällig (Schweiz) = eventuell. Vielleicht gibt es Probleme, vielleicht nicht.'],
+  [207,'l','Ort, Platz oder Stelle? ¦ Am vereinbarten ___ stand niemand. Also habe ich die Adresse noch einmal gelesen und bin an der ___ mit dem Pfeil links abgebogen. <small>(erst maskulin, dann feminin)</small>',['Ort|Platz','Stelle'],'Der Treffpunkt auf der Karte → Ort. Der kleine Punkt am Weg → Stelle.'],
+  [208,'b','Warum soll Nina entscheiden?','Sie / ist / schließlich / die Leiterin / des Projekts.','„Schließlich“ nennt hier einen klaren Grund.']
 ]]});

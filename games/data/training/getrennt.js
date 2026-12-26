@@ -1,6 +1,29 @@
 /* Practice for „Zusammen oder getrennt“. Exercise types and rules: see training.js. */
 TRAINING('getrennt',{levels:[[
-  [1,'w','TODO ___',['richtig','falsch','auch falsch'],'TODO']
+  [1,'s','Wie verbindest du die Teile?',{'ein Wort':['Mittag + s + Pause','Kunden + Gespräch','Haus + Schlüssel','Kurs + Leiterin'],'mit Bindestrich':['S + Bahn','USB + Stick','PDF + Datei','E + Mail']},'Buchstaben und Abkürzungen brauchen den Strich: S-Bahn, USB-Stick. Normale Nomen kleben zusammen: Hausschlüssel.'],
+  [2,'w','Welches Wort ist richtig geschrieben?',['die Kaffeetasse','der Zeit Plan','die Stellen anzeige'],'Nomen + Nomen ohne Lücke: Kaffeetasse, Zeitplan, Stellenanzeige.'],
+  [3,'w','Nach dem Essen möchte Opa ___.',['spazieren gehen','spazierengehen','spazieren-gehen'],'Verb + Verb → zwei Wörter.'],
+  [4,'w','Der Film ist langweilig, aber ich will nicht ___.',['weggehen','weg gehen','weg-gehen'],'Kleines Wort + Verb → ein Wort: weggehen.'],
+  [5,'s','Ein Wort oder zwei?',{'ein Wort':['mit + nehmen','zurück + rufen','statt + finden','auf + räumen'],'zwei Wörter':['Tennis + spielen','Auto + fahren','einkaufen + gehen','da + sein']},'Kleine Wörter kleben am Verb. Nomen, andere Verben und alles vor „sein“ bleiben allein. Ausnahme: stattfinden.'],
+  [6,'p','Welches Beispiel passt zur Regel?',[['Abkürzung + Nomen','die SMS-Nachricht'],['Nomen + Nomen','das Kundengespräch'],['Ziffer + Nomen','die 40-Stunden-Woche'],['Nomen + Verb','Klavier spielen'],['kleines Wort + Verb','weitermachen']],'Nomen + Nomen: zusammen. Nomen + Verb: Lücke. Abkürzung und Ziffer: Strich.'],
+  [7,'w','Wir haben am Vor- und Nachmittag Zeit. ¦ Was bedeutet der Strich nach „Vor“?',['Hier fehlt das Wort „Mittag“.','Hier macht man eine Pause.','Hier beginnt eine neue Zeile.'],'Der Strich spart ein Wort: Vormittag und Nachmittag.'],
+  [8,'w','Welcher Satz ist richtig?',['Kannst du um acht da sein?','Willst du heute dabeisein?','Um zehn muss ich zurücksein.'],'Mit „sein“ immer zwei Wörter: da sein, dabei sein, zurück sein.']
 ],[
+  [101,'l','Stellen + Anzeige ¦ Ich habe Ihre ___ im Internet gesehen.','=Stellenanzeige|Stellen-Anzeige','Nomen + Nomen → ein Wort.'],
+  [102,'l','WLAN + Passwort ¦ Wie heißt hier das ___?','=WLAN-Passwort','Abkürzung + Nomen → Bindestrich, beide Teile groß.'],
+  [103,'l','Ski + fahren ¦ Im Februar wollen wir ___.','=Ski fahren','Nomen + Verb → zwei Wörter, das Nomen groß.'],
+  [104,'l','Ski + fahren ¦ Beim ___ hat Jan einen Handschuh verloren.','=Skifahren','„Beim“ macht daraus ein Nomen → ein Wort, groß.'],
+  [105,'l','20 + jährig ¦ Unser Quartierladen feiert sein ___ Jubiläum.','=20-jähriges','Ziffer + jährig → Bindestrich. Das Jubiläum → -es.'],
+  [106,'b','Das Verb heißt „zurückkommen“. Fang mit „Ich“ an.','Ich / komme / erst am Montag / aus Lissabon / zurück.','Im Hauptsatz gehen die Teile auseinander: komme … zurück.',['Ich / komme / aus Lissabon / erst am Montag / zurück.']],
+  [107,'f','Drei Fehler im Team-Chat','Das [Projekt Team>Projektteam>Nomen + Nomen ohne Lücke] trifft sich im großen Raum. Ich habe euch die [PDF Datei>PDF-Datei>Abkürzung + Nomen → Bindestrich] gestern geschickt. Wer will, kann danach zum Essen [mit kommen>mitkommen>Kleines Wort + Verb → ein Wort].'],
+  [108,'l','kennen + lernen ¦ Ich möchte deine Schwester gern ___.','=kennenlernen|kennen lernen','Beides ist richtig. Der Duden empfiehlt ein Wort: kennenlernen.']
 ],[
+  [201,'t','Einladung zum Fest','Liebe alle, am Freitag ist unser {Sommerfest/Sommer Fest/Sommer-fest|Nomen + Nomen → ein Wort}. Wer Lust hat, kann ab vier Uhr {Tennis spielen/Tennisspielen/Tennis-spielen|Nomen + Verb → zwei Wörter}. Das {IT-Team/IT Team/ITteam|Abkürzung + Nomen → Bindestrich} bringt die Musik mit. Später wollen wir am Fluss {spazieren gehen/spazierengehen/spazieren-gehen|Verb + Verb → zwei Wörter}. Schön, wenn ihr alle {dabei sein/dabeisein/dabei-sein|Mit „sein“ immer zwei Wörter} könnt!'],
+  [202,'t','Ein Wohnungsinserat','Helle {3-Zimmer-Wohnung/3 Zimmer Wohnung/3-Zimmer Wohnung|Der Strich steht zwischen allen Teilen} im zweiten Stock, frei ab März. Die {S-Bahn-Station/S-Bahn Station/S Bahn-Station|S-Bahn + Station: Striche überall} ist um die Ecke. {Ein- und Auszug/Ein und Auszug/Ein-und-Auszug|Hier fehlt ein Teil: Einzug und Auszug} nur am Samstag. Wer die Wohnung {anschauen/an schauen/an-schauen|Kleines Wort + Verb → ein Wort} möchte, schreibt an die {E-Mail-Adresse/E-Mail Adresse/E Mail-Adresse|E-Mail + Adresse: Striche überall} unten.'],
+  [203,'w','Der Direktor hat eine halbe Stunde frei gesprochen. ¦ Was heißt das?',['Er hatte keinen Zettel in der Hand.','Ein Gericht hat ihm geglaubt.','Er hatte an diesem Tag nicht viel Arbeit.'],'Zwei Wörter: frei sprechen = ohne Zettel. Ein Wort: Das Gericht hat ihn freigesprochen = Er ist nicht schuldig.'],
+  [204,'w','Fragen zu den Fotos beantwortet unser ___.',['Social-Media-Team','Social Media Team','Social-Media Team'],'„Social Media“ allein hat eine Lücke. Mit einem dritten Teil stehen überall Striche.'],
+  [205,'f','Vier Fehler im Protokoll','Das Treffen hat am Dienstag [statt gefunden>stattgefunden>„Stattfinden“ ist ein Wort]. Vera hat gezeigt, wie sie die [Kunden Daten>Kundendaten>Nomen + Nomen ohne Lücke] schützt. Am Schluss mussten alle für den Kaffee [schlangestehen>Schlange stehen>Nomen + Verb → zwei Wörter]. Beim nächsten Mal möchten auch die Kollegen aus Bern [dabeisein>dabei sein>Mit „sein“ immer zwei Wörter].'],
+  [206,'l','zurückrufen + zu ¦ Vergiss bitte nicht, die Kundin ___.','=zurückzurufen','„Zu“ steht in der Mitte, und alles bleibt ein Wort.'],
+  [207,'w','In einer Schweizer Adresse steht „Baslerstrasse 12“. ¦ Wie schreibt man den Namen in Deutschland?',['Basler Straße','Basler-Straße','Baslerstraße'],'In Deutschland zwei Wörter und ß, in der Schweiz ein Wort und ss.'],
+  [208,'b','Warum bist du so müde? Du bist heute viel Rad gefahren.','Ich bin müde, / weil / ich / heute / so lange / Rad / gefahren / bin.','Auch am Satzende bleiben es zwei Wörter: Rad gefahren.']
 ]]});

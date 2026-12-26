@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.rolle{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:8px 0 0; font-size:.95rem;} .rolle b{color:var(--c);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +17,90 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 47 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 47 · Passiv</div>
+  <h1>Ich bekomme es geliefert</h1>
+  <p class="lead">„Mir wird ein Laptop geliefert“ ist richtig, aber im Gespräch sagen viele lieber: <span class="de">Ich bekomme einen Laptop geliefert.</span>
+  Heute rückt die Person nach vorn. Und du lernst, wie das Passiv im Konjunktiv II klingt.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Neue Stelle, neue Wohnung, Arzttermin: Ständig macht jemand etwas für dich. Danach kannst du erzählen, was du gezeigt, erklärt oder
+    geschickt bekommen hast. Und du kannst höflich sagen, was noch gemacht werden müsste. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Die Person rückt nach vorn</h2>
+    <p>Dreimal passiert dasselbe. Tippe die drei Knöpfe der Reihe nach an und achte auf „mir“ und auf „einen Laptop“.</p>
+    <div class="trip" id="trip" role="group" aria-label="Aktiv oder Passiv wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Mir wird</b> ein Laptop <b>geliefert</b>.<br>= <b>Ich bekomme</b> einen Laptop <b>geliefert</b>.<br>
+      Aus der Person im Dativ wird das Subjekt.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Paare, die alles entscheiden</h2>
+
+    <h3>1. Was bekommst du, oder wie kommt es zu dir?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">NUR „BEKOMMEN“</span><p class="s">Ich <mark>bekomme</mark> einen Schlüssel.</p><p class="en">Mehr weißt du nicht. Vielleicht musst du ihn selbst holen.</p></div>
+      <div class="c4"><span class="pill">MIT PARTIZIP II</span><p class="s">Ich <mark>bekomme</mark> einen Schlüssel <mark>geschickt</mark>.</p><p class="en">Jemand schickt ihn dir. Das Partizip II steht am Ende.</p></div>
+    </div>
+
+    <h3>2. Wann geht „bekommen“ nicht?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">JEMANDEM ETWAS</span><p class="s">Ich <mark>bekomme</mark> die Regeln <mark>erklärt</mark>.</p><p class="en">Aktiv: Jemand erklärt <b>mir</b> die Regeln. Eine Person im Dativ, eine Sache im Akkusativ: Das passt.</p></div>
+      <div class="c2"><span class="pill">JEMANDEN</span><p class="s">Ich <mark>werde</mark> zum Fest <mark>eingeladen</mark>.</p><p class="en">Aktiv: Jemand lädt <b>mich</b> ein. Die Person steht im Akkusativ, also bleibt nur „werden“.</p></div>
+    </div>
+
+    <h3>3. Im Gespräch oder im Brief?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">KRIEGEN</span><p class="s">Wir <mark>kriegen</mark> die Pizza gleich <mark>gebracht</mark>.</p><p class="en">Das hörst du oft, aber du schreibst es nicht in einen Brief.</p></div>
+      <div class="c6"><span class="pill">ERHALTEN</span><p class="s">Sie <mark>erhalten</mark> die Karte per Post <mark>zugestellt</mark>.</p><p class="en">So schreiben Banken, Versicherungen und Ämter.</p></div>
+    </div>
+    <p class="en">„Bekommen“ passt überall. Im Perfekt steht es ganz am Ende und hat kein ge-: Ich habe die Karte zugestellt <b>bekommen</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Das Passiv im Konjunktiv II</h2>
+    <p>Du weißt schon: Mit dem Konjunktiv II stellst du dir etwas nur vor, oder du bist höflich. Das geht auch im Passiv. Nur ein Wort ändert sich:
+      das <b>konjugierte Verb</b>.</p>
+    <table>
+      <tr><th></th><th>Es ist so</th><th>Nur gedacht oder höflich</th></tr>
+      <tr class="c1"><td>jetzt</td><td>Das <mark>wird</mark> geprüft.</td><td>Das <mark>würde</mark> geprüft.</td></tr>
+      <tr class="c6"><td>früher</td><td>Das <mark>ist</mark> geprüft worden.</td><td>Das <mark>wäre</mark> geprüft worden.</td></tr>
+      <tr class="c3"><td>mit Modalverb</td><td>Das <mark>muss</mark> geprüft werden.</td><td>Das <mark>müsste</mark> geprüft werden.</td></tr>
+      <tr class="c4"><td>mit bekommen</td><td>Ich <mark>bekomme</mark> es geprüft.</td><td>Ich <mark>bekäme</mark> es geprüft.</td></tr>
+    </table>
+    <div class="tip"><b>Praktisch im Büro:</b> „Das <b>müsste</b> noch <b>getestet werden</b>“ klingt freundlicher als „Du hast das nicht getestet“. Niemand
+      wird genannt, und trotzdem wissen alle, was zu tun ist.</div>
+    <div class="tip" style="margin-top:10px"><b>Der Blick zurück:</b> „Mit einer Checkliste <b>wäre</b> das nicht <b>vergessen worden</b>.“ Ohne Modalverb heißt es im Passiv immer „wäre“,
+      auch wenn es im Aktiv „hätte“ heißt: Mit einer Checkliste hätten wir das nicht vergessen.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Bau den Satz um</h2>
+    <p>Die Bedeutung bleibt gleich. Ergänze die Lücke im zweiten Satz.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Dein erster Arbeitstag</h2>
+    <p>Du fängst heute in einer neuen Firma an. Selma aus der Personalabteilung kümmert sich um dich. Aber noch fehlt einiges.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +112,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Frag mich nach meiner letzten Bestellung. Ich antworte mit <i>geliefert bekommen</i>, <i>geschickt bekommen</i> oder <i>erstattet bekommen</i>.“</li>
+      <li>„Ich nenne dir fünf Dinge, die in unserer Küche oder in unserem Code nicht stimmen. Hilf mir, sie höflich mit <i>müsste … werden</i> zu sagen.“</li>
+      <li>„Warum heißt es <i>ich bekomme es erklärt</i>, aber nicht <i>ich bekomme eingeladen</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +131,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0048-modalverben-ersetzen.html">in der Lage sein →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0047-passiv-mit-bekommen-cheatsheet.html">Spickzettel: Passiv, zweiter Teil</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0047-passiv-mit-bekommen-cheatsheet.html">Spickzettel: Passiv, zweiter Teil</a> ·
+    <a href="0044-passiv.html">Passiv</a> ·
+    <a href="0046-passiv-alternativen.html">Passiv-Alternativen</a> ·
+    <a href="0042-bedingungen.html">Konjunktiv II</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/passiv/passiversatz-bekommen-gehoeren/">Deutsche Grammatik 2.0 — „bekommen“ + Partizip II</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/passiv/passiversatz-bekommen-gehoeren/">Deutsche Grammatik 2.0 — „bekommen“ + Partizip II</a> ·
+    <a href="https://grammis.ids-mannheim.de/fragen/92">grammis — Wozu „bekommen“-Passiv?</a> ·
+    <a href="https://deutschegrammatik20.de/passiv/konjunktiv-passiv/">Deutsche Grammatik 2.0 — Konjunktiv II im Passiv</a> ·
+    <a href="https://deutschegrammatik20.de/passiv/konjunktiv-passiv-mit-modalverb/">Deutsche Grammatik 2.0 — Konjunktiv II im Passiv mit Modalverb</a> ·
+    <a href="https://www.duden.de/rechtschreibung/bekommen">Duden — bekommen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/kriegen_erhalten">kriegen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erhalten">erhalten</a>.
     <br>Lektion 0047 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +154,61 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Dreimal dasselbe: Wer steht vorn?
+steps('trip','stage',[
+ ['c1','Aktiv','<p class="s">Die Firma {liefert} mir einen Laptop.</p><p class="job">Vorn steht, wer es macht: die Firma.</p><div class="rolle"><b>mir</b><span>Dativ: für diese Person passiert es</span><b>einen Laptop</b><span>Akkusativ: um diese Sache geht es</span></div>'],
+ ['c2','mit „werden“','<p class="s">Mir {wird} ein Laptop {geliefert}.</p><p class="job">Subjekt ist die Sache: der Laptop.</p><div class="rolle"><b>mir</b><span>bleibt Dativ</span><b>ein Laptop</b><span>ist jetzt Nominativ</span></div>'],
+ ['c4','mit „bekommen“','<p class="s">Ich {bekomme} einen Laptop {geliefert}.</p><p class="job">Subjekt ist die Person: ich.</p><div class="rolle"><b>ich</b><span>aus „mir“ wird „ich“</span><b>einen Laptop</b><span>bleibt Akkusativ, wie im Aktiv</span></div>']
+]);
+
 Aufwaermen('ausreisser','tempo');
 
+// A — Welcher Satz passt?
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Eine neue Kollegin kommt vom Rundgang zurück. Jonas war mit ihr in allen Büros.',['Sie hat das ganze Haus gezeigt bekommen.','Sie hat ihm das ganze Haus gezeigt.'],0,'Jonas hat gezeigt, und sie hat geschaut → <b>gezeigt bekommen</b>. Im anderen Satz hätte sie selbst die Führung gemacht.'],
+ ['Du kaufst ein großes Regal und hast kein Auto. Was sagst du an der Kasse?',['Ich möchte das Regal geliefert bekommen.','Ich möchte Ihnen das Regal liefern.'],0,'Der Laden soll es bringen → <b>geliefert bekommen</b>. Mit „liefern“ würdest du es selbst dem Laden bringen.'],
+ ['Der Fehler ist jetzt beim Kunden. Leider hat sich vorher niemand den Code angesehen.',['Mit einem Review ist er gefunden worden.','Mit einem Review wäre er gefunden worden.'],1,'Es gab kein Review, also ist es nur gedacht → <b>wäre</b> gefunden worden. „Ist gefunden worden“ heißt: Es hat geklappt.'],
+ ['Jonas will die neue Version heute veröffentlichen. Du möchtest freundlich sagen, dass noch Tests fehlen.',['Das müsste vorher noch getestet werden.','Das musste vorher noch getestet werden.'],0,'Höflich und noch offen → Konjunktiv II: <b>müsste</b>. „Musste“ erzählt von früher.']
 ]);
+
+// B — Umbauen
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Mir wird der Vertrag zugeschickt. → ___ den Vertrag zugeschickt. <span class="ctx">(mit „bekommen“ · zwei Wörter)</span>','Ich bekomme|Ich kriege|Ich erhalte','Aus „mir“ wird das Subjekt „ich“, und das Verb richtet sich danach: <b>Ich bekomme</b>.'],
+ ['Den Gästen wird das Zimmer gezeigt. → ___ bekommen das Zimmer gezeigt. <span class="ctx">(zwei Wörter)</span>','Die Gäste','Der Dativ „den Gästen“ wird zum Nominativ: <b>die Gäste</b>.'],
+ ['Mir ist ein neuer Bildschirm geliefert worden. → Ich habe ___ Bildschirm geliefert bekommen. <span class="ctx">(zwei Wörter)</span>','einen neuen','Bei „bekommen“ bleibt die Sache im Akkusativ: <b>einen neuen</b> Bildschirm.'],
+ ['Uns wurde alles gut erklärt. → Wir haben alles gut erklärt ___. <span class="ctx">(mit „bekommen“)</span>','bekommen|gekriegt','Das Partizip II von „bekommen“ heißt auch <b>bekommen</b>, ohne ge-. Es steht ganz am Ende.'],
+ ['So ist es: Das wird sofort repariert. → Nur gedacht: Mit mehr Personal ___ das sofort repariert.','würde','Nur das konjugierte Verb ändert sich: wird → <b>würde</b>. „Repariert“ bleibt gleich.']
 ]);
+
+// C — Finde den Fehler
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich habe gestern im Spital ein Medikament verschrieben bekommen.',true,'<b>Richtig.</b> Die Ärztin hat <b>mir</b> ein Medikament verschrieben. Aus „mir“ wird „ich“.'],
+ ['Er bekommt oft zu Konferenzen eingeladen.',false,'<b>Falsch.</b> Man lädt <b>ihn</b> ein, und das ist Akkusativ. Dann geht nur „werden“: Er <b>wird</b> oft zu Konferenzen eingeladen.'],
+ ['Ohne den Alarm würde der Brand zu spät bemerkt worden.',false,'<b>Falsch.</b> Früher und nur gedacht: Ohne den Alarm <b>wäre</b> der Brand zu spät bemerkt worden.'],
+ ['Wir bekommen die Pläne bis Freitag zuschicken.',false,'<b>Falsch.</b> Nach „bekommen“ steht das Partizip II: Wir bekommen die Pläne bis Freitag <b>zugeschickt</b>.'],
+ ['Die Fenster müssten vor dem Winter noch gestrichen werden.',true,'<b>Richtig.</b> müssten + Partizip II + werden. So sagst du höflich, was noch zu tun ist.']
+]);
+
+// D — Szene: erster Arbeitstag
+mc('partD',[
+ ['„Hast du schon einen Badge?“ – „Nein, noch nicht. Aber ich ___.“',['werde ihn morgen geschickt','bekomme ihn morgen schicken','bekomme ihn morgen geschickt'],2,'Jemand schickt <b>mir</b> den Badge → Ich <b>bekomme</b> ihn <b>geschickt</b>. „Ich werde geschickt“ heißt: Jemand schickt mich irgendwohin.']
+]);
+wr('partD',[
+ ['„Und das neue Ticketsystem?“ – „Kein Problem, das habe ich heute Morgen von Jonas erklärt ___.“ <span class="ctx">(ein Wort)</span>','bekommen|gekriegt','Haben + Partizip II + <b>bekommen</b>. Wer es erklärt hat, steht mit „von“: von Jonas.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">Dein Laptop fehlt noch. Selma findet das Formular. Es liegt seit einer Woche auf einem Tisch.</span> „Ärgerlich! Mit einer Unterschrift ___ der Laptop schon letzte Woche bestellt worden.“',['wäre','hätte','würde'],0,'Früher und nur gedacht, im Passiv → <b>wäre</b> … bestellt worden. Im Aktiv wäre es „hätte“: Wir <b>hätten</b> ihn bestellt.'],
+ ['<span class="ctx">Auch dein Benutzerkonto gibt es noch nicht. Selma schreibt der IT. Welcher Satz ist richtig und höflich?</span>',['Das Konto müsste heute noch einrichten werden.','Das Konto müsste heute noch eingerichtet werden.','Das Konto müsste heute noch eingerichtet worden.'],1,'müsste + Partizip II + <b>werden</b>: … müsste noch <b>eingerichtet werden</b>. „Worden“ steht nur zusammen mit einer Form von „sein“.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['<span class="ctx">Am Abend kommt eine offizielle Mail der Firma:</span> „Ihren Badge erhalten Sie in den nächsten Tagen per Post ___.“ <span class="ctx">(zustellen)</span>','zugestellt','„Erhalten“ ist die formelle Variante von „bekommen“. Auch hier steht am Ende das Partizip II: <b>zugestellt</b>.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Eine Freundin fragt: „Und, wie war dein erster Tag?“ Erzähl von deinem ersten Tag in einer Firma, in einem Kurs oder in einer neuen Wohnung: <b>Was hast du gezeigt, erklärt oder geschenkt bekommen?</b> Und <b>was hätte besser vorbereitet werden können?</b></p>',
+ zeit:45,
+ hilfe:['Am Morgen habe ich … gezeigt bekommen.','Dann habe ich … erklärt bekommen.','Leider war … noch nicht da.','… hätte vorher bestellt werden müssen.','Das müsste beim nächsten Mal …'],
+ muster:'Eigentlich richtig gut. Am Morgen habe ich das ganze Büro gezeigt bekommen, und alle waren sehr nett. Dann habe ich das System erklärt bekommen, aber ehrlich gesagt habe ich nur die Hälfte verstanden. Zum Mittagessen war ich sogar eingeladen. Nur mein Laptop war noch nicht da. Der hätte natürlich vorher bestellt werden müssen. Jetzt bekomme ich ihn morgen nach Hause geliefert, und so lange lese ich halt auf Papier.',
+ achte:'Steht nach „bekommen“ immer noch ein zweites Verb am Ende: gezeigt, erklärt, geliefert?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 99 — Zahlen & Trends</title>
+<title>Lektion 99 — Zahlen &amp; Trends</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>.zahl{font-size:1.9rem;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;line-height:1.1;margin:0!important}
+.bal{position:relative;height:18px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0} .bal i{display:block;height:100%;background:var(--c);border-radius:0 5px 5px 0}
+.bal b{position:absolute;top:0;bottom:0;width:2px;background:var(--bg)}
+#regler{width:100%;height:44px;margin:0;accent-color:var(--c2);cursor:pointer}
+.takt{display:flex;gap:3px} .takt i{width:9px;height:14px;border-radius:2px;background:var(--line);flex:none} .takt i.an{background:var(--c)} .takt i:nth-child(8){margin-left:7px}
+.diagramm{display:block;width:100%;max-width:440px;margin:12px auto 4px;font-size:14px;fill:var(--ink)} .diagramm .m{fill:var(--muted)} .diagramm path{fill:var(--c2)} .diagramm line{stroke:var(--line);stroke-width:1.5}</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,55 +20,98 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 99 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 99 · Sprechen im Büro</div>
+  <h1>Zahlen &amp; Trends</h1>
+  <p class="lead">„48,7 Prozent“ hört man und vergisst man. <span class="de">„Knapp die Hälfte“</span> versteht jeder sofort.
+  Heute machst du aus Zahlen Sätze.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> In der Sitzung hängt eine Grafik an der Wand, und deine Chefin fragt: „Und was heißt das jetzt?“
+    Danach kannst du eine Zahl runden, vergleichen und sagen, wohin sie geht. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Sag die Zahl, die man sich merkt</h2>
+    <p>Wie viele Gäste im Café zahlen mit dem Handy? Schieb den Regler langsam nach rechts und lies den Satz darunter mit. Achte auf die Stellen kurz vor und kurz nach der Hälfte.</p>
+    <label for="regler"><b>Von 100 Gästen zahlen so viele mit dem Handy:</b></label>
+    <input id="regler" type="range" min="0" max="100" value="48">
+    <div class="stage c2" id="bild" aria-live="polite" style="min-height:190px"></div>
+    <div class="big-rule" style="margin-top:14px"><b>knapp</b> = ein bisschen weniger · <b>gut</b> = ein bisschen mehr<br><b>rund</b> = ungefähr, egal in welche Richtung</div>
+    <div class="tip"><b>zahlt oder zahlen?</b> „Die Mehrheit der Gäste <b>zahlt</b> mit dem Handy“ und „Die Mehrheit der Gäste <b>zahlen</b> mit dem Handy“ sind beide richtig. Genauso bei „die Hälfte“ und „ein Drittel“.
+      Bei „40 Prozent der Gäste“ nimmst du am besten den Plural: Sie <b>zahlen</b>.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Wohin geht die Zahl?</h2>
+    <p>Letztes Jahr kamen 4 Prozent der Bestellungen aus dem Ausland, dieses Jahr sind es 5 Prozent. Drei Sätze dazu. Alle drei stimmen, aber sie klingen sehr verschieden:</p>
+    <table>
+      <tr><th>So sagst du es</th><th>Das misst du</th></tr>
+      <tr class="c4"><td>Der Anteil ist <mark>auf 5 Prozent</mark> gestiegen.</td><td><b>auf</b>: das Ergebnis. Dort steht die Zahl jetzt.</td></tr>
+      <tr class="c2"><td>Der Anteil ist <mark>um einen Prozentpunkt</mark> gestiegen.</td><td><b>um</b>: der Unterschied zwischen 4 % und 5 %.</td></tr>
+      <tr class="c3"><td>Der Anteil ist <mark>um 25 Prozent</mark> gestiegen.</td><td><b>um</b>: der Unterschied, verglichen mit vorher. Ein Viertel von 4 ist 1.</td></tr>
+    </table>
+    <p>Wo eine Zahl steht, sagst du mit <b>liegen bei</b>: Der Anteil <b>liegt bei</b> 5 Prozent.</p>
+
+    <h3>Große Sprünge haben eigene Verben</h3>
+    <table>
+      <tr><th>Rechnung</th><th>So sagst du es</th></tr>
+      <tr class="c1"><td style="white-space:nowrap">200 → 400</td><td>Die Zahl hat <mark>sich verdoppelt</mark>. · Es sind <b>doppelt so viele wie</b> vorher.</td></tr>
+      <tr class="c5"><td style="white-space:nowrap">200 → 600</td><td>Die Zahl hat <mark>sich verdreifacht</mark>.</td></tr>
+      <tr class="c6"><td style="white-space:nowrap">200 → 100</td><td>Die Zahl hat <mark>sich halbiert</mark>. · Es sind nur noch <b>halb so viele</b>.</td></tr>
+    </table>
+    <p><b>anderthalb</b> heißt 1½: Anderthalb Stunden sind neunzig Minuten.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Wie oft? Und wie schreibt man das hier?</h2>
+    <p>Jedes Kästchen ist ein Tag, zusammen sind es zwei Wochen.</p>
+    <table id="takte"></table>
+    <div class="tip"><b>zweiwöchentlich</b> = alle zwei Wochen. <b>zweiwöchig</b> = zwei Wochen lang: eine zweiwöchige Reise.</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Zahlen in der Schweiz:</b> Tausender trennt man oft mit einem Apostroph: <b>1’500 Franken</b>. Bei Preisen steht ein Punkt: <b>Fr. 12.50</b> oder <b>CHF 12.50</b>, gesprochen „zwölf Franken fünfzig“.
+      In Deutschland ist es umgekehrt: <b>1.500 €</b> sind tausendfünfhundert Euro, und beim Preis steht ein Komma: 12,50 €.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was heißt die Zahl?</h2>
+    <p>Rechne kurz im Kopf. Es geht ohne Taschenrechner.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt jedes Mal genau ein Wort.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Ist der Satz richtiges Deutsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: „Und was heißt das jetzt?“</h2>
+    <p>So viele Anfragen von Kunden hat euer Team bekommen. Im Mai kam die neue App, im Juni die ersten Korrekturen.</p>
+    <svg class="diagramm" viewBox="0 0 320 206" role="img" aria-label="Kundenanfragen pro Monat: Januar 400, Februar 390, März 480, April 610, Mai 800, Juni 600"></svg>
     <div id="partD"></div>
   </div>
 
   <div class="card">
     <h2><span class="n">E</span>Sprich selbst</h2>
+    <h3>1. Erklär die Grafik</h3>
     <div id="sprechen"></div>
+    <h3>2. Deine Woche in Zahlen</h3>
+    <div id="sprechen2"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir zehn krumme Zahlen. Ich sage sie mit knapp, gut oder rund.“</li>
+      <li>„Hier ist eine Grafik aus meiner Arbeit. Hör zu, wie ich sie in drei Sätzen erkläre.“</li>
+      <li>„Lies mir große Zahlen und Preise vor. Ich schreibe sie so, wie man es in der Schweiz macht.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +121,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=zahlen" class="los">🎯 um oder auf 5 Prozent? →</a>
+    <p class="auch">Passt auch: <a href="../games/training.html?t=steigen">steigen oder steigern?</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +129,25 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0100-architektur-besprechen.html">Architektur besprechen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0099-zahlen-und-trends-cheatsheet.html">Spickzettel: Zahlen &amp; Trends</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0099-zahlen-und-trends-cheatsheet.html">Spickzettel: Zahlen &amp; Trends</a> ·
+    <a href="0045-steigen-und-steigern.html">steigen und steigern</a> ·
+    <a href="0098-praesentieren-und-diskutieren.html">Präsentieren &amp; diskutieren</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-diagramm.pdf">Forum Wirtschaftsdeutsch — Diagramme beschreiben (PDF)</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/knapp">Duden — knapp</a> ·
+    <a href="https://www.duden.de/rechtschreibung/gut">Duden — gut</a> ·
+    <a href="https://www.duden.de/rechtschreibung/um_herum_vorbei_fuer">Duden — um</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Prozentpunkt">Duden — Prozentpunkt</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Mehrheit">Duden — Mehrheit</a> ·
+    <a href="https://grammis.ids-mannheim.de/fragen/3150">grammis — Verb nach „Mehrzahl“ und „Hälfte“</a> ·
+    <a href="https://www.dwds.de/wb/all">DWDS — alle zwei Jahre</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zweiwoechentlich">Duden — zweiwöchentlich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zweiwoechig">Duden — zweiwöchig</a> ·
+    <a href="https://www.srf.ch/news/schweiz/kostenvergleich-auto-bahn-auto-und-oeffentlicher-verkehr-was-kostet-wie-viel">SRF — Zahlen in der Schweiz (Beispiel)</a> ·
+    <a href="https://www.srf.ch/sendungen/kassensturz-espresso/services/espresso-aha/schlauer-i-d-wuche-franken-abkuerzung-fr-sfr-oder-chf-was-ist-korrekt">SRF — Fr. oder CHF?</a> ·
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-diagramm.pdf">Forum Wirtschaftsdeutsch — Diagramme (PDF)</a>.
     <br>Lektion 0099 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +158,76 @@
 <script>
 Aufwaermen('bild','detektiv');
 
+// Regler: aus 0 bis 100 Prozent wird ein Satz mit knapp, gut oder rund
+const BRUCH=[[10,'ein Zehntel',1],[20,'ein Fünftel',1],[25,'ein Viertel',1],[100/3,'ein Drittel',1],[40,'40 Prozent'],[50,'die Hälfte',1],[60,'60 Prozent'],[200/3,'zwei Drittel'],[75,'drei Viertel'],[80,'80 Prozent'],[90,'90 Prozent']];
+function gesagt(p){   // [Wort davor, Menge, Verb im Singular?]
+  if(p<3) return p?['fast','niemand',1]:['','niemand',1];
+  if(p<5) return ['nur',p+' Prozent'];
+  if(p>97) return p<100?['fast','alle']:['','alle'];
+  const b=BRUCH.reduce((x,y)=>Math.abs(y[0]-p)<Math.abs(x[0]-p)?y:x), d=p-b[0];
+  if(Math.abs(d)<.5) return ['',b[1],b[2]];
+  return Math.abs(d)<=2?[d<0?'knapp':'gut',b[1],b[2]]:['rund',5*Math.round(p/5)+' Prozent'];
+}
+const WARUM={knapp:'knapp: ein bisschen weniger',gut:'gut: ein bisschen mehr',rund:'rund: ungefähr so viel',nur:'nur: Das ist wenig.',fast:'fast: nicht ganz'};
+function zeig(){
+  const p=+$('regler').value, [vor,menge,eins]=gesagt(p), wer=/niemand|alle/.test(menge)?'':' der Gäste', satz=(vor?vor+' ':'')+menge, gross=satz[0].toUpperCase()+satz.slice(1);
+  $('bild').innerHTML='<p class="zahl">'+p+' %</p><div class="bal" aria-hidden="true"><i style="width:'+p+'%"></i><b style="left:25%"></b><b style="left:50%"></b><b style="left:75%"></b></div>'+
+    '<p class="s"><mark>'+gross+'</mark>'+wer+' '+(eins?'zahlt':'zahlen')+' mit dem Handy.</p><p class="job">'+(WARUM[vor]||'Die Zahl passt fast genau.')+'</p>';
+}
+$('regler').addEventListener('input',zeig); zeig();
+
+// Zwei Wochen als vierzehn Kästchen
+$('takte').innerHTML='<tr><th>So sagst du es</th><th>So sieht es aus</th></tr>'+[
+ ['c1','jeden Tag','täglich',t=>1],['c2','jeden zweiten Tag','alle zwei Tage',t=>t%2===0],['c3','zweimal pro Woche','zweimal die Woche',t=>t%7===1||t%7===3],['c4','alle zwei Wochen','jede zweite Woche',t=>t===2]
+].map(z=>'<tr class="'+z[0]+'"><td><mark>'+z[1]+'</mark><br><span class="en">= '+z[2]+'</span></td><td><div class="takt" aria-hidden="true">'+Array.from({length:14},(_,t)=>'<i'+(z[3](t)?' class="an"':'')+'></i>').join('')+'</div></td></tr>').join('');
+
+// Säulen: Anfragen pro Monat
+document.querySelector('.diagramm').innerHTML='<text class="m" x="2" y="14">Kundenanfragen pro Monat</text>'+[['Jan.',400],['Feb.',390],['März',480],['April',610],['Mai',800],['Juni',600]].map(([m,n],i)=>{
+  const x=12+i*52, h=n/800*130, y=180-h; return '<path d="M'+x+' 180V'+(y+4)+'q0-4 4-4h24q4 0 4 4V180z"/><text x="'+(x+16)+'" y="'+(y-6)+'" text-anchor="middle" font-weight="700">'+n+'</text><text class="m" x="'+(x+16)+'" y="198" text-anchor="middle">'+m+'</text>'; }).join('')+'<line x1="2" x2="318" y1="180" y2="180"/>';
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Von 100 Leuten im Haus haben 48 ein Velo. Wie sagst du das kurz?',['knapp die Hälfte','gut die Hälfte','rund ein Drittel'],0,'48 ist ein bisschen weniger als 50 → <b>knapp</b> die Hälfte.'],
+ ['„Die Sitzung hat gut zwei Stunden gedauert.“ Wie lange war das ungefähr?',['1 Stunde 50 Minuten','genau 2 Stunden','2 Stunden 10 Minuten'],2,'<b>gut</b> zwei Stunden = ein bisschen mehr als zwei Stunden. Mit „gut“ sagst du hier nicht, dass es schön war.'],
+ ['Die Miete war 2’000 Franken. Jetzt ist sie 2’100 Franken.',['Sie ist auf 5 Prozent gestiegen.','Sie ist um 5 Prozent gestiegen.','Sie ist um 2’100 Franken gestiegen.'],1,'Der Unterschied ist 100 Franken, das sind 5 Prozent von 2’000 → <b>um</b>. Das Ergebnis: <b>auf</b> 2’100 Franken.'],
+ ['Letztes Jahr fuhren 4 Prozent der Firmenautos mit Strom, jetzt sind es 8 Prozent. Welcher Satz stimmt?',['Der Anteil ist auf 4 Prozent gestiegen.','Der Anteil hat sich verdoppelt.','Der Anteil ist um 8 Prozentpunkte gestiegen.'],1,'8 ist zweimal 4 → <b>sich verdoppeln</b>. Oder: um vier Prozentpunkte, von 4 auf 8.'],
+ ['Ein Online-Shop aus Deutschland schreibt „1.500 €“. Wie viel ist das?',['tausendfünfhundert Euro','ein Euro fünfzig','fünfzehn Euro'],0,'In Deutschland trennt der Punkt die Tausender. In der Schweiz sieht man dafür oft 1’500.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Der Anteil der Velos ___ in unserer Straße bei 30 Prozent. <span class="ctx">(liegen)</span>','liegt|lag','<b>liegen bei</b> + Zahl: Dort steht der Wert. Das Subjekt ist „der Anteil“, also Singular.'],
+ ['Die Zahl der Gäste ist von 200 ___ 250 gestiegen.','auf','von … <b>auf</b> …: Start und Ergebnis.'],
+ ['Das Abo ist billiger geworden, von 60 auf 50 Franken. Der Preis ist also ___ 10 Franken gesunken.','um','10 Franken ist der Unterschied → <b>um</b>.'],
+ ['Wir treffen uns am 3., am 17. und am 31. Mai, also alle ___ Wochen. <span class="ctx">(die Zahl)</span>','zwei|2','<b>alle zwei Wochen</b> = jede zweite Woche.'],
+ ['Letzte Woche gab es 40 Fehler, diese Woche nur noch 20. Die Zahl hat sich ___.','halbiert','<b>sich halbieren</b>: Es sind nur noch halb so viele.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Der Newsletter kommt jede zwei Wochen.',false,'<b>Falsch.</b> <b>alle zwei</b> Wochen oder <b>jede zweite</b> Woche. „Jede“ steht mit dem Singular.'],
+ ['Die Zahl der Anmeldungen hat verdoppelt.',false,'<b>Falsch.</b> Die Zahl hat <b>sich</b> verdoppelt. Ohne „sich“ brauchst du jemanden, der etwas tut: Die Firma hat den Preis verdoppelt.'],
+ ['Die Mehrheit der Mitarbeitenden sind dafür.',true,'<b>Richtig.</b> Und auch „ist dafür“ ist richtig. Das Verb kann zu „die Mehrheit“ oder zu „die Mitarbeitenden“ passen.'],
+ ['Nach anderthalb Stunden waren wir fertig.',true,'<b>Richtig.</b> anderthalb = eineinhalb, hier also neunzig Minuten.']
+]);
+
+mc('partD',[
+ ['Schau auf den Juni. Welcher Satz stimmt?',['Die Zahl ist auf 200 gesunken.','Die Zahl ist um 600 gesunken.','Die Zahl ist um 200 gesunken.'],2,'Von 800 auf 600: Der Unterschied ist 200 → <b>um 200</b>, <b>auf 600</b>.']
+]);
+wr('partD',[
+ ['Im Februar waren es ___ 400 Anfragen. <span class="ctx">(ein bisschen weniger · ein Wort)</span>','knapp|fast|beinahe|nahezu','390 ist ein bisschen weniger als 400 → <b>knapp</b> 400. „Fast 400“ geht auch.'],
+ ['Von Januar bis Mai hat sich die Zahl der Anfragen ___.','verdoppelt','400 → 800: <b>sich verdoppeln</b>. Hier fällt der Satz viel stärker auf als die zwei Zahlen.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Vergleich den April mit dem Januar. Was stimmt?',['Es waren rund 50 Prozent mehr.','Es waren gut doppelt so viele.','Es waren rund 200 Prozent mehr.'],0,'Die Hälfte von 400 ist 200, und 400 + 200 = 600. 610 liegt gleich daneben → <b>rund 50 Prozent mehr</b>.'],
+ ['Deine Chefin sagt: „Bitte in einem Satz.“ Was antwortest du?',['„400, 390, 480, 610, 800 und zuletzt 600.“','„Bis Mai doppelt so viele, seitdem ein Viertel weniger.“','„Im Mai ist die Zahl um 800 auf 600 gestiegen.“'],1,'Zwei Bewegungen, zwei Vergleiche. Von 800 auf 600 ist genau <b>ein Viertel weniger</b>. Die einzelnen Zahlen stehen ja schon an der Wand.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{auftrag:'<p>Schau auf die Grafik oben. <b>Erklär sie deinem Team</b> in vier bis fünf Sätzen: Worum geht es? Was ist bis Mai passiert, und warum? Was war im Juni? Benutz <b>knapp, gut oder rund</b> und mindestens einmal <b>um</b> oder <b>auf</b>.</p>',zeit:45,
+ hilfe:['Hier sieht man …','Am Anfang lagen wir bei …','Bis Mai hat sich …','Im Juni ist die Zahl um … auf …','Das liegt an …'],
+ muster:'Hier sieht man, wie viele Anfragen wir pro Monat bekommen haben. Am Anfang lagen wir bei rund vierhundert. Dann ging es nach oben, und bis Mai hat sich die Zahl verdoppelt, auf achthundert. Das liegt natürlich an der neuen App. Im Juni waren es wieder ein Viertel weniger, also sechshundert. Das ist schon besser, aber immer noch gut die Hälfte mehr als im Februar. Ich denke, im Juli sehen wir, ob die Korrekturen wirklich helfen.',
+ achte:'Hast du verglichen, statt alle sechs Zahlen vorzulesen?'});
+sprich('sprechen2',{auftrag:'<p>Jemand fragt dich beim Mittagessen, wie deine Woche aussieht. <b>Erzähl ungefähr, ohne genaue Zahlen:</b> Wie oft bist du im Büro? Wie lange dauert dein Weg? Wie viel Zeit sitzt du in Sitzungen? Was machst du nur alle zwei Wochen?</p>',zeit:30,
+ hilfe:['… Mal pro Woche','knapp / gut eine … Stunde','rund ein Drittel meiner Zeit','jeden zweiten …','alle zwei Wochen'],
+ muster:'Also, im Büro bin ich dreimal pro Woche, meistens Dienstag bis Donnerstag. Der Weg dauert eine knappe halbe Stunde, das geht. Ich sitze schon viel in Sitzungen, so rund ein Drittel der Zeit. Sport mache ich jeden zweiten Tag, na ja, wenn es gut läuft. Und alle zwei Wochen treffe ich abends ein paar Leute zum Kochen.',
+ achte:'Hast du mindestens dreimal ungefähr gesprochen, mit knapp, gut oder rund?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

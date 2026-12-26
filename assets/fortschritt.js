@@ -22,10 +22,11 @@ const GENUG=8, FENSTER=12, WACKELT=.7;   // rules of the recommendations, see em
 // Page and name of the games. Lessons and practice stops are named by the hub (or games/data/training/index.js in the report).
 const SPIELE={'karten:dativ':['Wem oder wen?','dativ.html'],'karten:endungen':['Endungs-Trainer','endungen.html'],'karten:gender':['Der · Die · Das','gender.html'],'karten:perfekt':['Perfekt & Präteritum','perfekt.html'],
   'karten:verbprep':['Verben + Präpositionen','verb-prepositions.html'],'karten:konnektoren':['Konnektoren','konnektoren.html'],'karten:verbs':['Verb-Labor','verbs.html'],
-  'karten:redemittel':['Redemittel fürs Büro','redemittel.html'],'karten:schweiz':['Schweiz-Wortschatz','schweiz.html'],'karten:adjektive':['Adjektive & falsche Freunde','adjektive.html'],
+  'karten:redemittel':['Redemittel fürs Büro','redemittel.html'],'karten:schweiz':['Schweiz-Wortschatz','schweiz.html'],'karten:adjektive':['Adjektive & falsche Freunde','adjektive.html'],'karten:kleinewoerter':['Kleine Wörter','kleine-woerter.html'],
   'spiel:zeitmaschine':['Zeitmaschine','zeitmaschine.html'],'spiel:modalverben':['Modal-Mischpult','modalverben.html'],'spiel:satzbau':['Satzbau','satzbau.html'],'spiel:tresor':['Verb-Tresor','tresor.html'],
   'spiel:diktat':['Ganz Ohr','diktat.html'],'spiel:blitz':['Artikel-Blitz','blitz.html'],'spiel:challenge':['Tages-Challenge','challenge.html'],'spiel:codereview':['Code-Review auf Deutsch','codereview.html'],
-  'spiel:story':['Entscheide dich!','story.html'],'spiel:woertle':['Wörtle','woertle.html']};
+  'spiel:story':['Entscheide dich!','story.html'],'spiel:woertle':['Wörtle','woertle.html'],
+  'spiel:reden':['Redezeit','reden.html']};   // speaking: only the learner's own verdict, so this source never gets a record; see the head of the script in games/reden.html
 
 const zwei=n=>String(n).padStart(2,'0'), istObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o), zahl=n=>Number.isFinite(+n)?+n:0;
 const tag=(d=new Date())=>d.getFullYear()+'-'+zwei(d.getMonth()+1)+'-'+zwei(d.getDate());

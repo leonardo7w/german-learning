@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 93 — Konflikt & Entschuldigung</title>
+<title>Lektion 93 — Konflikt &amp; Entschuldigung: klären, entschuldigen, einigen</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.rede p{margin:.6em 0} .rede .an{color:var(--muted)} #szene1,#szene2{min-height:0}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +17,95 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 93 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 93 · Gespräche im Alltag</div>
+  <h1>So war das nicht gemeint</h1>
+  <p class="lead">Die Nachbarin ist sauer, der Kollege antwortet nur noch mit „ok“. Aus so einer Situation kommst du mit <span class="de">drei Schritten</span> heraus, wenn du keinen davon überspringst.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du klärst ein Missverständnis, ohne jemandem die Schuld zu geben. Du entschuldigst dich so, dass die andere Person es dir glaubt.
+    Und am Schluss schlägst du etwas vor, womit beide leben können. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: klären, entschuldigen, einigen</h2>
+    <h3>Mit der Nachbarin im Treppenhaus</h3>
+    <p class="en">„Gestern war es bei Ihnen bis Mitternacht laut!“ Tippe die drei Schritte der Reihe nach an.</p>
+    <div class="trip" id="trip1" role="group" aria-label="Schritt wählen, Nachbarin"></div>
+    <div class="stage rede" id="szene1" aria-live="polite"></div>
+    <h3>Mit dem Kollegen nach der Arbeit</h3>
+    <p class="en">„Warum steht die Präsentation nicht im Ordner? Ich musste ohne Folien reden!“</p>
+    <div class="trip" id="trip2" role="group" aria-label="Schritt wählen, Kollege"></div>
+    <div class="stage rede" id="szene2" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Erst klären:</b> Was ist passiert?<br><b>Dann entschuldigen:</b> Was war mein Teil?<br><b>Dann einigen:</b> Was machen wir ab jetzt?</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier kleine Wörter, die alles ändern</h2>
+
+    <h3>1. du oder wir</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">SCHULD VERTEILEN</span><p class="s"><mark>Du hast mich</mark> falsch verstanden.</p><p class="en">Das heißt: Der Fehler liegt bei dir. Meistens geht der Streit dann weiter.</p></div>
+      <div class="c1"><span class="pill">KLÄREN</span><p class="s">Da <mark>haben wir uns</mark> missverstanden.</p><p class="en">Ein Missverständnis gehört beiden. Danach könnt ihr nachschauen, wo es entstanden ist.</p></div>
+    </div>
+
+    <h3>2. nie oder gestern</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">VORWURF</span><p class="s"><mark>Nie</mark> sagst du mir Bescheid!</p><p class="en">Mit „nie“ und „immer“ sucht die andere Person sofort ein Gegenbeispiel.</p></div>
+      <div class="c1"><span class="pill">KONKRET</span><p class="s"><mark>Gestern</mark> habe ich vergeblich auf dich gewartet.</p><p class="en">Ein Tag, eine Sache. Darüber kann man reden.</p></div>
+    </div>
+
+    <h3>3. aber oder Punkt</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">AUSREDE</span><p class="s">Es tut mir leid, <mark>aber</mark> ich hatte viel zu tun.</p><p class="en">Das „aber“ macht den ersten Teil kaputt. Hängen bleibt nur die Ausrede.</p></div>
+      <div class="c1"><span class="pill">ENTSCHULDIGUNG</span><p class="s">Es tut mir leid<mark>.</mark> Ich hatte es versprochen und dann vergessen.</p><p class="en">Hier nennst du deinen Fehler. Warum es so kam, kannst du später erzählen.</p></div>
+    </div>
+
+    <h3>4. wenn oder dass</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">HALB</span><p class="s">Es tut mir leid, <mark>wenn</mark> du dich geärgert hast.</p><p class="en">Das klingt, als wärst du nicht sicher, ob überhaupt etwas passiert ist.</p></div>
+      <div class="c1"><span class="pill">GANZ</span><p class="s">Es tut mir leid, <mark>dass</mark> ich dich unterbrochen habe.</p><p class="en">Nach „dass“ steht, was du selbst getan hast.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Sätze für jeden Schritt</h2>
+    <table>
+      <tr><th>Schritt</th><th>Das kannst du sagen</th></tr>
+      <tr class="c2"><td><mark>klären</mark></td><td>Wie hast du das gemeint?<br>Ich habe das so verstanden, dass …<br>So war das nicht gemeint.</td></tr>
+      <tr class="c3"><td><mark>entschuldigen</mark></td><td>Ich möchte mich <b>bei dir für</b> gestern entschuldigen.<br>Das war mein Fehler.<br>Ich hätte dir Bescheid sagen sollen.</td></tr>
+      <tr class="c5"><td><mark>einigen</mark></td><td>Wie wäre es, wenn wir uns abwechseln?<br>Können wir uns <b>darauf</b> einigen, <b>dass</b> …?<br>Da komme ich dir gern entgegen.</td></tr>
+      <tr class="c1"><td><mark>annehmen</mark></td><td>Schon gut. · Ist vergessen. · Schwamm drüber! <span class="en">(locker)</span></td></tr>
+    </table>
+    <p class="en">Achte auf die festen Verbindungen: sich entschuldigen <b>bei</b> + Dativ <b>für</b> + Akkusativ · sich einigen <b>auf</b> + Akkusativ · <b>jemandem</b> entgegenkommen.</p>
+    <div class="tip">🇨🇭 <b>Streit um Lärm?</b> Vielerorts gilt von 22 bis 6 Uhr Nachtruhe, an den meisten Orten auch eine Mittagsruhe von 12 bis 13 Uhr. Genaues steht in der Hausordnung.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welcher Satz hilft weiter?</h2>
+    <p>Stell dir vor, du bekommst den Satz selbst zu hören.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt immer ein kleines, wichtiges Wort.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Hier geht es um die Grammatik: richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Ein Satz in der Sitzung</h2>
+    <p>In der Sitzung sagst du: „Das Konzept von Dario ist noch nicht fertig.“ Du meinst damit nur, dass ihr noch eine Woche braucht. Danach schreibt Dario:
+      „Danke, dass du mich vor dem ganzen Team schlecht aussehen lässt.“</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +117,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Du bist mein Nachbar, und mein Velo steht dir im Weg. Fang an und sei ruhig ein bisschen sauer.“</li>
+      <li>„Ich entschuldige mich, und du sagst mir ehrlich, ob du mir glaubst.“</li>
+      <li>„Gib mir fünf Vorwürfe mit ‚immer‘ oder ‚nie‘. Ich mache daraus konkrete Sätze.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +136,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0094-schweizerdeutsch-verstehen.html">Schweizerdeutsch verstehen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0093-konflikt-und-entschuldigung-cheatsheet.html">Spickzettel: Konflikt &amp; Entschuldigung</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0093-konflikt-und-entschuldigung-cheatsheet.html">Spickzettel: Konflikt &amp; Entschuldigung</a> ·
+    <a href="0071-gefuehle-und-reaktionen.html">Gefühle &amp; Reaktionen</a> ·
+    <a href="0097-feedback-geben.html">Feedback geben</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.srf.ch/wissen/gesundheit/sorry-und-aexguesi-richtig-entschuldigen">SRF — Sorry und Äxgüsi: Richtig entschuldigen</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.srf.ch/wissen/gesundheit/sorry-und-aexguesi-richtig-entschuldigen">SRF — was eine gute Entschuldigung ausmacht</a> ·
+    <a href="https://www.srf.ch/radio-srf-1/kommunikation-weg-mit-dem-unwort-aber">SRF — was „aber“ mit einem Satz macht</a> ·
+    <a href="https://www.duden.de/rechtschreibung/entschuldigen">Duden — sich entschuldigen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/leidtun">Duden — leidtun</a> ·
+    <a href="https://www.duden.de/rechtschreibung/einigen">Duden — sich einigen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/entgegenkommen">Duden — entgegenkommen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Schwamm">Duden — Schwamm drüber!</a> ·
+    <a href="https://www.ch.ch/de/wohnen/miete/larm--mangel--mietzins/">ch.ch — Lärm und Ruhezeiten</a>.
     <br>Lektion 0093 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +159,57 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Zwei Szenen, jede mit denselben drei Schritten
+const rede=(an,ich)=>'<p class="an">'+an+'</p><p><b>'+ich+'</b></p>';
+steps('trip1','szene1',[
+ ['c2','klären',rede('Zuerst willst du verstehen, was los war.','„Gestern? Ja, wir hatten Besuch. {Konnten Sie nicht schlafen?}“')+'<p class="an">„Nein, mein Wecker klingelt um fünf.“</p>'],
+ ['c3','entschul\u00ADdigen',rede('Dann nennst du deinen Teil, ohne Ausrede.','„Das {tut mir leid}. {Ich hätte Sie vorher fragen sollen.}“')+'<p class="an">„Ja, das wäre nett gewesen.“</p>'],
+ ['c5','einigen',rede('Am Schluss schaut ihr nach vorn.','„{Wie wäre es, wenn} ich Ihnen nächstes Mal eine Woche vorher Bescheid sage? Und ab zehn machen wir die Fenster zu.“')+'<p class="an">„Einverstanden.“</p>']
+]);
+steps('trip2','szene2',[
+ ['c2','klären',rede('Ihr habt etwas Verschiedenes verstanden. Das sagst du, ohne Schuld zu verteilen.','„Oh. {Ich habe das so verstanden, dass} du die Folien selbst hochlädst. {Da haben wir uns missverstanden.}“')],
+ ['c3','entschul\u00ADdigen',rede('Auch bei einem Missverständnis gibt es meistens etwas, das du besser machen konntest.','„{Es tut mir leid, dass} du ohne Folien dastandst. {Ich hätte kurz nachfragen sollen.}“')],
+ ['c5','einigen',rede('Eine kleine, klare Regel ist besser als ein großes Versprechen.','„{Können wir uns darauf einigen, dass} wir am Ende jeder Sitzung aufschreiben, wer was macht?“')]
+]);
+
 Aufwaermen('ausreisser','fehler');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Dein Kollege steht seit zehn Uhr im Sitzungszimmer. Du hattest elf Uhr notiert.',['Du hast ganz sicher elf Uhr gesagt, das weiß ich noch genau.','Immer änderst du alles in der letzten Minute.','Da haben wir uns wohl missverstanden, ich hatte elf Uhr notiert.'],2,'„Wir haben uns missverstanden“ gibt niemandem die Schuld. „Das weiß ich genau“ und „immer“ machen aus einer Uhrzeit einen Streit.'],
+ ['Du hast das Mittagessen mit einer Freundin vergessen. Welche Entschuldigung klingt ehrlich?',['Es tut mir leid, aber mein Kalender war wieder mal falsch.','Es tut mir leid, dass ich nicht gekommen bin.','Es tut mir leid, wenn dich das gestört hat.'],1,'Nach <b>dass</b> steht, was du getan hast. „Aber“ schiebt die Schuld weg, und „wenn“ tut so, als wäre vielleicht gar nichts gewesen.'],
+ ['In der Waschküche gibt es Streit um den Montag. Welcher Satz ist ein Kompromiss?',['Wie wäre es, wenn wir uns jede Woche abwechseln?','Der Montag war schon immer mein Waschtag, das wissen alle.','Dann wasche ich meine Sachen eben woanders.'],0,'Bei einem Kompromiss bekommt <b>jeder einen Teil</b>. Der zweite Satz lässt nichts übrig, der dritte gibt beleidigt auf.'],
+ ['Jemand sagt zu dir: „Entschuldige, das war dumm von mir.“ Du bist nicht mehr böse.',['Gern geschehen.','Schon gut, ist vergessen.','Das will ich auch hoffen!'],1,'Mit <b>Schon gut</b> nimmst du die Entschuldigung an. „Gern geschehen“ antwortest du auf „danke“, und der dritte Satz klingt noch sauer.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Ich möchte mich ___ Ihnen entschuldigen, Frau Roth.“ <span class="ctx">(eine Präposition)</span>','bei','sich entschuldigen <b>bei</b> einer Person (Dativ) <b>für</b> eine Sache (Akkusativ).'],
+ ['„Es tut mir leid, ___ ich deinen Geburtstag vergessen habe.“','dass','leidtun + <b>dass</b>: Danach nennst du, was du getan hast.'],
+ ['„Ich habe das nicht böse ___!“ <span class="ctx">(meinen)</span>','gemeint','meinen – meinte – hat <b>gemeint</b>. So erklärst du, dass du niemanden verletzen wolltest.'],
+ ['„Können wir uns ___ einigen, dass die Tür nachts zu bleibt?“ <span class="ctx">(da + Präposition)</span>','darauf','sich einigen auf → vor einem dass-Satz steht <b>darauf</b>.'],
+ ['„Ich hätte dich vorher fragen ___.“ <span class="ctx">(= Es war falsch, dass ich nicht gefragt habe.)</span>','sollen|müssen','hätte + Infinitiv + <b>sollen</b>: So sagst du, was besser gewesen wäre.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Hast du dich schon an deiner Schwester entschuldigt?',false,'<b>Falsch.</b> Richtig ist <b>bei</b>: Hast du dich schon bei deiner Schwester entschuldigt?'],
+ ['Wir haben uns auf einen Termin im Mai geeinigt.',true,'<b>Richtig.</b> sich einigen <b>auf</b> + Akkusativ: auf einen Termin.'],
+ ['Kannst du mir beim Preis ein bisschen entgegenkommen?',true,'<b>Richtig.</b> Entgegenkommen steht mit <b>Dativ</b>: Du kommst mir entgegen.'],
+ ['Es tut mir leid, dass ich habe dich nicht zurückgerufen.',false,'<b>Falsch.</b> Im dass-Satz steht das Verb am Ende: … dass ich dich nicht zurückgerufen <b>habe</b>.']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Was hat Dario gehört?',['Du hast sein Konzept noch nicht einmal gelesen.','Du brauchst eine Woche mehr Zeit.','Du hast ihm vor allen die Schuld gegeben.'],2,'Du hast „noch nicht fertig“ gesagt, Dario hat „Dario ist zu langsam“ gehört. Genau dieser Unterschied ist das <b>Missverständnis</b>.'],
+ ['Schritt eins ist klären. Welche Antwort schickst du?',['Das kam wohl anders an, als ich es gemeint habe. Hast du kurz Zeit?','Du bist aber empfindlich, das war doch nur ein einziger Satz.','Das Konzept ist aber wirklich noch nicht fertig, oder?'],0,'Du sagst, dass es ein Missverständnis ist, und willst <b>reden</b>. Die anderen beiden Antworten verteidigen dich nur.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['Ihr trefft euch in der Küche. „Es tut mir leid, dass ich deinen Namen vor allen genannt ___.“ <span class="ctx">(haben)</span>','habe','Der dass-Satz nennt deinen Teil, und das Verb steht am Ende: … genannt <b>habe</b>.']]);
+mc('partD',[
+ ['Dario sagt: „Ist okay. Aber sprich so etwas bitte zuerst mit mir ab.“ Welche Antwort passt?',['Dazu hatte ich heute Morgen leider keine Zeit, das weißt du doch.','Abgemacht. Vor der nächsten Sitzung rufe ich dich kurz an.','Dann sage ich in den Sitzungen eben gar nichts mehr.'],1,'<b>Abgemacht</b> heißt: So machen wir es. Dazu ein kleiner, konkreter Plan, und die Sache ist erledigt.'],
+ ['Eine dieser drei Nachrichten nimmt die Entschuldigung gleich wieder zurück. Welche?',['Tut mir leid wegen vorhin, das war unüberlegt von mir.','Tut mir leid, ich hätte dich zuerst fragen sollen.','Tut mir leid, aber du hättest auch etwas sagen können.'],2,'Nach dem <b>aber</b> ist plötzlich wieder die andere Person schuld.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Am Sonntag um halb eins hast du ein Regal aufgehängt und dabei gebohrt. Am Abend triffst du deinen Nachbarn. Er sagt: „Am Sonntag hätte ich gern meine Ruhe!“</p><p><b>Antworte ihm in drei Schritten: klären, entschuldigen, einigen.</b></p>',zeit:45,
+ hilfe:['Oh, waren Sie …?','Das tut mir leid, ich …','Ich hätte …','Wie wäre es, wenn …?','Wann passt es Ihnen …?'],
+ muster:'Oh je, waren Sie zu Hause? Ich habe ein Regal aufgehängt und überhaupt nicht auf die Uhr geschaut. Das tut mir leid, Herr Meier, am Sonntag über Mittag geht das natürlich nicht. Das hätte ich wissen müssen. Ich habe leider noch zwei Löcher vor mir. Wie wäre es, wenn ich das morgen nach der Arbeit mache, so gegen sechs? Dann haben Sie am Wochenende Ihre Ruhe.',
+ achte:'Hast du dich entschuldigt, ohne „aber“ zu sagen? Und kam am Schluss ein konkreter Vorschlag?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

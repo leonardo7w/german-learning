@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel — Redezeit (Sprechen gegen die Uhr)</title>
+<link rel="stylesheet" href="../assets/schrift.css">
+<link rel="stylesheet" href="../assets/farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  [tabindex="-1"]:focus{outline:none;}
+  .panel .skip{min-height:44px;} .say{min-height:44px;margin-top:0;}
+  /* start */
+  .konto{display:flex;align-items:center;gap:12px;margin:16px 0 0;} .konto>span:first-child{font-size:1.9rem;line-height:1;}
+  .konto b{font-size:1.25rem;line-height:1.3;} .konto small{display:block;font-size:.88rem;color:var(--muted);}
+  .themen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;} @media (min-width:640px){.themen{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  .thema{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--field,#fff);text-align:left;font-weight:700;line-height:1.3;cursor:pointer;}
+  .thema:hover,.karte:hover,.zeile:hover{border-color:var(--accent);} .thema i{font-style:normal;font-size:1.3rem;line-height:1.2;} .thema small{margin-top:auto;font-size:.82rem;font-weight:600;color:var(--muted);}
+  .alle{margin-top:16px;} .alle summary,.so summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;} .alle summary::before,.so summary::before{content:"▸";margin-right:8px;} .alle[open] summary::before,.so[open] summary::before{content:"▾";}
+  .alle h3{margin:14px 0 6px;font-size:.95rem;}
+  .zeile{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;background:var(--field,#fff);text-align:left;cursor:pointer;line-height:1.35;}
+  .zeile span{flex:1;min-width:0;} .zeile small{flex:none;font-size:.82rem;color:var(--muted);}
+  .so p{margin:.5em 0;} .werk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:12px;}
+  /* round */
+  .stufen{display:flex;gap:6px;list-style:none;margin:4px 0 14px;padding:0;} .stufen li{flex:1;min-width:0;text-align:center;font-size:.82rem;font-weight:700;padding:5px 2px;border-radius:8px;background:var(--off,#e9ecf5);color:var(--muted2,#5b6172);line-height:1.3;}
+  .stufen .war{background:var(--good-bg);color:var(--good-ink,#155e34);} .stufen .ist{background:var(--accent);color:var(--on,#fff);}
+  .regel{background:var(--tip,#fffaf0);border:1px solid var(--tip-line,#ecdca0);border-radius:12px;padding:10px 14px;margin-bottom:14px;line-height:1.45;} .regel>small{display:block;font-size:.82rem;font-weight:700;color:var(--tip-ink,#6b5a2a);}
+  .regel p{margin:2px 0 0;font-size:1.08rem;} .regel i{display:block;color:var(--muted);font-size:.92rem;margin-top:3px;} .regel .wahl{display:flex;flex-wrap:wrap;gap:0 18px;margin:2px 0 -6px;} .regel .skip{color:var(--accent);}
+  .panel h2.gross{font-size:1.25rem;line-height:1.3;margin:0 0 8px;}
+  .karte{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 14px;margin-bottom:9px;border:1.5px solid var(--edge,#c3cbe0);border-radius:12px;background:var(--field,#fff);text-align:left;cursor:pointer;box-shadow:0 2px 0 var(--line2,#d9deec);line-height:1.35;touch-action:manipulation;}
+  .karte>i{flex:none;font-style:normal;font-size:1.7rem;width:1.3em;text-align:center;} .karte span{flex:1;min-width:0;overflow-wrap:anywhere;} .karte b{display:block;font-size:1.08rem;} .karte small{font-size:.85rem;color:var(--muted);} .karte em{font-style:normal;font-weight:700;color:var(--warm);}
+  .karte.zu{border-style:dashed;box-shadow:none;}
+  /* task */
+  .art0{font-size:.85rem;font-weight:700;color:var(--warm);} .sp-auf h2{font-size:1.35rem;line-height:1.25;margin:2px 0 8px;} .sp-auf p{margin:0 0 10px;font-size:1.05rem;line-height:1.5;}
+  .sagt{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;} .sagt>i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.4rem;background:var(--info,#eef3fb);border:1px solid var(--line);}
+  .sagt>div{min-width:0;background:var(--soft,#f3f5fb);border-radius:4px 16px 16px 16px;padding:8px 14px 10px;font-size:1.05rem;line-height:1.45;} .sagt small{display:block;font-size:.85rem;font-weight:700;color:var(--accent);} .sagt button{margin-top:8px;min-height:44px;}
+  .tabu{border:2px solid var(--edge,#c3cbe0);border-radius:14px;padding:12px;text-align:center;margin:0 0 12px;} .tabu strong{display:block;font-size:1.6rem;line-height:1.3;} .tabu small{font-size:.85rem;color:var(--muted);}
+  .tabu div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;} .tabu s{padding:4px 12px;border-radius:8px;background:var(--bad-bg);color:var(--bad-ink,#922);font-weight:700;}
+  .panel .sp summary{padding:12px 0;} .panel [data-sag]{min-height:44px;}
+  .danach{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);} .danach p{margin:0 0 6px;} .danach .haken{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);text-align:left;cursor:pointer;font-weight:600;}
+  .haken i{flex:none;width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--edge,#9aa6c4);border-radius:6px;font-style:normal;font-weight:800;line-height:1;} .haken[aria-pressed=true]{border-color:var(--good);} .haken[aria-pressed=true] i{background:var(--good);border-color:var(--good);color:var(--on,#fff);}
+  /* end */
+  .fazit{list-style:none;margin:16px 0 0;padding:0;text-align:left;} .fazit li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);line-height:1.4;} .fazit small{display:block;font-size:.88rem;color:var(--muted);}
+  @media (prefers-reduced-motion:no-preference){ @keyframes rein{from{opacity:0;transform:translateY(10px) rotate(-1deg)}} .karte{animation:rein .3s both;} .karte:nth-of-type(2){animation-delay:.08s} .karte:nth-of-type(3){animation-delay:.16s} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../assets/fortschritt.js?v=6"></script>
+<script src="../assets/sprechen.js?v=1"></script>
+<script src="engine.js?v=18"></script>
+<script src="data/reden.js?v=18"></script>
+<script>
+/* „Redezeit“: the learner speaks, compares with a model answer and judges the talk. No machine grades anything, and nothing here may look as if one did.
+   Round: three turns, one card per level (Aufwärmen, Auftritt, Finale). For each turn the learner takes one of two open cards or a hidden one. A rule holds for the whole round.
+   After the last card somebody answers, and the learner has to react at once. #erk-5 opens one card, #erk a round of one topic.
+   Stored:
+     deutschgame:reden       {card id: box}, with :due. „Nochmal üben“ → box 3, back after 3 days; „Ging gut“ after that → box 4, once more a week later; „Ging gut“ otherwise → box 5, done
+     deutschgame:reden:zeit  {s: seconds on the clock, n: attempts}
+     deutschgame:reden:opts  {ohne: true} = play without a rule
+     deutschgame:reden:status for the tile
+   A verdict is the learner's own opinion, not right or wrong: DG.logAnswer() is called without a record. So it counts for the day and the streak,
+   and never for deutsch:verlauf:*, „Das wackelt“ or the percentages of the report. */
+(()=>{
+'use strict';
+const {esc,shuffle,load,store,day}=DG, {gruppen,regeln,karten}=DG.reden, KEY='deutschgame:reden', P=DG.progress('reden');
+const STUFE=['','Aufwärmen','Auftritt','Finale'], FERTIG=5, SPONTAN=20;
+const {root,panel,$}=DG.page({title:'Redezeit 🎙️',tag:'Sprechen',
+  subtitle:'Drei Karten, drei kurze Reden. Du sprichst <b>laut und gegen die Uhr</b>, und die Jury bist du selbst.',
+  footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="redemittel.html">Redemittel fürs Büro →</a></nav>'});
+
+const karteVon=id=>karten.find(k=>k.id===id), objekt=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const konto=()=>{ const z=objekt(load(KEY+':zeit',null)); return {s:+z.s||0,n:+z.n||0}; };
+let ohne=objekt(load(KEY+':opts',null)).ohne===true, runde=null, zug=null, stopp=null, keys=null, shown=0, letzteRegel=-1;
+
+// ---- words ----
+const mal=(n,ein,viele)=>n+' '+(n===1?ein:viele);
+const dauer=s=>s<60?mal(s,'Sekunde','Sekunden'):s<3600?Math.floor(s/60)+' Min.'+(s%60?' '+s%60+' Sek.':''):Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.';
+const gesprochen=l=>l.filter(k=>P.seen(k.id)).length, zurueck=k=>P.box(k.id)<FERTIG&&P.isDue(k.id);
+const wann=k=>{ const b=P.box(k.id), d=P.due(k.id)||''; return b>=FERTIG?'geschafft':d<=day()?'heute wieder dran':d===day(1)?'morgen wieder dran':'wieder dran am '+ +d.slice(8,10)+'.'+ +d.slice(5,7)+'.'; };
+
+// ---- screens ----
+panel.addEventListener('click',e=>{ if(Date.now()-shown<300){ e.preventDefault(); e.stopPropagation(); } },true);   // the second tap of a double tap must not hit the new screen
+function screen(html,spielt){
+  if(stopp){ stopp(); stopp=null; } stumm(); keys=null; panel.innerHTML=html; root.classList.toggle('round',!!spielt); scrollTo(0,0); shown=Date.now();
+  if($('quit')) $('quit').onclick=()=>home(true);
+}
+function status(){
+  const n=gesprochen(karten); DG.status('reden',n?n+' von '+karten.length+' Karten · '+dauer(konto().s):'',n?Math.round(100*n/karten.length):null);
+}
+function home(back){
+  runde=zug=null; const z=konto(), n=gesprochen(karten), dran=karten.filter(zurueck).length;
+  screen('<button type="button" class="go" id="go">▶ Runde starten<small>3 Karten, etwa 5 Minuten'+(dran?' · '+mal(dran,'Karte kommt','Karten kommen')+' zurück':'')+'</small></button>'+
+    '<div class="konto"><span aria-hidden="true">⏱️</span><span><b>'+(z.s?dauer(z.s)+' Redezeit':'Noch keine Redezeit')+'</b><small>'+n+' von '+karten.length+' Karten gesprochen</small></span></div>'+
+    '<h2 class="sub">Oder nur ein Thema</h2><div class="themen">'+gruppen.map(g=>'<button type="button" class="thema" data-g="'+g.id+'"><i aria-hidden="true">'+g.icon+'</i>'+esc(g.name)+'<small>'+gesprochen(g.karten)+' von '+g.karten.length+'</small></button>').join('')+'</div>'+
+    '<details class="alle"><summary>Eine bestimmte Karte aussuchen</summary>'+gruppen.map(g=>'<h3>'+g.icon+' '+esc(g.name)+'</h3>'+g.karten.map(k=>'<button type="button" class="zeile" data-k="'+k.id+'"><span>'+esc(k.t)+'</span><small>'+(P.seen(k.id)?(P.box(k.id)>=FERTIG?'✓ ':'🔁 ')+wann(k):k.z+' Sek.')+'</small></button>').join('')).join('')+'</details>'+
+    '<div class="note"><details class="so"><summary>So geht’s</summary><p><b>Zieh eine Karte, denk höchstens zehn Sekunden nach und sprich.</b> Zu früh fertig? Rede einfach weiter, bis die Zeit um ist.</p>'+
+      '<p>Danach hörst du dir selbst zu, vergleichst mit der Musterantwort und entscheidest: gut oder nochmal? Kein Computer bewertet dich. Die Musterantwort ist nur ein Beispiel und kennt deine Regel nicht.</p>'+
+      '<p>Karten mit „Nochmal üben“ kommen nach drei Tagen zurück und dann noch einmal nach einer Woche.</p>'+
+      '<p>Es geht auch ohne Mikrofon. Gespeichert werden nur dein Urteil und die Sekunden, nie deine Stimme.</p>'+
+      '<p><b>Am Computer:</b> Tasten 1–3 für die Karten, Enter für „Weiter“, Esc für „Beenden“.</p></details></div><div class="werk" id="werk"></div>');
+  $('werk').append(DG.muteButton());
+  if(n||z.s){ const r=document.createElement('button'); r.type='button'; r.className='skip'; r.textContent='Fortschritt zurücksetzen'; $('werk').append(r);
+    r.onclick=()=>{ if(confirm('Fortschritt für dieses Spiel wirklich zurücksetzen?')){ P.reset(); store(KEY+':zeit',{s:0,n:0}); status(); home(true); } }; }
+  $('go').onclick=()=>start(null); if(back===true) $('go').focus({preventScroll:true});
+  panel.querySelectorAll('.thema').forEach(b=>b.onclick=()=>start(gruppen.find(g=>g.id===b.dataset.g)));
+  panel.querySelectorAll('.zeile').forEach(b=>b.onclick=()=>einzeln(karteVon(b.dataset.k)));
+  keys=e=>{ if(e.key==='Enter'){ $('go').click(); return true; } };
+}
+
+// ---- one round: g = topic or null, zuege = the turns {k card, vor box before, s seconds, u verdict, r rule kept} ----
+function neueRegel(){ let i; do i=Math.random()*regeln.length|0; while(i===letzteRegel); letzteRegel=i; return regeln[i]; }
+function start(g){ runde={g,zuege:[],regel:g&&g.id==='wort'?null:neueRegel(),frei:!!g&&g.id==='wort'}; waehlen(); }
+function einzeln(k){ runde={g:k.g,zuege:[],regel:null,frei:true,eine:true}; spielen(k); }
+
+// Three different cards of one level: what comes back today, then new ones, then the ones that were spoken longest ago. Mixed rounds change the topic.
+function angebot(lv){
+  const war=runde.zuege.map(z=>z.k.g), rang=k=>(zurueck(k)?0:!P.seen(k.id)?2:4)+(war.includes(k.g)&&!runde.g?1:0), alt=k=>P.due(k.id)||'';
+  const list=shuffle(karten.filter(k=>k.lv===lv&&(!runde.g||k.g===runde.g))).sort((a,b)=>rang(a)-rang(b)||(rang(a)<4?0:alt(a)<alt(b)?-1:1)), out=[];
+  for(const k of list) if(out.length<3&&(runde.g||!out.some(o=>o.g===k.g))) out.push(k);
+  return out;
+}
+const kopf=()=>'<div class="bar2"><button type="button" class="skip" id="quit">✕ Beenden</button></div>'+(runde.eine?'':'<ol class="stufen" aria-label="Deine Runde">'+[1,2,3].map(i=>{ const n=runde.zuege.length+(zug?0:1);
+  return '<li class="'+(i<n?'war':i===n?'ist':'')+'"'+(i===n?' aria-current="step"':'')+'>'+(i<n?'✓ ':'')+STUFE[i]+'</li>'; }).join('')+'</ol>');
+const gilt=k=>runde.regel&&!ohne&&k.g.id!=='wort';
+const regelBox=wahl=>'<div class="regel"><small>Regel für die ganze Runde</small><p>'+runde.regel.t+'</p><i>'+esc(runde.regel.b)+'</i>'+(wahl?'<div class="wahl"><button type="button" class="skip" id="andere">Andere Regel</button><button type="button" class="skip" id="ohne">Ohne Regel</button></div>':'')+'</div>';
+
+function waehlen(){
+  zug=null; const lv=runde.zuege.length+1, drei=angebot(lv), [min,max]=[Math.min,Math.max].map(f=>f(...drei.map(k=>k.z)));
+  const zeichne=()=>{
+    screen(kopf()+(runde.frei?'':ohne?'<div class="werk" style="margin:0 0 10px"><button type="button" class="skip" id="mit">Doch mit einer Regel spielen</button></div>':regelBox(lv===1))+
+      '<h2 class="gross" id="titel" tabindex="-1">Zieh eine Karte. Du sprichst '+(min===max?min:min+' bis '+max)+' Sekunden.</h2>'+
+      drei.map((k,i)=>i<2?'<button type="button" class="karte"><i aria-hidden="true">'+k.g.icon+'</i><span><b>'+esc(k.t)+'</b><small>'+esc(k.g.name)+(zurueck(k)?' · <em>🔁 kommt zurück</em>':'')+'</small></span></button>':
+        '<button type="button" class="karte zu"><i aria-hidden="true">🎴</i><span><b>Blind ziehen</b><small>Du siehst sie erst, wenn sie offen auf dem Tisch liegt.</small></span></button>').join(''),true);
+    panel.querySelectorAll('.karte').forEach((b,i)=>b.onclick=()=>spielen(drei[i]));
+    const an=(id,f)=>{ if($(id)) $(id).onclick=()=>{ f(); zeichne(); }; }, merk=v=>{ ohne=v; store(KEY+':opts',{ohne}); };
+    an('andere',()=>{ runde.regel=neueRegel(); }); an('ohne',()=>merk(true)); an('mit',()=>merk(false));
+    keys=e=>{ const b=panel.querySelectorAll('.karte')[e.key-1]; if(/^[1-3]$/.test(e.key)&&b){ b.click(); return true; } };
+    $('titel').focus({preventScroll:true});
+  }; zeichne();
+}
+
+const sagt=([wer,text],icon)=>'<div class="sagt"><i aria-hidden="true">'+icon+'</i><div><small>'+esc(wer)+'</small>„'+esc(text)+'“<br><button type="button" data-sag="'+esc(text)+'">Anhören</button></div></div>';
+const szene=k=>'<div class="art0">'+k.g.icon+' '+esc(k.g.name)+' · '+k.z+' Sekunden</div>'+(k.w?
+  '<h2 id="titel" tabindex="-1">Erklär das Wort, ohne es zu sagen.</h2><div class="tabu"><strong>'+esc(k.w)+'</strong><small>Auch diese drei Wörter sind verboten:</small><div>'+k.no.map(w=>'<s>'+esc(w)+'</s>').join('')+'</div></div>':
+  '<h2 id="titel" tabindex="-1">'+esc(k.t)+'</h2>'+(k.s?sagt(k.s,k.g.id==='tel'?'📞':'💬'):'')+'<p>'+esc(k.a)+'</p>');
+const zaehle=(s,um)=>{ const z=konto(); store(KEY+':zeit',{s:z.s+s,n:z.n+1}); if(zug) zug.s+=s; status(); if(um) DG.sound.ok(); };   // a short tone when the time is up
+const weiter=text=>{ const b=document.createElement('div'); b.className='btns'; b.innerHTML='<button type="button" class="main" id="next">'+text+'</button>'; $('danach').append(b); keys=e=>{ if(e.key==='Enter'){ $('next').click(); return true; } }; };
+
+function spielen(k){
+  const z=zug={k,vor:P.seen(k.id)?P.box(k.id):0,s:0,u:'',r:false}; runde.zuege.push(z);
+  screen(kopf()+(gilt(k)?regelBox():'')+'<div id="sp"></div><div id="danach" role="status"></div>',true);
+  stopp=sprich($('sp'),{auftrag:szene(k),zeit:k.z,kurz:k.z>=30?Math.round(k.z*2/15)*5:0,hilfe:k.h.map(esc),muster:esc(k.m),achte:esc(k.o),ende:zaehle,nach:u=>{
+    if(!z.u) DG.logAnswer(); z.u=u; P.set(k.id,u==='nochmal'?3:z.vor===3?4:FERTIG); status(); danach(k,z); }});
+  $('titel').focus({preventScroll:true});
+}
+function danach(k,z){
+  const box=$('danach'); box.className='danach';
+  box.innerHTML='<p>'+(P.box(k.id)>=FERTIG?'Schön, diese Karte ist geschafft.':'Diese Karte kommt '+(P.box(k.id)===4?'in einer Woche noch einmal.':'in drei Tagen zurück.'))+'</p>'+
+    (gilt(k)?'<button type="button" class="haken" aria-pressed="'+z.r+'"><i aria-hidden="true">'+(z.r?'✓':'')+'</i><span>Ich habe die Regel geschafft.</span></button>':'');
+  const h=box.querySelector('.haken'); if(h) h.onclick=()=>{ z.r=!z.r; h.setAttribute('aria-pressed',z.r); h.firstChild.textContent=z.r?'✓':''; };
+  weiter(k.f?'Moment, da kommt noch etwas! →':runde.eine?'Fertig →':'Nächste Karte →');
+  $('next').onclick=()=>k.f?spontan(k):vor();
+}
+const vor=()=>runde.eine||runde.zuege.length>=3?ende():waehlen();
+
+// Level 3: the other person answers. No verdict, the card has one already.
+function spontan(k){
+  screen(kopf()+'<div id="sp"></div><div id="danach"></div>',true); let da=false;
+  stopp=sprich($('sp'),{auftrag:'<div class="art0">⚡ Spontan · '+SPONTAN+' Sekunden</div><h2 id="titel" tabindex="-1">Und jetzt? Reagiere sofort.</h2>'+sagt(k.f,'⚡'),zeit:SPONTAN,muster:esc(k.f[2]),urteil:false,
+    ende:(s,um)=>{ zaehle(s,um); if(da) return; da=true; weiter(runde.eine?'Fertig →':'Zum Schluss →'); $('next').onclick=ende; }});
+  $('titel').focus({preventScroll:true}); if(kannSagen()&&!DG.muted()) sag(k.f[1]);
+}
+
+function ende(){
+  const r=runde, s=r.zuege.reduce((n,z)=>n+z.s,0), mit=r.zuege.filter(z=>gilt(z.k)), ok=mit.filter(z=>z.r).length; zug=null; DG.sound.win();
+  screen('<div class="end"><div class="score">'+dauer(s)+'</div><b>'+(r.eine?'Redezeit für diese Karte':'Redezeit in dieser Runde')+'</b>'+
+    '<ul class="fazit">'+r.zuege.map(z=>'<li><span aria-hidden="true">'+(z.u==='gut'?'👍':'🔁')+'</span><span><b>'+esc(z.k.t)+'</b><small>'+(z.u==='gut'?'Ging gut':'Nochmal üben')+' · '+wann(z.k)+'</small></span></li>').join('')+
+    (mit.length?'<li><span aria-hidden="true">📏</span><span><b>'+(ok===mit.length?'Regel immer geschafft':ok?'Regel '+ok+'-mal geschafft':'Regel noch nicht geschafft')+'</b><small>'+r.regel.t.replace(/<[^>]+>/g,'')+'</small></span></li>':'')+
+    '<li><span aria-hidden="true">⏱️</span><span><b>'+dauer(konto().s)+' insgesamt</b><small>'+gesprochen(karten)+' von '+karten.length+' Karten gesprochen</small></span></li></ul></div>'+
+    '<div class="btns"><button type="button" id="over">Übersicht</button><button type="button" class="main" id="more">'+(r.eine?'Runde starten →':'Noch eine Runde →')+'</button></div>',true);
+  $('over').onclick=()=>home(true); $('more').onclick=()=>start(r.eine?null:r.g); $('more').focus({preventScroll:true});
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat) return;
+  if(e.key==='Escape'&&root.classList.contains('round')) return home(true);
+  if(!keys||(/^(BUTTON|A|SUMMARY|AUDIO)$/.test(e.target.tagName)&&(e.key==='Enter'||e.key===' '))) return;   // the focused button handles it
+  if(keys(e)) e.preventDefault();
+});
+const adresse=()=>{ const id=decodeURIComponent(location.hash.slice(1)), k=karteVon(id), g=gruppen.find(g=>g.id===id); if(k) einzeln(k); else if(g) start(g); else home(); };
+addEventListener('hashchange',adresse); adresse();
+})();
+</script>
+</body>
+</html>

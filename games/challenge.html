@@ -65,6 +65,7 @@
 <script src="data/schweiz.js?v=18"></script>
 <script src="data/endungen.js?v=18"></script>
 <script src="data/dativ.js?v=18"></script>
+<script src="data/kleine-woerter.js?v=18"></script>
 <script src="data/challenge.js?v=18"></script>
 <script>
 /* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
@@ -76,7 +77,7 @@
      q quiz (flag 1 = English → German) · t typing · r „Richtig oder falsch?“ (flag 1 = true statement) · m four pairs (id = list) */
 const KEY='deutschgame:challenge:', N=20, LIMIT=5*60e3, MILES=[7,14,30,60,100], GAP='<span class="gap">&nbsp;</span>';
 const PAGE={gender:'gender.html',verbs:'verbs.html',verbprep:'verb-prepositions.html',perfekt:'perfekt.html',adjektive:'adjektive.html',
-  konnektoren:'konnektoren.html',redemittel:'redemittel.html',schweiz:'schweiz.html',endungen:'endungen.html',dativ:'dativ.html'};
+  konnektoren:'konnektoren.html',redemittel:'redemittel.html',schweiz:'schweiz.html',endungen:'endungen.html',dativ:'dativ.html',kleinewoerter:'kleine-woerter.html'};
 const DECKS=Object.keys(PAGE).filter(d=>DG.decks[d]);
 // Decks with „Richtig oder falsch?“ and the question. The others don't have it: a „wrong“ sentence could still be correct German.
 const TRUE={gender:'Stimmt der Artikel?',verbs:'Stimmt die Übersetzung?',adjektive:'Stimmt die Übersetzung?',schweiz:'Stimmt die Übersetzung?',
@@ -276,7 +277,7 @@ function mend(){
 
 // ---- screens ----
 const {root,panel}=DG.page({id:'challenge',title:'Tages-Challenge',tag:'Jeden Tag · alles gemischt',
-  subtitle:'Fünf Minuten am Tag, gemischt aus allen zehn Kartenspielen. Zuerst kommt, was bei dir noch wackelt.',
+  subtitle:'Fünf Minuten am Tag, gemischt aus allen elf Kartenspielen. Zuerst kommt, was bei dir noch wackelt.',
   footer:'<div id="more"></div><div class="tools" id="tools"></div><nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="endungen.html">Endungs-Trainer →</a></nav>'+
     '<footer>Deine Antworten zählen auch in den Kartenspielen.</footer>'});
 const $=id=>document.getElementById(id), more=$('more');

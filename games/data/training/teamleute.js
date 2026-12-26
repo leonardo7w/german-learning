@@ -1,6 +1,29 @@
 /* Practice for „Neue Leute im Team“. Exercise types and rules: see training.js. */
 TRAINING('teamleute',{levels:[[
-  [1,'w','TODO ___',['richtig','falsch','auch falsch'],'TODO']
+  [1,'s','Offen oder geschlossen?',{'offen':['Wie testen Sie Ihren Code?','Erzählen Sie von Ihrem Team.','Was hat Ihnen dort gefallen?','Warum haben Sie das so gelöst?'],'geschlossen':['Kennen Sie dieses Programm?','Arbeiten Sie gern allein?','Haben Sie noch Fragen?','Sind Sie am Montag da?']},'Geschlossene Fragen beginnen mit dem Verb, die Antwort ist Ja oder Nein.'],
+  [2,'p','Welche Nachfrage passt?',[['Wir haben alles neu gemacht.','Was war Ihr Teil?'],['Das ging ziemlich schnell.','Wie viele Tage waren es?'],['Es gab ein paar Probleme.','Welches war das größte?'],['Danach lief es besser.','Woran haben Sie das gemerkt?'],['Der Kunde war schwierig.','Was hat er denn gesagt?']],'Nimm ein Wort aus der Antwort und frag genau dort weiter.'],
+  [3,'w','Goran zeigt auf Mirjam: „Sie ist für die Zugänge zuständig.“ ¦ Was heißt das?',['Zugänge sind ihre Aufgabe.','Sie braucht einen Zugang.','Sie findet Zugänge wichtig.'],'zuständig für = Das ist ihre Aufgabe, sie kümmert sich darum.'],
+  [4,'w','ein ganzes Team ¦ Darf ich ___ unseren neuen Kollegen vorstellen?',['euch','ihr','eure'],'Wem? → Dativ: euch.'],
+  [5,'w','sich interessieren für ¦ ___ interessieren Sie sich?',['Wofür','Woran','Womit'],'für → wofür.'],
+  [6,'w','„Du musst nicht alles heute lesen.“ ¦ Was ist gemeint?',['Du kannst dir Zeit lassen.','Lesen ist heute verboten.','Du hast zu wenig gelesen.'],'nicht müssen = nicht nötig.'],
+  [7,'w','„Können Sie das genauer erklären?“ ¦ Was möchte die Person?',['mehr Einzelheiten hören','das Thema wechseln','die Antwort korrigieren'],'genauer = mit mehr Einzelheiten.'],
+  [8,'s','Wann sagst du das?',{'im Bewerbungsgespräch':['Was reizt Sie an der Stelle?','Woran arbeiten Sie zurzeit?','Wann könnten Sie anfangen?'],'am ersten Arbeitstag':['Hier ist dein Platz.','Das ist dein Badge.','Kommst du mit zum Mittagessen?']},'Im Gespräch fragst du, am ersten Tag zeigst du.']
 ],[
+  [101,'l','arbeiten an ¦ ___ arbeitet ihr gerade? – An der neuen Suche.','Woran','an → woran.'],
+  [102,'l','sich beschäftigen mit ¦ ___ haben Sie sich im Studium beschäftigt?','Womit','mit → womit.'],
+  [103,'l','der neue Kollege ¦ Ich stelle euch heute ___ neuen Kollegen vor. <small>(Artikel)</small>','den|unseren|einen|meinen','Wen stelle ich vor? → Akkusativ: den neuen Kollegen.'],
+  [104,'l','sich wenden ¦ Mit Fragen zum Lohn wendest du dich am besten ___ Frau Kern. <small>(ein Wort)</small>','an','sich wenden an + Akkusativ.'],
+  [105,'l','du ¦ Schön, dass du da bist! Ich zeige ___ zuerst die Küche.','dir','Wem zeige ich die Küche? → Dativ: dir.'],
+  [106,'b','Eine offene Aufforderung','Erzählen / Sie / von / einem Projekt, / das / Ihnen / gefallen hat.','Im Relativsatz steht das Verb am Ende: gefallen hat.'],
+  [107,'b','Der Plan für den Vormittag','Zuerst / richten / wir / deinen Rechner / ein.','einrichten ist trennbar, und nach „zuerst“ kommt sofort das Verb.'],
+  [108,'f','Eine Nachricht mit drei Fehlern','Hallo zusammen, am Montag beginnt Selin bei uns. Sie kümmert sich [an>um>sich kümmern um + Akkusativ] die Suche. Ich stelle sie [euer>euch>Wem? → Dativ: euch] um neun Uhr kurz vor. Goran [einrichtet ihren Rechner>richtet ihren Rechner ein>trennbar: Er richtet … ein]. Wer kommt mit zum Mittagessen?']
 ],[
+  [201,'t','Zehn Minuten aus einem Gespräch','„{Erzählen/Sagen/Reden|Erzählen Sie von … = Bitte um eine Geschichte} Sie von Ihrer letzten Stelle. {Woran/Wofür/Worauf|arbeiten an → woran} haben Sie dort gearbeitet?“ – „An einer Webseite für Reisen. Wir hatten viel Stress.“ – „Was {heißt/spricht/ruft|Was heißt … genau? = Was meinen Sie damit?} „viel Stress“ genau?“ – „Es gab jede Woche neue Wünsche.“ – „Und wie sind Sie {damit/daran/darauf|umgehen mit → damit} umgegangen?“ – „Ich habe eine Liste gemacht und jeden Montag gefragt, was wirklich {wichtig/fertig/richtig|Es geht um die Reihenfolge der Wünsche} ist.“'],
+  [202,'w','Eine Bewerberin antwortet sehr kurz. ¦ Wie hilfst du ihr am besten?',['Nehmen Sie sich Zeit. Wie fing das Projekt denn an?','Können Sie bitte ein bisschen mehr sprechen als bisher?','Sie sind wahrscheinlich ziemlich nervös, stimmt das?'],'Ruhe geben und eine leichte, offene Frage stellen. Die anderen Sätze machen noch nervöser.'],
+  [203,'w','Du fragst: „Was hat Sie an der Aufgabe gereizt?“ ¦ Was willst du wissen?',['was daran interessant war','was daran ärgerlich war','was daran schwierig war'],'etwas reizt mich = Ich finde es interessant. „Gereizt sein“ heißt dagegen: schnell böse werden.'],
+  [204,'w','🇨🇭 Im Gespräch erwähnt ein Bewerber einen Verein. ¦ Welche Frage gehört zur Stelle?',['Welche Erfahrung mit Budgets bringen Sie mit?','Mit wem verbringen Sie denn Ihre Freizeit?','Ist das der Verein von einer Partei?'],'Fragen zu Fachwissen und früherer Arbeit sind erlaubt. Freizeit und Partei gehen die Firma nichts an.'],
+  [205,'l','Zwei Pronomen ¦ Selin kennt noch niemanden. Ich stelle ___ dem Team vor und zeige ___ danach das Haus. <small>(sie)</small>',['sie','ihr'],'Wen stelle ich vor? → sie. Wem zeige ich das Haus? → ihr.'],
+  [206,'b','Du fragst höflich nach','Können Sie / mir / erklären, / wie / Sie / das Problem / gelöst haben?','Die Frage nach „erklären“ ist ein Nebensatz: Das Verb steht am Ende.'],
+  [207,'s','Welche Präposition gehört zum Verb?',{'an':['sich wenden','arbeiten','sich gewöhnen'],'um':['sich kümmern','sich bewerben','bitten'],'auf':['achten','sich freuen','warten']},'Lern das Verb immer mit seiner Präposition: Dann kommst du schnell zu woran, worum und worauf.'],
+  [208,'f','Notizen nach dem Gespräch: vier Fehler','Frau Lindt hat erzählt, wie sie das System [hat eingeführt>eingeführt hat>Nebensatz: „hat“ steht ganz am Ende]. Sie war [zuständig um>zuständig für>zuständig für + Akkusativ] die Schulungen. Auf die Frage, [woran>worauf>achten auf → worauf] sie besonders achtet, hatte sie sofort ein Beispiel. Am Mittwoch stellen wir sie [das Team>dem Team>Wem? → Dativ: dem Team] vor.']
 ]]});

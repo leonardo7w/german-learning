@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>.vier{grid-template-columns:repeat(2,1fr)}
+.brief{border:1px solid var(--line);border-radius:10px;background:var(--soft,#fafbff);padding:10px 14px;margin:10px 0;font-size:.95rem} .brief p{margin:.4em 0} .stage .brief{padding:0;border:0;background:none;color:var(--muted)} .stage .brief.klar{color:var(--ink)}</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,60 +16,110 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 101 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 101 · Sprechen im Büro</div>
+  <h1>Englisches weitergeben</h1>
+  <p class="lead">Du hast die englische Mail gelesen, dein Team nicht. Jetzt fragt jemand: <span class="de">„Und, was steht drin?“</span>
+  Niemand will eine Übersetzung hören. Alle wollen wissen, was sie tun müssen.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du liest englische Mails, Anleitungen und Dokumentation und sagst danach auf Deutsch, was wichtig ist: kurz, richtig und mit deinen Worten.
+    Du sagst auch, was nicht drinsteht. Etwa 25 Minuten, die englischen Texte sind kurz.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Beantworte eine Frage</h2>
+    <p>Euer Kartendienst hat geschrieben. Tippe die vier Knöpfe der Reihe nach an und schau, was von der Mail übrig bleibt.</p>
+    <div class="trip vier" id="trip" role="group" aria-label="Schritt wählen"></div>
+    <div class="stage" id="stage" aria-live="polite" style="min-height:330px"></div>
+    <div class="big-rule" style="margin-top:14px">Übersetz nicht den Text. Beantworte die Frage:<br><b>Was heißt das für uns?</b></div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Drei Sätze, die immer helfen</h2>
+
+    <h3>1. Zuerst das Thema</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">WORT FÜR WORT</span><p class="s">Wir sind begeistert, Version 4 anzukündigen …</p><p class="en">Wer ist „wir“? Dein Team ist gar nicht begeistert.</p></div>
+      <div class="c1"><span class="pill">DAS THEMA</span><p class="s"><mark>Es geht darum, dass</mark> die alte Version abgeschaltet wird.</p><p class="en">Mit einem Nomen: <b>Es geht um</b> den Kartendienst.</p></div>
+    </div>
+
+    <h3>2. Wer sagt das: der Text oder du?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">DER TEXT</span><p class="s"><mark>Der Anbieter schreibt, dass</mark> wir neue Schlüssel brauchen.</p><p class="en">Oder kurz: <b>Laut Mail</b> brauchen wir neue Schlüssel.</p></div>
+      <div class="c3"><span class="pill">DU</span><p class="s"><mark>So wie ich es verstehe,</mark> betrifft uns das nur beim Login.</p><p class="en">Jetzt wissen alle: Das ist deine Meinung und noch nicht sicher.</p></div>
+    </div>
+
+    <h3>3. Was steht nicht drin?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">GERATEN</span><p class="s">Das kostet bestimmt nichts.</p><p class="en">Und in einem Monat kommt die Rechnung.</p></div>
+      <div class="c1"><span class="pill">EHRLICH</span><p class="s"><mark>Ob</mark> es etwas kostet, <mark>steht nicht drin</mark>. Ich frage nach.</p><p class="en">Auch das ist eine Information.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Fünf Stellen, an denen es schiefgeht</h2>
+    <p>Hier sieht das Englische leicht aus, und genau deshalb passieren Fehler.</p>
+    <table>
+      <tr><th>Da steht</th><th>Nicht so</th><th>Sondern so</th></tr>
+      <tr class="c4"><td><i lang="en">You must not …</i></td><td>Ihr müsst nicht …</td><td>Ihr <mark>dürft nicht</mark> … Es ist verboten.</td></tr>
+      <tr class="c1"><td><i lang="en">You don’t have to …</i></td><td>Ihr dürft nicht …</td><td>Ihr <mark>müsst nicht</mark> … Es ist nicht nötig.</td></tr>
+      <tr class="c3"><td><i lang="en">eventually</i></td><td>eventuell (= vielleicht)</td><td><mark>irgendwann</mark>, am Ende</td></tr>
+      <tr class="c2"><td><i lang="en">by 30 September</i></td><td>am 30. September</td><td><mark>bis</mark> zum 30. September, also spätestens dann. 🇨🇭 auch: bis am</td></tr>
+      <tr class="c5"><td><i lang="en">deprecated</i></td><td>kaputt, gelöscht</td><td>Es gibt es noch, aber <mark>man soll es nicht mehr benutzen</mark>.</td></tr>
+    </table>
+    <div class="tip"><b>Dir fehlt ein Wort?</b> Dann erklär die Sache, statt das Wort zu suchen: „Sie schalten den Dienst für ein paar Stunden aus, um etwas zu reparieren.“ So brauchst du das Wort „Wartungsarbeiten“ gar nicht.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was sagst du deinem Team?</h2>
+    <p>Lies den englischen Satz. Welcher deutsche Satz sagt dasselbe?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt jedes Mal genau ein Wort.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Stimmt das so?</h2>
+    <p>Das steht in einer technischen Dokumentation:</p>
+    <div class="brief" lang="en"><p><b>Backups.</b> A full backup is created every other day. Backups are kept for up to 30 days. They must not be stored on the same disk. Restoring a backup may take several hours. If in doubt, contact support before you start.</p></div>
+    <p>Dein Kollege Goran gibt es auf Deutsch weiter. Hat er es richtig verstanden?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: „Und was heißt das für uns?“</h2>
+    <p>Jeden Samstag um sieben Uhr startet bei euch automatisch ein Export. Heute kommt diese Mail:</p>
+    <div class="brief" lang="en"><p><b>Planned maintenance</b></p><p>Hi there,</p><p>our servers will be down for maintenance on Saturday, 14 March, from 6 to 9 am. Scheduled jobs will not run during that time and have to be started again by hand. Your data will not be affected. We apologize for any inconvenience.</p></div>
+    <p>Sandra aus deinem Team hat keine Zeit zum Lesen und fragt dich.</p>
     <div id="partD"></div>
   </div>
 
   <div class="card">
     <h2><span class="n">E</span>Sprich selbst</h2>
+    <p>Das Büro hat eine neue Kaffeemaschine, aber die Anleitung gibt es nur auf Englisch:</p>
+    <div class="brief" lang="en"><p><b>Cleaning.</b> Clean the machine every three months. You must not use vinegar. The process takes about 40 minutes; do not switch the machine off during that time. You don’t have to remove the water tank. If you skip the cleaning, the machine will eventually stop working.</p></div>
     <div id="sprechen"></div>
   </div>
 
   <div class="card">
     <h2><span class="n">F</span>Schreib selbst</h2>
+    <p>Diese Mail kommt von der Firma, die euer Ticketsystem betreibt:</p>
+    <div class="brief" lang="en"><p>Hi,</p><p>we take security seriously. From 1 June, everyone will need a second code from their phone to log in. Please install the free app by 25 May; this takes about five minutes. You don’t have to change your password. Users without the app will not be able to log in after 1 June.</p><p>Thanks for being part of our community!</p></div>
     <div id="schreiben"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir eine kurze englische Mail von einem Anbieter. Ich sage dir auf Deutsch, was wichtig ist.“</li>
+      <li>„Hier ist ein englischer Absatz aus unserer Dokumentation. Stimmt meine deutsche Zusammenfassung?“</li>
+      <li>„Spiel eine Kollegin, die nachfragt: Und was heißt das für uns?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -84,11 +136,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0102-neue-leute-im-team.html">Neue Leute im Team →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0101-englisch-weitergeben-cheatsheet.html">Spickzettel: Englisches weitergeben</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0101-englisch-weitergeben-cheatsheet.html">Spickzettel: Englisches weitergeben</a> ·
+    <a href="0065-ort-platz-stelle.html">Falsche Freunde wie „eventuell“</a> ·
+    <a href="0038-modalverben-im-vergleich.html">Modalverben im Vergleich</a> ·
+    <a href="0055-indirekte-rede.html">Indirekte Rede</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-informationen.pdf">Forum Wirtschaftsdeutsch — Sagen, woher eine Information kommt (PDF)</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-informationen.pdf">Forum Wirtschaftsdeutsch — Herkunft von Informationen (PDF)</a> ·
+    <a href="https://www.duden.de/rechtschreibung/gehen">Duden — gehen (es geht um)</a> ·
+    <a href="https://www.duden.de/rechtschreibung/laut_zufolge_bezueglich">Duden — laut</a> ·
+    <a href="https://grammis.ids-mannheim.de/kontrastive-grammatik/3360">grammis — nicht dürfen und nicht müssen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/eventuell_moeglicherweise">Duden — eventuell</a> ·
+    <a href="https://www.duden.de/rechtschreibung/irgendwann">Duden — irgendwann</a> ·
+    <a href="https://www.duden.de/rechtschreibung/bis_Praeposition">Duden — bis</a>. Die englischen Texte sind für diese Lektion geschrieben.
     <br>Lektion 0101 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -99,20 +161,58 @@
 <script>
 Aufwaermen('kette','tempo');
 
+// Dieselbe Mail in vier Zuständen
+steps('trip','stage',[
+ ['c2','1. Das steht da','<span class="when">Die Mail des Anbieters</span><div class="brief klar" lang="en"><p>Dear customer,</p><p>We are thrilled to announce version 4 of our maps service! As part of our ongoing commitment to quality, version 3 will be switched off on 30 September. Please move to version 4 by then. You will need a new key; old keys must not be used with version 4. Your billing details will stay the same. We look forward to an exciting journey with you!</p></div>'],
+ ['c4','2. Wort für Wort','<span class="when">Was passiert, wenn du alles übersetzt</span><p class="s">„Wir sind begeistert, Version 4 unseres Kartendienstes anzukündigen! Als Teil unserer fortlaufenden Verpflichtung zur Qualität …“</p><p class="job">Nach zehn Sekunden hört niemand mehr zu. Das Wichtige kommt erst am Ende.</p>'],
+ ['c3','3. Was zählt?','<span class="when">Was müssen wir wissen, was müssen wir tun?</span><div class="brief" lang="en"><p>Dear customer,</p><p>We are thrilled to announce version 4 of our maps service! As part of our ongoing commitment to quality, <mark>version 3 will be switched off on 30 September</mark>. <mark>Please move to version 4 by then.</mark> <mark>You will need a new key;</mark> old keys must not be used with version 4. Your billing details will stay the same. We look forward to an exciting journey with you!</p></div><p class="job">Drei Stellen. Der Rest ist Werbung oder bleibt, wie es ist.</p>'],
+ ['c1','4. Das sagst du','<span class="when">Zu deinem Team, in zwanzig Sekunden</span><p class="s">„{Es geht um} den Kartendienst. Der Anbieter schaltet die alte Version Ende September ab. {Für uns heißt das:} Wir müssen {bis dann} umstellen und brauchen neue Schlüssel. An der Rechnung ändert sich nichts.“</p><p class="job">Thema → was passiert → was wir tun müssen → bis wann.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['<i lang="en">The new version will be available by 1 March.</i> Wann ist sie da?',['Spätestens am 1. März.','Frühestens am 1. März.','Erst nach dem 1. März.'],0,'<i lang="en">by</i> = <b>bis spätestens</b>. Sie kann also auch schon im Februar kommen.'],
+ ['<i lang="en">You must not restart the server during the update.</i>',['Wir müssen den Server beim Update nicht neu starten.','Wir sollten den Server beim Update neu starten.','Wir dürfen den Server beim Update nicht neu starten.'],2,'<i lang="en">must not</i> ist ein Verbot → <b>nicht dürfen</b>. „Nicht müssen“ heißt nur: Es ist nicht nötig.'],
+ ['<i lang="en">Old reports will eventually be deleted.</i>',['Die alten Berichte werden vielleicht gelöscht.','Die alten Berichte werden irgendwann gelöscht.','Die alten Berichte werden ab sofort gelöscht.'],1,'<i lang="en">eventually</i> = <b>irgendwann, am Ende</b>. Es passiert sicher, nur der Zeitpunkt fehlt. „Eventuell“ heißt dagegen „vielleicht“.'],
+ ['<i lang="en">You don’t have to create a new account.</i>',['Wir brauchen kein neues Konto.','Wir dürfen kein neues Konto eröffnen.','Wir bekommen kein neues Konto.'],0,'<i lang="en">don’t have to</i> = es ist nicht nötig → <b>nicht müssen</b> oder „nicht brauchen“.'],
+ ['<i lang="en">The export function is deprecated.</i>',['Der Export ist im Moment leider kaputt.','Den Export soll man nicht mehr benutzen.','Den Export gibt es seit heute nicht mehr.'],1,'Die Funktion geht noch, aber sie hat keine Zukunft. So eine <b>Umschreibung</b> versteht auch jemand, der nicht programmiert.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['In der Mail geht es ___, dass sich die Preise ändern. <span class="ctx">(um + es)</span>','darum','es geht <b>um</b> … Vor einem dass-Satz wird daraus <b>darum</b>.'],
+ ['Der Anbieter schreibt, ___ der Dienst am Wochenende langsamer wird.','dass','So zeigst du: Das sagt der Anbieter, nicht du. Im dass-Satz steht das Verb am Ende.'],
+ ['___ Anleitung dauert die Installation zehn Minuten. <span class="ctx">(So steht es in der Anleitung.)</span>','Laut|Gemäß|Gemäss','<b>laut</b> nennt die Quelle, ganz kurz und oft ohne Artikel: laut Anleitung, laut Mail. „Gemäß“ ist formeller.'],
+ ['Ich weiß noch nicht, ___ das Update etwas kostet. In der Mail steht nichts dazu.','ob','Ja oder nein? Das ist offen → <b>ob</b>.'],
+ ['Für uns ___ das: Bis Freitag brauchen alle ein neues Passwort. <span class="ctx">(heißen)</span>','heißt','<b>Für uns heißt das: …</b> Nach diesem Satz hören alle zu.']
 ]);
-rf('partC',[
- ['TODO',true,'TODO']
+
+// Teil C: Gorans Sätze zur Dokumentation oben
+[['Alle zwei Tage gibt es ein vollständiges Backup.',true,'<b>Stimmt.</b> <i lang="en">every other day</i> = alle zwei Tage, jeden zweiten Tag.'],
+ ['Die Backups bleiben mindestens dreißig Tage da.',false,'<b>Stimmt nicht.</b> <i lang="en">up to 30 days</i> = <b>bis zu</b> dreißig Tage, also <b>höchstens</b> dreißig.'],
+ ['Man muss sie nicht auf derselben Disk speichern.',false,'<b>Stimmt nicht.</b> <i lang="en">must not</i>: Man <b>darf</b> sie <b>nicht</b> auf derselben Disk speichern. Gorans Satz klingt, als wäre es egal.'],
+ ['Es kann ein paar Stunden dauern, bis alles wieder da ist.',true,'<b>Stimmt.</b> Goran kennt vielleicht das Wort „wiederherstellen“ nicht. Mit „bis alles wieder da ist“ versteht ihn trotzdem jeder.'],
+ ['Wenn wir unsicher sind, sollen wir zuerst den Support fragen.',true,'<b>Stimmt.</b> <i lang="en">if in doubt</i> = im Zweifel, wenn man nicht sicher ist.']
+].forEach(([satz,ok,why])=>makeMC($('partC'),{prompt:'Goran: „'+satz+'“',options:tf(ok),explain:why}));
+
+mc('partD',[
+ ['Sandra: „Ganz kurz, worum geht es?“',['„Der Anbieter entschuldigt sich bei uns.“','„Am Samstagmorgen sind die Server aus.“','„Es gibt am Samstag neue Funktionen.“'],1,'Das ist das <b>Thema</b>. Die Entschuldigung ist nur Höflichkeit und kann wegfallen.'],
+ ['Sandra: „Und was heißt das für uns?“',['„Unsere Daten vom Samstag sind danach leider weg.“','„Wir dürfen den Export am Samstag nicht benutzen.“','„Den Export müssen wir danach von Hand starten.“'],2,'Euer Export läuft um sieben, also genau in dieser Zeit. Der Text spricht nur von <i lang="en">scheduled jobs</i>. <b>Du</b> stellst die Verbindung her.']
+]);
+wr('partD',[
+ ['Sandra: „Ab wann geht wieder alles?“ – „Laut Mail sind die Server nur ___ neun Uhr aus.“','bis','<i lang="en">from 6 to 9</i> = <b>von</b> sechs <b>bis</b> neun.'],
+ ['Sandra: „Sind unsere Daten in Gefahr?“ – „Nein, die sind nicht ___.“ <span class="ctx">(betreffen)</span>','betroffen','<i lang="en">not affected</i> = nicht <b>betroffen</b>. Einfacher geht es auch: Mit den Daten passiert nichts.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Sandra: „Bekommen wir für die drei Stunden Geld zurück?“',['„Davon steht nichts drin. Soll ich nachfragen?“','„Nein, bei so etwas gibt es nie Geld zurück.“','„Ja, sie haben sich ja bei uns entschuldigt.“'],0,'In der Mail steht dazu <b>nichts</b>. Sag das ehrlich und biete den nächsten Schritt an.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
-schreib('schreiben',{auftrag:'<p>TODO</p>',ziel:100,anfang:['TODO'],pruefe:['TODO','TODO','TODO'],muster:'<p>TODO</p>'});
+
+sprich('sprechen',{auftrag:'<p>Zwei Kolleginnen stehen vor der Maschine und können kein Englisch. <b>Erklär ihnen auf Deutsch</b>, was sie wissen müssen: Wie oft? Was ist verboten? Was ist nicht nötig? Warum ist es wichtig?</p>',zeit:45,
+ hilfe:['Es geht darum, wie man …','Alle drei Monate …','Man darf …','Das muss man …','Laut Anleitung …','Sonst …'],
+ muster:'Also, es geht darum, wie man die Maschine sauber macht. Das müssen wir alle drei Monate tun. Ganz wichtig: Man darf keinen Essig nehmen. Und wenn es läuft, darf man sie nicht ausschalten. Laut Anleitung dauert das etwa vierzig Minuten, also am besten nicht direkt vor der Pause. Den Wassertank muss man nicht herausnehmen, der kann drinbleiben. Und wenn wir es vergessen, geht sie irgendwann kaputt. Welches Mittel man nehmen soll, steht hier leider nicht. Da frage ich nach.',
+ achte:'Hast du „nicht dürfen“ und „nicht müssen“ richtig benutzt?'});
+schreib('schreiben',{auftrag:'<p>Dein Team soll wissen, was zu tun ist. <b>Schreib eine Nachricht für den Teamchat</b>, etwa 60 Wörter:</p><ul><li>Worum geht es?</li><li>Was müssen alle tun, und bis wann?</li><li>Was müssen sie nicht tun?</li><li>Was passiert, wenn jemand es vergisst?</li></ul>',ziel:60,
+ anfang:['Hallo zusammen, es geht um …','Der Anbieter schreibt, dass …','Für uns heißt das: …','… müsst ihr nicht …','Wer das bis … nicht macht, …'],
+ pruefe:['Steht das Wichtigste in den ersten zwei Sätzen?','Hast du „bis 25. Mai“ und „ab 1. Juni“ unterschieden?','Hast du die Werbung weggelassen, zum Beispiel „we take security seriously“?','Steht im dass-Satz und im wenn-Satz das Verb am Ende?'],
+ muster:'<p>Hallo zusammen</p><p>Es geht um unser Ticketsystem. Ab dem 1. Juni braucht man beim Anmelden einen zweiten Code vom Handy.</p><p>Für uns heißt das: Bitte installiert bis zum 25. Mai die App. Sie kostet nichts, und es dauert laut Anbieter etwa fünf Minuten. Das Passwort müsst ihr nicht ändern. Wer die App nicht hat, kommt ab Juni nicht mehr ins System.</p><p>Ob es auch ohne Handy geht, steht nicht drin. Ich frage nach.</p><p>Liebe Grüße<br>Kim</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

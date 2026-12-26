@@ -32,7 +32,16 @@ DECK({
       ['sinn','Das macht leider keinen ___.','Sinn',['Zweck','Grund','Wert'],'Unfortunately that makes no sense.'],
       ['anderer-meinung','In diesem Punkt bin ich anderer ___.','Meinung',['Sinn','Idee','Gedanke'],'On this point I have a different opinion.'],
       ['termin','Haben Sie schon einen Termin ___?','vereinbart',['gefragt','gestellt','bestellt'],'Have you already made an appointment?'],
-      ['gruende','Sie hat aus persönlichen ___ gekündigt.','Gründen',['Sachen','Ursachen','Fragen'],'She resigned for personal reasons.']
+      ['gruende','Sie hat aus persönlichen ___ gekündigt.','Gründen',['Sachen','Ursachen','Fragen'],'She resigned for personal reasons.'],
+      ['in-kraft','Das neue Gesetz tritt am 1. Januar in ___.','Kraft',['Macht','Stärke','Energie'],'The new law comes into force on 1 January.'],
+      ['bezug-nehmen','Ich nehme ___ auf Ihr Schreiben vom 3. Mai.','Bezug',['Beziehung','Antwort','Kontakt'],'I refer to your letter of 3 May.'],
+      ['in-anspruch','Sie können unsere Beratung kostenlos in ___ nehmen.','Anspruch',['Besitz','Angriff','Kauf'],'You can make use of our advice free of charge.'],
+      ['zur-kenntnis','Bitte nehmen Sie die neuen Regeln zur ___.','Kenntnis',['Wissen','Erkenntnis','Bekanntschaft'],'Please take note of the new rules.'],
+      ['kritik-ueben','Viele Leute üben ___ an dem Projekt.','Kritik',['Vorwurf','Meinung','Ärger'],'Many people criticise the project.'],
+      ['in-gang','Wie bringen wir das Projekt wieder in ___?','Gang',['Weg','Lauf','Schritt'],'How do we get the project going again?'],
+      ['beitrag-leisten','Jeder kann dazu einen Beitrag ___.','leisten',['nehmen','stellen','tun'],'Everyone can make a contribution to this.'],
+      ['gefallen-tun','Könntest du mir einen ___ tun?','Gefallen',['Hilfe','Dank','Gefühl'],'Could you do me a favour?'],
+      ['eindruck','Ich habe den ___, dass hier etwas nicht stimmt.','Eindruck',['Ausdruck','Einblick','Abdruck'],'I have the impression that something is wrong here.']
     ]),
     ...R('Im Meeting',[
       ['zurueckstellen','Können wir diesen Punkt kurz ___?','zurückstellen',['zurückrufen','aufstehen','abstellen'],'Can we park this point for a moment?'],
@@ -50,7 +59,21 @@ DECK({
       ['im-kreis','Wir drehen uns im ___.','Kreis',['Rad','Ring','Bogen'],'We are going round in circles.'],
       ['beim-thema','Bleiben wir bitte beim ___.','Thema',['Titel','Sinn','Ziel'],'Let’s stay on topic, please.'],
       ['meiner-meinung','Meiner Meinung ___ brauchen wir mehr Zeit.','nach',['zu','von','mit'],'In my opinion we need more time.'],
-      ['auf-den-punkt','Du hast es genau auf den Punkt ___.','gebracht',['gegeben','gestellt','genommen'],'You put it in a nutshell.']
+      ['auf-den-punkt','Du hast es genau auf den Punkt ___.','gebracht',['gegeben','gestellt','genommen'],'You put it in a nutshell.'],
+      ['begruessen','Ich ___ Sie herzlich zu unserer Sitzung.','begrüße',['grüße','bedanke','beginne'],'A warm welcome to our meeting.'],
+      ['ausreden','Lassen Sie mich bitte ___.','ausreden',['überreden','einreden','anreden'],'Please let me finish.'],
+      ['ins-wort','Entschuldigung, ich wollte Ihnen nicht ins ___ fallen.','Wort',['Gespräch','Reden','Gesicht'],'Sorry, I didn’t mean to interrupt you.'],
+      ['anknuepfen','Ich möchte an das ___, was Lea gesagt hat.','anknüpfen',['anfangen','ankommen','anrufen'],'I’d like to build on what Lea said.'],
+      ['auf-den-grund','Der Fehler kommt immer wieder. Wir müssen der Sache auf den ___ gehen.','Grund',['Boden','Punkt','Weg'],'The bug keeps coming back. We have to get to the bottom of it.'],
+      ['zeit-davon','Beeilen wir uns, uns läuft die Zeit ___.','davon',['heraus','hinunter','vorbei'],'Let’s hurry, we are running out of time.'],
+      ['damit-leben','Die Lösung ist nicht perfekt, aber damit kann ich gut ___.','leben',['wohnen','gehen','stehen'],'The solution isn’t perfect, but I can live with it.']
+    ]),
+    ...R('Projekt & Vertrag',[
+      ['dach-und-fach','Der Vertrag ist unter Dach und ___.','Fach',['Haus','Wand','Boden'],'The contract is signed and sealed.'],
+      ['im-rahmen','Das liegt noch im ___ des Budgets.','Rahmen',['Raum','Kreis','Bild'],'That is still within the budget.'],
+      ['in-rechnung','Diese Stunde stellen wir Ihnen nicht in ___.','Rechnung',['Kosten','Zahlung','Quittung'],'We won’t charge you for this hour.'],
+      ['spesen','Das Hotel auf der Geschäftsreise kann ich als ___ abrechnen.','Spesen',['Rabatt','Gehalt','Steuern'],'I can claim the hotel on the business trip as expenses.'],
+      ['vorbehalten','Auf der Offerte steht ganz unten: „Änderungen ___.“','vorbehalten',['vorgehalten','enthalten','verhalten'],'At the bottom of the quote it says: “Subject to change.”']
     ]),
     ...R('E-Mails',[
       ['sehr-geehrte','Sehr ___ Damen und Herren','geehrte',['liebe','gute','hohe'],'Dear Sir or Madam'],
@@ -96,7 +119,22 @@ DECK({
       ['egal','Mir ist es ___, wann wir anfangen.','egal',['gleichzeitig','gleichmäßig','einig'],'I don’t mind when we start.'],
       ['keine-ahnung','Davon habe ich leider keine ___.','Ahnung',['Idee','Meinung','Wissen'],'I’m afraid I have no idea about that.'],
       ['langsamer','Könnten Sie bitte etwas ___ sprechen?','langsamer',['langsam','langsame','am langsamsten'],'Could you speak a bit more slowly, please?'],
-      ['hochdeutsch','Könnten Sie bitte ___ mit mir sprechen?','Hochdeutsch',['Hochdeutsche','hochdeutscher','auf Hochdeutsche'],'Could you speak Standard German with me, please?']
+      ['hochdeutsch','Könnten Sie bitte ___ mit mir sprechen?','Hochdeutsch',['Hochdeutsche','hochdeutscher','auf Hochdeutsche'],'Could you speak Standard German with me, please?'],
+      ['am-apparat','„Kann ich bitte Frau Keller sprechen?“ – „Am ___.“','Apparat',['Anruf','Gerät','Ohr'],'“May I speak to Ms Keller, please?” – “Speaking.”'],
+      ['besetzt','Ich erreiche ihn nicht, es ist ständig ___.','besetzt',['beschäftigt','gesperrt','bestellt'],'I can’t reach him, the line is always busy.'],
+      ['verwaehlt','„Hier ist nicht die Praxis.“ – „Oh, dann habe ich mich ___.“','verwählt',['verlaufen','verfahren','versprochen'],'“This is not the doctor’s practice.” – “Oh, I must have dialled the wrong number.”'],
+      ['durchstellen','Können Sie mich bitte zu Frau Keller ___?','durchstellen',['umstellen','feststellen','einstellen'],'Could you put me through to Ms Keller, please?'],
+      ['leitung','Ich frage kurz nach. Bleiben Sie bitte in der ___.','Leitung',['Linie','Verbindung','Nummer'],'I’ll just ask. Please hold the line.'],
+      ['feierabend','Es ist fünf Uhr, ich gehe nach Hause. Schönen ___!','Feierabend',['Arbeitstag','Geburtstag','Vormittag'],'It’s five o’clock, I’m going home. Have a nice evening!'],
+      ['gleichfalls','„Schönes Wochenende!“ – „Danke, ___!“','gleichfalls',['gleichzeitig','gleichmäßig','ebenso gut'],'“Have a nice weekend!” – “Thanks, you too!”'],
+      ['ewig','Schön, dich zu treffen! Wir haben uns ja ___ nicht gesehen.','ewig',['immer','jemals','langsam'],'Good to see you! We haven’t seen each other for ages.'],
+      ['verabredet','„Kommst du am Samstag mit?“ – „Nein, da bin ich leider schon ___.“','verabredet',['vereinbart','verbunden','versprochen'],'“Are you coming on Saturday?” – “No, I’m afraid I already have plans.”'],
+      ['noch-frei','Entschuldigung, ist dieser Platz noch ___?','frei',['leer','allein','los'],'Excuse me, is this seat free?'],
+      ['auf-den-weg','Es ist schon spät, ich mache mich auf den ___.','Weg',['Gang','Ausgang','Schritt'],'It’s late, I’ll be on my way.'],
+      ['getrennt','Zahlen Sie zusammen oder ___?','getrennt',['einzig','verschieden','einsam'],'Are you paying together or separately?'],
+      ['stimmt-so','„Das macht achtzehn fünfzig.“ – „Zwanzig, ___ so.“','stimmt',['geht','macht','gilt'],'“That’s eighteen fifty.” – “Twenty, keep the change.”'],
+      ['besserung','Du bist krank? Dann gute ___!','Besserung',['Gesundheit','Verbesserung','Behandlung'],'You’re ill? Then get well soon!'],
+      ['beileid','Mein herzliches ___ zum Tod Ihres Vaters.','Beileid',['Mitleid','Leid','Unglück'],'My sincere condolences on the death of your father.']
     ])
   ]
 });

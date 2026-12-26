@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 74 — Groß oder klein</title>
+<title>Lektion 74 — Groß oder klein: Am Montag, aber montags</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
@@ -14,43 +14,100 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 74 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 74 · Rechtschreibung</div>
+  <h1>Am Montag, aber montags</h1>
+  <p class="lead">Ein großer Buchstabe mitten im Satz ist ein Signal: <span class="de">Hier arbeitet ein Wort als Nomen.</span> Wer das Signal versteht, muss fast nichts auswendig lernen.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du schreibst der Verwaltung, dem Team oder der Schule und bleibst nicht mehr an „heute Morgen“, „beim Lesen“ oder „Ihre Antwort“ hängen. Und du weißt, warum in Zürich „Strasse“ steht und in Berlin „Straße“. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Welche Arbeit macht das Wort?</h2>
+    <p>Zwei Wörter, sechs Sätze. Tippe die Knöpfe der Reihe nach an. Der Buchstabe wird groß, sobald das Wort als Nomen arbeitet.</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Groß:</b> Nomen und Wörter, die hier wie ein Nomen arbeiten.<br><b>Klein:</b> alles andere.<br>Signale für groß stehen oft davor: <b>das, beim, zum, im, etwas, nichts</b></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die du täglich brauchst</h2>
+
+    <h3>1. Ein Tag oder jede Woche?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">EIN TAG</span><p class="s">Ich komme am <mark>Montag</mark>.</p><p class="en">„Am“ ist „an dem“: Der Tag ist ein Nomen.</p></div>
+      <div class="c2"><span class="pill">JEDE WOCHE</span><p class="s">Ich arbeite <mark>montags</mark> zu Hause.</p><p class="en">Mit ‑s am Ende ist es kein Nomen mehr.</p></div>
+    </div>
+    <p class="en">Genauso: am Abend – abends, am Morgen – morgens. Tag und Tageszeit zusammen sind ein Wort: am <b>Montagabend</b>.</p>
+
+    <h3>2. Verb oder Nomen?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">VERB</span><p class="s">Ich muss noch <mark>aufräumen</mark>.</p><p class="en">Was muss ich tun? Kein Artikel, also klein.</p></div>
+      <div class="c4"><span class="pill">NOMEN</span><p class="s">Beim <mark>Aufräumen</mark> höre ich Musik.</p><p class="en">„Beim“ ist „bei dem“: Der Artikel ist versteckt.</p></div>
+    </div>
+
+    <h3>3. Kommt noch ein Nomen?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">JA</span><p class="s">Im <mark>folgenden</mark> Kapitel steht mehr.</p><p class="en">Das Nomen kommt danach: Kapitel.</p></div>
+      <div class="c4"><span class="pill">NEIN</span><p class="s">Im <mark>Folgenden</mark> erkläre ich den Plan.</p><p class="en">Danach kommt kein Nomen. Das Wort ist es selbst.</p></div>
+    </div>
+    <p class="en">Genauso: im Voraus, im Allgemeinen, etwas Neues, nichts Besonderes. Die Endungen kennst du aus <a href="0012-adjektive-als-nomen.html">„Adjektive als Nomen“</a>.</p>
+
+    <h3>4. Über wen oder mit wem sprichst du?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">ÜBER EINE FRAU</span><p class="s">Hat <mark>sie</mark> <mark>ihren</mark> Schlüssel?</p><p class="en">Du fragst zum Beispiel deinen Kollegen.</p></div>
+      <div class="c4"><span class="pill">MIT DER PERSON</span><p class="s">Haben <mark>Sie</mark> <mark>Ihren</mark> Schlüssel?</p><p class="en">Höflich: Sie, Ihnen, Ihr, immer groß.</p></div>
+    </div>
+    <p class="en">„Sich“ bleibt klein: Haben Sie <b>sich</b> angemeldet? „Du“ und „dein“ sind auch klein. Nur in Briefen darfst du sie groß schreiben.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Klein, obwohl es nach groß aussieht</h2>
+    <table>
+      <tr><th>Wörter</th><th>Beispiel</th></tr>
+      <tr class="c2"><td><mark>viele, wenige, andere</mark></td><td>Die einen lachen, die <b>anderen</b> nicht.</td></tr>
+      <tr class="c2"><td><mark>ein bisschen, ein paar</mark></td><td>Ich habe ein <b>paar</b> Fragen. (= einige)<br>Aber: ein <b>Paar</b> Schuhe (= zwei)</td></tr>
+      <tr class="c2"><td><mark>am besten, am schönsten</mark></td><td>Am <b>besten</b> rufst du an. (Wie?)</td></tr>
+      <tr class="c2"><td><mark>italienisch, schweizerisch</mark></td><td>ein <b>italienisches</b> Lokal<br>Aber mit ‑er: ein <b>Zürcher</b> Büro</td></tr>
+    </table>
+    <div class="tip"><b>Manchmal geht beides:</b> „Sie spricht Deutsch“ und „Sie spricht deutsch“ sind richtig. „Auf <b>Deutsch</b>“ ist immer groß.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>ß oder ss? Hör auf den Vokal davor</h2>
+    <div class="duo">
+      <div class="c6"><span class="pill">LANG → ß</span><p class="s">die Stra<mark>ß</mark>e, viele Grü<mark>ß</mark>e</p><p class="en">Auch nach ei, au und äu: heißen, draußen, äußern.</p></div>
+      <div class="c5"><span class="pill">KURZ → ss</span><p class="s">der Flu<mark>ss</mark>, ich mu<mark>ss</mark></p><p class="en">Auch: dass, Schlüssel, Adresse, essen.</p></div>
+    </div>
+    <div class="tip"><b>🇨🇭 In der Schweiz gibt es kein ß.</b> Dort schreibt man immer ss: Strasse, Grüsse, heissen. In Zürich ist das richtig. Bleib nur in einem Text bei einer Form.
+      Dieser Kurs schreibt ß.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welche Schreibung passt?</h2>
+    <p>Achte auf das Wort davor.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das Wort genau</h2>
+    <p>Hier zählt jeder Buchstabe: Groß und klein machen einen Unterschied.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Sind alle Wörter im Satz richtig geschrieben?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Eine Mail an die Verwaltung</h2>
+    <p>Du ziehst um und schreibst an Frau Keller. Sie soll nur an den Schlüssel denken und nicht an deine Rechtschreibung.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +119,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Diktier mir fünf Sätze mit Tagen und Tageszeiten und korrigiere nur die großen Buchstaben.“</li>
+      <li>„Hier ist eine E-Mail von mir. Welche Wörter müssen groß sein, und woran sehe ich das?“</li>
+      <li>„Warum heißt es <i>etwas Neues</i>, aber <i>etwas anderes</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +138,16 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0075-zusammen-oder-getrennt.html">Zusammen oder getrennt →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0074-gross-oder-klein-cheatsheet.html">Spickzettel: Groß oder klein</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0074-gross-oder-klein-cheatsheet.html">Spickzettel: Groß oder klein</a> ·
+    <a href="0012-adjektive-als-nomen.html">Adjektive als Nomen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/gross-und-kleinschreibung">Duden: Groß- und Kleinschreibung</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/gross-und-kleinschreibung">Duden — Groß- und Kleinschreibung</a> ·
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/doppel-s-und-scharfes-s">Duden — s, ss und ß</a> ·
+    <a href="https://www.duden.de/rechtschreibung/bisschen">Duden — bisschen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Freitagabend">Duden — Freitagabend</a>.
     <br>Lektion 0074 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +158,57 @@
 <script>
 Aufwaermen('ausreisser','bild');
 
+// Dasselbe Wort, zwei Rollen: blau = klein, orange = groß
+steps('trip','stage',[
+ ['c2','essen','<p class="s">Wir {essen} um zwölf.</p><p class="job">klein: ein Verb</p><p>Was machen wir um zwölf? Wir essen.</p>'],
+ ['c4','das Essen','<p class="s">Ich glaube, {das Essen} ist kalt.</p><p class="job">groß: ein Nomen</p><p>„Das“ steht davor. Jetzt ist es keine Handlung mehr, sondern eine Sache.</p>'],
+ ['c4','beim Essen','<p class="s">Wir reden {beim Essen} nicht über die Arbeit.</p><p class="job">groß: ein Nomen</p><p>„Beim“ heißt „bei dem“. Der Artikel ist nur versteckt.</p>'],
+ ['c2','morgen','<p class="s">Ich rufe dich {morgen} an.</p><p class="job">klein: ein Zeitwort wie „heute“ oder „bald“</p><p>Gemeint ist der nächste Tag.</p>'],
+ ['c4','heute Morgen','<p class="s">Ich habe dich {heute Morgen} angerufen.</p><p class="job">groß: ein Nomen</p><p>Gemeint ist die Tageszeit: heute am Morgen. Nach gestern, heute und morgen ist sie groß: gestern Abend, morgen Mittag. Nur „früh“ bleibt klein: morgen früh.</p>'],
+ ['c2','morgens','<p class="s">Ich trinke {morgens} nur Tee.</p><p class="job">klein: jeden Tag wieder</p><p>Mit ‑s am Ende ist es kein Nomen mehr: morgens, abends, sonntags.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Ich schicke dir die Zahlen ___, nach dem Training.',['heute abend','Heute Abend','heute Abend'],2,'„Heute“ ist kein Nomen, die Tageszeit danach schon: <b>heute Abend</b>.'],
+ ['Die Bibliothek hat ___ zu, jede Woche.',['sonntags','Sonntags','am sonntag'],0,'Jede Woche, mit ‑s → klein: <b>sonntags</b>. Mit „am“ wäre es ein Nomen: am Sonntag.'],
+ ['Auf dem Schild steht: Hier ist ___ verboten.',['das rauchen','das Rauchen','das Rauchens'],1,'„Das“ macht aus dem Verb ein Nomen → <b>das Rauchen</b>.'],
+ ['Du bist allein am Schalter. Der Beamte fragt dich: „Haben ___ Ausweis dabei?“',['Sie ihren','sie Ihren','Sie Ihren'],2,'Er spricht mit dir, höflich → <b>Sie</b> und <b>Ihren</b> sind beide groß.'],
+ ['Im Sommer springen viele Leute von der Brücke in den ___.',['Fluss','Fluß','Flus'],0,'Das u ist kurz → <b>ss</b>. „Fluß“ steht noch in alten Büchern.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Nach dem ___ gehen wir eine Runde an den See. <span class="ctx">(essen)</span>','=Essen','„Dem“ steht davor, also ist es hier ein Nomen: nach dem <b>Essen</b>.'],
+ ['Den Kurs gibt es jede Woche, immer ___ um sieben. <span class="ctx">(der Abend · ein Wort mit -s)</span>','=abends','Immer wieder, mit ‑s → klein: <b>abends</b>.'],
+ ['Gibt es etwas ___ von der Versicherung? <span class="ctx">(neu)</span>','=Neues','Nach „etwas“ arbeitet das Adjektiv als Nomen: etwas <b>Neues</b>.'],
+ ['„Wann hast du sie gesehen?“ – „Gestern ___, beim Frühstück.“ <span class="ctx">(morgen oder Morgen?)</span>','=Morgen','Gestern am Morgen → <b>gestern Morgen</b>. Das kleine „morgen“ ist der nächste Tag.'],
+ ['Ich ___ los, mein Zug fährt in zehn Minuten. <span class="ctx">(müssen)</span>','=muss','Das u ist kurz → <b>ss</b>: ich muss, du musst, wir müssen.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Am besten rufst du vor neun Uhr an.',true,'<b>Richtig.</b> Wie rufst du an? Am besten so. „Am“ + Superlativ bleibt klein.'],
+ ['Im folgenden erkläre ich die drei Schritte.',false,'<b>Falsch.</b> Nach „folgenden“ kommt kein Nomen, das Wort ist es selbst: <b>Im Folgenden</b> erkläre ich …'],
+ ['Hast du ein Bisschen Zeit für mich?',false,'<b>Falsch.</b> „Ein bisschen“ heißt „ein wenig“ und ist immer klein: ein <b>bisschen</b> Zeit.'],
+ ['Kennst du ein gutes Zürcher Café?',true,'<b>Richtig.</b> Wörter auf ‑er, die von einem Ort kommen, sind immer groß: Zürcher, Berner, Schweizer.']
+]);
+
+mc('partD',[
+ ['Du beginnst: „Sehr geehrte Frau Keller, vielen Dank für ___ schnelle Antwort.“',['ihre','Ihre','Ihren'],1,'Du sprichst Frau Keller an → <b>Ihre</b>. Klein wäre es die Antwort einer anderen Frau.'],
+ ['„Den Schlüssel bringe ich ___ vorbei.“',['am Freitagabend','am Freitag Abend','am freitagabend'],0,'Tag und Tageszeit bilden zusammen ein Nomen, und das hat keine Lücke: <b>Freitagabend</b>.']
+]);
+wr('partD',[
+ ['„Vorher habe ich noch ein ___ Fragen zur Wohnung.“ <span class="ctx">(paar oder Paar?)</span>','=paar','Gemeint ist „einige“ → klein: ein <b>paar</b> Fragen. Ein Paar sind genau zwei, zum Beispiel Schuhe.'],
+ ['„Alles ___ können wir am Telefon besprechen.“ <span class="ctx">(weiter)</span>','=Weitere','Es folgt kein Nomen, das Wort ist es selbst: alles <b>Weitere</b>, wie „alles Gute“.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Frau Keller antwortet kurz: „Das passt. Freundliche Grüsse aus Zürich“. Was denkst du über „Grüsse“?',['Sie hat sich vertippt.','Das ist eine alte Form.','In der Schweiz schreibt man es so.'],2,'In der Schweiz gibt es kein ß, dort ist „Grüsse“ richtig. In Deutschland und Österreich: <b>Grüße</b>, denn das ü ist lang.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{
+ auftrag:'<p>Ein Kollege zeigt dir einen Zettel, den er gleich an die Bürotür hängen will. Darauf steht:</p><p><b>„Wir sind Freitags nur bis 15 Uhr da. Beim klingeln bitte etwas warten. Danke für ihre Geduld!“</b></p><p>Drei Wörter sind falsch geschrieben. Erklär ihm freundlich, welche und warum.</p>',
+ zeit:45,
+ hilfe:['Schau mal, da sind drei kleine Fehler.','… schreibt man klein, weil …','In „beim“ steckt ein Artikel, deshalb …','Du sprichst die Leute an, also …'],
+ muster:'Der Zettel ist gut, aber drei Wörter würde ich ändern. „Freitags“ schreibt man klein, weil es jeden Freitag bedeutet. „Klingeln“ muss groß sein: In „beim“ steckt der Artikel „dem“, also ist es hier ein Nomen. Und bei „Danke für Ihre Geduld“ brauchst du ein großes I, denn du sprichst die Leute direkt an. Sonst denkt man, eine andere Frau hat Geduld. Der Rest stimmt.',
+ achte:'Hast du bei jedem Wort auch den Grund gesagt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

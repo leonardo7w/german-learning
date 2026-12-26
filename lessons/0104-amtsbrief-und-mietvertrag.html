@@ -3,10 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 104 — Amtsbrief & Mietvertrag</title>
+<title>Lektion 104 — Amtsbrief &amp; Mietvertrag: Was muss ich bis wann tun?</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.brief{border:1px solid var(--line);border-radius:4px;background:var(--field,#fff);padding:16px 16px 12px;margin:12px 0;font-size:.97rem;line-height:1.6}
+.brief .kopf{color:var(--muted);font-size:.88rem;margin-top:0} .brief p{margin:.7em 0}
+.vier{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 -6px 10px;padding:8px 6px;position:sticky;bottom:0;background:var(--bg);border-radius:10px}
+.vier button{font:inherit;font-weight:700;font-size:.86rem;min-height:46px;padding:6px 2px;border-radius:10px;border:1.5px solid var(--line);border-top:5px solid var(--c);background:var(--field,#fff);color:inherit;cursor:pointer}
+.vier button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on,#fff)}
+.brief.z1 .f1,.brief.z2 .f2,.brief.z3 .f3,.brief.z4 .f4{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.brief.z1 .f1{color:var(--c1)} .brief.z2 .f2{color:var(--c4)} .brief.z3 .f3{color:var(--c2)} .brief.z4 .f4{color:var(--c6)}
+#antwort{min-height:0} .vertrag ol{margin:0;padding-left:1.3em} .vertrag li{margin:.6em 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +25,96 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 104 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 104 · Lesen im Alltag</div>
+  <h1>Was muss ich bis wann tun?</h1>
+  <p class="lead">Ein Brief von der Gemeinde oder ein Mietvertrag klingt kompliziert. Dabei suchst du jedes Mal nur <span class="de">vier Dinge</span>, und die stehen fast immer irgendwo.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du öffnest einen Brief vom Amt und weißt nach zwei Minuten, ob du etwas tun musst. In einem Mietvertrag findest du die Stelle, die für deine Frage zählt.
+    Brief und Vertrag sind erfunden, aber so gebaut wie echte. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: vier Fragen an jeden Brief</h2>
+    <p>Deine Nachbarin Frau Demir zeigt dir diesen Brief. Lies ihn einmal schnell. Tippe dann die vier Fragen an: Im Brief siehst du, wo die Antwort steht.</p>
+    <div class="brief" id="brief"></div>
+    <div class="vier" id="vier" role="group" aria-label="Frage wählen"></div>
+    <div class="stage" id="antwort" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Wer</b> muss <b>was</b> tun, <b>bis wann</b>,<br>und <b>was passiert sonst</b>?</div>
+    <p class="en">🇨🇭 In echten Schweizer Briefen steht statt ß immer ss: „Freundliche Grüsse“.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Stellen, die man leicht falsch liest</h2>
+
+    <h3>1. Eine Bitte oder eine Wahl?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">KLINGT NETT, IST PFLICHT</span><p class="s"><mark>Wir bitten Sie</mark>, die Kopie bis 31. Mai einzureichen.</p><p class="en">Steht ein Datum dabei, musst du es tun.</p></div>
+      <div class="c1"><span class="pill">DU WÄHLST</span><p class="s">Das <mark>kann</mark> per Post <mark>oder</mark> am Schalter erfolgen.</p><p class="en">Beides ist möglich, du entscheidest.</p></div>
+    </div>
+
+    <h3>2. Bis zu einem Tag oder ab einem Tag?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">FESTER TAG</span><p class="s"><mark>bis spätestens</mark> 31. Mai</p><p class="en">Der 31. Mai ist der letzte Tag. Am 1. Juni ist es zu spät.</p></div>
+      <div class="c2"><span class="pill">DU MUSST RECHNEN</span><p class="s"><mark>innert</mark> 30 Tagen <mark>ab Erhalt</mark> 🇨🇭</p><p class="en">innert = innerhalb von. Die Zeit beginnt, wenn du den Brief bekommst. Schreib das Datum auf den Umschlag.</p></div>
+    </div>
+
+    <h3>3. Zwei versteckte „wenn“</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">VERB AM ANFANG</span><p class="s"><mark>Gehen</mark> die Unterlagen nicht <mark>ein</mark>, wird eine Gebühr erhoben.</p><p class="en">Gemeint ist: <b>Wenn</b> die Unterlagen nicht ankommen, musst du etwas bezahlen.</p></div>
+      <div class="c6"><span class="pill">„SOLLTEN SIE“</span><p class="s"><mark>Sollten Sie</mark> mehr Zeit benötigen, …</p><p class="en">Gemeint ist: <b>Wenn</b> Sie mehr Zeit brauchen. Mit „sollen“ hat das nichts zu tun.</p></div>
+    </div>
+
+    <h3>4. Frist oder Termin?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">EINE ZEIT</span><p class="s">Die Kündigungs<mark>frist</mark> beträgt drei Monate.</p><p class="en">So viel Zeit liegt zwischen der Kündigung und dem Ende.</p></div>
+      <div class="c5"><span class="pill">EIN TAG</span><p class="s">Kündigungs<mark>termine</mark>: Ende März und Ende September.</p><p class="en">Nur an diesen Tagen kann der Vertrag enden.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Wörter, die im Vertrag Geld kosten</h2>
+    <table>
+      <tr><th>Im Vertrag steht</th><th>Einfach gesagt</th></tr>
+      <tr class="c4"><td><mark>der Mietzins</mark> 🇨🇭</td><td>die Miete (nicht die Zinsen bei der Bank)</td></tr>
+      <tr class="c4"><td><mark>Nebenkosten akonto</mark> 🇨🇭</td><td>Du zahlst jeden Monat einen Teil voraus, später wird genau abgerechnet.</td></tr>
+      <tr class="c4"><td><mark>das Mietzinsdepot</mark> 🇨🇭</td><td>die Kaution: Geld als Sicherheit, in der Schweiz höchstens drei Monatsmieten</td></tr>
+      <tr class="c2"><td><mark>im Voraus</mark></td><td>vorher, also die Miete für Mai vor dem Mai</td></tr>
+      <tr class="c6"><td><mark>zulasten der Mieterin</mark></td><td>Die Mieterin bezahlt.</td></tr>
+      <tr class="c3"><td><mark>unbefristet</mark></td><td>ohne festes Ende, bis jemand kündigt</td></tr>
+      <tr class="c1"><td><mark>nur mit Zustimmung</mark></td><td>zuerst fragen und auf ein Ja warten</td></tr>
+    </table>
+    <div class="tip"><b>Mehr Zeit nötig?</b> Schreib, <b>bevor</b> die Frist abläuft, nicht danach. In der Schweiz geht das zum Beispiel bei der Steuererklärung.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Ein Satz, eine Frage</h2>
+    <p>Lies den Satz aus dem Brief. Was bedeutet er für dich?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Hilf Frau Demir</h2>
+    <p>Sie versteht den Brief nicht ganz und fragt dich. Schreib ein Wort oder eine Zahl.</p>
+    <details class="tip"><summary>Den Brief noch einmal öffnen</summary><div class="brief" id="brief2"></div></details>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Dein Mietvertrag</h2>
+    <p>Das ist ein Teil deines neuen Vertrags. Such zu jeder Aussage die passende Nummer und entscheide: Stimmt sie?</p>
+    <div class="brief vertrag" id="vertrag"></div>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Der Vertrag im Alltag</h2>
+    <p>Jetzt passiert etwas. Was sagt der Vertrag dazu?</p>
+    <details class="tip"><summary>Den Vertrag noch einmal öffnen</summary><div class="brief vertrag" id="vertrag2"></div></details>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +126,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Schreib mir einen erfundenen Brief von einer Krankenkasse und stell mir danach die vier Fragen.“</li>
+      <li>„Gib mir fünf Sätze in Amtsdeutsch. Ich sage sie einfach, und du prüfst, ob etwas fehlt.“</li>
+      <li>„Ich tippe dir einen Satz aus meinem Vertrag ab, ohne Namen. Was bedeutet er?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +145,24 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0105-zeitung-und-abstimmung.html">Zeitung &amp; Abstimmung →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0104-amtsbrief-und-mietvertrag-cheatsheet.html">Spickzettel: Amtsbrief &amp; Mietvertrag</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0104-amtsbrief-und-mietvertrag-cheatsheet.html">Spickzettel: Amtsbrief &amp; Mietvertrag</a> ·
+    <a href="0048-modalverben-ersetzen.html">Darf ich, oder muss ich?</a> ·
+    <a href="0103-texte-lesen.html">Lange Texte lesen</a> ·
+    <a href="0108-kuendigen-und-widersprechen.html">Kündigen &amp; widersprechen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.ch.ch/de/wohnen/miete/mietvertrag-und-pachtvertrag/">ch.ch — Mietvertrag, was drinstehen soll</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.ch.ch/de/wohnen/miete/mietvertrag-und-pachtvertrag/">ch.ch — Mietvertrag und Depot</a> ·
+    <a href="https://www.ch.ch/de/wohnen/miete/larm--mangel--mietzins/">ch.ch — Mängel und Mietzins</a> ·
+    <a href="https://www.ch.ch/de/wohnen/umzug/ab-und-anmelden-bei-der-wohngemeinde/">ch.ch — Anmelden bei der Gemeinde</a> ·
+    <a href="https://www.ch.ch/de/steuern-und-finanzen/steuererklarung/">ch.ch — Steuererklärung und Frist</a> ·
+    <a href="https://www.duden.de/rechtschreibung/innert">Duden — innert</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Frist">Duden — Frist</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Mietzins">Duden — Mietzins</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Akontozahlung">Duden — Akontozahlung</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zulasten">Duden — zulasten</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Einsprache">Duden — Einsprache</a>.
     <br>Lektion 0104 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +171,69 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Der Brief: f1 = wer, f2 = was, f3 = bis wann, f4 = was sonst
+const BRIEF='<p class="kopf">Gemeinde Musterwil · Einwohnerdienste<br>Musterwil, 8. Mai</p>'+
+ '<p><b>Ihre Anmeldung: fehlende Unterlagen</b></p>'+
+ '<p>Sehr geehrte <span class="f1">Frau Demir</span></p>'+
+ '<p>Besten Dank für Ihre Anmeldung vom 2. Mai. Bei der Prüfung haben wir festgestellt, dass noch Unterlagen fehlen.</p>'+
+ '<p><span class="f1">Wir bitten Sie</span>, uns <span class="f2">eine Kopie des Mietvertrags sowie den Nachweis Ihrer Krankenversicherung</span> <span class="f3">bis spätestens 31. Mai</span> <span class="f2">einzureichen</span>. Dies kann per Post oder persönlich am Schalter erfolgen. Für den Schalter ist vorher ein Termin zu vereinbaren.</p>'+
+ '<p>Sollten Sie mehr Zeit benötigen, ist die Verlängerung <span class="f3">vor Ablauf der Frist</span> schriftlich zu beantragen. <span class="f4">Gehen die Unterlagen nicht rechtzeitig ein, wird eine Gebühr von 40 Franken erhoben.</span></p>'+
+ '<p>Haben Sie die Unterlagen inzwischen eingereicht, betrachten Sie dieses Schreiben bitte als gegenstandslos.</p>'+
+ '<p>Freundliche Grüße<br>Einwohnerdienste Musterwil</p>';
+$('brief').innerHTML=$('brief2').innerHTML=BRIEF;
+steps('vier','antwort',[
+ ['c1','Wer?','<b>Frau Demir</b> muss etwas tun. „Wir bitten Sie“ steht im Brief, aber es ist mehr als eine Bitte: Das Amt braucht die Papiere.'],
+ ['c4','Was?','<b>Zwei Papiere</b> schicken oder bringen: den Mietvertrag als Kopie und den Nachweis der Krankenversicherung. „Sowie“ heißt hier einfach „und“.'],
+ ['c2','Bis wann?','<b>Spätestens am 31. Mai.</b> Eine Verlängerung gibt es nur, wenn sie vorher danach fragt. „Ablauf der Frist“ = Die Zeit ist um.'],
+ ['c6','Sonst?','Kommen die Papiere zu spät, <b>kostet es 40 Franken</b>. „Eine Gebühr erheben“ = Geld verlangen.']
+]);
+[...$('vier').children].forEach((b,i)=>b.addEventListener('click',()=>{$('brief').className='brief z'+(i+1);}));
+$('brief').className='brief z1';
+
+const VERTRAG='<ol><li><b>Dauer.</b> Der Vertrag beginnt am 1. April und ist unbefristet.</li>'+
+ '<li><b>Kündigung.</b> Der Vertrag ist schriftlich und mit einer Frist von drei Monaten kündbar, jeweils auf Ende März oder Ende September. Es zählt der Tag, an dem die Kündigung eintrifft.</li>'+
+ '<li><b>Mietzins.</b> 1950 Franken sowie 180 Franken Nebenkosten akonto sind monatlich im Voraus zu bezahlen, spätestens am Ersten.</li>'+
+ '<li><b>Mängel.</b> Mängel, die erst nach dem Einzug sichtbar werden, sind innert 14 Tagen schriftlich zu melden.</li>'+
+ '<li><b>Reparaturen.</b> Kleine Reparaturen bis 150 Franken gehen zulasten der Mieterschaft.</li>'+
+ '<li><b>Haustiere.</b> Hunde und Katzen sind nur mit schriftlicher Zustimmung der Verwaltung erlaubt. Kleintiere wie Hamster sind davon ausgenommen.</li></ol>';
+$('vertrag').innerHTML=$('vertrag2').innerHTML=VERTRAG;
+
 Aufwaermen('fehler','tempo');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Das beiliegende Formular ist unterschrieben zurückzusenden.“',['Ich kann das Formular behalten.','Ich muss es unterschreiben und zurückschicken.','Ich bekomme es unterschrieben zurück.'],1,'„<b>ist</b> … <b>zurückzusenden</b>“ heißt hier: muss zurückgeschickt werden. In Briefen vom Amt ist das fast immer eine Pflicht.'],
+ ['„Haben Sie bereits bezahlt, betrachten Sie dieses Schreiben als gegenstandslos.“ <span class="ctx">Du hast gestern bezahlt.</span>',['Ich muss den Brief zurückschicken.','Ich muss eine Quittung schicken.','Ich muss nichts mehr tun.'],2,'Vorn steckt ein „wenn“: <b>Wenn</b> Sie schon bezahlt haben, gilt der Brief nicht mehr.'],
+ ['„Gegen den Entscheid kann innert 20 Tagen Einsprache erhoben werden.“ 🇨🇭',['Ich habe das Recht, mich zu wehren.','Das Amt überlegt noch 20 Tage lang.','Ich muss in 20 Tagen etwas bezahlen.'],0,'<b>Einsprache erheben</b> = offiziell sagen, dass man nicht einverstanden ist. „Kann“ heißt: Du darfst, aber du musst nicht. In Deutschland sagt man „Einspruch“.'],
+ ['„Die Rechnung ist innert 30 Tagen ab Erhalt zu bezahlen.“ <span class="ctx">Der Brief kam am 3. März. Wann ist der letzte Tag?</span>',['am 31. März','am 2. April','am 30. April'],1,'Die Zeit läuft <b>ab Erhalt</b>, nicht ab dem Ende des Monats. 30 Tage nach dem 3. März ist der 2. April.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Bis wann müssen die Papiere bei der Gemeinde sein?“ – „Spätestens am ___ Mai.“','31|31.|einunddreißigsten','Im Brief steht <b>bis spätestens 31. Mai</b>. Dieser Tag zählt noch dazu.'],
+ ['„Wie viele Papiere wollen die von mir?“ – „Nur ___.“','zwei|2','Eine Kopie des Mietvertrags <b>sowie</b> den Nachweis der Krankenversicherung: also zwei.'],
+ ['„Kann ich morgen einfach am Schalter vorbeigehen?“ – „Nein, Sie brauchen zuerst einen ___.“','Termin','„Für den Schalter <b>ist</b> vorher ein Termin <b>zu vereinbaren</b>“ = Das ist Pflicht.'],
+ ['„Ich warte noch auf den Nachweis. Kann ich mehr Zeit bekommen?“ – „Ja, aber Sie müssen fragen, ___ die Frist abläuft.“ <span class="ctx">(nachdem oder bevor?)</span>','bevor','„<b>Vor Ablauf</b> der Frist“ = <b>bevor</b> die Frist abläuft. Und zwar schriftlich, ein Anruf reicht nicht.'],
+ ['„Und wenn ich es vergesse?“ – „Dann kostet es ___ Franken.“','40|vierzig','Die Folge steht im Satz ohne „wenn“: <b>Gehen</b> die Unterlagen nicht rechtzeitig <b>ein</b>, wird eine Gebühr erhoben.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Nach einem Jahr ist der Vertrag automatisch zu Ende.',false,'<b>Falsch.</b> Nummer 1: Der Vertrag ist <b>unbefristet</b>. Er läuft, bis jemand kündigt.'],
+ ['Die Miete für Juni muss spätestens am 1. Juni bezahlt sein.',true,'<b>Richtig.</b> Nummer 3: monatlich <b>im Voraus</b>, spätestens am Ersten.'],
+ ['Für einen Hamster muss ich niemanden fragen.',true,'<b>Richtig.</b> Nummer 6: Kleintiere sind <b>davon ausgenommen</b>. Die Regel für Hunde und Katzen gilt für sie nicht.'],
+ ['Für eine Katze reicht es, wenn der Hauswart am Telefon Ja sagt.',false,'<b>Falsch.</b> Nummer 6: Du brauchst eine <b>schriftliche</b> Zustimmung, und zwar von der Verwaltung.']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Am dritten Tag siehst du: Der Rollladen im Schlafzimmer klemmt. Was tust du?',['Ich schreibe der Verwaltung diese Woche einen Brief.','Ich erzähle es dem Hauswart, wenn ich ihn im Sommer treffe.','Ich warte und sage es beim Auszug in ein paar Jahren.'],0,'Nummer 4: Mängel meldest du <b>innert 14 Tagen</b> und <b>schriftlich</b>.'],
+ ['Der Wasserhahn tropft. Die Reparatur kostet 60 Franken. Wer bezahlt?',['der Hauswart','die Verwaltung','du selbst'],2,'Nummer 5: Kleine Reparaturen gehen <b>zulasten der Mieterschaft</b>, und das bist du.'],
+ ['Du willst Ende September ausziehen. Wann muss deine Kündigung spätestens da sein?',['am 31. August','am 30. Juni','am 30. September'],1,'Drei Monate Frist: Juli, August, September. Deshalb muss die Kündigung <b>vor dem 1. Juli</b> eintreffen.'],
+ ['Deine Kündigung kommt erst am 4. Juli an. Bis wann läuft der Vertrag jetzt normalerweise?',['bis Ende September','bis Ende Oktober','bis Ende März'],2,'Der Vertrag kennt nur <b>zwei Termine</b>: Ende März und Ende September. Den ersten hast du verpasst, also gilt der nächste.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['Du kündigst per Telefon. Reicht das? – „Nein, die Kündigung muss ___ sein.“ <span class="ctx">(ein Wort aus Nummer 2)</span>','schriftlich','„<b>schriftlich</b> … kündbar“: Am Telefon gilt die Kündigung nicht.']]);
+
+sprich('sprechen',{auftrag:'<p>Frau Demir ist unterwegs und ruft dich an: „Du hast meinen Brief gelesen. Was wollen die von mir?“</p><p><b>Erklär ihr den Brief in einfachen Worten: was, bis wann, wie, und was sonst passiert.</b></p>',zeit:45,
+ hilfe:['Keine Sorge, die brauchen nur …','Das muss bis …','Du kannst es … oder …','Wenn du mehr Zeit brauchst, …','Sonst …'],
+ muster:'Hallo! Keine Sorge, es ist nichts Schlimmes. Bei deiner Anmeldung fehlen noch zwei Papiere: eine Kopie vom Mietvertrag und der Nachweis von deiner Krankenkasse. Das muss alles bis zum 31. Mai dort sein. Du kannst es mit der Post schicken oder am Schalter abgeben, aber dafür brauchst du einen Termin. Wenn du das nicht schaffst, schreib ihnen vorher und bitte um mehr Zeit. Sonst musst du 40 Franken bezahlen.',
+ achte:'Hast du eigene, einfache Wörter benutzt, oder klangst du selbst wie das Amt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

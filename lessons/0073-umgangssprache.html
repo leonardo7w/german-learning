@@ -7,6 +7,13 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+  .chat{display:flex; flex-direction:column; gap:8px; margin:0 0 12px;}
+  .chat p{margin:0; padding:10px 14px; border-radius:16px; max-width:88%; font-size:.95rem; line-height:1.45;}
+  .chat .sie{align-self:flex-start; background:var(--bg); border:1px solid var(--edge,#cfd5e6); border-bottom-left-radius:4px;}
+  .chat .du{align-self:flex-end; border:2px solid var(--c,var(--c1)); border-bottom-right-radius:4px; font-weight:700;}
+  .stufe td:first-child{font-weight:800;} .stufe th[colspan]{text-align:left; line-height:1.45;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,82 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 73 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 73 · Wortschatz</div>
+  <h1>Na ja, passt schon!</h1>
+  <p class="lead">In der Kaffeepause sprechen alle schnell, und plötzlich verstehst du die kleinsten Wörter nicht: <span class="de">tja</span>, <span class="de">krass</span>, <span class="de">passt schon</span>. Sie stehen in keinem Vertrag, aber in jedem Gespräch.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du verstehst, was deine Kollegen in der Pause wirklich sagen, und du antwortest mit ein paar kleinen Wörtern so natürlich wie sie. Danach weißt du auch, welche Wörter du lieber nur verstehst und welche nie in einen Brief gehören. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: kleine Wörter, klare Bedeutung</h2>
+    <p>Sechs kurze Gespräche aus der Kaffeepause. Tippe ein Wort an und lies, was es in diesem Moment heißt.</p>
+    <div class="trip" id="trip" role="group" aria-label="Kleine Wörter im Gespräch"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Verstehen:</b> alles.<br><b>Sagen:</b> die Wörter mit 🟢, unter Freunden auch die mit 🟡.<br><b>Schreiben:</b> nur im Chat, nie im Brief.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Was darf ich sagen?</h2>
+    <p>Drei Gruppen. Die Grenze ist nicht überall gleich. Hör deshalb zu: Was sagen deine Kollegen selbst?</p>
+    <table class="stufe">
+      <tr><th colspan="2">🟢 Sag es ruhig, auch im Büro</th></tr>
+      <tr class="c1"><td><mark>ach so</mark></td><td>Jetzt verstehe ich es.</td></tr>
+      <tr class="c1"><td><mark>na ja</mark></td><td>Ich bin nicht so begeistert.</td></tr>
+      <tr class="c1"><td><mark>tja</mark></td><td>Das ist leider so.</td></tr>
+      <tr class="c1"><td><mark>keine Ahnung</mark></td><td>Ich weiß es nicht.</td></tr>
+      <tr class="c1"><td><mark>passt schon</mark></td><td>Das ist kein Problem.</td></tr>
+      <tr class="c1"><td><mark>…, oder?</mark></td><td>Das stimmt doch? Sag bitte Ja.</td></tr>
+      <tr><th colspan="2">🟡 Nur mit Leuten, die du gut kennst</th></tr>
+      <tr class="c4"><td><mark>krass, mega</mark></td><td>Ich bin sehr überrascht oder begeistert.</td></tr>
+      <tr class="c4"><td><mark>kapieren</mark></td><td>verstehen: Hast du das kapiert?</td></tr>
+      <tr class="c4"><td><mark>das Zeug</mark></td><td>die Sachen: Nimm dein Zeug mit!</td></tr>
+      <tr class="c4"><td><mark>Quatsch!</mark></td><td>Das stimmt überhaupt nicht.</td></tr>
+      <tr class="c4"><td><mark>So ein Mist!</mark></td><td>Das ist sehr ärgerlich.</td></tr>
+      <tr><th colspan="2">👂 Lieber nur verstehen</th></tr>
+      <tr class="c6"><td><mark>null Bock haben</mark></td><td>gar keine Lust haben</td></tr>
+      <tr class="c6"><td><mark>etwas checken</mark></td><td>etwas verstehen; auch: etwas prüfen</td></tr>
+      <tr class="c6"><td><mark>geil</mark></td><td>toll. Das Wort hat auch eine sexuelle Bedeutung.</td></tr>
+      <tr class="c6"><td><mark>weil … ich hab</mark></td><td>„weil“ mit dem Verb auf Platz zwei, siehe unten</td></tr>
+    </table>
+    <div class="tip"><b>Vorsicht mit „Quatsch!“:</b> Unter Freunden ist es harmlos. Zu einer Kundin oder zum Chef sagst du lieber: „Das sehe ich anders.“</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>„weil“ beim Sprechen und beim Schreiben</h2>
+    <div class="duo">
+      <div class="c6"><span class="pill">👂 GESPROCHEN</span><p class="s">Ich gehe jetzt, weil … ich <mark>hab</mark> noch einen Termin.</p><p class="en">Nach „weil“ kommt eine kleine Pause. Dann steht das Verb auf Platz zwei wie im Hauptsatz.</p></div>
+      <div class="c1"><span class="pill">IMMER RICHTIG</span><p class="s">Ich gehe jetzt, weil ich noch einen Termin <mark>habe</mark>.</p><p class="en">Das Verb steht am Ende. So schreibst du, und so sprichst du am besten auch.</p></div>
+    </div>
+    <p>Im Gespräch hörst du die erste Form sehr oft, auch von Leuten, die perfekt Deutsch sprechen. In einem geschriebenen Text gilt sie als Fehler. Mit „obwohl“ passiert dasselbe: „Ich komme mit, obwohl … nein, es ist schon zu spät.“</p>
+    <div class="tip"><b>Dasselbe, locker und neutral:</b><br>Keine Ahnung! → Das weiß ich leider nicht.<br>Das hab ich nicht kapiert. → Das habe ich nicht verstanden.<br>Passt schon. → Das ist kein Problem.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was heißt das?</h2>
+    <p>Fünf Sätze aus der Pause. Was wollen die Leute sagen?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Mal fehlt das lockere Wort, mal das neutrale.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Passt das hier?</h2>
+    <p>Fünf Orte, fünf Sätze. Passt der Ton?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Fünf Minuten an der Kaffeemaschine</h2>
+    <p>Lars und Selma stehen schon da. Beide reden schnell, und du stellst dich dazu.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +108,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Sprich mit mir wie ein Kollege in der Kaffeepause. Erklär mir danach die Wörter, die ich nicht kannte.“</li>
+      <li>„Ich habe heute gehört: … Sagt man das nur unter Freunden oder auch im Büro?“</li>
+      <li>„Gib mir fünf lockere Sätze. Ich schreibe sie so um, dass sie in eine Mail passen.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -80,11 +128,27 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0074-gross-oder-klein.html">Groß oder klein →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0073-umgangssprache-cheatsheet.html">Spickzettel: Umgangssprache</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0073-umgangssprache-cheatsheet.html">Spickzettel: Umgangssprache</a> ·
+    <a href="0068-modalpartikeln.html">doch, mal, ja</a> ·
+    <a href="0072-redewendungen.html">Redewendungen</a> ·
+    <a href="0085-locker-oder-formell.html">Locker oder formell?</a> ·
+    <a href="0095-hoeren-im-meeting.html">Hören im Meeting</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://grammis.ids-mannheim.de/fragen/133">grammis — weil, obwohl, wobei mit Hauptsatz (anspruchsvoll)</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/ach">Duden — ach, ach so</a> ·
+    <a href="https://www.duden.de/rechtschreibung/na_ja_">Duden — na ja</a> ·
+    <a href="https://www.duden.de/rechtschreibung/tja">Duden — tja</a> ·
+    <a href="https://www.dwds.de/wb/keine%20Ahnung">DWDS — keine Ahnung</a> ·
+    <a href="https://www.duden.de/rechtschreibung/oder">Duden — oder</a> ·
+    <a href="https://www.duden.de/rechtschreibung/krass">Duden — krass</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Quatsch">Duden — Quatsch</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Zeug">Duden — Zeug</a> ·
+    <a href="https://www.duden.de/rechtschreibung/kapieren">Duden — kapieren</a> ·
+    <a href="https://www.duden.de/rechtschreibung/checken">Duden — checken</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Bock_Tier">Duden — Bock</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/1607">grammis — Subjunktoren mit Hauptsatz-Stellung</a>.
     <br>Lektion 0073 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -95,19 +159,58 @@
 <script>
 Aufwaermen('fehler','rueckwaerts');
 
+// Zwei Sprechblasen, darunter die Bedeutung und das Zeichen der Gruppe
+const cg=(a,b,heisst,mehr)=>`<div class="chat"><p class="sie">${a}</p><p class="du">${b}</p></div><p class="job">${heisst}</p><p>${mehr}</p>`;
+steps('trip','stage',[
+ ['c1','ach so',cg('Die Sitzung ist heute im dritten Stock, nicht hier.','{Ach so}, deshalb ist niemand da!','= Jetzt verstehe ich es.','🟢 Du hast gerade etwas Neues erfahren. Man schreibt es immer in zwei Wörtern.')],
+ ['c1','na ja',cg('Und, wie war das neue Restaurant?','{Na ja}, die Suppe war gut.','= Ich bin nicht so begeistert.','🟢 Du sagst höflich etwas Negatives. Oft folgt noch ein kleines Lob.')],
+ ['c1','tja',cg('Jetzt ist der letzte Zug weg.','{Tja}, dann nehmen wir eben den Bus.','= Das ist leider so, wir können es nicht ändern.','🟢 Du ärgerst dich nicht laut, du nimmst es an.')],
+ ['c1','passt schon',cg('Tut mir leid, ich bin zehn Minuten zu spät!','{Passt schon}, wir haben noch nicht angefangen.','= Das ist kein Problem.','🟢 Eine lockere Antwort auf eine kleine Entschuldigung.')],
+ ['c1','…, oder?',cg('Du kommst doch am Freitag mit, {oder}?','Klar, ich bin dabei.','= Ich glaube, es stimmt. Sag bitte Ja.','🟢 „Oder?“ macht aus einem Satz eine Frage. Du musst nichts auswählen.')],
+ ['c4','krass',cg('Selma ist gestern 80 Kilometer gelaufen.','Was? {Krass}!','= Ich bin sehr überrascht.','🟡 Das kann sehr gut oder sehr schlecht sein. Der Ton zeigt es: „Krass, so teuer!“ ist nicht begeistert.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du kommst zu spät und entschuldigst dich. Selma sagt: „Passt schon.“ Was meint sie?',['Es ist kein Problem.','Komm das nächste Mal früher.','Die Uhrzeit war falsch.'],0,'„Passt schon“ ist eine freundliche Antwort: Alles ist gut, mach dir keine Sorgen.'],
+ ['„Wie war der Film gestern?“ – „Na ja …“ Wie war der Film also?',['richtig gut','nicht besonders gut','viel zu kurz'],1,'Mit „na ja“ sagt man höflich: Ich bin <b>nicht begeistert</b>.'],
+ ['Du suchst seit Tagen den Drucker im zweiten Stock. Eine Kollegin sagt: „Der steht jetzt im Keller.“ Du:',['Tja, deshalb finde ich ihn nicht!','Na ja, deshalb finde ich ihn nicht!','Ach so, deshalb finde ich ihn nicht!'],2,'Du hast gerade etwas Neues verstanden → <b>Ach so</b>. „Tja“ heißt: Das ist leider so.'],
+ ['Lars sieht aus dem Fenster und sagt: „Du hast doch einen Schirm dabei, oder?“ Was erwartet er?',['Er glaubt, dass du einen Schirm hast.','Er glaubt, dass du lieber nass wirst.','Er möchte dir seinen Schirm schenken.'],0,'Mit „…, oder?“ am Ende erwartet man ein <b>Ja</b>. Es ist keine Auswahl.'],
+ ['Es hat geschneit, und euer Flug fällt aus. Dein Freund sagt nur: „Tja.“ Was meint er?',['Ich habe es dir doch gesagt!','Das glaube ich einfach nicht.','Schade, aber wir können nichts tun.'],2,'„Tja“ heißt: Es ist leider so, und <b>man kann es nicht ändern</b>.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Wo ist Beat?“ – „Keine ___, ich habe ihn heute noch nicht gesehen.“','Ahnung','<b>Keine Ahnung</b> = Ich weiß es nicht.'],
+ ['Locker: „Hast du das kapiert?“ Neutral: „Hast du das ___?“','verstanden|begriffen','kapieren = <b>verstehen</b>. „Kapieren“ passt nur zu Leuten, die du gut kennst.'],
+ ['Gesprochen: „Ich komme später, weil … ich hab noch einen Anruf.“ In der Mail: „Ich komme später, weil ich noch einen Anruf ___.“','habe','Beim Schreiben steht das Verb am Ende, und zwar in voller Form: <b>habe</b>.'],
+ ['„Der Chef ist nett, aber das stimmt einfach nicht. Das ist doch ___!“ <span class="ctx">(zu einer Freundin · beginnt mit Q)</span>','Quatsch|Quark','<b>Quatsch</b> = Das ist falsch oder dumm. Unter Freunden geht das, in der Sitzung lieber nicht.'],
+ ['„Wir treffen uns doch um acht am Bahnhof, ___?“ <span class="ctx">(Du erwartest ein Ja · beginnt mit o)</span>','oder','Der Satz ist eigentlich fertig, und mit <b>oder?</b> wird er zur Frage.']
 ]);
-rf('partC',[
- ['TODO',true,'TODO']
+
+const passt=(p,ja,e)=>[p,['passt','passt nicht'],ja?0:1,e];
+mc('partC',[
+ passt('Brief an die Versicherung: „Mein Zaun ist kaputt, weil ein Auto ist dagegen gefahren.“',false,'<b>Passt nicht.</b> Beim Schreiben steht das Verb am Ende: … weil ein Auto dagegen <b>gefahren ist</b>.'),
+ passt('Sitzung mit einer Kundin: „Ihr Vorschlag ist Quatsch.“',false,'<b>Passt nicht.</b> Das verletzt. Besser: „Das sehe ich ein bisschen anders.“'),
+ passt('Kaffeepause mit dem Team: „Na ja, das Essen in der Kantine war schon besser.“',true,'<b>Passt.</b> „Na ja“ ist locker, aber höflich.'),
+ passt('Vorstellungsgespräch: „Auf Überstunden habe ich null Bock.“',false,'<b>Passt nicht.</b> Neutral: „Überstunden möchte ich nur selten machen.“'),
+ passt('Chat mit deiner Schwester: „Keine Ahnung, frag Mama!“',true,'<b>Passt.</b> Im Chat mit der Familie schreibst du so, wie du sprichst.')
+]);
+
+mc('partD',[
+ ['Lars zeigt ein Foto vom Skifahren: „Da oben waren es minus fünfundzwanzig Grad!“ Selma: „Krass!“ Was denkt sie?',['Sie findet das Foto ziemlich schlecht.','Sie ist überrascht, dass es so kalt war.','Sie möchte am liebsten sofort mitfahren.'],1,'„Krass!“ zeigt, dass jemand <b>sehr überrascht</b> ist.'],
+ ['Selma stöhnt: „Gleich ist Sitzung. Ich hab null Bock.“ Was meint sie?',['Sie hat gar keine Lust.','Sie hat gar keine Zeit.','Sie hat keinen Platz mehr.'],0,'<b>null Bock haben</b> = gar keine Lust haben. Das verstehst du, aber im Büro sagst du es lieber nicht selbst.']
+]);
+wr('partD',[
+ ['Lars: „Ich komm heute nicht zum Sport, weil … ich muss noch Zeug einkaufen.“ Du schreibst es dem Trainer: „Lars kommt heute nicht, weil er noch einkaufen ___.“','muss','In der Mail steht das Verb am Ende: … weil er noch einkaufen <b>muss</b>.'],
+ ['Lars erschrickt: „Oh, sorry, ich trinke aus deiner Tasse!“ Du lachst: „Passt ___, ich nehme eine andere.“','schon','<b>Passt schon</b> = Das ist kein Problem.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Zurück am Schreibtisch. Eine Kundin hat dir eine komplizierte Mail geschickt. Was antwortest du?',['Das hab ich leider null gecheckt.','Den zweiten Punkt habe ich leider nicht verstanden.','Häh? Den zweiten Punkt kapiere ich nicht.'],1,'In einer Mail an eine Kundin schreibst du neutral: <b>nicht verstanden</b>. „Checken“ und „kapieren“ bleiben an der Kaffeemaschine.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{auftrag:'<p>Montag, Kaffeepause. Eine Kollegin, die du gut kennst, fragt: „Und, wie war dein Wochenende?“ Erzähl etwas Schönes und etwas, was schiefging. Benutze mindestens <b>drei</b> kleine Wörter: na ja, tja, keine Ahnung, krass, …, oder?</p>',zeit:40,
+ hilfe:['Am Samstag wollten wir …','Na ja, das Wetter war …','Tja, dann sind wir eben …','Keine Ahnung, wie / warum …','Krass, oder?'],
+ muster:'Am Samstag wollten wir auf den Üetliberg. Na ja, das Wetter war nicht so toll. Oben war dicker Nebel, tja, da haben wir gar nichts gesehen. Aber die Suppe war gut! Auf dem Rückweg hat mein Bruder sein Handy verloren, keine Ahnung, wie er das geschafft hat. Und dann ist uns ein Kind den ganzen Weg nachgelaufen und hat es ihm gebracht. Krass, oder? Und du, du warst doch auch wandern, oder?',
+ achte:'Klingen die kleinen Wörter ganz kurz, so nebenbei?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

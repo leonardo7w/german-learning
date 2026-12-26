@@ -7,6 +7,12 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.wechsel{display:grid;gap:8px;margin:10px 0}
+.wechsel button{font:inherit;text-align:left;min-height:48px;padding:10px 13px;cursor:pointer;color:inherit;background:var(--field,#fff);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:10px;line-height:1.5}
+.wechsel button b{color:var(--c)}
+.wechsel small{display:block;font-size:.8rem;color:var(--muted)}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +20,93 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 51 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 51 · Verben &amp; Wortschatz</div>
+  <h1>Wem bist du dankbar?</h1>
+  <p class="lead">Du bist <span class="de">deiner Kollegin</span> dankbar, und du bist dir <span class="de">des Risikos</span> bewusst.
+  Nicht nur Verben, auch manche Adjektive verlangen einen bestimmten Fall.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Danke sagen, sich entschuldigen, Hilfe anbieten: Dafür brauchst du im Alltag ständig solche Adjektive. Danach nimmst du
+    den richtigen Fall, ohne lange zu überlegen, und verstehst den Genitiv in offiziellen Briefen. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Auch Adjektive haben ihren Fall</h2>
+    <p>Bei Verben kennst du das schon: helfen → WEM? Manche Adjektive funktionieren genauso.</p>
+    <div class="duo">
+      <div class="c2"><span class="pill">WEM? DATIV</span><p class="s">Ich bin <mark>meiner Chefin</mark> dankbar.</p><p class="en">Das ist der normale Fall. Fast alle diese Adjektive stehen mit dem Dativ.</p></div>
+      <div class="c3"><span class="pill">WESSEN? GENITIV</span><p class="s">Ich bin mir <mark>der Gefahr</mark> bewusst.</p><p class="en">Das ist selten und klingt offiziell. Es heißt: Ich weiß, dass es gefährlich ist.</p></div>
+    </div>
+    <div class="big-rule">Lern das Adjektiv mit seiner Frage:<br><b>WEM</b> dankbar? <b>Dir.</b> · <b>WESSEN</b> bewusst? <b>Der Gefahr.</b></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Acht Adjektive mit Dativ für jeden Tag</h2>
+    <table>
+      <tr><th>Adjektiv</th><th>Beispiel</th></tr>
+      <tr class="c2"><td>dankbar <span class="en">(für + Akk.)</span></td><td>Ich bin <mark>dir</mark> für den Tipp sehr dankbar.</td></tr>
+      <tr class="c2"><td>behilflich <span class="en">(bei + Dat.)</span></td><td>Kann ich <mark>Ihnen</mark> beim Einsteigen behilflich sein?</td></tr>
+      <tr class="c2"><td>ähnlich</td><td>Emma ist <mark>ihrem Vater</mark> sehr ähnlich.</td></tr>
+      <tr class="c2"><td>wichtig</td><td>Pünktlichkeit ist <mark>meinem Chef</mark> wichtig.</td></tr>
+      <tr class="c2"><td>peinlich</td><td>Der Anruf war <mark>mir</mark> peinlich.</td></tr>
+      <tr class="c2"><td>klar</td><td>Ist <mark>euch</mark> das klar?</td></tr>
+      <tr class="c2"><td>neu</td><td>Diese Regel ist <mark>uns</mark> neu.</td></tr>
+      <tr class="c2"><td>bekannt</td><td>Das Problem ist <mark>der Verwaltung</mark> bekannt.</td></tr>
+    </table>
+    <div class="tip"><b>Die Person steht vor dem Adjektiv:</b> Ich bin <b>dir</b> dankbar. „Ich bin dankbar dir“ geht nicht. Bei „wichtig“ hast du
+      die Wahl: Das ist <b>mir</b> wichtig. Oder: Das ist <b>für mich</b> wichtig.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Ich bin mir bewusst, ich bin mir sicher</h2>
+    <p>Diese beiden brauchen immer ein kleines Wort im Dativ: ich bin <b>mir</b>, du bist <b>dir</b>, er oder sie ist <b>sich</b>, wir sind
+      <b>uns</b>, ihr seid <b>euch</b>, sie sind <b>sich</b> bewusst. „Ich bin mich sicher“ ist falsch.</p>
+    <div class="duo">
+      <div class="c5"><span class="pill">BEIM SPRECHEN: DASS</span><p class="s">Ich <mark>bin mir bewusst, dass</mark> das teuer wird.</p><p class="en">So vermeidest du den Genitiv. Genauso: Ich bin mir sicher, dass …</p></div>
+      <div class="c3"><span class="pill">IM BRIEF: GENITIV</span><p class="s">Wir <mark>sind uns der hohen Kosten bewusst</mark>.</p><p class="en">Das klingt formell. Auch hier steht die Sache vor dem Adjektiv.</p></div>
+    </div>
+    <p class="en">Es geht auch andersherum. Dann ist die Sache das Subjekt, und du brauchst nur den Dativ: Die Kosten sind <b>mir</b> bewusst.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Den Genitiv in Briefen nur verstehen</h2>
+    <p>Auch ein paar Verben stehen mit dem Genitiv. Du findest sie in offiziellen Briefen. Tippe jeden Satz an: Dann steht dasselbe in normalem Deutsch da.</p>
+    <div class="wechsel" id="brief"></div>
+    <table>
+      <tr><th>Im Brief, in den Nachrichten</th><th>Einfach gesagt</th></tr>
+      <tr class="c3"><td>etwas <mark>bedarf einer Sache</mark></td><td>etwas braucht eine Sache</td></tr>
+      <tr class="c3"><td><mark>sich einer Sache bedienen</mark></td><td>etwas benutzen</td></tr>
+      <tr class="c3"><td><mark>sich der Stimme enthalten</mark></td><td>weder Ja noch Nein stimmen</td></tr>
+      <tr class="c3"><td><mark>der Opfer gedenken</mark></td><td>an die Toten denken und sie ehren</td></tr>
+    </table>
+    <div class="tip"><b>Vorsicht bei Tisch:</b> „Bitte bedienen Sie sich!“ ohne Genitiv heißt: Nehmen Sie sich etwas zu essen oder zu trinken.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Lies die Situation und wähle den passenden Satz.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>In der Klammer steht, welches Wort du brauchst. Du schreibst es im richtigen Fall.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Der Vertrag mit dem Fitnessstudio</h2>
+    <p>Du ziehst um und willst deinen Vertrag kündigen. Zuerst liest du die Bedingungen auf der Website, dann rufst du an.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +118,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Nenn mir zehn Adjektive aus dieser Lektion. Ich bilde zu jedem einen Satz über mein Leben.“</li>
+      <li>„Schreib mir einen kurzen, sehr formellen Brief. Ich sage dir in einfachem Deutsch, was darin steht.“</li>
+      <li>„Prüf meine Dankesmail. Klingt sie herzlich oder zu steif?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +137,17 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0052-partizipien-als-adjektive.html">Partizipien →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0051-sich-bewusst-sein-cheatsheet.html">Spickzettel: sich bewusst sein</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0051-sich-bewusst-sein-cheatsheet.html">Spickzettel: sich bewusst sein</a> ·
+    <a href="0006-dativ-verben.html">Verben mit Dativ</a> ·
+    <a href="0008-genitiv-bilden.html">Genitiv bilden</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/adjektiv/adjektiv-adverb-rektion/adjektive-die-kasus-direkt-regieren/">Deutsche Grammatik 2.0 — Adjektive mit Dativ, Genitiv und Akkusativ</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/adjektiv/adjektiv-adverb-rektion/adjektive-die-kasus-direkt-regieren/">Deutsche Grammatik 2.0 — Adjektive und ihr Fall</a> ·
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Verben-mit-Genitivobjekt">Duden — Verben mit Genitiv</a> ·
+    Duden: <a href="https://www.duden.de/rechtschreibung/bewusst">bewusst</a>, <a href="https://www.duden.de/rechtschreibung/wichtig">wichtig</a>,
+    <a href="https://www.duden.de/rechtschreibung/bedienen">bedienen</a>.
     <br>Lektion 0051 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +158,51 @@
 <script>
 Aufwaermen('detektiv','fehler');
 
+// Ein Brief, zwei Fassungen: antippen wechselt zwischen amtlich und einfach
+const BRIEF=[
+ ['Die Anmeldung bedarf {einer Unterschrift}.','Für die Anmeldung {brauchen} wir eine Unterschrift.'],
+ ['Bitte bedienen Sie sich dafür {unseres Formulars}.','Bitte {benutzen} Sie dafür unser Formular.'],
+ ['Wir sind uns {der kurzen Frist} bewusst.','Wir {wissen}, dass die Frist kurz ist.'],
+ ['Beim Ausfüllen sind wir {Ihnen} gern behilflich.','Beim Ausfüllen {helfen} wir Ihnen gern.'],
+ ['Für eine rasche Antwort wären wir {Ihnen} dankbar.','Bitte {antworten} Sie uns schnell.']
+];
+BRIEF.forEach(satz=>{ const b=document.createElement('button'); b.type='button'; let i=0;
+  const zeig=()=>{ b.className=i?'c5':'c3'; b.innerHTML='<small>'+(i?'einfach gesagt':'im Brief')+'</small>'+satz[i].replace(/\{(.+?)\}/g,'<b>$1</b>'); };
+  b.onclick=()=>{ i=1-i; zeig(); }; zeig(); $('brief').append(b); });
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Nour hat am Samstag beim Umzug sechs Stunden lang Kisten getragen. Was schreibst du ihr am Abend?',['Ich bin dich für deine Hilfe sehr dankbar.','Ich bin dir für deine Hilfe sehr dankbar.'],1,'WEM bist du dankbar? → Dativ: <b>dir</b>. Wofür? → <b>für</b> deine Hilfe.'],
+ ['Der neue Kollege sieht fast genauso aus wie dein Bruder.',['Er ist meinem Bruder sehr ähnlich.','Er ist meinem Bruder sehr wichtig.'],0,'Das Aussehen ist gleich → <b>ähnlich</b>. „Wichtig“ heißt: Dein Bruder mag ihn sehr.'],
+ ['Du erzählst im Zug laut von deinem Chef. Dann siehst du: Er sitzt direkt hinter dir.',['Das ist mir neu.','Das ist mir peinlich.'],1,'Du wirst rot → <b>peinlich</b>. „Das ist mir neu“ heißt: Das habe ich noch nicht gewusst.'],
+ ['Eine Bergführerin plant eine Tour. Sie weiß genau, wie gefährlich das Wetter heute ist.',['Sie ist sich der Gefahr bewusst.','Ihr ist die Gefahr nicht bekannt.'],0,'Sie weiß es → <b>sich</b> einer Sache <b>bewusst</b> sein. Der zweite Satz sagt das Gegenteil.'],
+ ['Jemand fragt: „Fährt der letzte Bus wirklich um elf?“ Du hast gerade nachgesehen.',['Ja, ich bin mir ganz sicher.','Ja, ich bin mich ganz sicher.'],0,'Bei „sicher“ und „bewusst“ steht das kleine Wort im Dativ: ich bin <b>mir</b> sicher.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Entschuldigung, dieser Fehler ist ___ wirklich peinlich. <span class="ctx">(wir)</span>','uns','WEM ist er peinlich? → Dativ von „wir“: <b>uns</b>.'],
+ ['Der Kellner war ___ alten Herrn beim Aufstehen behilflich. <span class="ctx">(der)</span>','dem','WEM war er behilflich? → Dativ, maskulin: <b>dem</b> alten Herrn.'],
+ ['Rosa ist ___ Großmutter immer ähnlicher geworden. <span class="ctx">(ihre)</span>','ihrer','WEM ist sie ähnlich? → Dativ, feminin: <b>ihrer</b> Großmutter.'],
+ ['Bist du ___ sicher, dass die Tür zu ist?','dir','Sich sicher sein mit Dativ: ich bin mir, du bist <b>dir</b> sicher.'],
+ ['Wir sind uns ___ Risikos bewusst. <span class="ctx">(das)</span>','des','WESSEN sind wir uns bewusst? → Genitiv, neutral: <b>des</b> Risikos.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Saubere Luft ist den meisten Leuten wichtig.',true,'<b>Richtig.</b> WEM ist sie wichtig? → Dativ Plural: <b>den</b> meisten Leute<b>n</b>. „Für die meisten Leute“ geht auch.'],
+ ['Sie ist sich den Folgen bewusst.',false,'<b>Falsch.</b> Zwei Dative sind einer zu viel: „sich“ ist schon Dativ, die Sache steht im Genitiv → <b>der Folgen</b>.'],
+ ['Die neue Adresse ist die Bank noch nicht bekannt.',false,'<b>Falsch.</b> WEM ist sie nicht bekannt? → Dativ: <b>der Bank</b>.'],
+ ['Mir war nicht klar, dass das Museum montags zu ist.',true,'<b>Richtig.</b> Der dass-Satz ist die Sache, „mir“ die Person im Dativ.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">Auf der Website steht:</span> „Die Kündigung bedarf der Schriftform.“ <span class="ctx">Was heißt das für dich?</span>',['Es reicht, wenn ich das am Empfang sage.','Ich kann anrufen oder schreiben, beides gilt.','Ich muss schreiben, ein Anruf reicht nicht.'],2,'<b>Bedürfen</b> + Genitiv = brauchen. Die Kündigung braucht die Schriftform, also muss sie geschrieben sein.'],
+ ['<span class="ctx">Weiter unten steht:</span> „Bitte bedienen Sie sich dafür unseres Online-Formulars.“ <span class="ctx">Was sollst du tun?</span>',['Ich soll das Online-Formular benutzen.','Ich soll mir das Formular schicken lassen.','Ich soll am Empfang ein Formular holen.'],0,'<b>Sich</b> einer Sache <b>bedienen</b> = etwas benutzen.'],
+ ['<span class="ctx">Das Formular funktioniert nicht, du rufst an. Eine freundliche Stimme fragt:</span> „Guten Tag, womit kann ich ___ behilflich sein?“',['Sie','Ihnen','Ihrer'],1,'WEM? → Dativ von „Sie“: <b>Ihnen</b>. Diesen Satz hörst du an vielen Schaltern.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['<span class="ctx">Du hörst, dass der Vertrag noch drei Monate läuft. Du sagst:</span> „Oh, das war mir leider nicht ___.“ <span class="ctx">(= Das wusste ich nicht.)</span>','bewusst|klar|bekannt','„Etwas ist mir nicht <b>bewusst</b>“ = ich weiß es nicht. Auch „klar“ und „bekannt“ passen.'],
+ ['<span class="ctx">Am Ende schreibst du noch eine E-Mail:</span> „Für eine kurze Bestätigung wäre ich ___ sehr dankbar.“ <span class="ctx">(Sie)</span>','=Ihnen','WEM wärst du dankbar? → <b>Ihnen</b>, großgeschrieben. Das ist eine sehr höfliche Bitte.']
+]);
+sprich('sprechen',{auftrag:'<p>Dein Kollege Emil hat gestern eine Präsentation für dich gehalten. Du hattest den Termin völlig vergessen. Emil geht nicht ans Telefon, also sprichst du ihm eine Nachricht auf.</p><p>Sag ihm: Was ist dir peinlich? Wofür bist du ihm dankbar? Was war dir nicht klar? Und wobei kannst du ihm jetzt behilflich sein?</p>',zeit:45,
+ hilfe:['Hallo Emil, hier ist …','Das ist mir wirklich …','Ich bin dir … dankbar.','Mir war nicht klar, dass …','Falls ich dir mal bei … behilflich sein kann, …'],
+ muster:'Hallo Emil, hier ist Jonas. Du, das mit gestern ist mir wirklich peinlich. Mir war nicht klar, dass die Präsentation schon am Dienstag ist, ich hatte Donnerstag im Kopf. Ich bin dir sehr dankbar, dass du das gemacht hast, und das ohne Vorbereitung! Ich habe schon gehört, dass alles super gelaufen ist. Falls ich dir diese Woche bei etwas behilflich sein kann, sag es mir einfach. Und das Mittagessen geht natürlich auf mich. Bis morgen!',
+ achte:'Hast du immer <b>mir</b> und <b>dir</b> gesagt, nie „mich peinlich“ oder „dich dankbar“?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 69 — vermutlich, immerhin</title>
+<title>Lektion 69 — vermutlich, angeblich, immerhin</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.wer{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; margin:0 0 12px; padding:9px 12px; border:1.5px dashed var(--line); border-radius:10px; background:var(--field,#fff); font-size:.95rem; line-height:1.45;}
+.wer .emo{font-size:2.1rem; line-height:1;}
+.bau{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; padding:0; list-style:none;}
+.bau li{border:1.5px solid var(--line); border-radius:999px; padding:5px 13px; background:var(--field,#fff); font-size:.95rem;}
+.bau b{color:var(--c5);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,82 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 69 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 69 · Wortschatz &amp; Ton</div>
+  <h1>Ein Wort, und man kennt deine Meinung</h1>
+  <p class="lead">„Er ist krank.“ „Er ist <span class="de">angeblich</span> krank.“ Zwei Sätze, eine Tatsache? Nein! Mit einem einzigen Wort zeigst du, woher du etwas weißt und wie du es findest.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Im Büro, in der Zeitung, im Treppenhaus: Du hörst genau, ob jemand etwas weiß, vermutet oder nur weitererzählt.
+    Und du kannst selbst einen kleinen Kommentar in deinen Satz stecken. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: sechsmal derselbe Satz</h2>
+    <p>Du stehst am Bahnhof und wartest. Der Satz bleibt immer gleich: „Der Zug kommt in zehn Minuten.“ Nur ein Wort ist jedes Mal neu. Was ändert sich?</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>angeblich</b> → andere sagen es<br><b>anscheinend</b> → ich sehe es an einem Zeichen<br><b>vermutlich</b> → ich denke es mir</div>
+    <p style="margin-top:14px">Das Wort steht in der Mitte des Satzes oder ganz vorn. Steht es vorn, kommt sofort das Verb: „<b>Vermutlich kommt</b> der Zug in zehn Minuten.“</p>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Anscheinend oder scheinbar?</h2>
+    <p>Zwei Wörter aus „Schein“, aber mit zwei Bedeutungen.</p>
+    <div class="duo">
+      <div class="c2"><span class="pill">ANSCHEINEND</span><p class="s">Er schläft <mark>anscheinend</mark>.</p><p class="en">Es ist still, das Licht ist aus. Wahrscheinlich schläft er wirklich.</p></div>
+      <div class="c4"><span class="pill">SCHEINBAR</span><p class="s">Er schläft nur <mark>scheinbar</mark>.</p><p class="en">Es sieht so aus. In Wahrheit liest er unter der Decke.</p></div>
+    </div>
+    <div class="tip"><b>So hört man es wirklich:</b> Im Alltag sagen viele „scheinbar“ und meinen „anscheinend“. Das verstehst du aus der Situation.
+      Beim Schreiben hältst du die zwei besser auseinander. <b>Offenbar</b> bedeutet fast dasselbe wie „anscheinend“ und passt im Gespräch und in der Mail.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Wie findest du das? Wörter mit -weise</h2>
+    <p>Aus vielen Adjektiven machst du einen Kommentar: Adjektiv + <b>-er</b> + <b>-weise</b>.</p>
+    <ul class="bau"><li>glücklich → glücklich<b>erweise</b></li><li>dumm → dumm<b>erweise</b></li><li>normal → normal<b>erweise</b></li><li>möglich → möglich<b>erweise</b></li><li>interessant → interessant<b>erweise</b></li></ul>
+    <p>Achtung, das Adjektiv allein sagt etwas anderes:</p>
+    <div class="duo">
+      <div class="c1"><span class="pill">WIE?</span><p class="s">Er hat mir <mark>freundlich</mark> geantwortet.</p><p class="en">Seine Antwort klang nett.</p></div>
+      <div class="c5"><span class="pill">MEIN KOMMENTAR</span><p class="s">Er hat mir <mark>freundlicherweise</mark> geantwortet.</p><p class="en">Es war nett von ihm, dass er überhaupt geantwortet hat.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Vier kleine Wörter für jedes Gespräch</h2>
+    <table>
+      <tr><th>Wort</th><th>Du sagst damit</th><th>zum Beispiel</th></tr>
+      <tr class="c3"><td><mark>immerhin</mark></td><td>Wenigstens das ist gut.</td><td>Das Zimmer war laut. <b>Immerhin</b> war das Bett bequem.</td></tr>
+      <tr class="c6"><td><mark>ohnehin</mark></td><td>Das ist auch sonst so.</td><td>Ich nehme dein Paket mit. Ich muss <b>ohnehin</b> zur Post.</td></tr>
+      <tr class="c2"><td><mark>jedenfalls</mark></td><td>Das steht fest, der Rest ist egal.</td><td>Vielleicht ist er krank. <b>Jedenfalls</b> ist er nicht da.</td></tr>
+      <tr class="c1"><td><mark>übrigens</mark></td><td>Das fällt mir gerade ein.</td><td>Am Montag habe ich <b>übrigens</b> frei.</td></tr>
+    </table>
+    <div class="tip"><b>ohnehin = sowieso.</b> „Sowieso“ hörst du öfter, „ohnehin“ liest du öfter. In Süddeutschland und Österreich sagt man auch kurz „eh“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was denkt die Person?</h2>
+    <p>Hör auf das kleine Wort.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib den Kommentar</h2>
+    <p>Hier brauchst du ein Wort oder die richtige Reihenfolge.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Kann man das so sagen?</h2>
+    <p>Richtig oder falsch? Prüf den Satzbau und den Sinn.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Zieht die Firma um?</h2>
+    <p>Im Pausenraum gibt es nur ein Thema. Wer weiß etwas, und wer hat nur etwas gehört?</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +108,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Erzähl mir drei Gerüchte. Ich sage dir, was du sicher weißt und was nur <i>angeblich</i> so ist.“</li>
+      <li>„Ich beschreibe meinen Tag. Bitte mich nach jedem Satz um einen Kommentar mit <i>-weise</i> oder <i>immerhin</i>.“</li>
+      <li>„Ich verwechsle <i>immerhin</i> und <i>jedenfalls</i>. Gib mir Situationen zum Entscheiden.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +120,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=kommentar" class="los">🎯 angeblich, immerhin, ohnehin →</a>
+    <p class="auch">Mehr zum Vermuten mit „müssen“ und „dürfte“: <a href="0057-vermutungen.html">Lektion „Vermutungen“</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -80,10 +129,20 @@
     <a href="0070-ziemlich-aeusserst-kaum.html">ziemlich, äußerst, kaum →</a>
   </nav>
   <p class="related">📎 <a href="../reference/0069-vermutlich-immerhin-cheatsheet.html">Spickzettel: vermutlich, immerhin</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/adjektiv/adverb/satzadverbien/">Deutsche Grammatik 2.0 — Satzadverbien</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/anscheinend">Duden — anscheinend</a> ·
+    <a href="https://www.duden.de/rechtschreibung/scheinbar_anscheinend">Duden — scheinbar</a> ·
+    <a href="https://www.duden.de/rechtschreibung/angeblich">Duden — angeblich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/offenbar_unzweifelhaft_augenfaellig">Duden — offenbar</a> ·
+    <a href="https://www.duden.de/rechtschreibung/immerhin">Duden — immerhin</a> ·
+    <a href="https://www.duden.de/rechtschreibung/ohnehin">Duden — ohnehin</a> ·
+    <a href="https://www.duden.de/rechtschreibung/jedenfalls">Duden — jedenfalls</a> ·
+    <a href="https://www.duden.de/rechtschreibung/_weise">Duden — -weise</a> ·
+    <a href="https://grammis.ids-mannheim.de/vggf/2206">grammis — Kommentaradverb</a> ·
+    <a href="https://deutschegrammatik20.de/adjektiv/adverb/satzadverbien/">Deutsche Grammatik 2.0 — Satzadverbien</a>.
     <br>Lektion 0069 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +151,49 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+const wer=(bild,text)=>`<div class="wer"><span class="emo" aria-hidden="true">${bild}</span><span>${text}</span></div>`;
+steps('trip','stage',[
+ ['c1','vermutlich',wer('🤔','Du rechnest nach: Um acht war er noch in Thalwil, also …')+'<p class="s">Der Zug kommt {vermutlich} in zehn Minuten.</p><p class="job">Das denke ich mir.</p><p>Du hast gute Gründe, aber keinen Beweis.</p>'],
+ ['c2','anscheinend',wer('👀','Alle stehen auf und nehmen ihre Koffer.')+'<p class="s">Der Zug kommt {anscheinend} in zehn Minuten.</p><p class="job">Das sehe ich an einem Zeichen.</p><p>Niemand hat dir etwas gesagt. Du schaust hin und verstehst.</p>'],
+ ['c4','angeblich',wer('📢','Das verspricht die Durchsage schon zum dritten Mal.')+'<p class="s">Der Zug kommt {angeblich} in zehn Minuten.</p><p class="job">Das sagen andere.</p><p>Du gibst es weiter, aber du versprichst nichts. Oft klingt ein Zweifel mit.</p>'],
+ ['c5','glücklicher­weise',wer('😌','Du hast um neun einen wichtigen Termin.')+'<p class="s">Der Zug kommt {glücklicherweise} in zehn Minuten.</p><p class="job">Das freut mich.</p><p>Die Tatsache ist sicher. Du zeigst nur, wie du sie findest. Kürzer: zum Glück.</p>'],
+ ['c3','immerhin',wer('🤷','Der Zug davor ist ganz ausgefallen.')+'<p class="s">Der Zug kommt {immerhin} in zehn Minuten.</p><p class="job">Wenigstens das ist gut.</p><p>Die Lage ist nicht toll, aber es gibt einen kleinen Trost.</p>'],
+ ['c6','ohnehin',wer('🚕','„Soll ich uns ein Taxi rufen?“ – „Nein, nicht nötig.“')+'<p class="s">Der Zug kommt {ohnehin} in zehn Minuten.</p><p class="job">Das ist auch sonst so.</p><p>Der Zug kommt, egal ob du ein Taxi rufst. Das Taxi bringt also nichts.</p>']
+]);
+
 Aufwaermen('rueckwaerts','tempo');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Das Restaurant ist angeblich das beste der Stadt.“ Was wissen wir über den Sprecher?',['Er isst dort sehr oft.','Er hat das gehört.','Er findet das auch.'],1,'<b>Angeblich</b> = andere sagen es. Ob es stimmt, lässt er offen.'],
+ ['Vor dem Nachbarhaus steht ein Umzugswagen. Zwei Männer tragen ein Sofa hinein. Was sagst du?',['Familie Sutter zieht anscheinend aus.','Familie Sutter zieht angeblich aus.'],0,'Du siehst ein Zeichen → <b>anscheinend</b>. Erzählt hat dir niemand etwas.'],
+ ['„Frau Keller hat mir freundlicherweise ihren Schirm geliehen.“ Was findet die Person freundlich?',['wie Frau Keller gesprochen hat','was Frau Keller anhatte','dass Frau Keller geholfen hat'],2,'<b>Freundlicherweise</b> kommentiert den ganzen Satz: Es war nett, dass sie das getan hat.'],
+ ['„Soll ich dir Milch mitbringen?“ – „Danke, nicht nötig. Ich gehe ohnehin noch einkaufen.“ Was heißt das?',['Ich gehe nur wegen der Milch einkaufen.','Ich gehe auch ohne diesen Grund einkaufen.','Ich gehe heute lieber nicht mehr einkaufen.'],1,'<b>Ohnehin</b> = das war schon vorher klar und hat nichts mit der Milch zu tun.'],
+ ['„Das Problem mit der Heizung ist nur scheinbar gelöst“, schreibt der Techniker. Ist die Heizung in Ordnung?',['Nein, es sieht nur so aus.','Ja, sie läuft wieder gut.','Das weiß er noch nicht.'],0,'<b>Nur scheinbar</b> = es sieht so aus, aber es stimmt nicht.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['___ habe ich meinen Schlüssel im Büro vergessen. <span class="ctx">(dumm · ein Wort)</span>','Dummerweise','Adjektiv + -er + -weise → <b>dummerweise</b>. Du ärgerst dich über dich selbst.'],
+ ['Im Wohnzimmer brennt Licht. ___ ist schon jemand zu Hause. <span class="ctx">(Du siehst ein Zeichen. · beginnt mit „An“)</span>','Anscheinend','Das Licht ist das Zeichen → <b>anscheinend</b>. „Angeblich“ beginnt auch mit „An“, aber hier hat niemand etwas erzählt.'],
+ ['Miriam antwortet nicht. Vermutlich ___ noch im Stau. <span class="ctx">(sie / stehen · Präsens · zwei Wörter)</span>','steht sie','„Vermutlich“ besetzt Position 1, dann kommt sofort das Verb → vermutlich <b>steht sie</b>.'],
+ ['Steig ein, ich nehme dich mit. Ich fahre ___ an deiner Wohnung vorbei. <span class="ctx">(auch ohne dich · ein Wort)</span>','ohnehin|sowieso|eh','Der Weg ist derselbe, mit dir oder ohne dich → <b>ohnehin</b>. „Sowieso“ und „eh“ gehen auch.'],
+ ['Vielleicht lag es am Wetter, vielleicht am Preis. ___ kamen nur zehn Gäste. <span class="ctx">(Das steht fest. · ein Wort)</span>','Jedenfalls','Der Grund ist nicht klar, aber die Zahl schon → <b>jedenfalls</b>.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Wir haben glücklicherweise noch zwei Plätze bekommen.',true,'<b>Richtig.</b> Der Kommentar darf in der Mitte stehen. Vorn geht er auch: Glücklicherweise haben wir …'],
+ ['Normalerweise wir essen um sieben Uhr.',false,'<b>Falsch.</b> Nach „normalerweise“ auf Position 1 kommt sofort das Verb: Normalerweise <b>essen wir</b> um sieben Uhr.'],
+ ['Ich habe angeblich Hunger, gehen wir etwas essen?',false,'<b>Falsch.</b> Deinen Hunger spürst du selbst. „Angeblich“ passt zu dem, was <b>andere</b> sagen.'],
+ ['Die Prüfung war schwer, aber immerhin habe ich bestanden.',true,'<b>Richtig.</b> Schwer war sie, doch das Wichtigste hat geklappt → <b>immerhin</b>.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+ ['Dario hat am Empfang etwas gehört. Er glaubt es aber nicht ganz. Was sagt er?',['Wir ziehen ohnehin im Herbst nach Oerlikon.','Wir ziehen glücklicherweise im Herbst nach Oerlikon.','Wir ziehen angeblich im Herbst nach Oerlikon.'],2,'Er gibt nur weiter, was andere sagen → <b>angeblich</b>. Bei „glücklicherweise“ wäre der Umzug sicher.']]);
+wr('partD',[
+ ['Nora zeigt auf den Flur: „Dort stehen leere Kisten. Offenbar ___ schon seine Sachen.“ <span class="ctx">(jemand / packen · Präsens · zwei Wörter)</span>','packt jemand','Vorn steht „offenbar“, dann kommt das Verb → offenbar <b>packt jemand</b> schon seine Sachen.'],
+ ['Jakob seufzt: „Mein Weg wird länger. ___ ist die Kantine dort besser.“ <span class="ctx">(Wenigstens das ist gut. · beginnt mit „I“)</span>','Immerhin','Ein kleiner Trost nach einer schlechten Nachricht → <b>immerhin</b>.']]);
+mc('partD',[
+ ['Da kommt die Chefin herein: „Der Vertrag für die neuen Räume ist unterschrieben.“ Was erzählst du am Abend zu Hause?',['Wir ziehen angeblich um.','Wir ziehen tatsächlich um.','Wir ziehen vermutlich um.'],1,'Jetzt ist es sicher. „Angeblich“ und „vermutlich“ passen nicht mehr. <b>Tatsächlich</b> = es stimmt wirklich.']]);
+sprich('sprechen',{auftrag:'<p>Eine Kollegin war zwei Wochen in den Ferien. Sie fragt: <b>„Und, gibt es etwas Neues?“</b></p><p>Erzähl ihr vom Umzug, als er noch ein Gerücht war: Was <b>sagen andere</b>? Was hast du <b>gesehen</b>? Was <b>denkst</b> du? Und wie <b>findest</b> du das?</p>',zeit:45,
+ hilfe:['Stell dir vor, wir … angeblich …','Im Flur …, offenbar …','Vermutlich …','Leider …, aber immerhin …','Übrigens, …'],
+ muster:'Ja, stell dir vor: Wir ziehen angeblich im Herbst nach Oerlikon. Das hat mir jemand am Empfang erzählt. Im Flur stehen auch schon leere Kisten, offenbar packt da jemand. Vermutlich hören wir nächste Woche mehr, da ist die große Sitzung. Mein Weg wird leider länger, aber immerhin soll die Kantine dort besser sein. Übrigens, wie waren eigentlich deine Ferien?',
+ achte:'Hört man, was du weißt und was du nur gehört hast?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

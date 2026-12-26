@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>.trichter{margin:0 0 12px;text-align:center} .trichter span{display:block;margin:3px auto;padding:3px 6px;border-radius:6px;background:var(--line);color:var(--muted);font-size:.86rem;font-weight:700} .trichter .an{background:var(--c);color:var(--on,#fff)}
+.vier{grid-template-columns:repeat(2,1fr)}
+.stage .antwort{border-top:1px dashed var(--line);padding-top:8px}</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,55 +17,112 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 102 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 102 · Sprechen im Büro</div>
+  <h1>Neue Leute im Team</h1>
+  <p class="lead">Diesmal sitzt du auf der anderen Seite des Tisches. Du fragst, du hörst zu, und ein paar Wochen später
+  zeigst du der neuen Kollegin den Weg. Beides beginnt mit <span class="de">guten Fragen und klaren Sätzen</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Dein Team sucht Verstärkung, und du bist beim Gespräch dabei. Du stellst offene Fragen und fragst genau nach.
+    Dann kommt der erste Arbeitstag von Selin, und du stellst sie vor und erklärst, was heute passiert. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Fragen wie ein Trichter</h2>
+    <p>Oben ist der Trichter weit: Die Person erzählt, was sie will. Dann wird er mit jeder Frage enger. Am Ende weißt du, was sie <b>selbst</b> getan hat.
+    Du sprichst mit Herrn Okafor. Tippe die Knöpfe der Reihe nach an.</p>
+    <div class="trip vier" id="trip" role="group" aria-label="Frage wählen"></div>
+    <div class="stage" id="stage" aria-live="polite" style="min-height:300px"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Im Gespräch:</b> offen anfangen, dann genau nachfragen.<br><b>Am ersten Tag:</b> Wer ist wer? Was kommt zuerst? Wen frage ich?</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Im Gespräch: drei kleine Änderungen</h2>
+
+    <h3>1. Aus Ja oder Nein wird eine Geschichte</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">GESCHLOSSEN</span><p class="s">Haben Sie Erfahrung mit Datenbanken?</p><p class="en">„Ja.“ Und jetzt? Die Frage beginnt mit dem Verb.</p></div>
+      <div class="c1"><span class="pill">OFFEN</span><p class="s"><mark>Wie</mark> haben Sie bisher mit Datenbanken gearbeitet?</p><p class="en">Die Frage beginnt mit einem W-Wort. Oder ganz ohne Frage: <b>Erzählen Sie von …</b></p></div>
+    </div>
+
+    <h3>2. Leg niemandem die Antwort in den Mund</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">SCHON BEANTWORTET</span><p class="s">Sie arbeiten doch gern im Team, <mark>oder?</mark></p><p class="en">Wer sagt da Nein?</p></div>
+      <div class="c1"><span class="pill">WIRKLICH NEUGIERIG</span><p class="s"><mark>Wie sieht</mark> für Sie gute Zusammenarbeit <mark>aus?</mark></p><p class="en">Hier erfährst du etwas, was du noch nicht weißt.</p></div>
+    </div>
+
+    <h3>3. Wer ist „wir“?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">DAS HÖRST DU</span><p class="s">Wir haben das Projekt dann doch noch gerettet.</p><p class="en">Schön. Aber wer hat was gemacht?</p></div>
+      <div class="c1"><span class="pill">DAS FRAGST DU</span><p class="s">Und was war dabei <mark>Ihre Aufgabe?</mark></p><p class="en">Freundlich und kurz. Danach darfst du ruhig schweigen und warten.</p></div>
+    </div>
+
+    <h3>Das Verb bestimmt das Fragewort</h3>
+    <table>
+      <tr><th>Verb</th><th>Frage</th></tr>
+      <tr class="c1"><td>arbeiten <b>an</b></td><td><mark>Woran</mark> haben Sie zuletzt gearbeitet?</td></tr>
+      <tr class="c2"><td>achten <b>auf</b></td><td><mark>Worauf</mark> achten Sie, wenn Sie Code prüfen?</td></tr>
+      <tr class="c3"><td>sich interessieren <b>für</b></td><td><mark>Wofür</mark> interessieren Sie sich besonders?</td></tr>
+      <tr class="c5"><td>sich beschäftigen <b>mit</b></td><td><mark>Womit</mark> haben Sie sich zuletzt beschäftigt?</td></tr>
+    </table>
+    <div class="tip"><b>🇨🇭 Nicht alles darf man fragen.</b> Erlaubt sind Fragen, die direkt mit der Stelle zu tun haben: frühere Arbeit, Weiterbildung, Fachwissen.
+      Fragen nach Kindern, Beziehung, Partei oder Freizeit sind nicht erlaubt. So erklärt es <a href="https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/arbeitsrecht/was-darf-der-chef-im-bewerbungs-gespraech-fragen">SRF Espresso</a>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Der erste Tag: Wer, was, wen?</h2>
+    <p>Neue Leute haben am ersten Tag drei Fragen im Kopf. Beantworte sie, bevor jemand fragen muss.</p>
+    <table>
+      <tr><th>Frage im Kopf</th><th>Das sagst du</th></tr>
+      <tr class="c1"><td><mark>Bin ich willkommen?</mark></td><td>Schön, dass du da bist! · Du musst dir heute nicht alles merken.</td></tr>
+      <tr class="c2"><td><mark>Wer ist wer?</mark></td><td>Darf ich <b>euch Selin</b> vorstellen? · Das ist Goran. Er ist <b>für</b> die Server zuständig.</td></tr>
+      <tr class="c3"><td><mark>Was kommt zuerst?</mark></td><td>Zuerst richten wir deinen Rechner ein. Um elf zeige ich dir das Projekt.</td></tr>
+      <tr class="c5"><td><mark>Wen frage ich?</mark></td><td>Wende dich einfach <b>an</b> mich. · Mirjam kümmert sich <b>um</b> die Zugänge.</td></tr>
+    </table>
+    <div class="tip"><b>vorstellen: wem und wen?</b> Ich stelle <b>dem Team</b> (Dativ) <b>die neue Kollegin</b> (Akkusativ) vor. Die Gruppe steht im Dativ, die neue Person im Akkusativ.</div>
+    <p>„Hier ist die Doku, viel Erfolg!“ ist kein Plan. Zwei Uhrzeiten und ein Name reichen schon: Dann weiß Selin, was heute passiert.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welche Frage hilft dir weiter?</h2>
+    <p>Du sitzt im Gespräch und möchtest wirklich etwas erfahren.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt jedes Mal genau ein Wort.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Ist der Satz richtig gebaut?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Selins erster Tag</h2>
+    <p>Montag, neun Uhr. Selin steht am Empfang, und du holst sie ab. Ihr sagt du zueinander.</p>
     <div id="partD"></div>
   </div>
 
   <div class="card">
     <h2><span class="n">E</span>Sprich selbst</h2>
+    <h3>1. Du stellst die Fragen</h3>
     <div id="sprechen"></div>
+    <h3>2. Du stellst Selin vor</h3>
+    <div id="sprechen2"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Spiel eine Bewerberin, die sehr allgemein antwortet. Ich frage nach, bis ich es genau weiß.“</li>
+      <li>„Hier sind meine fünf Fragen für ein Gespräch. Welche sind geschlossen, und wie öffne ich sie?“</li>
+      <li>„Heute ist mein erster Tag in deinem Team. Hol mich ab und zeig mir alles.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,7 +132,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=teamleute" class="los">🎯 Erzählen Sie von … →</a>
-    <p class="auch">🏁 Teil 13 ist geschafft: <a href="../games/training.html?z=14">Zwischenstopp mit zwölf gemischten Aufgaben</a></p>
+    <p class="auch">Passt auch: <a href="../games/training.html?t=darauf">darauf, worauf, auf ihn</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -80,11 +140,19 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0103-texte-lesen.html">Lange Texte lesen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0102-neue-leute-im-team-cheatsheet.html">Spickzettel: Neue Leute im Team</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0102-neue-leute-im-team-cheatsheet.html">Spickzettel: Neue Leute im Team</a> ·
+    <a href="0039-verben-mit-praeposition.html">Verben mit Präposition</a> ·
+    <a href="0005-pronomen-und-objekte.html">Pronomen &amp; Objekte</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/spezielle-verben/verben-mit-praeposition/verben-mit-praeposition-fragen-2/">Deutsche Grammatik 2.0 — Fragen mit worauf, woran, wofür</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/arbeitsrecht/was-darf-der-chef-im-bewerbungs-gespraech-fragen">SRF Espresso — Was darf der Chef im Bewerbungsgespräch fragen?</a> ·
+    <a href="https://mein-deutschbuch.de/fragewoerter/">mein-deutschbuch.de — Fragewörter und offene Fragen</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/verben-mit-praeposition/verben-mit-praeposition-fragen-2/">Deutsche Grammatik 2.0 — Fragen mit Präposition</a> ·
+    <a href="https://www.duden.de/rechtschreibung/vorstellen">Duden — vorstellen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zustaendig">Duden — zuständig</a> ·
+    <a href="https://www.duden.de/rechtschreibung/wenden">Duden — sich wenden an</a>.
     <br>Lektion 0102 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -95,19 +163,61 @@
 <script>
 Aufwaermen('ausreisser','kiste');
 
+// Der Trichter: vier Stufen, jede enger als die davor
+const STUFEN=['öffnen','ein Beispiel','genauer','selbst'];
+const stufe=(n,frage,antwort,wozu)=>'<div class="trichter" aria-hidden="true">'+STUFEN.map((w,i)=>'<span class="'+(i===n?'an':'')+'" style="width:'+(100-i*18)+'%">'+w+'</span>').join('')+'</div><p class="s">„'+frage+'“</p><p class="antwort">Herr Okafor: „'+antwort+'“</p><p class="job">'+wozu+'</p>';
+steps('trip','stage',[
+ ['c2','1. Öffnen',stufe(0,'{Erzählen Sie von} einem Projekt, das Ihnen gefallen hat.','Letztes Jahr haben wir eine App für einen Lieferdienst gebaut.','Er wählt aus. Das zeigt dir schon, was ihm wichtig ist.')],
+ ['c5','2. Beispiel',stufe(1,'{Können Sie ein Beispiel nennen}, wo es schwierig wurde?','Ja, beim Testen. Das hat einfach viel zu lange gedauert.','Aus „ein Projekt“ wird eine konkrete Situation.')],
+ ['c3','3. Genauer',stufe(2,'{Was heißt} „zu lange“ {genau?}','Eine Stunde pro Änderung. Niemand wollte mehr testen.','Du nimmst ein Wort von ihm und fragst nach. So merkt er: Du hörst zu.')],
+ ['c1','4. Selbst',stufe(3,'Und {was war dabei Ihre Aufgabe?}','Ich habe die Tests aufgeteilt. Danach waren es zehn Minuten.','Vom „wir“ zum „ich“. Jetzt weißt du, was er kann.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du möchtest wissen, wie Frau Lindt mit Fehlern umgeht.',['„Machen Sie bei der Arbeit manchmal Fehler?“','„Erzählen Sie von einem Fehler, der Ihnen passiert ist.“','„Mit Fehlern können Sie doch sicher gut umgehen, oder?“'],1,'<b>Erzählen Sie von …</b> öffnet das Gespräch. Auf die erste Frage reicht ein Ja, und die dritte gibt die Antwort schon vor.'],
+ ['Herr Okafor sagt: „Wir haben die App in drei Monaten gebaut.“ Du willst wissen, was er selbst gemacht hat.',['„Was war dabei Ihre Aufgabe?“','„Waren Sie ein gutes Team?“','„Wie viele waren Sie denn?“'],0,'„Wir“ versteckt die Person. Frag freundlich nach <b>seinem</b> Teil.'],
+ ['Er sagt: „Na ja, die Kommunikation war nicht immer einfach.“ Das ist dir zu allgemein.',['„Das kenne ich, bei uns ist das auch oft so.“','„Dann kommunizieren Sie also nicht so gern?“','„Können Sie dafür ein Beispiel nennen?“'],2,'Ein <b>Beispiel</b> macht aus einem allgemeinen Satz eine Situation. Die zweite Frage unterstellt ihm etwas.'],
+ ['Welche dieser Fragen ist offen?',['„Haben Sie schon einmal ein Team geleitet?“','„Wie planen Sie Ihren Arbeitstag?“','„Können Sie schon im August anfangen?“'],1,'Sie beginnt mit einem <b>W-Wort</b>. Die anderen beginnen mit dem Verb, da reichen Ja oder Nein. Manchmal willst du genau das wissen, zum Beispiel beim Datum.'],
+ ['🇨🇭 Welche Frage lässt du im Bewerbungsgespräch weg?',['„Planen Sie in den nächsten Jahren Kinder?“','„Welche Weiterbildung haben Sie zuletzt gemacht?“','„Woran haben Sie in den letzten Jahren gearbeitet?“'],0,'Kinder haben nichts mit der Eignung für die Stelle zu tun, die Frage ist <b>nicht erlaubt</b>. Weiterbildung und frühere Arbeit sind kein Problem.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['___ haben Sie in Ihrem letzten Projekt gearbeitet? – An einer App für Bestellungen. <span class="ctx">(arbeiten an)</span>','Woran','arbeiten <b>an</b> → <b>Woran</b>? Zwischen „wo“ und einem Vokal steht ein r.'],
+ ['___ achten Sie besonders, wenn Sie etwas testen? <span class="ctx">(achten auf)</span>','Worauf','achten <b>auf</b> → <b>Worauf</b>? „Auf was“ hört man in der Umgangssprache, im Gespräch klingt „worauf“ besser.'],
+ ['Hallo ihr zwei, darf ich ___ unsere neue Kollegin vorstellen? <span class="ctx">(ihr)</span>','euch','<b>Wem</b> stellst du sie vor? → Dativ: <b>euch</b>.'],
+ ['Goran ist ___ die Server zuständig, Mirjam für die Zugänge.','für','zuständig <b>für</b> + Akkusativ.'],
+ ['Wenn etwas nicht geht, wende dich einfach ___ mich.','an','sich wenden <b>an</b> + Akkusativ = jemanden um Hilfe bitten.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich möchte dich unserem Team vorstellen.',true,'<b>Richtig.</b> <b>dich</b> (Akkusativ) stelle ich vor, und zwar <b>unserem Team</b> (Dativ).'],
+ ['Wofür interessieren Sie sich in unserer Firma am meisten?',true,'<b>Richtig.</b> sich interessieren <b>für</b> → <b>wofür</b>.'],
+ ['Können Sie erzählen, was haben Sie dort gemacht?',false,'<b>Falsch.</b> Die zweite Frage ist ein Nebensatz, das Verb steht am Ende: …, was Sie dort gemacht <b>haben</b>.'],
+ ['Goran kümmert sich um deinem neuen Rechner.',false,'<b>Falsch.</b> sich kümmern <b>um</b> + Akkusativ: um dein<b>en</b> neu<b>en</b> Rechner.']
+]);
+
+mc('partD',[
+ ['Selin ist ein bisschen nervös. Was sagst du zuerst?',['„Gut, dass du kommst, wir haben nämlich viel zu viel zu tun.“','„Dein Platz ist da vorne, und die Doku liegt im Wiki.“','„Schön, dass du da bist! Komm, ich stelle dich kurz vor.“'],2,'Zuerst <b>willkommen heißen</b>, dann der nächste kleine Schritt. Die Arbeit läuft nicht weg.']
+]);
+wr('partD',[
+ ['Du zeigst auf Goran: „Goran ___ sich heute um deinen Rechner.“ <span class="ctx">(kümmern)</span>','kümmert','sich kümmern um: Goran <b>kümmert</b> sich. Jetzt weiß Selin, wer es macht.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Selin fragt: „Und was mache ich heute?“ Welche Antwort hilft ihr wirklich?',['„Zuerst dein Rechner, um elf das Projekt, um zwölf essen wir.“','„Schau dich einfach mal ein bisschen um, das kommt schon.“','„Am besten liest du heute alles, was du im Wiki findest.“'],0,'Eine <b>Reihenfolge mit Uhrzeiten</b>. Alles lesen kann am ersten Tag niemand.'],
+ ['Um vier Uhr sagt Selin: „So viele Namen und Programme!“ Wie nimmst du ihr den Druck?',['„Du solltest dir die Namen aber merken.“','„Du musst dir heute nicht alles merken.“','„Du darfst dir heute nicht alles merken.“'],1,'<b>nicht müssen</b> = es ist nicht nötig. „Nicht dürfen“ wäre ein Verbot.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['Selin: „Wen frage ich morgen, wenn ich nicht weiterkomme?“ – „Frag einfach ___, ich sitze gleich gegenüber.“ <span class="ctx">(ich)</span>','mich','<b>Wen</b> fragt sie? → Akkusativ: <b>mich</b>. „Fragen“ steht immer mit dem Akkusativ.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Du sprichst mit Frau Lindt. Sie hat in ihrer letzten Firma ein Ticketsystem eingeführt. <b>Begrüß sie und stell vier Fragen:</b> eine offene zum Anfang und dann drei, die genauer werden. Mach nach jeder Frage eine kleine Pause.</p>',zeit:45,
+ hilfe:['Schön, dass Sie da sind.','Erzählen Sie von …','Können Sie ein Beispiel …?','Was heißt „…“ genau?','Was war dabei Ihre …?'],
+ muster:'Guten Tag, Frau Lindt, schön, dass Sie da sind. Haben Sie gut hergefunden? Sie haben in Ihrer letzten Firma ein neues Ticketsystem eingeführt. Erzählen Sie doch mal, wie kam es dazu? … Ah, interessant. Und wo wurde es schwierig? Können Sie da ein Beispiel nennen? … Sie sagen, das Team war skeptisch. Was heißt das genau? … Verstehe. Und was war dabei Ihre Aufgabe?',
+ achte:'Kann man auf deine erste Frage mehr als Ja oder Nein sagen?'});
+sprich('sprechen2',{auftrag:'<p>Selin steht neben dir, und das Team schaut hoch. <b>Stell sie vor</b> und sag, was sie bei euch macht. Stell ihr <b>zwei Leute</b> vor (Goran: Server, Mirjam: Zugänge). Sag ihr dann, <b>was heute zuerst kommt</b> und <b>wen sie fragen kann</b>.</p>',zeit:45,
+ hilfe:['Darf ich euch … vorstellen?','Sie arbeitet ab heute …','Das ist …, er ist für … zuständig.','Zuerst …, danach …','Wenn du Fragen hast, …'],
+ muster:'Hallo zusammen, habt ihr kurz eine Minute? Darf ich euch Selin vorstellen? Sie arbeitet ab heute bei uns und kümmert sich vor allem um die Suche. Selin, das ist Goran, er ist für die Server zuständig. Und Mirjam gibt dir nachher alle Zugänge. Also, zuerst richten wir deinen Rechner ein, und um elf zeige ich dir das Projekt. Mittags gehen wir zusammen essen. Und wenn du Fragen hast, frag einfach mich, ich sitze gleich da drüben. Du musst dir heute wirklich nicht alles merken.',
+ achte:'Weiß Selin jetzt, wer wer ist, was zuerst kommt und wen sie fragt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

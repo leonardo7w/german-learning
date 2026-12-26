@@ -7,6 +7,11 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+  .mail{border:1px solid var(--edge,#cfd5e6); border-radius:12px; overflow:hidden; margin:0 0 12px;}
+  .mail .kopf{padding:7px 12px; font-size:.8rem; font-weight:700; color:var(--muted); background:var(--bg); border-bottom:1px solid var(--edge,#cfd5e6);}
+  .mail .s{margin:0; padding:12px;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +19,80 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 86 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 86 · Stil: Richtung C1</div>
+  <h1>Liebe Kolleginnen und Kollegen</h1>
+  <p class="lead">„Mitarbeiter“, „Mitarbeitende“, „Mitarbeiter:innen“: In jeder zweiten Mail steht etwas anderes. Alle Formen meinen dieselbe Gruppe. Hier lernst du, was dahintersteckt und wie du selbst <span class="de">an alle</span> schreibst, ohne dass jemand über die Form stolpert.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du schreibst eine Mail an die ganze Firma und findest eine Anrede, die passt. Du verstehst die Formen in Stelleninseraten und Briefen vom Amt, und du setzt bei „Mitarbeitende“ die richtige Endung. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: eine Gruppe, sechs Schreibweisen</h2>
+    <p>Dieselbe Nachricht, sechsmal geschrieben. Tippe die Knöpfe an und vergleiche nur die markierten Wörter.</p>
+    <div class="trip" id="trip" role="group" aria-label="Sechs Schreibweisen für dieselbe Gruppe"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Frag zuerst: <b>Wie schreibt meine Firma?</b><br>Gibt es keine Regel, dann <b>nenn beide</b> oder nimm ein <b>neutrales Wort</b>.</div>
+    <p class="en">Der Duden sagt: Es gibt viele Möglichkeiten, aber keine Norm. „Kolleginnen und Kollegen“ und neutrale Wörter kommen ohne Zeichen im Wort aus. Sie passen deshalb zu sehr vielen Firmenregeln.</p>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>„Mitarbeitende“ und seine Endungen</h2>
+    <p>Mitarbeitende, Studierende, Teilnehmende: Diese Nomen bekommen Endungen <b>wie ein Adjektiv</b>.</p>
+    <div class="duo">
+      <div class="c4"><span class="pill">OHNE DIE, ALLE, DEN: -E</span><p class="s">Viele <mark>Mitarbeitende</mark> kommen mit dem Velo 🇨🇭.</p><p class="en">Genauso: Liebe Mitarbeitende, … · zwölf Mitarbeitende · einige Mitarbeitende</p></div>
+      <div class="c2"><span class="pill">NACH DIE, ALLE, DEN: -EN</span><p class="s">Alle <mark>Mitarbeitenden</mark> bekommen einen Schlüssel.</p><p class="en">Genauso: die Mitarbeitenden · mit den Mitarbeitenden · ein Brief an die Mitarbeitenden</p></div>
+    </div>
+    <div class="tip"><b>Neutral nur im Plural:</b> „Der Mitarbeitende“ ist ein Mann, „die Mitarbeitende“ ist eine Frau. Der Artikel verrät es. Für eine einzelne Person passt zum Beispiel „eine Person aus dem Team“.</div>
+    <p class="en">Wie bei „der Bekannte, viele Bekannte“. Mehr dazu steht in der Lektion <a href="0012-adjektive-als-nomen.html">Adjektive als Nomen</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Der Baukasten für deine Mails</h2>
+    <table>
+      <tr><th>Nur maskulin</th><th>Neutrales Wort</th></tr>
+      <tr class="c1"><td>die Mitarbeiter</td><td>die <mark>Mitarbeitenden</mark>, das <mark>Team</mark>, die <mark>Belegschaft</mark></td></tr>
+      <tr class="c1"><td>die Kunden</td><td>die <mark>Kundschaft</mark></td></tr>
+      <tr class="c1"><td>der Chef</td><td>die <mark>Leitung</mark></td></tr>
+      <tr class="c1"><td>der Fachmann</td><td>die <mark>Fachperson</mark></td></tr>
+      <tr class="c1"><td>der Lehrer</td><td>die <mark>Lehrperson</mark> 🇨🇭</td></tr>
+      <tr><th>Nur maskulin</th><th>Satz umbauen</th></tr>
+      <tr class="c3"><td>Die Benutzer müssen ihr Passwort ändern.</td><td><mark>Bitte ändern Sie</mark> Ihr Passwort.</td></tr>
+      <tr class="c3"><td>Jeder, der Fragen hat, kann mich anrufen.</td><td><mark>Wer</mark> Fragen hat, kann mich anrufen.</td></tr>
+      <tr class="c3"><td>Fragen Sie einen Arzt um Rat.</td><td>Holen Sie <mark>ärztlichen Rat</mark> ein.</td></tr>
+    </table>
+    <p class="en">„Die Person“, „die Fachperson“ und „die Lehrperson“ sind immer feminin, auch wenn ein Mann gemeint ist: Marco ist eine erfahrene Fachperson.</p>
+    <div class="tip"><b>Wer macht es wie? Zwei Beispiele aus der Schweiz 🇨🇭</b><br>
+      <b>Bund:</b> Texte der Bundesverwaltung nennen beide oder schreiben neutral. Stern und Doppelpunkt sind dort nicht vorgesehen, und nur die maskuline Form auch nicht (Weisung von 2021).<br>
+      <b>Stadt Zürich:</b> Sie schreibt neutral oder mit Stern. Im November 2024 haben die Leute darüber abgestimmt, und der Stern bleibt erlaubt.</div>
+    <div class="tip" style="margin-top:10px"><b>Darüber denken nicht alle gleich.</b> Die einen sagen: Alle sollen sich gemeint fühlen, auch Menschen, die sich weder als Frau noch als Mann verstehen.
+      Die anderen sagen: Zeichen im Wort machen Texte schwer lesbar. Im Büro hilft dir die Regel deiner Firma.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was bedeutet die Form?</h2>
+    <p>Lies genau: Wer ist gemeint, und welche Regel gilt?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Der Strich zeigt: Hier fehlt noch die Endung.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch? Es geht nur um die Grammatik.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Die Einladung zum Sommerfest</h2>
+    <p>Du organisierst das Fest und schreibst zum ersten Mal an die ganze Firma, 140 Leute.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +104,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Hier ist meine Mail an das Team. Welche Wörter meinen nur Männer, und wie schreibe ich sie um?“</li>
+      <li>„Gib mir zehn Sätze mit <i>Mitarbeitend-</i>, <i>Teilnehmend-</i> und <i>Studierend-</i>. Ich setze die Endung ein.“</li>
+      <li>„In meiner Firma gilt diese Regel: … Schreib mir drei Beispiele dazu.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -80,11 +124,22 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0087-erzaehlen.html">Erzählen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0086-gendergerecht-cheatsheet.html">Spickzettel: Gendergerecht schreiben</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0086-gendergerecht-cheatsheet.html">Spickzettel: Gendergerecht schreiben</a> ·
+    <a href="0012-adjektive-als-nomen.html">Adjektive als Nomen</a> ·
+    <a href="0085-locker-oder-formell.html">Locker oder formell?</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/sprachwissen/sprachratgeber/Geschlechtergerechter-Sprachgebrauch">Duden — Geschlechtergerechter Sprachgebrauch</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Geschlechtergerechter-Sprachgebrauch">Duden — Geschlechtergerechter Sprachgebrauch</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/2279">grammis — neutrale Personenbezeichnungen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Mitarbeitender">Duden — Mitarbeitender</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Fachperson">Duden — Fachperson</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Lehrperson">Duden — Lehrperson</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Belegschaft">Duden — Belegschaft</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Kundschaft">Duden — Kundschaft</a> ·
+    <a href="https://www.srf.ch/news/schweiz/geschlechtergerechte-sprache-genderstern-ist-in-der-bundesverwaltung-bereits-verglueht">SRF — Regel der Bundesverwaltung</a> ·
+    <a href="https://www.srf.ch/news/schweiz/abstimmungen-24-november-2024/abstimmungen-stadt-zuerich-die-stadt-zuerich-darf-den-genderstern-weiter-einsetzen">SRF — Abstimmung in der Stadt Zürich</a>.
     <br>Lektion 0086 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -95,19 +150,55 @@
 <script>
 Aufwaermen('bild','kette');
 
+// Dieselbe Mail, sechsmal geschrieben
+const mail=(satz,was,mehr)=>`<div class="mail"><p class="kopf" style="margin:0">An: alle · Betreff: Neuer Ausweis</p><p class="s">${satz}</p></div><p class="job">${was}</p><p>${mehr}</p>`;
+steps('trip','stage',[
+ ['c6','nur maskulin',mail('Alle {Mitarbeiter} bekommen einen neuen Ausweis.','Sind nur Männer gemeint oder alle?','Am Wort allein sieht man es nicht. So hat man lange geschrieben, und viele schreiben noch heute so. Andere fühlen sich damit nicht angesprochen.')],
+ ['c1','beide nennen',mail('Alle {Mitarbeiterinnen und Mitarbeiter} bekommen einen neuen Ausweis.','Frauen und Männer stehen da.','Sehr höflich und besonders üblich in der Anrede: Liebe Kolleginnen und Kollegen. In langen Texten wird es aber schnell viel.')],
+ ['c1','neutrales Wort',mail('Alle {Mitarbeitenden} bekommen einen neuen Ausweis.','Ein Wort für alle','Kurz und ohne Zeichen. In Schweizer Texten 🇨🇭 liest du es oft. Achte auf die Endung, dazu kommen wir gleich.')],
+ ['c3','Satz umbauen',mail('{Wer hier arbeitet}, bekommt einen neuen Ausweis.','Die Gruppe hat gar keinen Namen mehr.','Oder du sprichst die Leute direkt an: {Sie} bekommen einen neuen Ausweis.')],
+ ['c2','Schrägstrich',mail('Alle {Mitarbeiter/-innen} bekommen einen neuen Ausweis.','Die Kurzform für Tabellen und Formulare','Richtig ist sie mit dem kleinen Strich vor „innen“. Bei „Arzt/Ärztin“ schreibt man beide Wörter ganz aus.')],
+ ['c5','Doppelpunkt, Stern',mail('Alle {Mitarbeiter:innen} bekommen einen neuen Ausweis.','Alle Geschlechter sind gemeint.','Auch: Mitarbeiter{*}innen. Beim Sprechen macht man davor oft eine winzige Pause. Die Zeichen gehören nicht zum Kern der deutschen Rechtschreibung. Manche Firmen wünschen sie, andere möchten sie nicht.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du suchst eine Anrede, die Frauen und Männer nennt und kein Zeichen im Wort hat. Welche ist es?',['Liebe Kollegen','Liebe Kolleg:innen','Liebe Kolleginnen und Kollegen'],2,'<b>Beide nennen</b>: Das ist besonders in der Anrede üblich, und es kommt ohne Zeichen aus.'],
+ ['In einem Inserat steht: „Wir suchen eine Fachperson für die Buchhaltung.“ Wer kann sich bewerben?',['Alle, die den Beruf gelernt haben.','Nur Frauen, denn das Wort ist feminin.','Nur Personen, die schon in der Firma sind.'],0,'„Die Fachperson“ ist ein feminines Nomen, aber gemeint sind <b>alle</b>. Der Artikel gehört zum Wort, nicht zum Menschen.'],
+ ['Eine Mail beginnt mit „Liebe Teilnehmer:innen“. Was soll der Doppelpunkt zeigen?',['Jetzt folgt eine Liste mit Namen.','Alle Geschlechter sind gemeint.','Nur die Frauen sind gemeint.'],1,'Doppelpunkt und Stern sollen zeigen: <b>Alle</b> sind gemeint, auch Menschen, die sich weder als Frau noch als Mann verstehen.'],
+ ['In deiner Firma gilt: „Bitte keine Zeichen im Wort, und nicht nur die maskuline Form.“ Welcher Satz passt?',['Die Teilnehmer treffen sich um neun.','Die Teilnehmer*innen treffen sich um neun.','Die Teilnehmenden treffen sich um neun.'],2,'„Die <b>Teilnehmenden</b>“ ist neutral und braucht kein Zeichen. Auch „die Teilnehmerinnen und Teilnehmer“ passt zu dieser Regel.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Liebe ___, am Freitag bleibt das Büro geschlossen.“ <span class="ctx">(Mitarbeitend-)</span>','Mitarbeitende','In der Anrede steht kein „die“ → <b>-e</b>: Liebe Mitarbeitende.'],
+ ['„Wir informieren alle ___ per Mail.“ <span class="ctx">(Mitarbeitend-)</span>','Mitarbeitenden','Nach „alle“ → <b>-en</b>: alle Mitarbeitenden, wie „alle neuen Kollegen“.'],
+ ['„In der ersten Reihe sitzen zwölf ___.“ <span class="ctx">(Studierend-)</span>','Studierende','Nach einer Zahl → <b>-e</b>: zwölf Studierende, wie „zwölf neue Kollegen“.'],
+ ['„Sehr geehrte Kundinnen und ___, ab Mai haben wir auch am Montag offen.“ <span class="ctx">(beide nennen)</span>','Kunden','Beide nennen: Kundinnen und <b>Kunden</b>.'],
+ ['„Jeder, der sein Velo sucht, soll in den Keller gehen.“ Umgebaut: „___ sein Velo sucht, soll in den Keller gehen.“','Wer','Mit <b>wer</b> brauchst du kein Wort für die Person.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Unsere neue Lehrperson heißt Marco Steiner, und sie kommt aus Bern.',true,'<b>Richtig.</b> „Die Lehrperson“ ist feminin, deshalb steht „sie“, auch bei einem Mann.'],
+ ['Viele Mitarbeitenden essen am Mittag draußen.',false,'<b>Falsch.</b> Nach „viele“ → <b>-e</b>: viele Mitarbeitende, wie „viele neue Leute“.'],
+ ['Wir suchen einen erfahrenen Koch/Köchin für unsere Kantine.',false,'<b>Falsch.</b> „Einen erfahrenen“ passt nicht zu „Köchin“. Schreib beide Gruppen ganz: <b>eine erfahrene Köchin oder einen erfahrenen Koch</b>.'],
+ ['Das Gespräch mit den Studierenden beginnt um zehn.',true,'<b>Richtig.</b> Nach „den“ → <b>-en</b>: mit den Studierenden.']
+]);
+
+mc('partD',[
+ ['Du bist neu und weißt nicht, wie man hier an alle schreibt. Was machst du zuerst?',['Du nimmst die Form, die du selbst am besten findest.','Du schaust in alten Mails nach oder fragst jemanden.','Du mischst alle Formen, dann ist sicher eine dabei.'],1,'Viele Firmen haben eine eigene Regel. Mit <b>derselben Form wie die anderen</b> machst du es richtig.'],
+ ['Eine Kollegin schickt dir die Regel: „Wir schreiben neutral oder mit Doppelpunkt.“ Welche Anrede passt dazu?',['Liebe Kolleg:innen','Liebe Kolleg*innen','Liebe Kollegen'],0,'Der <b>Doppelpunkt</b> steht in der Regel, der Stern nicht. „Liebes Team“ passt übrigens auch.']
+]);
+wr('partD',[
+ ['Du schreibst: „Für alle ___ gibt es am Eingang ein Programm.“ <span class="ctx">(Teilnehmend-)</span>','Teilnehmenden','Nach „alle“ → <b>-en</b>: für alle Teilnehmenden.'],
+ ['„Die ___ der Firma bezahlt das Essen.“ <span class="ctx">(ein Wort für den Chef, die Chefin oder beide · beginnt mit L)</span>','Leitung','<b>Die Leitung</b> ist ein neutrales Wort. Das Verb steht im Singular: Die Leitung bezahlt.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Ein Kollege sagt: „Dieser Doppelpunkt nervt mich.“ Eine Kollegin sagt: „Mir ist er wichtig.“ Du möchtest nicht streiten. Was sagst du?',['Das ist doch Quatsch, lasst das Thema endlich.','Wer das nicht so schreibt, ist einfach unhöflich.','Ich schreibe es so, wie es in unserer Firma üblich ist.'],2,'Du bleibst freundlich und sagst nur, <b>was du machst</b>. Die beiden anderen Sätze verletzen jemanden.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{auftrag:'<p>Eine neue Kollegin fragt: „Ich muss eine Mail an die ganze Abteilung schreiben. Wie spreche ich alle an?“ Erklär ihr <b>zwei oder drei Möglichkeiten</b> mit einem Beispiel und sag ihr, was du selbst machst.</p>',zeit:45,
+ hilfe:['Es gibt verschiedene Möglichkeiten: …','Du kannst beide nennen, zum Beispiel …','Oder du nimmst ein neutrales Wort wie …','Bei uns schreiben die meisten …','Am besten fragst du kurz …'],
+ muster:'Also, da gibt es verschiedene Möglichkeiten. Du kannst beide nennen, zum Beispiel „Liebe Kolleginnen und Kollegen“. Das ist höflich, und damit machst du nichts falsch. Oder du nimmst ein neutrales Wort, zum Beispiel „Liebe Mitarbeitende“ oder einfach „Liebes Team“. Manche schreiben auch mit Doppelpunkt, das ist aber nicht überall erwünscht. Ich schreibe meistens „Liebes Team“, das ist schön kurz. Am besten schaust du dir ein paar alte Mails an. Dann siehst du schnell, was bei uns üblich ist.',
+ achte:'Klingt deine Erklärung freundlich und offen, ohne eine Form schlechtzumachen?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

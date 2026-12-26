@@ -3,54 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 108 — Kündigen & widersprechen</title>
+<title>Lektion 108 — Kündigen und widersprechen: der formelle Brief</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+.brief{border:1.5px solid var(--line);border-radius:4px;background:var(--bg);padding:14px 15px;font-size:.88rem;line-height:1.45;color:var(--muted);box-shadow:0 3px 12px rgba(20,24,50,.08)}
+.brief>div{margin:0 0 11px;padding:2px 6px;border:1.5px solid transparent;border-radius:7px}
+.brief>div:last-child{margin-bottom:0} .brief .re{margin-left:44%}
+.brief .an{color:var(--ink);border-color:var(--c);font-weight:600}
+.brief i{font-size:1.1em}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 108 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 108 · Schreiben: Der formelle Brief</div>
+  <h1>Hiermit kündige ich</h1>
+  <p class="lead">In vielen Briefen bittest du um etwas. Eine Kündigung bittet nicht: Sie <span class="de">erklärt</span>. Genauso ist es, wenn du einem Amt widersprichst.
+  Du brauchst dafür nur einen festen Satz, ein Datum und die richtige Form.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du ziehst im Herbst um. Und die Gemeinde will Geld für einen Hund, den du nicht hast. Danach kannst du beide Briefe schreiben und verstehst auch „ggf.“ und „i. d. R.“. Etwa 25 Minuten.</p>
+    <p class="en">Hier lernst du die Sprache. Das ist keine Rechtsberatung: Die Fristen und Regeln kommen von <a href="https://www.ch.ch/de/">ch.ch</a>, der Seite von Bund, Kantonen und Gemeinden.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Jeder Teil hat seinen Platz</h2>
+    <p>Ben und Mia kündigen ihre Wohnung. Tippe die Knöpfe der Reihe nach an und schau, wo im Brief du bist.</p>
+    <div class="trip" id="trip" role="group" aria-label="Teil des Briefs wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Nicht bitten, sondern erklären.</b><br><b>Hiermit kündige ich</b> die Wohnung auf den 30. September.<br><b>Hiermit erhebe ich Einsprache gegen</b> Ihre Verfügung vom 3. Mai.<br>„Hiermit“ heißt: mit diesem Brief.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Gefragt oder erklärt?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">GEFRAGT</span><p class="s"><mark>Könnte ich</mark> die Wohnung vielleicht im Herbst kündigen?</p><p class="en">Das ist nur eine Frage. Gekündigt hast du damit noch nichts.</p></div>
+      <div class="c1"><span class="pill">ERKLÄRT</span><p class="s"><mark>Hiermit kündige ich</mark> die Wohnung.</p><p class="en">Fertig. Einen Grund musst du bei der Wohnung nicht nennen.</p></div>
+    </div>
+
+    <h3>2. Wann ist Schluss?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">UNKLAR</span><p class="s">… <mark>so bald wie möglich</mark>.</p><p class="en">Das kann jeder anders verstehen.</p></div>
+      <div class="c1"><span class="pill">KLAR</span><p class="s">… <mark>auf den 30. September 2027</mark>.</p><p class="en">Auch richtig: zum 30. September, per 30. September. 🇨🇭 Oft liest du: auf Ende September.</p></div>
+    </div>
+
+    <h3>3. Vertrag oder Verfügung?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">DEIN VERTRAG</span><p class="s">Ich <mark>kündige den Vertrag</mark>.</p><p class="en">Wohnung, Abo, Versicherung: Du hast unterschrieben, du beendest es. kündigen + Akkusativ</p></div>
+      <div class="c3"><span class="pill">EIN AMT ENTSCHEIDET</span><p class="s">Ich <mark>erhebe Einsprache gegen die Verfügung</mark>.</p><p class="en">Eine Verfügung ist ein Entscheid von einem Amt. 🇨🇭 Einsprache = Einspruch</p></div>
+    </div>
+
+    <h3>4. Abgeschickt oder angekommen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">ABSCHICKEN</span><p class="s">Ich <mark>schicke</mark> den Brief am 30. November <mark>ab</mark>.</p><p class="en">Für die Kündigung der Krankenkasse ist das zu spät.</p></div>
+      <div class="c6"><span class="pill">EINTREFFEN</span><p class="s">Der Brief <mark>trifft</mark> bis zum 30. November bei der Kasse <mark>ein</mark>.</p><p class="en">So steht die Regel bei der Grundversicherung. Lies bei jeder Frist genau: abschicken oder eintreffen?</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Was gilt in der Schweiz? 🇨🇭</h2>
+    <table>
+      <tr><th>Brief</th><th>Bis wann?</th><th>Denk daran</th></tr>
+      <tr class="c2"><td><mark>Wohnung</mark></td><td>Frist und Termin stehen im <b>Mietvertrag</b>.</td><td><b>Eingeschrieben</b> schicken. Alle, die den Vertrag unterschrieben haben, unterschreiben auch die Kündigung.</td></tr>
+      <tr class="c5"><td><mark>Krankenkasse</mark> (Grund&shy;versicherung)</td><td>Der Brief ist bis zum <b>30. November</b> dort.</td><td>Schriftlich, auf den 31. Dezember.</td></tr>
+      <tr class="c1"><td><mark>Abo, andere Versicherung</mark></td><td>Die Frist steht im <b>Vertrag</b>.</td><td>Die Kunden- oder Vertragsnummer kommt in den Betreff.</td></tr>
+      <tr class="c3"><td><mark>Verfügung</mark> vom Amt</td><td>Die Frist steht in der <b>Rechtsmittel&shy;belehrung</b>, meistens am Ende.</td><td>Sag, was falsch ist, und leg eine Kopie der Verfügung bei.</td></tr>
+    </table>
+    <div class="tip"><b>Und wenn dir der Vermieter kündigt?</b> Dafür braucht er ein offizielles Formular. Ist die Kündigung missbräuchlich, kannst du dich wehren: <b>innert 30 Tagen</b> bei der Schlichtungsbehörde. 🇨🇭 innert = innerhalb von.</div>
+    <div class="tip" style="margin-top:10px"><b>Eine falsche Rechnung von einer Firma?</b> Dann sagst du: „Ich <b>widerspreche der</b> Rechnung vom 12. April.“ widersprechen + Dativ. Wie du dich sonst beschwerst, steht in „<a href="0107-beschwerde-schreiben.html">Eine Beschwerde schreiben</a>“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Acht Abkürzungen, die in jedem Brief stehen können</h2>
+    <table>
+      <tr><th>Kurz</th><th>Ganz</th><th>Das heißt</th></tr>
+      <tr><td><b>bzw.</b></td><td>beziehungsweise</td><td>oder, je nachdem</td></tr>
+      <tr><td><b>d. h.</b></td><td>das heißt</td><td>genauer gesagt</td></tr>
+      <tr><td><b>ggf.</b></td><td>gegebenenfalls</td><td>wenn es nötig ist</td></tr>
+      <tr><td><b>i.&nbsp;d.&nbsp;R.</b></td><td>in der Regel</td><td>meistens</td></tr>
+      <tr><td><b>inkl.</b></td><td>inklusive</td><td>schon dabei</td></tr>
+      <tr><td><b>zzgl.</b></td><td>zuzüglich</td><td>kommt noch dazu</td></tr>
+      <tr><td><b>z. H.</b></td><td>zu Händen</td><td>für diese Person im Büro</td></tr>
+      <tr><td><b>i. A.</b></td><td>im Auftrag</td><td>unterschrieben für jemand anderen</td></tr>
+    </table>
+    <p class="en">Beim Vorlesen sagst du das ganze Wort. Und „z. H.“ musst du verstehen, aber nicht mehr schreiben: Heute genügt der Name.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was gehört in den Brief?</h2>
+    <p>Denk an die Form und an die Frist.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Feste Sätze für Kündigung und Einsprache.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Kurz geschrieben, ganz verstanden</h2>
+    <p>Diese Sätze stehen in Briefen, die du bekommst.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Der Hund, den es nicht gibt</h2>
+    <p>Du bekommst eine Verfügung von der Gemeinde: 160 Franken Hundesteuer. Du hast aber gar keinen Hund. Ganz unten steht: „Gegen diese Verfügung kann innert 30 Tagen schriftlich Einsprache erhoben werden.“</p>
     <div id="partD"></div>
   </div>
 
@@ -67,7 +135,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Hier ist mein Kündigungsbrief, ohne Namen und Nummern. Fehlt noch etwas?“</li>
+      <li>„Schreib mir einen kurzen Brief vom Amt mit fünf Abkürzungen. Ich erkläre dir, was darin steht.“</li>
+      <li>„Gib mir drei Situationen. Ich sage dir: kündigen, widersprechen oder Einsprache erheben?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -84,11 +154,25 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0109-technisch-schreiben.html">Technisch schreiben →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0108-kuendigen-und-widersprechen-cheatsheet.html">Spickzettel: Kündigen &amp; widersprechen</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0108-kuendigen-und-widersprechen-cheatsheet.html">Spickzettel: Kündigen &amp; widersprechen</a> ·
+    <a href="0104-amtsbrief-und-mietvertrag.html">Brief vom Amt und Mietvertrag lesen</a> ·
+    <a href="0023-formelle-praepositionen.html">Formelle Präpositionen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.ch.ch/de/wohnen/miete/mietvertrag-und-pachtvertrag/">ch.ch — Mietvertrag und Kündigung</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    ch.ch: <a href="https://www.ch.ch/de/wohnen/miete/mietvertrag-und-pachtvertrag/">Mietvertrag kündigen</a>,
+    <a href="https://www.ch.ch/de/gesundheit/krankenkasse/krankenkasse-abschliessen--wechseln-oder-kundigen/">Krankenkasse kündigen</a> ·
+    <a href="https://www.srf.ch/audio/ratgeber/briefe-und-mails-zeitgemaess-schreiben?id=cc4a8ca5-290f-41a6-82bb-fbd78a84a2dc">SRF — Adresse, Datum und Gruß heute</a> ·
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/korrespondenz-abkuerz-allg.pdf">Wirtschaftsdeutsch — Abkürzungen (PDF)</a> ·
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/abkuerzungen">Duden — Abkürzungen</a> ·
+    Duden: <a href="https://www.duden.de/rechtschreibung/Einsprache">Einsprache</a>,
+    <a href="https://www.duden.de/rechtschreibung/Verfuegung">Verfügung</a>,
+    <a href="https://www.duden.de/rechtschreibung/widersprechen">widersprechen</a>,
+    <a href="https://www.duden.de/rechtschreibung/kuendigen">kündigen</a>,
+    <a href="https://www.duden.de/rechtschreibung/innert">innert</a>,
+    <a href="https://www.duden.de/rechtschreibung/per">per</a> ·
+    <a href="https://www.dwds.de/wb/zu%20H%C3%A4nden">DWDS — zu Händen</a>.
     <br>Lektion 0108 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -99,20 +183,63 @@
 <script>
 Aufwaermen('detektiv','kiste');
 
+// Der ganze Brief, der aktuelle Teil ist hervorgehoben
+const TEILE=[['','Ben Lang und Mia Roth<br>Birkenstraße 12<br>8003 Zürich'],['re','Einschreiben<br>Hausverwaltung Keller<br>Seeweg 4<br>8002 Zürich'],['re','Zürich, 2. Juni 2027'],['','Kündigung der Wohnung Birkenstraße 12, 3. Stock'],
+ ['','Guten Tag Frau Keller<br><br>Hiermit kündigen wir unsere Wohnung auf den 30. September 2027. Bitte bestätigen Sie uns den Eingang dieser Kündigung.'],['','Freundliche Grüße<br><i>Ben Lang</i> &nbsp; <i>Mia Roth</i><br><br>Beilage: Kopie des Mietvertrags']];
+const brief=(k,was,tipp)=>'<p class="job">'+was+'</p><div class="brief">'+TEILE.map(([c,t],i)=>'<div class="'+c+(i===k?' an':'')+'">'+t+'</div>').join('')+'</div><p>'+tipp+'</p>';
+steps('trip','stage',[
+ ['c1','Absender',brief(0,'Wer schreibt?','Name und Adresse, oben links. Beide haben den Vertrag unterschrieben, also stehen beide hier.')],
+ ['c2','Adresse',brief(1,'An wen?','„Einschreiben“ steht über der Adresse. Damit kannst du zeigen, dass der Brief angekommen ist. „Herrn“, „Frau“ oder „z. H.“ brauchst du heute nicht mehr, der Name genügt.')],
+ ['c3','Ort, Datum',brief(2,'Wo und wann?','Ohne „den“: „Zürich, den 2. Juni“ wirkt heute altmodisch.')],
+ ['c4','Betreff',brief(3,'Worum geht es?','Die Sache in einer Zeile, ohne das Wort „Betreff“ und ohne Punkt.')],
+ ['c5','Text',brief(4,'Was erklärst du?','„Hiermit“, das Verb, das Datum. Danach nur noch eine Bitte: den Eingang bestätigen, also schreiben, dass der Brief da ist.')],
+ ['c6','Schluss',brief(5,'Wer unterschreibt, was liegt dabei?','Unterschreib von Hand. Liegt noch ein Papier im Umschlag, dann steht es ganz unten: Beilage. In Deutschland heißt das Anlage.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du willst ausziehen. Der wichtigste Satz im Brief an die Verwaltung:',['Hiermit kündige ich die Wohnung auf den 30. September 2027.','Ich möchte Sie höflich fragen, ob ich im Herbst ausziehen darf.','Leider gefällt mir die Wohnung nicht mehr, denn sie ist zu laut.'],0,'<b>Hiermit</b> + Verb + Datum. Du brauchst keine Erlaubnis und keinen Grund.'],
+ ['Ben und Mia haben den Mietvertrag zusammen unterschrieben. Mia schreibt die Kündigung. Wer muss sie unterschreiben?',['Nur Mia, denn sie hat den Brief geschrieben.','Ben und Mia, denn beide stehen im Vertrag.','Mia und die Hausverwaltung.'],1,'Alle, die den Vertrag unterschrieben haben, unterschreiben auch die <b>Kündigung</b>.'],
+ ['Es ist der 30. November, 17 Uhr. Du willst deine Grundversicherung auf den 31. Dezember kündigen und wirfst den Brief in den Briefkasten.',['Das klappt, denn heute ist noch November.','Das klappt, wenn ich morgen noch anrufe.','Das ist zu spät, der Brief kommt erst im Dezember an.'],2,'Der Brief muss bis zum 30. November bei der Kasse <b>eintreffen</b>. Schick ihn also ein, zwei Wochen früher ab.'],
+ ['In einer Verfügung vom Steueramt steht ein falscher Betrag.',['Hiermit kündige ich Ihre Verfügung vom 3. Mai.','Hiermit erhebe ich Einsprache gegen Ihre Verfügung vom 3. Mai.','Hiermit bitte ich Sie, bald einmal nachzurechnen.'],1,'Gegen den Entscheid von einem Amt <b>erhebst du Einsprache</b>. Kündigen kannst du nur einen Vertrag. Eine Bitte ist noch keine Einsprache.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„___ kündige ich mein Abonnement auf den 31. Dezember.“ <span class="ctx">(= mit diesem Brief · beginnt mit „Hier…“)</span>','Hiermit','<b>Hiermit</b> steht auf Position 1, danach kommt sofort das Verb.'],
+ ['„Ich erhebe Einsprache ___ Ihre Verfügung vom 3. Mai.“ <span class="ctx">(ein Wort)</span>','gegen','Einsprache erheben <b>gegen</b> + Akkusativ.'],
+ ['„Ich widerspreche ___ Rechnung vom 12. April.“ <span class="ctx">(Artikel · die Rechnung)</span>','der|dieser|Ihrer','widersprechen + Dativ: die Rechnung → <b>der</b> Rechnung. Du widersprichst jemandem oder einer Sache.'],
+ ['„Bitte ___ Sie mir den Eingang dieser Kündigung.“ <span class="ctx">(= schreiben, dass sie da ist · beginnt mit „best…“)</span>','bestätigen','den Eingang <b>bestätigen</b> = mitteilen, dass ein Brief angekommen ist.'],
+ ['Ganz unten im Brief: „___: Kopie der Rechnung“ <span class="ctx">(= das liegt auch im Umschlag · 🇨🇭 beginnt mit „Bei…“)</span>','Beilage|Beilagen','In der Schweiz schreibst du <b>Beilage</b>, in Deutschland Anlage.']
 ]);
-rf('partC',[
- ['TODO',true,'TODO']
+
+mc('partC',[
+ ['„Die Miete beträgt 2100 Franken zzgl. Nebenkosten.“ Wie viel bezahlst du im Monat?',['mehr als 2100 Franken','genau 2100 Franken','weniger als 2100 Franken'],0,'<b>zzgl.</b> = zuzüglich: Die Nebenkosten kommen noch dazu. Bei „inkl.“ wären sie schon dabei.'],
+ ['„Bringen Sie ggf. Ihren Partner mit.“ Musst du deinen Partner mitbringen?',['Ja, auf jeden Fall.','Nein, das ist verboten.','Nur, wenn es nötig ist.'],2,'<b>ggf.</b> = gegebenenfalls: nur wenn es für dich passt oder nötig ist.'],
+ ['„Geben Sie den Schlüssel Frau Egli bzw. dem Hauswart.“ Wie viele Leute bekommen den Schlüssel?',['zwei: Frau Egli und der Hauswart','eine: Frau Egli oder der Hauswart','niemand, der Schlüssel bleibt bei dir'],1,'<b>bzw.</b> = beziehungsweise, hier: oder. Ist Frau Egli nicht da, nimmt ihn der Hauswart (= der Hausmeister).']
+]);
+wr('partC',[
+ ['„Die Frist beträgt i. d. R. drei Monate.“ Lies vor: „Die Frist beträgt in der ___ drei Monate.“ <span class="ctx">(ein Wort)</span>','Regel','<b>i. d. R.</b> = in der Regel, also meistens. Es kann in deinem Vertrag auch anders sein.']
+]);
+
+mc('partD',[
+ ['Du liest „innert 30 Tagen“. Was heißt das?',['spätestens nach 30 Tagen','frühestens nach 30 Tagen','genau am 30. Tag'],0,'🇨🇭 <b>innert</b> = innerhalb von. Du hast höchstens 30 Tage Zeit. „In 30 Tagen“ hieße: erst dann.'],
+ ['Welche Begründung schreibst du in die Einsprache?',['Ich finde die Hundesteuer sowieso viel zu hoch.','Ich mag Hunde nicht und will auch nie einen haben.','Ich besitze keinen Hund und habe auch nie einen angemeldet.'],2,'Ein <b>Fakt</b>, den die Gemeinde prüfen kann. Was du über die Steuer oder über Hunde denkst, hilft hier nicht.']
+]);
+wr('partD',[
+ ['„Ich bitte Sie deshalb, die Verfügung ___.“ <span class="ctx">(aufheben = für ungültig erklären · ein Wort)</span>','aufzuheben','Ich bitte Sie, … <b>zu</b> …: Bei trennbaren Verben steht „zu“ in der Mitte, auf<b>zu</b>heben. Sag immer auch, was du willst.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Der Brief ist fertig. Wie schickst du ihn, damit du später zeigen kannst, dass er angekommen ist?',['als normalen Brief, aber mit einer schönen Briefmarke','per Einschreiben, und eine Kopie behalte ich','im Umschlag mit den Steuerunterlagen vom letzten Jahr'],1,'Bei einem <b>Einschreiben</b> hält die Post fest, wann sie den Brief abgibt. Mit der Kopie weißt du später noch, was du geschrieben hast.'],
+ ['Du liest den Brief noch einmal. Welche Reihenfolge stimmt?',['Betreff → Anrede → Datum → Text → Unterschrift','Anrede → Betreff → Text → Beilage → Unterschrift','Datum → Betreff → Anrede → Text → Unterschrift'],2,'Ort und <b>Datum</b> stehen über dem Betreff, die Beilage kommt ganz zum Schluss.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
-schreib('schreiben',{auftrag:'<p>TODO</p>',ziel:100,anfang:['TODO'],pruefe:['TODO','TODO','TODO'],muster:'<p>TODO</p>'});
+
+sprich('sprechen',{auftrag:'<p>Deine Kollegin Nadja zieht um und hat noch nie in der Schweiz eine Wohnung gekündigt. Beim Kaffee fragt sie: „Was muss in den Brief? Und wie schicke ich ihn?“</p><p><b>Erklär es ihr in 45 Sekunden.</b></p>',zeit:45,
+ hilfe:['Zuerst schaust du im Mietvertrag, …','In den Betreff kommt …','Der wichtigste Satz ist: Hiermit …','Einen Grund musst du …','Unterschreiben müssen alle, die …','Schick den Brief …'],
+ muster:'Das ist gar nicht schwer. Zuerst schaust du im Mietvertrag, wie lange die Frist ist und auf welches Datum du kündigen kannst. In den Betreff kommt die Adresse von deiner Wohnung. Der wichtigste Satz ist: Hiermit kündige ich die Wohnung auf den dreißigsten September. Einen Grund musst du nicht nennen. Bitte sie auch, dass sie dir den Eingang bestätigen. Und wenn dein Freund auch im Vertrag steht, muss er mit unterschreiben. Schick den Brief als Einschreiben, dann hast du einen Beweis.',
+ achte:'Hast du den Satz mit „Hiermit“ ohne Pause gesagt?'});
+schreib('schreiben',{auftrag:'<p>Du gehst nicht mehr ins Fitnessstudio. Dein Vertrag läuft bis Ende Dezember. <b>Schreib den ganzen Brief, von der Adresse bis zur Unterschrift:</b></p><ul><li>Fitnessstudio am Park, Parkweg 3, 8004 Zürich. Deine Kundennummer ist 20733.</li><li>Kündige auf den 31. Dezember.</li><li>Bitte um eine Bestätigung.</li><li>Bitte um die Kaution für den Schrankschlüssel. Ein Blatt mit deiner Kontonummer liegt im Umschlag.</li></ul>',ziel:70,
+ anfang:['Hiermit kündige ich …','Bitte bestätigen Sie mir …','Bitte überweisen Sie mir …','Beilage: …'],
+ pruefe:['Absender, Adresse, Datum und Betreff stehen über dem Text.','Im Betreff steht die Kundennummer.','Der erste Satz erklärt: „Hiermit …“ mit Datum.','Du entschuldigst dich nicht und fragst nicht um Erlaubnis.','Unten steht, was im Umschlag liegt.'],
+ muster:'<p>Ben Lang<br>Birkenstraße 12<br>8003 Zürich</p><p>Einschreiben<br>Fitnessstudio am Park<br>Parkweg 3<br>8004 Zürich</p><p>Zürich, 4. Oktober 2027</p><p><b>Kündigung meines Vertrags, Kundennummer 20733</b></p><p>Guten Tag</p><p>Hiermit kündige ich meinen Vertrag auf den 31. Dezember 2027.</p><p>Bitte bestätigen Sie mir schriftlich den Eingang dieser Kündigung. Bitte überweisen Sie mir auch die Kaution für den Schrankschlüssel. Meine Kontonummer finden Sie in der Beilage.</p><p>Freundliche Grüße<br>Ben Lang</p><p>Beilage: Blatt mit der Kontonummer</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+  .bildchen{display:block; width:100%; max-width:300px; margin:0 0 10px;}
+  .falsch td:first-child{font-weight:800; white-space:nowrap;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +18,87 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 65 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 65 · Wortwahl</div>
+  <h1>Ein Ort, ein Platz, eine Stelle</h1>
+  <p class="lead">Manche Wörter sehen im Wörterbuch fast gleich aus: Ort und Platz, endlich und schließlich, Leute und Menschen. Andere sehen aus wie ein englisches Wort und bedeuten etwas ganz anderes. Beides verwechselt man leicht. Mit einem <span class="de">Bild im Kopf</span> passiert dir das nicht mehr.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du hilfst einer Freundin beim Umzug, liest das Schild im Lift und sprichst mit den neuen Nachbarn. Danach weißt du, wo das Sofa <b>Platz</b> hat, an welcher <b>Stelle</b> die Wand feucht ist und warum <b>eventuell</b> nicht „am Ende“ heißt. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Karte, Stuhl, Finger</h2>
+    <p>Alle drei Wörter antworten auf die Frage „Wo?“. Aber jedes hat sein eigenes Bild. Tippe die Knöpfe der Reihe nach an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort und Bild wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">🗺️ Den <b>Ort</b> findest du auf der Karte.<br>🪑 Auf den <b>Platz</b> passt jemand oder etwas.<br>👉 Auf die <b>Stelle</b> zeigst du mit dem Finger.</div>
+    <p class="en">Die drei Bilder helfen dir in den meisten Fällen. Manchmal überschneiden sich die Wörter: „Stell den Stuhl wieder an seinen Platz“ und „an seine Stelle“ sind beide richtig.</p>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Zwei Paare und ein Trio</h2>
+
+    <h3>1. Gewartet oder nur am Ende?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">ENDLICH</span><p class="s"><mark>Endlich</mark> ist der Techniker da!</p><p class="en">Ich habe lange gewartet. Jetzt bin ich froh.</p></div>
+      <div class="c2"><span class="pill">SCHLIESSLICH</span><p class="s"><mark>Schließlich</mark> haben wir die alte Küche behalten.</p><p class="en">Das war das Ende nach langem Hin und Her. Ob ich froh bin, sage ich nicht.</p></div>
+    </div>
+
+    <h3>2. Am Ende oder ein guter Grund?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">AM ENDE</span><p class="s">Wir haben lange gesucht und ihn <mark>schließlich</mark> im Keller gefunden.</p><p class="en">Was ist zuletzt passiert?</p></div>
+      <div class="c5"><span class="pill">DER GRUND</span><p class="s">Frag Nina! Sie ist <mark>schließlich</mark> die Chefin.</p><p class="en">Das ist ein klarer Grund, und du weißt es auch. Hier geht „endlich“ nicht.</p></div>
+    </div>
+
+    <h3>3. Leute, Menschen, Personen</h3>
+    <table>
+      <tr class="c4"><td><mark>Leute</mark></td><td>locker, nur im Plural</td><td>Auf dem Fest waren nette Leute.</td></tr>
+      <tr class="c3"><td><mark>Menschen</mark></td><td>allgemein, für alle, auch ernst</td><td>Viele Menschen haben Angst vor dem Fliegen.</td></tr>
+      <tr class="c6"><td><mark>Personen</mark></td><td>sachlich, oft mit einer Zahl</td><td>Lift: höchstens 8 Personen.</td></tr>
+    </table>
+    <p class="en">„Ein Leute“ gibt es nicht. Eins davon ist <b>ein Mensch</b> oder <b>eine Person</b>. „Die Person“ bleibt feminin, auch wenn es ein Mann ist.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Falsche Freunde</h2>
+    <p>Diese sechs Wörter sehen englisch aus. Lies zuerst die Mitte: Das bedeuten sie wirklich.</p>
+    <table class="falsch">
+      <tr><th>Deutsch</th><th>So ist es gemeint</th><th>Das englische Wort heißt …</th></tr>
+      <tr class="c1"><td><mark>eventuell</mark></td><td>vielleicht</td><td><i lang="en">eventually</i> → schließlich, irgendwann</td></tr>
+      <tr class="c1"><td><mark>also</mark></td><td>deshalb; das heißt</td><td><i lang="en">also</i> → auch</td></tr>
+      <tr class="c2"><td><mark>bekommen</mark></td><td>Jemand gibt mir etwas.</td><td><i lang="en">become</i> → werden</td></tr>
+      <tr class="c2"><td><mark>spenden</mark></td><td>Geld für einen guten Zweck geben</td><td><i lang="en">spend</i> → ausgeben, verbringen</td></tr>
+      <tr class="c4"><td><mark>der Chef</mark></td><td>Er leitet die Firma oder das Team.</td><td><i lang="en">chef</i> → der Koch</td></tr>
+      <tr class="c4"><td><mark>die Rente</mark></td><td>Geld, wenn man alt ist und nicht mehr arbeitet</td><td><i lang="en">rent</i> → die Miete</td></tr>
+    </table>
+    <div class="tip"><b>So merkst du sie dir:</b> Lern einen kleinen Satz, in dem nur die richtige Bedeutung passt. „Ich komme eventuell, ich weiß es noch nicht.“ „Meine Oma bekommt eine Rente.“</div>
+    <div class="tip" style="margin-top:10px"><b>In Briefen aus der Schweiz 🇨🇭</b> liest du auch „allfällig“. Es steht vor einem Nomen und bedeutet „eventuell“: Bei allfälligen Fragen rufen Sie uns an. Das heißt: falls Sie Fragen haben.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Ort, Platz oder Stelle?</h2>
+    <p>Denk an die Karte, den Stuhl und den Finger.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das passende Wort</h2>
+    <p>In Klammern steht, zwischen welchen Wörtern du wählst oder womit das Wort beginnt.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Lea zieht um</h2>
+    <p>Samstagmorgen, dritter Stock. Lea hat vier Freunde und zwei Kuchen organisiert, und der kleine Lastwagen steht schon vor der Tür.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +110,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Sag mir zehn Sätze mit einer Lücke. Ich wähle Ort, Platz oder Stelle und erkläre, warum.“</li>
+      <li>„Kennst du noch mehr falsche Freunde aus dem Büro? Frag mich nach fünf davon ab.“</li>
+      <li>„Ich erzähle, wie ich meine Wohnung gefunden habe, mit <i>endlich</i> und <i>schließlich</i>. Korrigiere mich.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +122,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=verwechselt" class="los">🎯 Ort, Platz, Stelle →</a>
+    <p class="auch">Passt auch: <a href="../games/adjektive.html">Adjektive &amp; falsche Freunde</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +130,25 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0066-adjektive-und-nomen-mit-praeposition.html">stolz auf, Lust auf →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0065-ort-platz-stelle-cheatsheet.html">Spickzettel: Ort, Platz, Stelle</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0065-ort-platz-stelle-cheatsheet.html">Spickzettel: Ort, Platz, Stelle</a> ·
+    <a href="0064-kennen-oder-wissen.html">kennen oder wissen?</a> ·
+    <a href="0016-wo-und-wohin.html">Wo und wohin?</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/rechtschreibung/Stelle">Duden — Stelle, mit vielen Beispielen</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/Ort_Platz_Stelle_Ortschaft">Duden — Ort</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Platz">Duden — Platz</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Stelle">Duden — Stelle</a> ·
+    <a href="https://www.dwds.de/wb/endlich">DWDS — endlich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/schlieszlich">Duden — schließlich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Leute">Duden — Leute</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Person">Duden — Person</a> ·
+    <a href="https://www.duden.de/rechtschreibung/eventuell_moeglicherweise">Duden — eventuell</a> ·
+    <a href="https://www.duden.de/rechtschreibung/also_Adverb">Duden — also</a> ·
+    <a href="https://www.duden.de/rechtschreibung/spenden">Duden — spenden</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Rente">Duden — Rente</a> ·
+    <a href="https://www.duden.de/rechtschreibung/allfaellig">Duden — allfällig</a>.
     <br>Lektion 0065 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +159,67 @@
 <script>
 Aufwaermen('detektiv','kette');
 
+// Kleine Zeichnungen: Was mit var(--c) gemalt ist, ist gemeint.
+const Z=(text,inhalt)=>`<svg class="bildchen" viewBox="0 0 300 92" role="img" aria-label="${text}">${inhalt}</svg>`;
+const grau='var(--edge,#cfd5e6)', haus=(x,h,w=30)=>`<path d="M${x} 80V${80-h}l${w/2}-12 ${w/2} 12V80z" fill="${grau}"/>`;
+const kopf=x=>`<circle cx="${x}" cy="34" r="9" fill="${grau}"/><path d="M${x-16} 62q0-17 16-17t16 17z" fill="${grau}"/>`, sitz=(x,c=grau)=>`<path d="M${x-20} 66h40v10h-40z" fill="${c}"/>`;
+const kiste=(x,y)=>`<rect x="${x}" y="${y}" width="38" height="24" rx="3" fill="${grau}"/>`;
+const bild={
+ karte:Z('Eine Karte mit einer Nadel',`<rect x="2" y="4" width="296" height="84" rx="10" fill="none" stroke="${grau}" stroke-width="2"/><path d="M2 60q80-34 150-12t146-26M96 88q10-50 60-84" fill="none" stroke="${grau}" stroke-width="7"/><path d="M200 66c-17-20-20-28-20-35a20 20 0 0 1 40 0c0 7-3 15-20 35z" fill="var(--c)"/><circle cx="200" cy="31" r="7" fill="var(--bg)"/>`),
+ sitz:Z('Vier Sitze, einer ist frei',sitz(40)+kopf(40)+sitz(110)+kopf(110)+sitz(260)+kopf(260)+`<path d="M165 66h40v10h-40z" fill="var(--c)"/><rect x="163" y="20" width="44" height="42" rx="9" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="7 5"/>`),
+ raum:Z('Ein Regal mit Kisten, eine Lücke ist frei',`<path d="M20 84h260M20 46h260M20 8v78M280 8v78" stroke="${grau}" stroke-width="5" fill="none"/>`+[30,72,114,156,198,238].map(x=>kiste(x,20)).join('')+[30,72,198,238].map(x=>kiste(x,58)).join('')+`<rect x="115" y="55" width="78" height="26" rx="5" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="7 5"/>`),
+ markt:Z('Ein freier Platz zwischen Häusern',haus(6,34)+haus(40,46)+haus(230,40)+haus(264,30)+`<path d="M78 80h146l-22-26H100z" fill="var(--c)"/><path d="M140 54V22l11-14 11 14v32z" fill="${grau}"/>`),
+ punkt:Z('Ein Rohr, an einer Stelle tropft Wasser',`<path d="M10 24h280" stroke="${grau}" stroke-width="16" stroke-linecap="round"/><circle cx="190" cy="26" r="19" fill="none" stroke="var(--c)" stroke-width="4"/><path d="M190 52c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z" fill="var(--c)"/><path d="M100 78l58-34M158 44l-17 2M158 44l-8 15" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+ arbeit:Z('Ein Team, eine Stelle ist frei',`<path d="M150 26v16M50 58V42h200v16M150 42v16" stroke="${grau}" stroke-width="3" fill="none"/>`+[[125,4],[25,58],[125,58]].map(([x,y])=>`<rect x="${x}" y="${y}" width="50" height="24" rx="5" fill="${grau}"/>`).join('')+`<rect x="225" y="58" width="50" height="24" rx="5" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="7 5"/>`)
+};
+steps('trip','stage',[
+ ['c2','der Ort',bild.karte+'<p class="s">Wir suchen einen ruhigen {Ort} für das Gespräch.</p><p class="job">Ein Punkt auf der Karte</p><p>Auch ein Dorf oder eine kleine Stadt: „Ich bin in einem kleinen {Ort} aufgewachsen.“ Und fest: Zeit und {Ort}.</p>'],
+ ['c1','Platz: sitzen',bild.sitz+'<p class="s">Entschuldigung, ist dieser {Platz} noch frei?</p><p class="job">Hier kann jemand sitzen oder stehen.</p><p>Auch im Kurs: „Im Deutschkurs sind noch zwei {Plätze} frei.“</p>'],
+ ['c1','Platz: Raum',bild.raum+'<p class="s">Im Keller ist noch {Platz}.</p><p class="job">Freier Raum, ohne Artikel und ohne Plural</p><p>Haben wir genug {Platz} für das Sofa? Nein, wir haben keinen {Platz} mehr.</p>'],
+ ['c1','Platz: Stadt',bild.markt+'<p class="s">Der Markt ist auf dem {Platz} vor der Kirche.</p><p class="job">Eine offene Fläche in der Stadt</p><p>So heißen auch Haltestellen, zum Beispiel „Bahnhofplatz“ oder „Helvetiaplatz“.</p>'],
+ ['c4','Stelle: genau hier',bild.punkt+'<p class="s">An dieser {Stelle} tropft es.</p><p class="job">Ein kleiner Punkt an etwas Größerem</p><p>Am Körper: „An dieser {Stelle} tut es weh.“ Im Text: „Lies diese {Stelle} noch einmal.“</p>'],
+ ['c4','Stelle: Arbeit',bild.arbeit+'<p class="s">Sie hat eine neue {Stelle} bei der Post.</p><p class="job">Die Arbeit, für die man einen Vertrag hat</p><p>Man sucht, findet, bekommt und kündigt eine {Stelle}. In der Zeitung stehen {Stellenanzeigen} oder {Stelleninserate}.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Im vollen Zug steht eine Tasche auf dem Sitz. Du fragst:',['Entschuldigung, ist dieser Ort noch frei?','Entschuldigung, ist diese Stelle noch frei?','Entschuldigung, ist dieser Platz noch frei?'],2,'Hier kann jemand sitzen → <b>Platz</b>. „Diese Stelle ist frei“ hieße: Die Firma sucht jemanden für diese Arbeit.'],
+ ['Die Handwerkerin steht auf der Leiter und zeigt auf die Decke: „Genau ___ kommt das Wasser durch.“',['an dieser Stelle','an diesem Ort','an diesem Platz'],0,'Sie zeigt auf einen kleinen Punkt an der Decke → <b>Stelle</b>.'],
+ ['In der Einladung zur Versammlung fehlt etwas. Du schreibst zurück: „Die Zeit habe ich gesehen, aber wo steht ___?“',['die Stelle','der Ort','der Platz'],1,'Wohin müssen alle kommen? Das findest du auf der Karte → <b>Ort</b>. „Zeit und Ort“ gehören fest zusammen.'],
+ ['Der Schrank ist schön, aber dein Schlafzimmer ist winzig. „Dafür habe ich leider ___.“',['keinen Ort','keinen Platz','keine Stelle'],1,'Es fehlt freier Raum → <b>Platz</b>, ohne Plural.'],
+ ['Pia hat sich als Buchhalterin beworben. Heute hat die Firma angerufen: „Wir freuen uns, Sie bekommen ___!“',['die Person','den Ort','die Stelle'],2,'Die Arbeit mit Vertrag → <b>Stelle</b>. Ein „Ort“ ist nur der Punkt auf der Karte.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Eine Stunde habe ich gewartet. Jetzt kommt ___ der Bus!“ <span class="ctx">(endlich oder schließlich?)</span>','endlich','Du hast lange gewartet und bist froh → <b>endlich</b>.'],
+ ['„Natürlich helfe ich ihm beim Umzug. Er ist ___ mein Bruder.“ <span class="ctx">(endlich oder schließlich?)</span>','schließlich','Das ist ein klarer Grund → <b>schließlich</b>. „Endlich mein Bruder“ hieße: Früher war er es nicht.'],
+ ['Auf dem Schild im Lift steht: „Höchstens acht ___“ <span class="ctx">(beginnt mit P)</span>','Personen','Ein Schild mit einer Zahl ist sachlich → <b>Personen</b>.'],
+ ['„Wie war das Fest?“ – „Super, ich habe viele nette ___ kennengelernt!“ <span class="ctx">(locker · beginnt mit L)</span>','Leute','Im lockeren Gespräch und nur im Plural → <b>Leute</b>.'],
+ ['„Kommst du am Freitag?“ – „Ich weiß es noch nicht. ___ muss ich arbeiten.“ <span class="ctx">(= vielleicht · beginnt mit E)</span>','Eventuell','Es ist möglich, aber nicht sicher → <b>eventuell</b>. Das englische <i lang="en">eventually</i> heißt „schließlich“ oder „irgendwann“.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Mein Koffer ist voll. Ich habe keine Stelle mehr für die Schuhe.',false,'<b>Falsch.</b> Es fehlt freier Raum → Ich habe keinen <b>Platz</b> mehr für die Schuhe.'],
+ ['An dieser Stelle im Buch musste ich lachen.',true,'<b>Richtig.</b> Ein kleiner Teil im Text, auf den du zeigen kannst → <b>Stelle</b>.'],
+ ['Zuerst waren alle dagegen, aber schließlich haben sie Ja gesagt.',true,'<b>Richtig.</b> Das war das Ende nach einer langen Diskussion → <b>schließlich</b>.'],
+ ['Meine Nichte möchte später Ärztin bekommen.',false,'<b>Falsch.</b> „Bekommen“ heißt: Jemand gibt mir etwas. Hier passt <b>werden</b>: Sie möchte Ärztin werden.']
+]);
+
+mc('partD',[
+ ['Ihr tragt das Sofa ins Wohnzimmer. Lea misst nach und seufzt: „Vor dem Fenster ist nicht genug ___.“',['Stelle','Platz','Ort'],1,'Ist der Raum groß genug? → <b>Platz</b>, hier ohne Artikel.'],
+ ['Lea füllt ein Formular der Verwaltung aus. Eine Zeile heißt: „Anzahl der ___ im Haushalt“',['Personen','Leute','Menschen'],0,'Ein Formular zählt und ist sachlich → <b>Personen</b>. „Leute“ ist hier zu locker, „Menschen“ klingt zu allgemein.'],
+ ['Lea sagt: „Die Nachbarin bringt uns eventuell noch eine Suppe.“ Was heißt das?',['Am Ende bringt sie ganz sicher eine Suppe.','Sie bringt sofort eine Suppe nach oben.','Vielleicht bringt sie eine Suppe, vielleicht nicht.'],2,'„Eventuell“ heißt <b>vielleicht</b>. Bestellt also lieber eine Pizza.']
+]);
+wr('partD',[
+ ['In der Pause fragt ein Freund von Lea: „Wo bist du aufgewachsen?“ Du: „In einem kleinen ___ am Rhein, nicht weit von Schaffhausen.“ <span class="ctx">(Ort, Platz oder Stelle?)</span>','Ort','Ein Dorf oder eine kleine Stadt findest du auf der Karte → <b>Ort</b>.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Im Treppenhaus erzählt Frau Egger: „Mein Mann ist seit März in Rente.“ Was erfährst du?',['Er arbeitet nicht mehr.','Er zahlt jetzt mehr Miete.','Er vermietet seine Wohnung.'],0,'„In Rente sein“ heißt: Man hat das Alter erreicht und <b>arbeitet nicht mehr</b>. Das Geld für die Wohnung heißt „die Miete“.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{auftrag:'<p>Du bist umgezogen, und ein Kollege fragt: „Wie hast du die Wohnung gefunden?“ Erzähl: Wie lange hast du gesucht? In welchem <b>Ort</b> oder Quartier liegt sie? Wofür hast du jetzt <b>Platz</b>? Wie sind die <b>Leute</b> im Haus? Benutze auch <b>endlich</b> oder <b>schließlich</b>.</p>',zeit:45,
+ hilfe:['Ich habe … Monate gesucht.','Schließlich hat mir … geholfen.','Jetzt habe ich endlich Platz für …','Die Leute im Haus sind …','Eventuell kaufe ich noch …'],
+ muster:'Ich habe fast ein halbes Jahr gesucht. Schließlich hat mir eine Bekannte gesagt, dass in ihrem Haus etwas frei wird. Die Wohnung ist in Dübendorf, das ist ein Ort direkt neben Zürich. Jetzt habe ich endlich Platz für einen richtigen Schreibtisch! An einer Stelle ist die Wand ein bisschen feucht, aber das repariert die Verwaltung. Und die Leute im Haus sind sehr nett. Eventuell machen wir im Sommer ein Fest im Garten.',
+ achte:'Passt zu jedem Wort das Bild: Karte, Stuhl oder Finger?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -7,6 +7,18 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+  #trip{grid-template-columns:1fr 1fr;}
+  .wer{display:flex; align-items:center; gap:10px; margin:0 0 12px;}
+  .wer div{flex:1; min-width:0; border:2px solid var(--edge,#cfd5e6); border-radius:14px; padding:8px 6px; text-align:center; font-size:.85rem; line-height:1.35;}
+  .wer .fuehlt{border-color:var(--c); font-weight:800; color:var(--c);} .wer .leer{border-style:dashed; color:var(--muted);}
+  .wer .emo{display:block; font-size:1.9rem; line-height:1.3;} .wer .pf{flex:0 0 auto; font-size:1.3rem; font-weight:800; color:var(--c);}
+  .chat{display:flex; flex-direction:column; gap:8px; margin:10px 0 18px;}
+  .chat p{margin:0; padding:10px 14px; border-radius:16px; max-width:88%; font-size:.95rem; line-height:1.45;}
+  .chat .sie{align-self:flex-start; background:var(--bg); border:1px solid var(--edge,#cfd5e6); border-bottom-left-radius:4px;}
+  .chat .du{align-self:flex-end; border:2px solid var(--c1); border-bottom-right-radius:4px;}
+  .chat .du b{color:var(--c1);} .chat .du i{font-style:normal; font-weight:700; color:var(--c4);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +26,94 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 71 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 71 · Wortschatz</div>
+  <h1>Das freut mich für dich!</h1>
+  <p class="lead">Eine Kollegin hat die Prüfung bestanden, ein Nachbar hat seine Katze verloren. Du fühlst etwas, aber wie sagst du es schnell und natürlich? Lern zu jedem Gefühl <span class="de">den ganzen Satz</span>, nicht nur das Wort.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Mittagspause, vier Leute erzählen, und du reagierst sofort: mit dem richtigen Gefühl und mit einer guten Frage. Danach sagst du auch über dich selbst, was dich ärgert, was dir peinlich ist und worüber du erleichtert bist. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Wo steht der Mensch, der fühlt?</h2>
+    <p>Mal bist du das Subjekt, mal kommt das Gefühl von außen zu dir. Deshalb heißt es manchmal „ich“, manchmal „mich“ und manchmal „mir“. Tippe die vier Muster an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Vier Satzmuster für Gefühle"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Lern das Gefühl mit seinem Satz:<br><b>Ich bin</b> erleichtert. · <b>Ich habe</b> Angst.<br>Das ärgert <b>mich</b>. · Das ist <b>mir</b> peinlich.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Gut reagieren: <span style="white-space:nowrap">erst das Gefühl,</span> dann eine Frage</h2>
+    <p>Mit denselben Sätzen antwortest du, wenn andere etwas erzählen. <b style="color:var(--c1)">Zuerst zeigst du dein Gefühl</b>, <b style="color:var(--c4)">dann fragst du weiter</b>. So merkt die andere Person: Du hörst wirklich zu.</p>
+
+    <h3>1. Eine gute Nachricht</h3>
+    <div class="chat">
+      <p class="sie">Ich habe die Prüfung bestanden!</p>
+      <p class="du"><b>Gratuliere! Das freut mich für dich.</b> <i>Wie feierst du das?</i></p>
+    </div>
+    <h3>2. Ein kleines Pech</h3>
+    <div class="chat">
+      <p class="sie">Das Konzert am Samstag ist abgesagt.</p>
+      <p class="du"><b>Wie schade!</b> <i>Bekommst du dein Geld zurück?</i></p>
+    </div>
+    <h3>3. Etwas Schlimmes</h3>
+    <div class="chat">
+      <p class="sie">Mein Vater liegt seit gestern im Spital 🇨🇭.</p>
+      <p class="du"><b>Oje, das tut mir leid.</b> <i>Wie geht es ihm?</i></p>
+    </div>
+    <h3>4. Jemand ist gestorben</h3>
+    <div class="chat">
+      <p class="sie">Meine Großmutter ist am Sonntag gestorben.</p>
+      <p class="du"><b>Mein aufrichtiges Beileid.</b> <i>Möchtest du ein paar Tage frei haben?</i></p>
+    </div>
+    <div class="tip"><b>„Das tut mir leid“ ist nicht nur eine Entschuldigung.</b> Es zeigt auch Mitgefühl: Etwas ist schlimm für dich, und ich fühle mit. Du bist nicht schuld daran.
+      „Beileid“ sagt man dagegen, wenn jemand gestorben ist.</div>
+    <div class="tip" style="margin-top:10px"><b>Ein Rat kommt später.</b> Auf „Ich habe die Stelle nicht bekommen“ passt „Oje, das tut mir leid“ besser als „Du musst dich eben besser vorbereiten“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Neun Gefühle und ihre Sätze</h2>
+    <table>
+      <tr><th>Was ist passiert?</th><th>So sagst du es</th></tr>
+      <tr class="c1"><td>Der Arzt sagt: „Alles in Ordnung.“</td><td><span class="emo">😌</span> Ich bin so <mark>erleichtert</mark>!</td></tr>
+      <tr class="c1"><td>Das Team hat dir heimlich ein Fest organisiert.</td><td><span class="emo">🥹</span> Ich bin ganz <mark>gerührt</mark>.</td></tr>
+      <tr class="c1"><td>Du hast dich auf den Ausflug gefreut, und nun regnet es.</td><td><span class="emo">😞</span> Ich bin <mark>enttäuscht</mark>.</td></tr>
+      <tr class="c1"><td>Deine Freundin fliegt ans Meer.</td><td><span class="emo">😏</span> Ich bin <mark>neidisch</mark>, aber ich <mark>gönne</mark> es dir.</td></tr>
+      <tr class="c2"><td>Morgen musst du vor hundert Leuten sprechen.</td><td><span class="emo">😨</span> Ich <mark>habe Angst</mark> davor.</td></tr>
+      <tr class="c4"><td>Schon wieder steht ein Auto vor deiner Garage.</td><td><span class="emo">😠</span> Das <mark>ärgert mich</mark>.</td></tr>
+      <tr class="c4"><td>Dein Kind sollte um acht zu Hause sein, und es ist neun.</td><td><span class="emo">😟</span> Das <mark>beunruhigt mich</mark>.</td></tr>
+      <tr class="c6"><td>Du sprichst jemanden mit dem falschen Namen an.</td><td><span class="emo">😳</span> Das ist <mark>mir peinlich</mark>.</td></tr>
+      <tr class="c6"><td>Du wartest zwei Stunden am Flughafen.</td><td><span class="emo">🥱</span> <mark>Mir ist langweilig</mark>.</td></tr>
+    </table>
+    <p class="en"><b>jemandem etwas gönnen</b> heißt: Ich freue mich, dass der andere etwas Schönes hat. Ich bin nicht böse darüber.</p>
+    <div class="tip"><b>Vorsicht:</b> „Ich bin langweilig“ und „Ich bin peinlich“ sind keine Gefühle. Du sagst damit etwas Negatives über dich als Person.</div>
+    <div class="tip" style="margin-top:10px"><b>💬 Nur im lockeren Gespräch:</b> „Das nervt mich“, „Ich bin genervt“, „Ich bin sauer“. In einem Brief schreibst du „Das ärgert mich“ oder „Ich bin verärgert“.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was sagst du?</h2>
+    <p>Achte auf das Gefühl und auf die Form.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Mal fehlt der Mensch, mal das Gefühl.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Mittagspause mit Neuigkeiten</h2>
+    <p>Du sitzt mit Milan, Rosa, Tom und Aylin am Tisch. Heute hat jeder etwas zu erzählen.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +125,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Erzähl mir zehn kleine Nachrichten, gute und schlechte. Ich reagiere mit einem Gefühl und einer Frage.“</li>
+      <li>„Frag mich, was mich diese Woche geärgert, gefreut und beunruhigt hat.“</li>
+      <li>„Wie drücke ich mein Beileid in einer Karte an einen Nachbarn aus?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +144,27 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0072-redewendungen.html">Redewendungen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0071-gefuehle-und-reaktionen-cheatsheet.html">Spickzettel: Gefühle &amp; Reaktionen</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0071-gefuehle-und-reaktionen-cheatsheet.html">Spickzettel: Gefühle &amp; Reaktionen</a> ·
+    <a href="0066-adjektive-und-nomen-mit-praeposition.html">stolz auf, enttäuscht von</a> ·
+    <a href="0035-reflexive-verben.html">sich freuen, sich ärgern</a> ·
+    <a href="0006-dativ-verben.html">Dativ-Verben</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/rechtschreibung/leidtun">Duden — leidtun: Bedauern, Entschuldigung und Mitgefühl</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/erleichtert">Duden — erleichtert</a> ·
+    <a href="https://www.duden.de/rechtschreibung/ruehren">Duden — rühren</a> ·
+    <a href="https://www.duden.de/rechtschreibung/aergern">Duden — ärgern</a> ·
+    <a href="https://www.duden.de/rechtschreibung/peinlich">Duden — peinlich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/langweilig">Duden — langweilig</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Angst">Duden — Angst</a> ·
+    <a href="https://www.duden.de/rechtschreibung/goennen">Duden — gönnen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/neidisch">Duden — neidisch</a> ·
+    <a href="https://www.duden.de/rechtschreibung/freuen">Duden — freuen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/schade">Duden — schade</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Beileid">Duden — Beileid</a> ·
+    <a href="https://www.duden.de/rechtschreibung/nerven">Duden — nerven</a> ·
+    <a href="https://www.duden.de/rechtschreibung/sauer">Duden — sauer</a>.
     <br>Lektion 0071 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +175,58 @@
 <script>
 Aufwaermen('detektiv','tempo');
 
+// Woher kommt das Gefühl, und wo steht der Mensch?
+const wer=(e1,t1,pf,e2,t2)=>`<div class="wer" aria-hidden="true">${t1?`<div><span class="emo">${e1}</span>${t1}</div><span class="pf">${pf}</span>`:''}<div class="fuehlt"><span class="emo">${e2}</span>${t2}</div></div>`;
+steps('trip','stage',[
+ ['c1','Ich bin …',wer('','','','😌','ich')+'<p class="s">{Ich bin} erleichtert.</p><p class="job">Adjektiv: Der Mensch ist das Subjekt.</p><p>Genauso: {Ich bin} traurig, wütend, gerührt, enttäuscht, neidisch. Mit „für dich“: {Ich freue mich} für dich.</p>'],
+ ['c2','Ich habe …',wer('😨','Angst','←','🙂','ich')+'<p class="s">{Ich habe} Angst.</p><p class="job">Nomen: Der Mensch hat das Gefühl.</p><p>Genauso: {Ich habe} Heimweh. {Ich habe} Mitleid mit ihm. Nicht: „Ich bin Angst.“</p>'],
+ ['c4','Das … mich',wer('🚗','das Auto vor der Garage','→','😠','mich')+'<p class="s">Das ärgert {mich}.</p><p class="job">Etwas trifft mich → Akkusativ</p><p>Genauso: Das freut {mich}. Das beunruhigt {mich}. Das nervt {mich}. 💬</p>'],
+ ['c6','… ist mir …',wer('🏷️','der falsche Name','→','😳','mir')+'<p class="s">Das ist {mir} peinlich.</p><p class="job">So ist es für mich → Dativ</p><p>Genauso: Das ist {mir} unangenehm. Das ist {mir} egal. Das tut {mir} leid. {Mir} ist langweilig.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Deine beste Freundin ruft an: „Ich habe die Fahrprüfung bestanden!“',['Das freut mir für dich!','Ich freue für dich!','Das freut mich für dich!'],2,'Das freut <b>mich</b>: Akkusativ. „Ich freue <b>mich</b> für dich“ geht auch, aber nie ohne „mich“.'],
+ ['Dein Nachbar steht traurig im Treppenhaus: „Unsere Katze ist gestern gestorben.“',['Oje, das tut mir leid. Wie alt war sie denn?','Oje! Dann hole ich mir auch keine Katze mehr.','Oje! Habt ihr schon eine neue Katze gefunden?'],0,'Erst das Gefühl, dann eine Frage nach der Katze. Die anderen Antworten gehen zu schnell weiter.'],
+ ['Dein Bruder reist drei Monate durch Neuseeland, und du sitzt im Büro. Du sagst:',['Da habe ich ein bisschen Mitleid.','Da bin ich ein bisschen neidisch.','Da bin ich ein bisschen gerührt.'],1,'Du möchtest auch reisen → <b>neidisch</b>. Unter Geschwistern sagt man das oft mit einem Lächeln.'],
+ ['Im Lift sagst du „Hoi Peter“ zu einem Kollegen, der Beat heißt. Später erzählst du davon:',['Ich war so peinlich.','Das war mir so peinlich!','Das war mich so peinlich!'],1,'Das ist <b>mir</b> peinlich: Dativ. „Ich war peinlich“ hieße: Die anderen haben sich für mich geschämt.'],
+ ['Eine Mitarbeiterin schreibt, dass ihr Mann gestorben ist. Was passt an den Anfang deiner Karte?',['Wie schade für Sie!','Das ist wirklich ärgerlich.','Mein aufrichtiges Beileid.'],2,'Wenn jemand gestorben ist, sagt und schreibt man <b>Beileid</b>. „Schade“ passt nur zu einem kleinen Pech.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Der Lift ist schon wieder kaputt. Das ärgert ___ wirklich.“ <span class="ctx">(ich)</span>','mich','Das ärgert <b>mich</b>: Etwas trifft mich → Akkusativ.'],
+ ['„Entschuldigung, ich habe Ihren Namen vergessen. Das ist ___ sehr unangenehm.“ <span class="ctx">(ich)</span>','mir','Das ist <b>mir</b> unangenehm: So ist es für mich → Dativ, wie bei „peinlich“.'],
+ ['„Kannst du mitkommen? Ich ___ Angst vor der Spritze.“ <span class="ctx">(das Verb)</span>','habe|hab','„Angst“ ist ein Nomen → Ich <b>habe</b> Angst.'],
+ ['„Ihr habt mir alle geschrieben! Mir kamen fast die Tränen, so ___ war ich.“ <span class="ctx">(beginnt mit ge)</span>','gerührt','Etwas Liebes geht dir ans Herz → <b>gerührt</b>.'],
+ ['„Der Schlüssel war doch in der Jacke! Ich bin so ___.“ <span class="ctx">(Die Sorge ist weg · beginnt mit e)</span>','erleichtert','Du hattest Sorgen, und jetzt sind sie weg → <b>erleichtert</b>.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Unsere Tochter ist Angst vor großen Hunden.',false,'<b>Falsch.</b> „Angst“ ist ein Nomen → Unsere Tochter <b>hat</b> Angst vor großen Hunden.'],
+ ['Es tut mir leid, dass dein Vater im Spital ist.',true,'<b>Richtig.</b> Du bist nicht schuld, aber du zeigst Mitgefühl.'],
+ ['Er hat seit drei Tagen nicht geantwortet. Das beunruhigt mich.',true,'<b>Richtig.</b> Du machst dir Sorgen. Muster: Das … <b>mich</b>.'],
+ ['Ich bin sehr leid, dass du so lange warten musstest.',false,'<b>Falsch.</b> Mit „leid“ sagst du: Es <b>tut mir</b> sehr leid, dass du so lange warten musstest.']
+]);
+
+mc('partD',[
+ ['Milan strahlt: „Ich habe die Wohnung am Park bekommen!“ Welche Antwort freut ihn am meisten?',['Schön! Ich habe gestern auch eine Wohnung gesehen, die war viel größer.','Wie schön, das freut mich für dich! Wann ziehst du denn ein?','Schön für dich! Aber am Park ist es doch furchtbar laut, oder?'],1,'Erst das Gefühl, dann eine Frage zu <b>seiner</b> Geschichte. Die erste Antwort dreht sich um dich, die dritte nimmt ihm die Freude.']
+]);
+wr('partD',[
+ ['Rosa ist still. Dann sagt sie: „Meine Mutter ist gestern gestürzt.“ Du: „Oje, das tut ___ leid! Wie geht es ihr?“','mir','Das tut <b>mir</b> leid: Dativ. Danach kommt gleich deine Frage.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Tom erzählt: „Der Kunde hat nach drei Wochen Arbeit abgesagt.“ Du fragst nach dem Grund. Was sagst du zuerst?',['Mein Beileid!','Das ist mir peinlich.','Das ist ja ärgerlich!'],2,'Das ist Pech bei der Arbeit → <b>ärgerlich</b>. „Beileid“ sagt man, wenn jemand gestorben ist. „Mir peinlich“ hieße: Du hast den Fehler gemacht.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['Aylin fliegt morgen für zwei Wochen ans Meer. Du lachst: „Da bin ich fast neidisch. Aber ich ___ es dir!“ <span class="ctx">(Du freust dich für sie · beginnt mit gö)</span>','gönne|gönn','Du bist nicht böse, dass sie etwas Schönes hat → Ich <b>gönne</b> es dir.']
+]);
+mc('partD',[
+ ['Am Abend schreibt Rosa: „Mama darf morgen nach Hause, es ist nichts gebrochen.“ Was antwortest du?',['Da bin ich aber erleichtert!','Da bin ich aber gerührt!','Da bin ich aber enttäuscht!'],0,'Die Sorge ist weg → <b>erleichtert</b>. „Gerührt“ bist du, wenn jemand etwas Liebes tut oder sagt.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Eine gute Freundin ruft an: „Ich habe die Stelle in Bern bekommen! Aber das heißt auch, dass ich aus Zürich wegziehe.“ Reagiere: Nenn <b>zwei Gefühle</b> und stell <b>zwei Fragen</b>.</p>',zeit:30,
+ hilfe:['Das freut mich …!','Ehrlich gesagt bin ich auch ein bisschen …','Aber ich gönne …','Wann …?','Hast du schon …?'],
+ muster:'Gratuliere, das freut mich so für dich! Du hast ja ewig gesucht. Ehrlich gesagt bin ich auch ein bisschen traurig, weil du dann nicht mehr um die Ecke wohnst. Aber ich gönne es dir von Herzen. Wann fängst du denn an? Und hast du schon eine Wohnung in Bern? Wenn du beim Umzug Hilfe brauchst, ruf mich an.',
+ achte:'Kommt zuerst dein Gefühl und erst danach die Frage?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

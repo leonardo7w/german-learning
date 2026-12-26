@@ -3,55 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 110 — Protokoll & Zusammenfassung</title>
+<title>Lektion 110 — Protokoll und Zusammenfassung schreiben</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+.runde{margin:0;padding:0;list-style:none;display:grid;gap:3px;line-height:1.45;font-size:.96rem}
+.runde li{padding:4px 8px;border-left:4px solid transparent;border-radius:6px;color:var(--muted)}
+.runde li.an{color:var(--ink);background:var(--bg);border-left-color:var(--c);font-weight:600}
+.blatt{border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:8px;background:var(--bg);padding:10px 14px;margin-top:12px;line-height:1.5}
+.blatt p{margin:0 0 6px} .blatt p:last-child{margin:0}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 110 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 110 · Schreiben: Das Wichtige auswählen</div>
+  <h1>Viel gesagt, vier Zeilen geschrieben</h1>
+  <p class="lead">Nach einer Sitzung will niemand alles noch einmal lesen. Ein gutes Protokoll sagt nur: Was gilt jetzt, <span class="de">wer macht was bis wann</span>, und was ist noch offen?
+  Auch wenn du einen Text zusammenfasst, wählst du aus.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Nora, Jonas, Amira und Luca reden zehn Minuten über den Umzug. Danach machst du aus so einem Gespräch vier klare Zeilen und aus einem Zeitungstext drei Sätze. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Hör auf vier Dinge</h2>
+    <p>Teamsitzung am Montag, 8. März. Lies zuerst das ganze Gespräch. Tippe dann die Knöpfe der Reihe nach an: Was bleibt übrig?</p>
+    <div class="trip" id="trip" role="group" aria-label="Teil des Protokolls wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Schreib auf, was morgen noch zählt.</b><br>Das Wichtige, nicht alles. In eigenen Worten. Ohne deine Meinung.<br>Und bei jeder Aufgabe: <b>Wer? Was? Bis wann?</b></div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Vom Gespräch zum Protokoll</h2>
+
+    <h3>1. Eigene Worte statt Zitat</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">GESAGT</span><p class="s">Nora: „Ende März <mark>müssen wir hier raus</mark>, die Heizung wird erneuert.“</p><p class="en">So redet man im Team.</p></div>
+      <div class="c1"><span class="pill">GESCHRIEBEN</span><p class="s">Wegen der neuen Heizung <mark>muss das Büro</mark> bis Ende März <mark>leer sein</mark>.</p><p class="en">Gleicher Inhalt, andere Wörter.</p></div>
+    </div>
+
+    <h3>2. Neutral statt Meinung</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">GEFÄRBT</span><p class="s">Nora findet <mark>endlich</mark> ein Datum.</p><p class="en">„Endlich“ heißt: Das hat mir zu lange gedauert. Auch „leider“ und „natürlich“ sind Meinung.</p></div>
+      <div class="c1"><span class="pill">NEUTRAL</span><p class="s">Das Team zieht am 19. März um.</p><p class="en">Hier kann niemand sagen: So war das nicht!</p></div>
+    </div>
+
+    <h3>3. Datum statt „morgen“</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">BALD UNKLAR</span><p class="s">Amira bestellt die Kisten <mark>bis Mittwoch</mark>.</p><p class="en">Welcher Mittwoch? In drei Wochen weiß das niemand mehr.</p></div>
+      <div class="c2"><span class="pill">BLEIBT KLAR</span><p class="s">Amira bestellt die Kisten <mark>bis 10. März</mark>.</p><p class="en">Mit Name und Datum ist es eine Aufgabe.</p></div>
+    </div>
+
+    <h3>4. Vorschlag oder Beschluss?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">VORSCHLAG</span><p class="s">Luca <mark>schlägt vor</mark>, am Freitag umzuziehen.</p><p class="en">Eine Idee. Es ist noch nichts entschieden.</p></div>
+      <div class="c1"><span class="pill">BESCHLUSS</span><p class="s">Das Team <mark>beschließt</mark>, am Freitag umzuziehen.</p><p class="en">Alle sind einverstanden, ab jetzt gilt es.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Neutrale Verben</h2>
+    <table>
+      <tr><th>Was passiert?</th><th>Im Protokoll</th></tr>
+      <tr class="c4"><td>Jemand erzählt etwas Neues.</td><td>Amira <mark>berichtet</mark>, dass …</td></tr>
+      <tr class="c3"><td>Jemand hat eine Idee.</td><td>Luca <mark>schlägt vor</mark>, … zu …</td></tr>
+      <tr class="c5"><td>Jemand sagt: „Passt auf!“</td><td>Jonas <mark>weist darauf hin</mark>, dass …</td></tr>
+      <tr class="c1"><td>Jemand sagt Ja.</td><td>Das Team <mark>stimmt</mark> dem Vorschlag <mark>zu</mark>. (+ Dativ)</td></tr>
+      <tr class="c2"><td>Jemand sagt: „Ich mache das.“</td><td>Luca <mark>übernimmt</mark> das. · Nora <mark>klärt</mark>, ob …</td></tr>
+    </table>
+    <div class="tip">Schreib im <b>Präsens</b>: Das Team beschließt, Nora klärt. In sehr formellen Protokollen steht nach „berichtet“ oft der Konjunktiv I: „Amira berichtet, die Kisten <b>seien</b> bestellt.“ Wie das geht, steht in „<a href="0055-indirekte-rede.html">Indirekte Rede</a>“.</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Zwei Wörter für die Sitzung:</b> das <b>Traktandum</b> (Plural: die Traktanden) = ein Thema auf der Liste für die Sitzung. Die <b>Pendenz</b> = eine Aufgabe, die noch offen ist.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Und wenn es ein Text ist?</h2>
+    <p>Beim Zusammenfassen gilt dasselbe. Nur gibt es keine Aufgaben, dafür einen ersten Satz, der alles öffnet.</p>
+    <table>
+      <tr class="c1"><td><mark>Erster Satz</mark></td><td>In dem Text <b>geht es um</b> … (+ Akkusativ)<br>Der Text <b>berichtet über</b> … (+ Akkusativ)</td></tr>
+      <tr class="c2"><td><mark>Danach</mark></td><td>Zwei, drei wichtige Punkte im Präsens, in deinen Worten.</td></tr>
+      <tr class="c4"><td><mark>Weg damit</mark></td><td>Beispiele, Witze, Uhrzeiten und deine Meinung.</td></tr>
+    </table>
+    <p class="en">Sollst du auch deine Meinung sagen? Dann hilft dir „<a href="0111-stellungnahme-schreiben.html">Stellung nehmen</a>“.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Wohin damit?</h2>
+    <p>Eine andere Sitzung: Es geht um die neue Webseite. Wo steht der Satz im Protokoll, oder lässt du ihn weg?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib die Zeile fertig</h2>
+    <p>Aus Gesagtem wird Geschriebenes.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Ist das neutral?</h2>
+    <p>Richtig heißt: Der Satz passt so ins Protokoll. Falsch heißt: Man hört eine Meinung.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
-    <div id="partD"></div>
+    <h2><span class="n">D</span>Szene: Die Werkstatt am Samstag</h2>
+    <p>Dein Deutschkurs sammelt Texte aus dem Quartier. Du sollst diesen in drei Sätzen zusammenfassen.</p>
+    <div class="tip"><b>Reparieren statt wegwerfen</b><br>An jedem ersten Samstag im Monat ist im Quartierzentrum viel los: Von 10 bis 16 Uhr reparieren dort Freiwillige kaputte Dinge, vom Toaster bis zur Winterjacke. Das kostet nichts, nur neue Teile bezahlt man selbst. Im letzten Jahr kamen 412 Leute, und zwei von drei Geräten liefen danach wieder. Viel gelacht wurde über eine Geburtstagskarte, die nicht mehr aufhören wollte zu singen. Weil immer mehr Kleider gebracht werden, sucht die Werkstatt jetzt Leute, die gut nähen können.</div>
+    <div id="partD" style="margin-top:14px"></div>
   </div>
 
   <div class="card">
@@ -67,7 +131,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Schreib mir ein chaotisches Gespräch mit einem Beschluss und zwei Aufgaben. Ich mache das Protokoll.“</li>
+      <li>„Hier ist ein Text und meine Zusammenfassung. Fehlt etwas, oder ist etwas zu viel?“</li>
+      <li>„Such in meinem Protokoll alle Wörter, die nach Meinung klingen.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -84,11 +150,19 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0111-stellungnahme-schreiben.html">Stellung nehmen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0110-protokoll-und-zusammenfassung-cheatsheet.html">Spickzettel: Protokoll &amp; Zusammenfassung</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0110-protokoll-und-zusammenfassung-cheatsheet.html">Spickzettel: Protokoll &amp; Zusammenfassung</a> ·
+    <a href="0095-hoeren-im-meeting.html">Hören im Meeting</a> ·
+    <a href="0055-indirekte-rede.html">Indirekte Rede</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/sprachwissen/sprachratgeber/Protokolle">Duden — Protokolle</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Protokolle">Duden — Protokolle: neutral und im Präsens</a> ·
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/textbausteine-protokoll.pdf">Wirtschaftsdeutsch — Sätze für das Protokoll (PDF)</a> ·
+    <a href="https://deutsch.lingolia.com/de/schreibschule/zusammenfassung">Lingolia — Zusammenfassung</a> ·
+    Duden: <a href="https://www.duden.de/rechtschreibung/hinweisen">hinweisen auf</a>,
+    <a href="https://www.duden.de/rechtschreibung/Traktandum">Traktandum</a>,
+    <a href="https://www.duden.de/rechtschreibung/Pendenz">Pendenz</a>.
     <br>Lektion 0110 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -99,20 +173,62 @@
 <script>
 Aufwaermen('ausreisser','kette');
 
+// Das ganze Gespräch; je nach Knopf sind andere Zeilen hervorgehoben
+const RUNDE=[['Nora','Ende März müssen wir hier raus, die Heizung wird erneuert. Wir ziehen in den dritten Stock.'],['Jonas','Schon wieder! Letztes Mal habe ich zwei Tage meinen Bildschirm gesucht.'],['Amira','Freitag oder Montag?'],['Luca','Montag ist schlecht, da kommt der Kunde aus Bern.'],
+ ['Nora','Dann Freitag, 19. März. Alle einverstanden? Gut, dann machen wir das so.'],['Amira','Ich bestelle bis Mittwoch die Kisten.'],['Jonas','Und wer sagt es der IT?'],['Luca','Ich. Ich rufe heute noch an.'],
+ ['Jonas','Gibt es dort oben eigentlich eine Küche?'],['Nora','Das weiß ich noch nicht. Ich frage die Verwaltung und sage es euch nächsten Montag.'],['Amira','Hauptsache, die Kaffeemaschine kommt mit!']];
+const runde=(an,zeilen)=>'<ul class="runde">'+RUNDE.map(([w,t],i)=>'<li'+(an.includes(i)?' class="an"':'')+'><b>'+w+':</b> '+t+'</li>').join('')+'</ul><div class="blatt">'+zeilen+'</div>';
+steps('trip','stage',[
+ ['c4','Gespräch',runde([0,1,2,3,4,5,6,7,8,9,10],'<p>Elfmal hat jemand etwas gesagt. Was davon muss man in drei Wochen noch wissen?</p>')],
+ ['c1','Beschluss',runde([0,4],'<p><b>Beschluss:</b> Das Team zieht am {Freitag, 19. März 2027,} in den dritten Stock um.</p><p>„Alle einverstanden?“ und „machen wir so“: Hier wird es verbindlich.</p>')],
+ ['c2','Aufgaben',runde([5,7],'<p><b>Aufgaben:</b><br>{Amira} bestellt die Umzugskisten, {bis 10. März}.<br>{Luca} informiert die IT, {am 8. März}.</p><p>Wer? Was? Bis wann? Aus „heute“ wird ein Datum.</p>')],
+ ['c3','Offen',runde([8,9],'<p><b>Offen:</b> Gibt es im dritten Stock eine Küche? {Nora klärt das bis 15. März.}</p><p>Auch was noch niemand weiß, gehört ins Protokoll. Sonst vergisst man es.</p>')],
+ ['c6','Weg damit',runde([1,2,3,6,10],'<p>Der Bildschirm, die Kaffeemaschine und der Weg zum Beschluss: Das war lustig oder nötig, aber {morgen braucht es niemand mehr}.</p><p>Oben im Protokoll steht nur noch, wann die Sitzung war und wer dabei war.</p>')]
+]);
+
+const WOHIN=['Beschluss','Aufgabe','Offen','Weglassen'];
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Ben: „Ich schicke euch den Vertrag bis Donnerstag.“',WOHIN,1,'<b>Wer?</b> Ben. <b>Was?</b> den Vertrag schicken. <b>Bis wann?</b> Donnerstag. Alles da, also eine Aufgabe.'],
+ ['Elif: „In meiner alten Firma haben wir das alles in einer Tabelle gemacht.“',WOHIN,3,'Interessant, aber für diese Webseite ändert sich nichts. <b>Weglassen</b>.'],
+ ['Priya: „Also testen wir zuerst mit zehn Kunden. Einverstanden?“ Alle nicken.',WOHIN,0,'Eine klare Frage, und alle sagen Ja: Das ist ein <b>Beschluss</b>. Nicken genügt.'],
+ ['Ben: „Über das Geld können wir erst reden, wenn die Chefin wieder da ist.“',WOHIN,2,'Niemand hat etwas entschieden. Das Thema bleibt <b>offen</b> und kommt wieder auf die Liste.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Das Team hat ___, am 19. März umzuziehen.“ <span class="ctx">(beschließen)</span>','beschlossen','beschließen – beschloss – hat <b>beschlossen</b>. Das Nomen dazu: der Beschluss.'],
+ ['Jonas: „Wir könnten vorher den Keller aufräumen.“ → „Jonas schlägt vor, vorher den Keller ___.“ <span class="ctx">(ein Wort)</span>','aufzuräumen','vorschlagen, … <b>zu</b> + Infinitiv. Bei trennbaren Verben steht „zu“ in der Mitte.'],
+ ['Die Sitzung ist am Montag, 8. März. Amira sagt: „Das mache ich morgen.“ → „Amira erledigt das am ___ März.“ <span class="ctx">(eine Zahl)</span>','9.|9|neunten','Aus „morgen“ wird ein <b>Datum</b>. Sonst versteht es später niemand mehr.'],
+ ['„Um die Kisten kümmert sich Amira.“ = „Für die Kisten ist Amira ___.“ <span class="ctx">(beginnt mit „zu…“)</span>','zuständig','<b>zuständig</b> sein für + Akkusativ = es ist deine Aufgabe.'],
+ ['„Darüber reden wir nächstes Mal.“ → „Das Thema wird auf die nächste Sitzung ___.“ <span class="ctx">(verschieben)</span>','verschoben|vertagt','Passiv: wird + Partizip. Wer es verschiebt, ist nicht wichtig.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Luca weist darauf hin, dass der Lift am 19. März nicht fährt.',true,'<b>Richtig.</b> „Er weist darauf hin“ ist neutral: Du sagst nur, was Luca gesagt hat.'],
+ ['Nach einer endlosen Diskussion wählt das Team den Freitag.',false,'<b>Falsch.</b> „Endlos“ ist deine Meinung. Neutral: Das Team wählt den Freitag.'],
+ ['Jonas hat natürlich wieder kein Zimmer reserviert.',false,'<b>Falsch.</b> „Natürlich wieder“ greift Jonas an. Neutral: Es ist noch kein Zimmer reserviert. Jonas holt das bis 9. März nach.'],
+ ['Amira berichtet, dass zwei Angebote vorliegen.',true,'<b>Richtig.</b> Eine Information, kein Kommentar. „Vorliegen“ heißt: Die Angebote sind da.']
+]);
+
+mc('partD',[
+ ['Welcher erste Satz passt?',['An jedem ersten Samstag ist im Quartierzentrum von 10 bis 16 Uhr viel los.','Der Text berichtet über eine Werkstatt, in der Freiwillige kaputte Dinge reparieren.','Ich habe einen interessanten Text gelesen, er heißt „Reparieren statt wegwerfen“.'],1,'Der erste Satz sagt, <b>worum es geht</b>. Der erste Vorschlag ist fast abgeschrieben, der letzte verrät noch nichts über das Thema.']
+]);
+wr('partD',[
+ ['So kannst du auch anfangen: „In dem Text ___ es um eine Werkstatt für kaputte Dinge.“ <span class="ctx">(ein Verb im Präsens)</span>','geht','<b>es geht um</b> + Akkusativ. Das Präsens bleibt, auch wenn der Text schon älter ist.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Was lässt du weg?',['die Karte, die nicht aufhört zu singen','die Information, dass es fast nichts kostet','die Suche nach Leuten, die nähen können'],0,'Ein lustiges <b>Beispiel</b> macht den Text schön, aber ohne die Karte versteht man alles genauso gut.'],
+ ['„Zwei von drei Geräten liefen danach wieder.“ Wie sagst du das in eigenen Worten?',['Zwei von drei Geräten laufen danach wieder.','Kaputte Geräte kann man dort immer reparieren.','Die meisten Geräte funktionieren nachher wieder.'],2,'Gleicher Inhalt, <b>andere Wörter</b>. Der erste Satz ist abgeschrieben. Der zweite stimmt nicht: Ein Drittel bleibt kaputt.'],
+ ['Deine Zusammenfassung ist fertig. Welchen Satz streichst du wieder?',['Nur neue Teile muss man selbst bezahlen.','So eine Werkstatt sollte es in jedem Quartier geben.','Für die Kleider fehlen noch Freiwillige.'],1,'Das ist <b>deine Meinung</b>. Im Text steht das nirgends.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
-schreib('schreiben',{auftrag:'<p>TODO</p>',ziel:100,anfang:['TODO'],pruefe:['TODO','TODO','TODO'],muster:'<p>TODO</p>'});
+
+sprich('sprechen',{auftrag:'<p>Samira war am Montag krank. Sie ruft dich an: „Und? Was habt ihr wegen des Umzugs beschlossen?“</p><p><b>Erzähl es ihr in 40 Sekunden:</b> Was gilt, wer macht was, und was ist noch offen?</p>',zeit:40,
+ hilfe:['Das Wichtigste zuerst: Wir …','Der Grund ist, dass …','Amira kümmert sich um …','Luca …','Noch offen ist, ob …'],
+ muster:'Das Wichtigste zuerst: Wir ziehen um, und zwar am Freitag, dem neunzehnten März. Wir müssen nämlich raus, weil sie die Heizung erneuern. Danach sitzen wir im dritten Stock. Amira kümmert sich um die Kisten, und Luca sagt der IT Bescheid. Du musst also nur deinen Schreibtisch einpacken. Noch offen ist, ob wir oben eine Küche haben. Das klärt Nora bis nächsten Montag.',
+ achte:'Weiß Samira nach deinem ersten Satz schon das Datum?'});
+schreib('schreiben',{auftrag:'<p>Teamsitzung am Dienstag, 6. April 2027. Du schreibst das Protokoll:</p><p><b>Elif:</b> Kurz zum Backup: Das vom Sonntag hat nicht funktioniert. Ich bin fast vom Stuhl gefallen!<br><b>Ben:</b> Die Festplatte ist voll. Da liegen noch Backups vom letzten Sommer.<br><b>Priya:</b> Dann löschen wir ab jetzt alles, was älter als 90 Tage ist. Einverstanden?<br><b>Elif, Ben:</b> Ja, gute Idee.<br><b>Ben:</b> Ich passe das Skript an, das ist bis Freitag fertig.<br><b>Elif:</b> Und warum haben wir keine Warnung bekommen?<br><b>Priya:</b> Gute Frage. Klärst du das bis nächsten Dienstag?<br><b>Elif:</b> Mache ich. Aber erst nach dem Kaffee.</p>',ziel:60,
+ anfang:['Teamsitzung vom … Anwesend: …','Information: Das Backup …','Beschluss: …','Aufgaben: Ben … Elif …'],
+ pruefe:['Oben stehen Datum und Namen.','Der Beschluss ist ein klarer Satz.','Jede Aufgabe hat einen Namen, eine Tätigkeit und ein Datum.','Stuhl und Kaffee kommen nicht vor.','Alles steht im Präsens oder im Perfekt, ohne Meinung.'],
+ muster:'<p><b>Teamsitzung vom Dienstag, 6. April 2027</b><br>Anwesend: Priya, Ben, Elif</p><p><b>Information:</b> Das Backup vom Sonntag, 4. April, ist fehlgeschlagen, weil die Festplatte voll ist.</p><p><b>Beschluss:</b> Backups, die älter als 90 Tage sind, werden ab jetzt gelöscht.</p><p><b>Aufgaben:</b><br>Ben passt das Skript an, bis 9. April.<br>Elif klärt, warum es keine Warnung gab, bis 13. April.</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

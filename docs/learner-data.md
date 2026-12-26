@@ -37,7 +37,7 @@ are listed as raw pairs. *Mistakes in sentences with a dative verb*: the verb is
 | --- | --- |
 | `deutsch:lektion:<slug>` | `a` answers of the current run by question, `alt` earlier runs `[from, to, right, answered, questions, seconds]`, `s` active seconds, `um` rating: `text` what was unclear, `satz` + `satzZu` own sentences and their date, `brief` + `briefZu` a longer text by task, `sprich` own verdict on a speaking task (`gut`, `nochmal`) |
 | `deutsch:verlauf:<source>` | `d` right/wrong per day, `z` last 30 outcomes, `u` per part/level/mode, `m` missed questions; source = `lektion:<slug>`, `uebung:<topic>`, `karten:<deck>`, `spiel:<name>`, `aufwaermen` |
-| `deutschgame:*`, `deutsch:aufwaermen` | card boxes, due dates, stars, `deutschgame:training:heute` (day of the last finished round „Heute wiederholen“); warm-up tasks already seen |
+| `deutschgame:*`, `deutsch:aufwaermen` | card boxes, due dates, stars, `deutschgame:training:heute` (day of the last finished round „Heute wiederholen“); `deutschgame:reden*` speaking cards by box, `:zeit` seconds spoken and attempts; warm-up tasks already seen |
 | `deutsch:gesichert` | `{t: day of the last saved file, n: answers at that time}` |
 
 The file is `{format:"deutsch-lernstand", version:1, erstellt, daten:{key: value}}`. Loading it replaces everything, after a question, and can be undone.

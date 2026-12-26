@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 70 — ziemlich, äußerst, kaum</title>
+<title>Lektion 70 — ziemlich gut, äußerst wichtig, kaum etwas</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.regler{display:block; width:100%; height:44px; margin:6px 0 0; accent-color:var(--accent); cursor:pointer;}
+.enden{display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin:0 0 12px;}
+.kopf{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; margin:0 0 10px;}
+.kopf .emo{font-size:2.6rem; line-height:1.1;}
+.balken{display:grid; grid-template-columns:repeat(6,1fr); gap:4px;}
+.balken i{height:14px; border-radius:4px; border:1.5px solid var(--c); background:transparent;}
+.balken i.an{background:var(--c);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +23,90 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 70 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 70 · Wortschatz &amp; Ton</div>
+  <h1>Der Regler vor dem Adjektiv</h1>
+  <p class="lead">„Gut“, „sehr gut“ und „nicht gut“: Mehr Stufen brauchst du nicht? Doch! <span class="de">Ein kleines Wort vor dem Adjektiv</span> stellt die Stärke ein, von null bis Spitze.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du beschreibst eine Wohnung, ein Essen oder einen Entwurf genauer, ohne immer „sehr“ zu sagen.
+    Und du hörst, was Kolleginnen wirklich meinen, wenn sie „nicht schlecht“ oder „eher knapp“ sagen. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: ein Schieberegler</h2>
+    <p>Du kommst aus einem Vortrag, und jemand fragt: „Und, wie war’s?“ Zieh den Regler nach links und rechts. Der Satz bleibt, nur die Stärke ändert sich.</p>
+    <input class="regler" id="regler" type="range" min="0" max="6" value="4" step="1" aria-label="Wie interessant war der Vortrag?">
+    <div class="enden" aria-hidden="true"><span>null</span><span>mittel</span><span>Spitze</span></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Das kleine Wort steht <b>direkt vor dem Adjektiv</b><br>und bekommt <b>nie eine Endung</b>.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Die Endung gehört nur dem Adjektiv</h2>
+    <p>Steht ein Nomen dahinter, ändert sich das Adjektiv wie immer. Der Regler davor bleibt starr.</p>
+    <table>
+      <tr><th>ohne Nomen</th><th>mit Nomen</th></tr>
+      <tr class="c1"><td>Der Film war <mark>ziemlich</mark> lang.</td><td>Das war ein <mark>ziemlich</mark> lang<b>er</b> Film.</td></tr>
+      <tr class="c2"><td>Die Wohnung ist <mark>äußerst</mark> hell.</td><td>Wir suchen eine <mark>äußerst</mark> hell<b>e</b> Wohnung.</td></tr>
+      <tr class="c5"><td>Das Team ist <mark>eher</mark> klein.</td><td>Ich arbeite in einem <mark>eher</mark> klein<b>en</b> Team.</td></tr>
+    </table>
+    <div class="tip"><b>Endungen vergessen?</b> Kein Problem, sie sind dieselben wie sonst: <a href="0003-adjective-endings.html">Lektion „Adjektivendungen“</a>. Neu ist nur, dass das Wort davor nichts davon abbekommt.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>kaum ist fast nichts, fast ist knapp daneben</h2>
+    <div class="duo">
+      <div class="c4"><span class="pill">KAUM</span><p class="s">Ich habe <mark>kaum</mark> geschlafen.</p><p class="en">Vielleicht eine Stunde. „Kaum“ = fast gar nicht.</p></div>
+      <div class="c3"><span class="pill">FAST</span><p class="s">Ich habe <mark>fast</mark> verschlafen.</p><p class="en">Es hat nicht viel gefehlt, aber ich bin pünktlich da.</p></div>
+    </div>
+    <p>Im Wort „kaum“ steckt das Nein schon drin. Deshalb brauchst du kein zweites:</p>
+    <table>
+      <tr><th>mit kaum</th><th>heißt</th></tr>
+      <tr><td>Es war <b>kaum jemand</b> da.</td><td>fast niemand</td></tr>
+      <tr><td>Er hat <b>kaum etwas</b> gesagt.</td><td>fast nichts</td></tr>
+      <tr><td>Wir haben <b>kaum Zeit</b>.</td><td>fast keine Zeit</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Zwischen den Zeilen</h2>
+    <p>Auf Deutsch sagt man oft weniger, als man meint. Das ist kein Trick, sondern klingt vielen einfach netter.</p>
+    <table>
+      <tr><th>Du hörst</th><th>Gemeint ist</th></tr>
+      <tr class="c1"><td><mark>Gar nicht schlecht!</mark></td><td>Das ist richtig gut.</td></tr>
+      <tr class="c4"><td>Das ist <mark>nicht gerade</mark> billig.</td><td>Das ist ziemlich teuer.</td></tr>
+      <tr class="c5"><td>Der Raum ist <mark>eher</mark> klein.</td><td>Er ist mehr klein als groß.</td></tr>
+      <tr class="c6"><td>Der Film war <mark>ganz</mark> gut.</td><td>Er war in Ordnung, aber nicht super.</td></tr>
+    </table>
+    <div class="tip"><b>Im Büro:</b> „Das wird eher schwierig“ kann auch ein höfliches Nein sein. Bist du unsicher, frag nach: „Heißt das, es klappt nicht?“</div>
+    <div class="tip" style="margin-top:10px"><b>Unter Freunden</b> hört man statt „sehr“ oft „total“: total schön, total müde. In einer Mail an Kunden passt das nicht.
+      Auf Schweizer Rechnungen heißt „total“ übrigens „insgesamt“: total 84 Franken 🇨🇭.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Wie stark ist das?</h2>
+    <p>Lies genau, was die Leute sagen.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Stell den Regler ein</h2>
+    <p>Schreib das fehlende Wort oder beide Wörter. Denk an die Endung am Adjektiv.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Klingt das richtig?</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Meinungen zu deinem Entwurf</h2>
+    <p>Du hast einen Plan für ein neues System gezeichnet. Jetzt kommen die Kommentare. Niemand sagt direkt, was er denkt.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +118,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Ich beschreibe dir mein Lieblingscafé. Unterbrich mich jedes Mal, wenn ich <i>sehr</i> sage.“</li>
+      <li>„Gib mir zehn Kommentare von Kollegen. Ich sage dir, was sie wirklich meinen.“</li>
+      <li>„Prüf in meinen Sätzen, ob ich <i>kaum</i> und <i>fast</i> richtig benutze.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +137,23 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0071-gefuehle-und-reaktionen.html">Gefühle &amp; Reaktionen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0070-ziemlich-aeusserst-kaum-cheatsheet.html">Spickzettel: ziemlich, äußerst, kaum</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0070-ziemlich-aeusserst-kaum-cheatsheet.html">Spickzettel: ziemlich, äußerst, kaum</a> ·
+    <a href="0003-adjective-endings.html">Adjektivendungen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://mein-deutschbuch.de/adjektivgruppen/">mein-deutschbuch.de — Adjektivgruppen</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://mein-deutschbuch.de/adjektivgruppen/">mein-deutschbuch.de — Adjektivgruppen</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/391">grammis — Intensitätspartikel</a> ·
+    <a href="https://www.duden.de/rechtschreibung/kaum">Duden — kaum</a> ·
+    <a href="https://www.duden.de/rechtschreibung/fast">Duden — fast</a> ·
+    <a href="https://www.duden.de/rechtschreibung/ziemlich_relativ_vergleichsweise">Duden — ziemlich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/aeuszerst">Duden — äußerst</a> ·
+    <a href="https://www.duden.de/rechtschreibung/eher">Duden — eher</a> ·
+    <a href="https://www.duden.de/rechtschreibung/ganz">Duden — ganz</a> ·
+    <a href="https://www.duden.de/rechtschreibung/gerade_ausgerechnet">Duden — nicht gerade</a> ·
+    <a href="https://www.duden.de/rechtschreibung/schlecht">Duden — nicht schlecht</a> ·
+    <a href="https://www.duden.de/rechtschreibung/total">Duden — total</a>.
     <br>Lektion 0070 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +162,56 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Der Regler: Farbe, Gesicht, Wort, Erklärung
+const STUFEN=[
+ ['c4','😴','überhaupt nicht','Null.','Ganz schwach: Du hättest auch zu Hause bleiben können. „Gar nicht“ ist genauso stark.'],
+ ['c4','🥱','kaum','Fast gar nicht.','Ein Satz war spannend, der Rest nicht.'],
+ ['c6','😐','nicht besonders','Weniger als normal.','So sagst du freundlich, dass es dir nicht gefallen hat.'],
+ ['c5','🙂','einigermaßen','Es geht so.','Nicht schlecht, nicht toll. Kürzer: „halbwegs“.'],
+ ['c2','😊','ziemlich','Mehr als normal.','Gut, aber noch Luft nach oben. „Recht interessant“ ist etwa gleich stark.'],
+ ['c1','😃','sehr','Viel mehr als normal.','Das Wort kennt jeder, und jeder benutzt es zu oft. „Ausgesprochen“ macht den Satz frischer.'],
+ ['c3','🤩','äußerst','Mehr geht fast nicht.','Stark und etwas feiner. In Mails und Berichten passt es gut.']];
+const regler=document.getElementById('regler'), buehne=document.getElementById('stage');
+function einstellen(){ const [c,bild,wort,kurz,text]=STUFEN[regler.value];
+  regler.setAttribute('aria-valuetext',wort); buehne.className='stage '+c;
+  buehne.innerHTML=`<div class="kopf"><span class="emo" aria-hidden="true">${bild}</span><div class="balken" aria-hidden="true">${[1,2,3,4,5,6].map(i=>`<i class="${i<=regler.value?'an':''}"></i>`).join('')}</div></div>
+   <p class="s">Der Vortrag war <mark>${wort}</mark> interessant.</p><p class="job">${kurz}</p><p>${text}</p>`; }
+regler.addEventListener('input',einstellen); einstellen();
+
 Aufwaermen('fehler','kiste');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Drei Gäste reden über das Essen. Wer ist am zufriedensten?',['„Es war einigermaßen gut.“','„Es war ausgesprochen gut.“','„Es war ziemlich gut.“'],1,'<b>Ausgesprochen</b> steht ganz oben auf der Skala, „ziemlich“ darunter und „einigermaßen“ in der Mitte.'],
+ ['„Das Zimmer war nicht gerade sauber.“ Wie war das Zimmer?',['ziemlich schmutzig','sehr sauber','gerade geputzt'],0,'<b>Nicht gerade</b> sagt höflich das Gegenteil: Es war schmutzig.'],
+ ['„Bei dem Regen war kaum jemand im Zoo.“ Wie viele Leute waren da?',['sehr viele','niemand','fast niemand'],2,'<b>Kaum jemand</b> = fast niemand. Ein paar Leute waren also da.'],
+ ['„Wir hätten fast den Flug verpasst“, erzählt Anja. Was ist passiert?',['Sie sind gerade noch mitgeflogen.','Das Flugzeug ist ohne sie gestartet.'],0,'<b>Fast</b> = es hat nicht viel gefehlt, aber es ist nicht passiert. Sie haben den Flug bekommen.'],
+ ['Dein erster Tag in Bern, und alle reden schnell Dialekt. Am Abend sagst du: „Ich habe heute ___ etwas verstanden.“',['ziemlich','kaum','einigermaßen'],1,'<b>Kaum etwas</b> = fast nichts. „Ziemlich“ und „einigermaßen“ stehen nicht vor „etwas“.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Nein, danke, für mich nichts. Ich habe ___ keinen Hunger. <span class="ctx">(null! · ein Wort)</span>','überhaupt|gar|absolut|wirklich','Das stärkste Nein: <b>überhaupt</b> keinen Hunger oder <b>gar</b> keinen Hunger.'],
+ ['Das Baby war die ganze Nacht wach. Ich habe ___ geschlafen. <span class="ctx">(fast gar nicht · ein Wort)</span>','kaum','Fast gar nicht → <b>kaum</b>. Ein „nicht“ brauchst du dann nicht mehr.'],
+ ['Gestern hatten wir einen ___ Abend mit alten Freunden. <span class="ctx">(ziemlich lang · der Abend · zwei Wörter)</span>','ziemlich langen','„Ziemlich“ bleibt starr, nur „lang“ bekommt die Endung → einen <b>ziemlich langen</b> Abend.'],
+ ['Vielen Dank für die ___ Einladung! <span class="ctx">(ausgesprochen nett · die Einladung · zwei Wörter)</span>','ausgesprochen nette','Die Endung steht nur am Adjektiv → die <b>ausgesprochen nette</b> Einladung.'],
+ ['Er wohnt mit seinem Hund in einem ___ Haus am Waldrand. <span class="ctx">(eher klein · das Haus · zwei Wörter)</span>','eher kleinen','„Eher“ ändert sich nie → in einem <b>eher kleinen</b> Haus.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Das ist eine ziemliche gute Idee.',false,'<b>Falsch.</b> Vor einem Adjektiv bekommt „ziemlich“ keine Endung: eine <b>ziemlich gute</b> Idee.'],
+ ['Sie spricht ausgesprochen gut Italienisch.',true,'<b>Richtig.</b> Der Regler steht direkt vor „gut“ und macht es stark.'],
+ ['Im August war kaum niemand im Büro.',false,'<b>Falsch.</b> In „kaum“ steckt schon ein Nein: Im August war <b>kaum jemand</b> im Büro.'],
+ ['Der neue Stuhl ist bequem, aber er war nicht gerade günstig.',true,'<b>Richtig.</b> Du sagst nett, dass er teuer war.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+ ['Birgit schaut lange auf den Plan und sagt: „Gar nicht schlecht!“ Was meint sie?',['Der Plan gefällt ihr gut.','Der Plan ist ihr zu einfach.','Sie versteht den Plan nicht.'],0,'„<b>Gar nicht schlecht</b>“ ist ein Lob, und zwar ein echtes.']]);
+wr('partD',[
+ ['Marco zeigt auf die Mitte: „Hier wird es ___ kompliziert.“ <span class="ctx">(mehr als normal · beginnt mit „zi“)</span>','ziemlich','Er lobt nicht, er warnt: <b>ziemlich</b> kompliziert = mehr als nötig.']]);
+mc('partD',[
+ ['Deine Chefin sagt: „Der Termin im Mai ist eher knapp.“ Was hörst du zwischen den Zeilen?',['Bis Mai ist genug Zeit.','Im Mai hat sie keine Zeit.','Bis Mai reicht es vielleicht nicht.'],2,'<b>Eher knapp</b> = mehr knapp als bequem. Sie hat Zweifel und sagt es freundlich.']]);
+wr('partD',[
+ ['Du antwortest allen in einer Mail: „Vielen Dank, das waren ___ Hinweise.“ <span class="ctx">(äußerst nützlich · die Hinweise · zwei Wörter)</span>','äußerst nützliche','Stark und fein genug für eine Mail. Die Endung hat nur das Adjektiv → <b>äußerst nützliche</b> Hinweise.']]);
+sprich('sprechen',{auftrag:'<p>Ein Freund fragt: <b>„Und, wie ist deine neue Wohnung?“</b></p><p>Beschreib Küche, Bad, Lärm, Preis und Arbeitsweg. Die Regel: Du darfst <b>nie „sehr“</b> sagen. Benutz mindestens vier andere Stufen.</p>',zeit:45,
+ hilfe:['Sie gefällt mir ausgesprochen …','Die Küche ist ziemlich …, das Bad eher …','Von der Straße hört man kaum …','Billig ist sie nicht gerade, aber …'],
+ muster:'Sie gefällt mir ausgesprochen gut. Die Küche ist ziemlich groß, das Bad dagegen eher klein. Von der Straße hört man kaum etwas, das hat mich wirklich überrascht. Billig ist sie nicht gerade, aber dafür habe ich einen äußerst kurzen Weg zur Arbeit. Nur der Keller ist überhaupt nicht praktisch: Da passt nicht einmal mein Velo hinein.',
+ achte:'Hast du „sehr“ vermieden, und haben nur die Adjektive eine Endung?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 91 — Laden, Restaurant, Schalter</title>
+<title>Lektion 91 — Laden, Restaurant, Schalter: Ich hätte gern …</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.trio p{margin:.75em 0} .trio .pill{display:block;width:max-content;margin-bottom:3px}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +17,91 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 91 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 91 · Gespräche im Alltag</div>
+  <h1>Ich hätte gern …</h1>
+  <p class="lead">Im Laden, im Restaurant und am Postschalter reichen meistens <span class="de">dieselben drei Satzanfänge</span>. Wenn sie sitzen, hast du den Kopf frei für das, was die andere Person sagt.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du bringst eine kaputte Lampe zurück, bestellst und bezahlst im Restaurant, schickst ein Einschreiben und fragst eine Handwerkerin nach dem Preis,
+    ohne dir vorher einen Satz zurechtzulegen. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: sechs Orte, drei Anfänge</h2>
+    <p>Tippe die Orte der Reihe nach an. Der Ort wechselt, der Anfang bleibt.</p>
+    <div class="trip" id="trip" role="group" aria-label="Ort wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Du willst <b>ein Ding</b> → Ich hätte gern eine Quittung.<br>Du willst <b>etwas tun</b> → Ich würde gern bezahlen.<br><b>Die andere Person</b> soll etwas tun → Könnten Sie mir helfen?</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die man leicht verwechselt</h2>
+
+    <h3>1. „hätte gern“ oder „würde gern“?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">EIN DING</span><p class="s">Ich <mark>hätte gern</mark> einen Tisch am Fenster.</p><p class="en">Danach kommt nur das Ding, im Akkusativ. Mehr brauchst du nicht.</p></div>
+      <div class="c2"><span class="pill">EINE HANDLUNG</span><p class="s">Ich <mark>würde gern</mark> am Fenster <mark>sitzen</mark>.</p><p class="en">Der Satz braucht noch ein Verb. Es steht im Infinitiv am Ende.</p></div>
+    </div>
+    <p class="en">„Ich <b>möchte</b> …“ passt zu beidem und ist auch höflich. „Ich <b>will</b> …“ klingt am Schalter schnell hart.</p>
+
+    <h3>2. umtauschen oder zurückgeben?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">UMTAUSCHEN</span><p class="s">Ich würde die Schuhe gern <mark>umtauschen</mark>.</p><p class="en">Du bekommst etwas anderes dafür, zum Beispiel Größe 42.</p></div>
+      <div class="c3"><span class="pill">ZURÜCKGEBEN</span><p class="s">Ich würde die Schuhe gern <mark>zurückgeben</mark>.</p><p class="en">Du willst keine anderen Schuhe, sondern dein Geld.</p></div>
+    </div>
+
+    <h3>3. Gefällt es dir nicht, oder ist es kaputt?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">GEFÄLLT NICHT</span><p class="s"><mark>Könnte</mark> ich die Lampe vielleicht <mark>umtauschen</mark>?</p><p class="en">Das ist eine Bitte. 🇨🇭 In der Schweiz gibt es dafür kein gesetzliches Recht: Jeder Laden macht seine eigenen Regeln.</p></div>
+      <div class="c6"><span class="pill">KAPUTT</span><p class="s">Die Lampe <mark>funktioniert nicht</mark>. Ich möchte sie <mark>reklamieren</mark>.</p><p class="en">Hier ist etwas nicht in Ordnung. Melde das möglichst schnell, und nimm die Quittung mit.</p></div>
+    </div>
+
+    <h3>4. „Stimmt so“ oder „Auf 50, bitte“?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">KEIN GELD ZURÜCK</span><p class="s">„46 Franken.“ – „Hier sind 50. <mark>Stimmt so.</mark>“</p><p class="en">Der Rest ist Trinkgeld.</p></div>
+      <div class="c4"><span class="pill">ETWAS ZURÜCK</span><p class="s">„46 Franken.“ – „<mark>Auf 50, bitte.</mark>“</p><p class="en">Du gibst einen Hunderter und bekommst 50 zurück. Mit der Karte geht es auch.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Und was sagt die andere Person?</h2>
+    <table>
+      <tr><th>Du hörst</th><th>Das heißt</th><th>Du sagst zum Beispiel</th></tr>
+      <tr class="c3"><td><mark>Haben Sie den Kassenzettel noch?</mark></td><td>die Quittung vom Kauf</td><td>Leider nein. Geht es auch ohne?</td></tr>
+      <tr class="c5"><td><mark>Darf es sonst noch etwas sein?</mark></td><td>Brauchen Sie noch etwas?</td><td>Nein danke, das ist alles.</td></tr>
+      <tr class="c4"><td><mark>Zusammen oder getrennt?</mark></td><td>eine Rechnung oder für jeden eine?</td><td>Getrennt, bitte.</td></tr>
+      <tr class="c2"><td><mark>Per A-Post oder B-Post?</mark> 🇨🇭</td><td>morgen da oder ein paar Tage später</td><td>Per A-Post, bitte.</td></tr>
+      <tr class="c6"><td><mark>Können Sie sich ausweisen?</mark></td><td>Haben Sie einen Ausweis dabei?</td><td>Ja, einen Moment bitte.</td></tr>
+      <tr class="c1"><td><mark>Soll ich Ihnen eine Offerte machen?</mark> 🇨🇭</td><td>ein Angebot: der Preis, bevor die Arbeit beginnt</td><td>Ja, gern. Geht das bis Freitag?</td></tr>
+    </table>
+    <div class="tip"><b>Etwas nicht verstanden?</b> Wiederhole den Teil, den du verstanden hast: „A-Post oder …? Entschuldigung, was war das Zweite?“ So muss die andere Person nicht alles noch einmal sagen.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Was sagst du?</h2>
+    <p>Nur ein Satz passt zur Situation.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Immer höflich. Statt ä und ü kannst du auch ae und ue tippen.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Die Lampe bleibt dunkel</h2>
+    <p>Am Montag hast du eine Lampe gekauft. Zu Hause merkst du: Sie geht nicht an. Am Mittwoch stehst du wieder im Laden.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +113,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Du arbeitest im Laden und hast schlechte Laune. Ich möchte etwas ohne Quittung umtauschen.“</li>
+      <li>„Spiel den Kellner und frag mich drei Dinge, die ich nicht erwarte.“</li>
+      <li>„Bei mir tropft der Wasserhahn. Du bist die Handwerkerin am Telefon, ich rufe dich an.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +132,20 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0092-arzt-und-notfall.html">Arzt &amp; Notfall →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0091-laden-restaurant-schalter-cheatsheet.html">Spickzettel: Laden, Restaurant, Schalter</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0091-laden-restaurant-schalter-cheatsheet.html">Spickzettel: Laden, Restaurant, Schalter</a> ·
+    <a href="0036-imperativ.html">Auffordern und bitten</a> ·
+    <a href="0043-wuensche-und-als-ob.html">Wünsche &amp; „als ob“</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.ch.ch/de/sicherheit-und-recht/waren-zuruckgeben-oder-umtauschen/">ch.ch — Waren zurückgeben oder umtauschen</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/gern">Duden — gern (Ich hätte gern …)</a> ·
+    <a href="https://www.duden.de/rechtschreibung/umtauschen">Duden — umtauschen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/reklamieren">Duden — reklamieren</a> ·
+    <a href="https://www.duden.de/rechtschreibung/A_Post">Duden — A-Post</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Offerte">Duden — Offerte</a> ·
+    <a href="https://learngerman.dw.com/de/zahlen-bitte/l-40378735/lm">Deutsche Welle — Zahlen, bitte! (Das stimmt so)</a> ·
+    <a href="https://www.ch.ch/de/sicherheit-und-recht/waren-zuruckgeben-oder-umtauschen/">ch.ch — Umtausch und Garantie in der Schweiz</a>.
     <br>Lektion 0091 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +154,53 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Sechs Orte, drei Anfänge: ein Ding, ich tue etwas, die andere Person tut etwas
+const ort=(ding,ich,sie)=>'<div class="trio"><p class="c1"><span class="pill">EIN DING</span><b>'+ding+'</b></p><p class="c2"><span class="pill">ICH TUE ETWAS</span><b>'+ich+'</b></p><p class="c4"><span class="pill">DIE ANDERE PERSON</span><b>'+sie+'</b></p></div>';
+steps('trip','stage',[
+ ['c5','Restaurant',ort('{Ich hätte gern} die Tagessuppe.','{Ich würde gern} draußen sitzen.','{Könnten Sie} uns noch etwas Brot bringen?')],
+ ['c5','Laden',ort('{Ich hätte gern} eine Tüte.','{Ich würde} die Jacke {gern} anprobieren.','{Könnten Sie} das als Geschenk einpacken?')],
+ ['c5','Post',ort('{Ich hätte gern} zehn Briefmarken für das Inland.','{Ich würde} diesen Brief {gern} als Einschreiben schicken.','{Könnten Sie} das Paket kurz wiegen?')],
+ ['c5','Bank',ort('{Ich hätte gern} eine neue Karte.','{Ich würde gern} ein Konto eröffnen.','{Könnten Sie} mir die Gebühren erklären?')],
+ ['c5','Handwerk',ort('{Ich hätte gern} einen Termin am Vormittag.','{Ich würde} den Preis {gern} vorher wissen.','{Könnten Sie} mir eine Offerte schicken?')],
+ ['c5','Coiffeur 🇨🇭',ort('{Ich hätte gern} einen Termin für Samstag.','{Ich würde gern} etwas Neues ausprobieren.','{Könnten Sie} die Seiten etwas kürzer schneiden?')]
+]);
+
 Aufwaermen('fehler','rueckwaerts');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Ihr seid zu zweit und kommt ins Restaurant. Am Fenster ist noch etwas frei.',['Wir würden gern den Tisch am Fenster.','Wir hätten gern den Tisch am Fenster.','Wir haben gern den Tisch am Fenster.'],1,'Der Tisch ist ein Ding → <b>hätten gern</b>. Nach „würden gern“ fehlt noch ein Verb, und „haben gern“ heißt: Wir mögen den Tisch.'],
+ ['Die Wanderschuhe drücken. Du möchtest dieselben eine Nummer größer.',['Ich würde die Schuhe gern umziehen.','Ich würde die Schuhe gern zurückgeben.','Ich würde die Schuhe gern umtauschen.'],2,'Du bekommst andere dafür → <b>umtauschen</b>. Beim Zurückgeben bekommst du Geld, und umziehen kannst du dich oder in eine neue Wohnung.'],
+ ['Das Essen kostet 46 Franken. Du legst einen Fünfziger hin und möchtest nichts zurück.',['Stimmt so.','Stimmt das so?','Das stimmt nicht.'],0,'<b>Stimmt so</b> = Der Rest ist für Sie. Mit „Stimmt das so?“ fragst du, ob die Rechnung richtig ist.'],
+ ['Am Käsestand hast du alles bekommen. „Darf es sonst noch etwas sein?“',['Ja, gern geschehen.','Nein danke, das ist alles.','Nein danke, das stimmt so.'],1,'Die Verkäuferin fragt, ob du noch etwas brauchst. „Stimmt so“ passt erst, wenn du bezahlst.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Im Café: „Ich hätte gern ___ Tee ohne Zucker.“ <span class="ctx">(ein · der Tee)</span>','einen','Nach „ich hätte gern“ steht das Ding im <b>Akkusativ</b>: einen Tee, eine Suppe, ein Wasser.'],
+ ['An der Kasse: „Ich ___ gern mit Karte bezahlen.“ <span class="ctx">(werden · höflich)</span>','würde','„Bezahlen“ ist eine Handlung → <b>würde gern</b> … bezahlen.'],
+ ['Am Postschalter: „Ich ___ gern eine Quittung.“ <span class="ctx">(haben · höflich)</span>','hätte','Die Quittung ist ein Ding → <b>hätte gern</b>. Es kommt kein zweites Verb.'],
+ ['In der Bank: „___ Sie mir das bitte noch einmal erklären?“ <span class="ctx">(können · höflich)</span>','Könnten|Können','Die andere Person soll etwas tun → <b>Könnten</b> Sie …? Auch „Können Sie …?“ ist richtig, nur etwas direkter.'],
+ ['Am Telefon mit dem Elektriker: „Könnten Sie mir zuerst eine ___ schicken?“ <span class="ctx">(= ein Angebot mit dem Preis · 🇨🇭 · beginnt mit „Off…“)</span>','Offerte','In der Schweiz sagt man <b>die Offerte</b>, in Deutschland meistens „das Angebot“ oder „der Kostenvoranschlag“.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich hätte gern bezahlen.',false,'<b>Falsch.</b> „Bezahlen“ ist eine Handlung: Ich <b>würde</b> gern bezahlen. Kürzer geht auch: Zahlen, bitte!'],
+ ['Könnte ich bitte noch ein Glas Wasser haben?',true,'<b>Richtig.</b> Auch diese Frage ist höflich. Sie passt überall, wo du etwas haben möchtest.'],
+ ['Ich würde dieses Paket gern nach Portugal schicken.',true,'<b>Richtig.</b> „würde“ steht auf Position 2, der Infinitiv „schicken“ am Ende.'],
+ ['Könnten Sie mich bitte beim Ausfüllen helfen?',false,'<b>Falsch.</b> „Helfen“ steht mit Dativ: Könnten Sie <b>mir</b> bitte beim Ausfüllen helfen?']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Wie fängst du an?',['Guten Tag. Ich hätte gern diese Lampe, sie ist kaputt.','Guten Tag. Diese Lampe habe ich am Montag gekauft, und sie geht nicht an.','Guten Tag. Mit Ihren Lampen stimmt wohl nie etwas.'],1,'Was, wann, was ist das Problem: Damit weiß die Verkäuferin alles. „Ich hätte gern diese Lampe“ heißt, dass du sie erst kaufen möchtest.'],
+ ['„Haben Sie den Kassenzettel noch?“ <span class="ctx">Was will die Verkäuferin sehen?</span>',['deine Kundenkarte','die Verpackung','die Quittung vom Montag'],2,'Der <b>Kassenzettel</b> oder die <b>Quittung</b> zeigt, wann und wo du gekauft hast.'],
+ ['„Da muss ich kurz nachfragen. Gedulden Sie sich bitte einen Moment.“ <span class="ctx">Was machst du?</span>',['Ich warte.','Ich fülle etwas aus.','Ich komme morgen wieder.'],0,'Sich gedulden = Geduld haben, also <b>warten</b>.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['„Wir können die Lampe reparieren, das dauert drei Wochen.“ – „Das ist mir zu lang. Ich hätte lieber eine ___ Lampe.“ <span class="ctx">(neu)</span>','neue|Neue','eine Lampe (die) → eine <b>neue</b> Lampe. „Ich hätte <b>lieber</b>“ sagst du, wenn du zwischen zwei Dingen wählst.']]);
+mc('partD',[['Stell dir vor, die Lampe funktioniert, aber sie gefällt dir nicht mehr. Welche Frage passt in der Schweiz?',['Wann bekomme ich mein Geld zurück?','Wäre es möglich, die Lampe umzutauschen?','Warum haben Sie mir diese Lampe verkauft?'],1,'Ohne Defekt gibt es <b>kein gesetzliches Recht</b> auf Umtausch, der Laden entscheidet. Deshalb ist eine höfliche Frage der beste Weg.']]);
+
+sprich('sprechen',{auftrag:'<p>Letzte Woche hast du einen Pullover gekauft. Zu Hause siehst du ein kleines Loch am Ärmel. Jetzt stehst du im Laden, die Verkäuferin schaut dich an.</p><p><b>Sag, was passiert ist, was du möchtest und was sie für dich tun soll.</b></p>',zeit:45,
+ hilfe:['Ich habe letzte Woche …','Zu Hause habe ich gemerkt, dass …','Ich würde ihn gern …','Könnten Sie kurz nachsehen, ob …?','Falls nicht, hätte ich gern …'],
+ muster:'Guten Tag. Ich habe letzte Woche bei Ihnen diesen Pullover gekauft, und zu Hause habe ich gemerkt, dass er hier am Ärmel ein kleines Loch hat. Die Quittung habe ich dabei. Ich würde ihn gern umtauschen, am liebsten gegen den gleichen. Könnten Sie kurz nachsehen, ob Sie den noch in Größe M haben? Falls nicht, hätte ich gern das Geld zurück. Das ist sehr nett, vielen Dank.',
+ achte:'Kam nach „würde gern“ am Ende ein Verb, und nach „hätte gern“ nur ein Ding?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

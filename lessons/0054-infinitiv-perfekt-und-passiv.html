@@ -7,6 +7,13 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.feld{display:grid; grid-template-columns:auto 1fr 1fr; gap:6px; margin:12px 0; align-items:stretch;}
+.feld .kopf{font-size:.86rem; font-weight:700; color:var(--muted); align-self:center;} .feld .oben{text-align:center;}
+.feld button{font:inherit; font-size:.9rem; font-weight:700; min-height:58px; padding:6px 5px; cursor:pointer; color:inherit; background:var(--field,#fff); border:1px solid var(--line); border-top:4px solid var(--c); border-radius:9px;}
+.feld button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:var(--on,#fff);}
+#satz{min-height:150px;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,93 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 54 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 54 · Infinitiv mit „zu“, zweiter Teil</div>
+  <h1>Nichts gewusst zu haben</h1>
+  <p class="lead">„Ich bin froh, hier zu arbeiten“ und „Ich bin froh, hier gearbeitet <span class="de">zu haben</span>“: Im ersten Satz bist du noch da,
+  im zweiten bist du schon weg. Ein kleines „haben“ macht den Unterschied.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du kannst dich entschuldigen, dich an etwas erinnern oder etwas bereuen, und immer ist klar, dass es schon vorbei ist. Und du kannst sagen, was andere
+    mit dir machen sollen oder nicht: „ohne gestört zu werden“. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Vier Felder, ein Verb</h2>
+    <p>Dein Kollege Timo behauptet vieles. Tippe die vier Felder an. Wann passiert das Fragen, und wer fragt?</p>
+    <div class="feld" id="feld" role="group" aria-label="Zeit und Rolle wählen">
+      <span></span><span class="kopf oben">jetzt</span><span class="kopf oben">früher</span>
+      <span class="kopf">Er fragt</span><button type="button" class="c1">zu fragen</button><button type="button" class="c2">gefragt zu haben</button>
+      <span class="kopf">Andere<br>fragen ihn</span><button type="button" class="c4">gefragt zu werden</button><button type="button" class="c6">gefragt worden zu sein</button>
+    </div>
+    <div class="stage" id="satz" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Partizip II + zu haben / zu sein:</b> Es war früher.<br><b>Partizip II + zu werden:</b> Andere tun es.<br>
+      „Zu“ steht immer vor dem letzten Verb.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Paare, die alles entscheiden</h2>
+
+    <h3>1. Noch da oder schon weg?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">ZUR GLEICHEN ZEIT</span><p class="s">Ich bin froh, hier <mark>zu wohnen</mark>.</p><p class="en">Du bist jetzt froh, und du wohnst jetzt hier.</p></div>
+      <div class="c2"><span class="pill">FRÜHER</span><p class="s">Ich bin froh, hier <mark>gewohnt zu haben</mark>.</p><p class="en">Du bist jetzt froh, aber die Wohnung war früher.</p></div>
+    </div>
+
+    <h3>2. „Zu haben“ oder „zu sein“?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">HABEN</span><p class="s">Er behauptet, nichts <mark>gewusst zu haben</mark>.</p><p class="en">Perfekt: Er <b>hat</b> nichts gewusst.</p></div>
+      <div class="c5"><span class="pill">SEIN</span><p class="s">Er behauptet, früh <mark>gegangen zu sein</mark>.</p><p class="en">Perfekt: Er <b>ist</b> früh gegangen. Es ist also dieselbe Wahl wie im Perfekt.</p></div>
+    </div>
+
+    <h3>3. Tust du es, oder tun es andere?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">AKTIV</span><p class="s">Ich möchte telefonieren, ohne <mark>zu stören</mark>.</p><p class="en">Du willst niemanden stören.</p></div>
+      <div class="c4"><span class="pill">PASSIV</span><p class="s">Ich möchte telefonieren, ohne <mark>gestört zu werden</mark>.</p><p class="en">Niemand soll dich stören.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Wo du es im Alltag brauchst</h2>
+    <table>
+      <tr><th>Du willst …</th><th>So klingt es</th></tr>
+      <tr class="c2"><td>dich entschuldigen</td><td>Es tut mir leid, dich <mark>geweckt zu haben</mark>.</td></tr>
+      <tr class="c2"><td>dich erinnern</td><td>Ich erinnere mich, die Tür <mark>abgeschlossen zu haben</mark>.</td></tr>
+      <tr class="c2"><td>etwas bereuen</td><td>Ich bereue es, nicht früher <mark>gekommen zu sein</mark>.</td></tr>
+      <tr class="c4"><td>sagen, was du nicht magst</td><td>Ich mag es nicht, <mark>unterbrochen zu werden</mark>.</td></tr>
+      <tr class="c4"><td>etwas hoffen</td><td>Ich hoffe, bald <mark>angerufen zu werden</mark>.</td></tr>
+      <tr class="c6"><td>dich beschweren</td><td>Ich ärgere mich, nicht <mark>informiert worden zu sein</mark>.</td></tr>
+    </table>
+    <div class="tip"><b>Es geht nur um eine Person:</b> „Ich bin froh, dich getroffen zu haben“ heißt: <b>Ich</b> bin froh, und <b>ich</b> habe dich getroffen. Sind es zwei Personen,
+      brauchst du „dass“: Ich bin froh, dass <b>du</b> gekommen bist.</div>
+    <div class="tip" style="margin-top:10px"><b>Im Gespräch</b> sagen viele lieber einen Satz mit „dass“: Er sagt, dass ihn niemand gefragt hat. Das lange „nie gefragt worden zu sein“ triffst du
+      eher in Zeitungen und Berichten.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Wann, und wer?</h2>
+    <p>Lies genau: Ist es schon vorbei? Und wer tut etwas?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Mach es kürzer</h2>
+    <p>Aus „dass“ wird „zu“. Die Bedeutung bleibt gleich.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Achte auf das letzte Verb und darauf, wo „zu“ steht.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Warum hat Timo nichts gesagt?</h2>
+    <p>Euer Team hat letzte Woche einen Server abgeschaltet. Timo hat noch damit gearbeitet und viel Zeit verloren. Er sagt: „Davon habe ich nichts gewusst!“</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +119,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Frag mich, was ich in meinem Leben bereue und worüber ich froh bin. Ich antworte mit <i>zu haben</i> und <i>zu sein</i>.“</li>
+      <li>„Gib mir zehn Verben. Ich sage den Satz mit <i>ohne … zu werden</i>.“</li>
+      <li>„Wann sagt man lieber <i>dass</i>, und wann <i>zu haben</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +138,19 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0055-indirekte-rede.html">Indirekte Rede →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0054-infinitiv-perfekt-und-passiv-cheatsheet.html">Spickzettel: ohne gefragt zu werden</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0054-infinitiv-perfekt-und-passiv-cheatsheet.html">Spickzettel: ohne gefragt zu werden</a> ·
+    <a href="0040-infinitiv-mit-zu.html">Infinitiv mit „zu“</a> ·
+    <a href="0044-passiv.html">Passiv</a> ·
+    <a href="0056-betonen-einraeumen-bestreiten.html">behaupten und bestreiten</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/der-einfache-satz/nebensaetze-als-ergaenzung/gleichzeitige-und-vorzeitige-infinitivsatze/">Deutsche Grammatik 2.0 — Gleichzeitige und vorzeitige Infinitivsätze</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/der-einfache-satz/nebensaetze-als-ergaenzung/gleichzeitige-und-vorzeitige-infinitivsatze/">Deutsche Grammatik 2.0 — Gleichzeitige und vorzeitige Infinitivsätze</a> ·
+    <a href="https://deutschegrammatik20.de/verbformen/die-formen-des-verbs-einfuehrung/der-infinitiv/">Deutsche Grammatik 2.0 — Die vier Infinitive</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erinnern">Duden — erinnern</a> ·
+    <a href="https://www.duden.de/rechtschreibung/scheinen">scheinen</a> ·
+    <a href="https://www.dwds.de/wb/bereuen">DWDS — bereuen</a>.
     <br>Lektion 0054 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +159,66 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Vier Felder: jetzt oder früher, er fragt oder andere fragen ihn
+(()=>{ const K=[
+  ['c1','Timo behauptet, alle {zu fragen}.','Er fragt, und zwar jetzt oder immer.','dass er alle {fragt}'],
+  ['c2','Timo behauptet, alle {gefragt zu haben}.','Er war es, aber es ist schon vorbei.','dass er alle {gefragt hat}'],
+  ['c4','Timo behauptet, nie {gefragt zu werden}.','Andere fragen ihn nicht, auch heute nicht.','dass er nie {gefragt wird}'],
+  ['c6','Timo behauptet, nie {gefragt worden zu sein}.','Andere haben ihn nicht gefragt. Das war früher.','dass er nie {gefragt worden ist}']];
+  const b=[...document.querySelectorAll('#feld button')];
+  const zeig=i=>{ b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i)); $('satz').className='stage '+K[i][0];
+    $('satz').innerHTML=mark('<p class="s">'+K[i][1]+'</p><p class="job">'+K[i][2]+'</p><p>= Er behauptet, '+K[i][3]+'.</p>'); };
+  b.forEach((x,i)=>x.onclick=()=>zeig(i)); zeig(0);
+})();
+
 Aufwaermen('kette','tempo');
 
+// A — Wann, und wer?
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Nadia ist froh, bei dieser Bank gearbeitet zu haben.“ <span class="ctx">Was weißt du?</span>',['Sie hat früher dort gearbeitet.','Sie arbeitet seit Kurzem dort.','Sie fängt bald dort an.'],0,'„Gearbeitet <b>zu haben</b>“ → Es war früher. Arbeitet sie noch dort, heißt es: Sie ist froh, dort <b>zu arbeiten</b>.'],
+ ['„Der Fahrer behauptet, nicht gewarnt worden zu sein.“ <span class="ctx">Was sagt er?</span>',['Ich habe niemanden gewarnt.','Ich warne jetzt niemanden.','Mich hat niemand gewarnt.'],2,'„Gewarnt <b>worden zu sein</b>“ ist Passiv und früher: Andere hätten ihn warnen sollen.'],
+ ['Du suchst einen ruhigen Raum, denn im Büro fragt dich alle fünf Minuten jemand etwas. Was sagst du?',['Ich möchte arbeiten, ohne zu stören.','Ich möchte arbeiten, ohne gestört zu werden.'],1,'Andere stören <b>dich</b> → Passiv: ohne <b>gestört zu werden</b>. Mit „ohne zu stören“ wärst du selbst zu laut.'],
+ ['Gestern Abend hast du laut gebohrt. Heute triffst du die Nachbarin im Treppenhaus. Was sagst du?',['Es tut mir leid, Sie gestört zu haben.','Es tut mir leid, Sie zu stören.'],0,'Der Lärm ist vorbei → <b>gestört zu haben</b>. „Es tut mir leid, Sie zu stören“ sagst du, wenn du gerade jetzt an der Tür klingelst.']
 ]);
+
+// B — Mach es kürzer
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Ich bin froh, dass ich dich getroffen habe. → Ich bin froh, dich getroffen zu ___.','haben','Ich <b>habe</b> dich getroffen → getroffen zu <b>haben</b>.'],
+ ['Sie erinnert sich, dass sie schon einmal hier gewesen ist. → Sie erinnert sich, schon einmal hier gewesen zu ___.','sein','Sie <b>ist</b> hier gewesen → gewesen zu <b>sein</b>. Es ist dieselbe Wahl wie im Perfekt.'],
+ ['Kinder mögen es nicht, dass man sie auslacht. → Kinder mögen es nicht, ausgelacht ___. <span class="ctx">(zwei Wörter)</span>','zu werden','Andere lachen die Kinder aus → Passiv: ausgelacht <b>zu werden</b>.'],
+ ['Er bereut es, dass er nichts gesagt hat. → Er bereut es, nichts ___. <span class="ctx">(drei Wörter)</span>','gesagt zu haben','Partizip II + zu + haben: <b>gesagt zu haben</b>. „Zu“ steht vor dem letzten Verb.'],
+ ['Sie ärgert sich, dass sie nicht eingeladen worden ist. → Sie ärgert sich, nicht eingeladen ___ zu sein.','worden','Passiv und schon vorbei: Partizip II + <b>worden</b> + zu sein.']
 ]);
+
+// C — Finde den Fehler
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich bin ganz sicher, das Fenster zu haben geschlossen.',false,'<b>Falsch.</b> Das Partizip II kommt zuerst, „zu“ steht vor dem letzten Verb: das Fenster geschlossen <b>zu haben</b>.'],
+ ['Niemand mag es, vor allen anderen kritisiert zu werden.',true,'<b>Richtig.</b> Andere kritisieren mich, also Passiv: Partizip II + zu werden.'],
+ ['Mein Bruder behauptet, schon um sechs aufgestanden zu haben.',false,'<b>Falsch.</b> Er <b>ist</b> aufgestanden, also: aufgestanden zu <b>sein</b>.'],
+ ['Wir hoffen, noch diese Woche informieren zu werden.',false,'<b>Falsch.</b> Vor „zu werden“ steht das Partizip II: <b>informiert</b> zu werden.'],
+ ['Die Katze ist in die Küche gelaufen, ohne gesehen zu werden.',true,'<b>Richtig.</b> Niemand hat die Katze gesehen → ohne gesehen zu werden.']
+]);
+
+// D — Szene: Warum hat Timo nichts gesagt?
+mc('partD',[
+ ['<span class="ctx">Du erzählst es deiner Kollegin Mirjam:</span> „Timo behauptet, ___.“',['nichts gewusst zu werden','nichts zu haben gewusst','nichts gewusst zu haben'],2,'Er hat nichts gewusst, und das ist vorbei → nichts <b>gewusst zu haben</b>.']
+]);
+wr('partD',[
+ ['<span class="ctx">Mirjam wundert sich:</span> „Komisch. Ich erinnere mich genau, allen eine Mail ___.“ <span class="ctx">(schicken · drei Wörter)</span>','geschickt zu haben','Sie hat die Mail geschickt, und das war früher → <b>geschickt zu haben</b>.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">Ihr schaut in die alte Mail. Timos Name fehlt in der Liste.</span> „Oh. Er scheint wirklich ___.“',['vergessen zu haben','vergessen worden zu sein','vergessen zu können'],1,'Jemand hat <b>ihn</b> vergessen, und es ist schon passiert → Passiv und früher: <b>vergessen worden zu sein</b>.'],
+ ['<span class="ctx">Mirjam geht sofort zu Timo:</span> „Es tut mir leid, dich ___.“',['nicht informiert zu haben','nicht informiert zu werden','nicht zu haben informiert'],0,'Mirjam hat ihn nicht informiert, und es ist vorbei → <b>nicht informiert zu haben</b>.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['<span class="ctx">Timo lacht:</span> „Schon gut. Aber ich mag es nicht, als Letzter ___.“ <span class="ctx">(fragen · Passiv · drei Wörter)</span>','gefragt zu werden','Andere fragen ihn, und es geht nicht nur um früher, sondern um immer → <b>gefragt zu werden</b>.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Beim Feierabendbier fragt jemand: „Was war bis jetzt deine beste Entscheidung? Und was bereust du ein bisschen?“ Erzähl ehrlich, oder erfinde etwas. Sag am Ende auch, <b>was du gar nicht magst</b>, wenn andere es mit dir machen.</p>',
+ zeit:45,
+ hilfe:['Ich bin froh, … zu haben.','Ich bin froh, … gezogen zu sein.','Ich erinnere mich noch, … zu haben.','Ein bisschen bereue ich es, nicht …','Ich mag es nicht, … zu werden.'],
+ muster:'Also, ich bin wirklich froh, nach Zürich gezogen zu sein. Am Anfang war es hart, ich habe ja niemanden gekannt. Ich erinnere mich noch, am ersten Abend auf einem Karton gegessen zu haben, weil der Tisch noch nicht da war. Ein bisschen bereue ich es, nicht gleich Deutsch gelernt zu haben. Im Büro habe ich halt immer Englisch gesprochen. Und was ich gar nicht mag: mitten im Satz unterbrochen zu werden. Lass mich doch einfach ausreden, auch wenn ich nach einem Wort suche!',
+ achte:'Hast du bei Dingen von früher wirklich „zu haben“ oder „zu sein“ gesagt? Und stand „zu“ vor dem letzten Verb?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

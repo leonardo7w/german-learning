@@ -138,7 +138,68 @@ DG.challenge={
       aufhalten öffnen warten
       heiraten sich-einigen
       brummen klingeln
-      backen kochen`),
+      backen kochen
+      voraussetzen verlangen fordern brauchen bestehen
+      gewährleisten sicherstellen verhindern sichern versprechen
+      sicherstellen sichern festhalten nachschauen pruefen2 überprüfen
+      ermöglichen erlauben bereitstellen schaffen helfen
+      überprüfen pruefen2 nachschauen testen untersuchen überwachen klären bewerten bestätigen
+      feststellen merken herausfinden sehen klären entdecken festhalten beweisen
+      sich-abmelden absagen2 kündigen
+      beauftragen einstellen bestellen bitten
+      beschleunigen verbessern vereinfachen sich-beeilen steigen fördern
+      sich-verzögern verschieben2 dauern ausfallen aufhalten
+      verteilen abgeben geben übertragen verschicken weiterleiten trennen
+      abstimmen wählen entscheiden beschliessen sich-einigen vereinbaren zustimmen organisieren2
+      vertreten ersetzen austauschen übernehmen unterstützen behaupten
+      einarbeiten lernen erklären einfuehren2 vorbereiten2
+      beurteilen bewerten schätzen testen pruefen2 überprüfen vergleichen
+      ausschreiben veröffentlichen mitteilen bereitstellen einladen
+      überschreiten überwiegen betreten
+      zögern zweifeln warten sich-ueberlegen
+      ausschließen ablehnen verhindern vermeiden entfernen schließen sperren verbieten
+      einschränken senken sparen verhindern sperren verbieten beeinflussen abnehmen
+      erweitern ergänzen hinzufügen verlängern zunehmen aufbauen verbessern entwickeln
+      veröffentlichen mitteilen bereitstellen einfuehren2 verschicken
+      beachten berücksichtigen einhalten merken sich-merken beobachten folgen nachschauen
+      zusammenarbeiten teilnehmen2 beitragen unterstützen arbeiten helfen
+      auffordern anfordern bitten fordern verlangen fragen zwingen einladen aufrufen
+      anfordern bestellen beantragen bitten fordern verlangen fragen nachfragen
+      nachholen nachreichen verschieben2 lernen
+      bedeuten meinen
+      beobachten sehen überwachen merken nachschauen folgen
+      untersuchen klären herausfinden behandeln pruefen2 testen nachschauen
+      entdecken finden herausfinden merken sehen
+      ausprobieren anprobieren versuchen testen
+      übertreiben behaupten überschreiten
+      sich-irren sich-verlaufen scheitern
+      sich-verhalten sich-fühlen funktionieren2
+      sich-weigern ablehnen widersprechen verbieten
+      aufgeben verlieren scheitern kündigen abgeben
+      sich-auswirken beeinflussen verursachen
+      wählen entscheiden beschliessen
+      verdienen gewinnen bekommen erhalten
+      spenden schenken geben helfen bezahlen
+      verschwenden ausgeben verlieren verpassen
+      zurückgeben zurückbringen umtauschen erstatten geben abgeben
+      reklamieren sich-beschweren umtauschen zurückbringen zurückgeben
+      entsorgen wegwerfen löschen entfernen
+      trennen aufloesen entfernen verlassen abschalten
+      sich-melden melden2 telefonieren2 zurückrufen antworten mitteilen schreiben treffen
+      hinterlassen verlassen lassen
+      auflegen abschalten aufhängen
+      buchstabieren schreiben lesen
+      lügen liegen behaupten
+      trösten sich-beruhigen helfen
+      sich-beruhigen sich-ausruhen
+      sich-aufregen sich-aergern sich-beschweren sich-streiten
+      betreuen helfen erziehen unterstützen
+      erziehen aufwachsen lernen
+      behandeln helfen beheben
+      verschreiben empfehlen raten
+      sich-verletzen schaden wehtun fallen
+      wahrnehmen beachten beobachten entdecken feststellen
+      sicherstellen bestätigen gewährleisten`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig
       konsequent streng gründlich einheitlich
@@ -175,7 +236,37 @@ DG.challenge={
       streng sorgfältig
       notwendig sinnvoll
       anspruchsvoll gründlich
-      gemeinsam vielseitig`),
+      gemeinsam vielseitig
+      erleichtert zufrieden dankbar
+      wütend enttäuscht
+      neidisch eifersüchtig misstrauisch
+      verlegen peinlich schüchtern irritiert
+      zuversichtlich selbstbewusst wahrscheinlich
+      hartnäckig ehrgeizig konsequent
+      bescheiden zurückhaltend schüchtern
+      mutig selbstbewusst
+      verständnisvoll geduldig hilfsbereit nachvollziehbar vernünftig
+      ernst seriös streng wesentlich erheblich
+      gerührt begeistert beeindruckend
+      befristet vorläufig kurzfristig
+      kurzfristig dringend vorläufig
+      langfristig nachhaltig
+      berufstätig selbstständig ausgelastet engagiert
+      kostenlos günstig
+      reibungslos einwandfrei erfolgreich stabil
+      einwandfrei hervorragend vollständig stabil zuverlässig
+      bisherig veraltet aktuell vorläufig
+      empfindlich sensibel
+      umweltfreundlich erneuerbar nachhaltig
+      erneuerbar wiederverwendbar nachhaltig
+      schädlich ansteckend
+      hervorragend beeindruckend genial überzeugend erfolgreich
+      angemessen geeignet vernünftig ausreichend sinnvoll günstig gerecht verfügbar
+      mühsam aufwendig umständlich anspruchsvoll
+      gerecht vernünftig ehrlich
+      riesig erheblich
+      winzig gering
+      gemütlich sympathisch`),
     schweiz:lists(`
       aufenthaltsbewilligung niederlassungsbewilligung
       krankenkasse grundversicherung
@@ -183,7 +274,14 @@ DG.challenge={
       lohn dreizehnter lohnausweis
       traktandum traktandenliste
       offerte aktion
-      gemeinde personenmeldeamt`)
+      gemeinde personenmeldeamt quartier
+      znueni zvieri morgenessen
+      identitaetskarte fuehrerausweis
+      einsprache betreibung
+      quartier liegenschaft
+      pendenz traktandum traktandenliste
+      absenz ferien unterbruch
+      detailhandel aktion`)
   },
 
   // English loan-word trap named in the card, but too close to a real meaning to call it wrong.

@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 83 — Texte verknüpfen</title>
+<title>Lektion 83 — dies, dabei, Letzteres: Texte verknüpfen</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.text{border:1.5px solid var(--line); border-radius:10px; background:var(--field,#fff); padding:12px 14px; margin:0 0 12px; font-size:1rem; line-height:1.75;}
+.text .roh{color:var(--muted);}
+.text .bezug{border-bottom:2px dashed var(--c);}
+.text mark{background:none; color:var(--c); font-weight:800; text-decoration:underline; text-underline-offset:3px;}
+.laenge{font-size:.9rem; color:var(--muted); margin:0 0 10px;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,89 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 83 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 83 · Stil: vom Satz zum Text</div>
+  <h1>Aus Sätzen wird ein Text</h1>
+  <p class="lead">Jeder Satz ist richtig, und trotzdem klingt die Mail wie eine Liste. Es fehlen die kleinen Haken: Wörter wie <span class="de">dies</span>, <span class="de">dabei</span> und <span class="de">Letzteres</span> halten den Satz davor fest.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du schreibst eine Mail oder einen kurzen Bericht, und niemand liest dreimal dasselbe Nomen.
+    Du kürzt, was schon gesagt ist, und der Leser verliert trotzdem nie den Faden. Etwa 35 Minuten, denn am Schluss schreibst du selbst.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Der Text schrumpft</h2>
+    <p>Du hast deinem Chef diese Nachricht geschrieben. Sie ist korrekt, aber sie wiederholt alles. Tippe die Knöpfe der Reihe nach an: Mit jedem Haken wird der Text kürzer. Die gestrichelte Linie zeigt, was der Haken festhält.</p>
+    <div class="trip" id="trip" role="group" aria-label="Schritt wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Fang den neuen Satz mit einem Haken an.<br>Er hält fest, <b>was der Leser schon weiß</b>.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Welcher Haken wofür?</h2>
+    <h3>1. Ein Ding oder die ganze Aussage?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">EIN NOMEN</span><p class="s">Der Vorschlag ist gut. <mark>Er</mark> spart uns Zeit.</p><p class="en">Nur der Vorschlag → er, sie, es</p></div>
+      <div class="c1"><span class="pill">DER GANZE SATZ</span><p class="s">Der Vorschlag spart uns Zeit. <mark>Dies</mark> freut alle.</p><p class="en">Alle freut, dass wir Zeit sparen → dies. Beim Sprechen: das.</p></div>
+    </div>
+    <h3>2. Nebenbei oder deswegen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">DABEI</span><p class="s">Ich koche. <mark>Dabei</mark> höre ich Radio.</p><p class="en">Beides passiert zusammen.</p></div>
+      <div class="c4"><span class="pill">DADURCH</span><p class="s">Ich koche selbst. <mark>Dadurch</mark> spare ich Geld.</p><p class="en">Das Erste ist die Ursache, das Zweite kommt davon.</p></div>
+    </div>
+    <div class="tip"><b>Die Haken stehen gern ganz vorn.</b> Danach kommt sofort das Verb: Dadurch <b>spare</b> ich Geld.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Ein neues Nomen fasst alles zusammen</h2>
+    <p>Der eleganteste Haken: <b>dieser, diese, dieses</b> und ein Nomen, das den ganzen Satz davor in ein Wort packt.</p>
+    <table>
+      <tr><th>Der Satz davor</th><th>So geht es weiter</th></tr>
+      <tr class="c3"><td>Der Lift steht seit Tagen still.</td><td><mark>Dieses Problem</mark> ärgert alle im Haus.</td></tr>
+      <tr class="c3"><td>Lea möchte die Büros tauschen.</td><td><mark>Diese Idee</mark> gefällt mir.</td></tr>
+      <tr class="c3"><td>Ab Mai kostet der Kurs mehr.</td><td>Über <mark>diese Änderung</mark> hat uns niemand informiert.</td></tr>
+    </table>
+    <div class="tip"><b>Mit dem Nomen zeigst du auch deine Meinung.</b> Zu demselben Satz passt „diese Chance“ oder „dieses Risiko“.</div>
+    <div class="tip" style="margin-top:10px"><b>Und Synonyme?</b> Ein anderes Wort für dasselbe macht den Text lebendig: der Umzug, der Wechsel, die ganze Aktion.
+      Nur Fachwörter lässt du besser stehen. Heißt der Server plötzlich „Rechner“ und dann „Maschine“, sucht der Leser drei Geräte.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Letzteres: das Zweite von zweien</h2>
+    <p>Du hast zwei Dinge genannt und redest nur über das zweite weiter. Die Endung richtet sich nach dem Nomen, und allein schreibst du das Wort groß.</p>
+    <table>
+      <tr><th>Zwei Dinge</th><th>Das zweite</th></tr>
+      <tr class="c2"><td>eine Suppe und ein Salat <b>(der)</b></td><td><mark>Letzterer</mark> ist frisch.</td></tr>
+      <tr class="c4"><td>ein Test und eine Schulung <b>(die)</b></td><td><mark>Letztere</mark> dauert einen Tag.</td></tr>
+      <tr class="c1"><td>eine Lampe und ein Regal <b>(das)</b></td><td><mark>Letzteres</mark> hole ich morgen.</td></tr>
+    </table>
+    <div class="tip"><b>Nur beim Schreiben, nur bei zwei Dingen.</b> Im Gespräch sagst du einfach „der Salat“ oder „das zweite“. Für das erste gibt es Ersterer, Erstere, Ersteres.</div>
+    <div class="tip" style="margin-top:10px"><b>Vorsicht mit „er“ und „sie“!</b> „Tom hat Paul angerufen. Er ist krank.“ Wer ist krank? Hier wiederholst du besser den Namen.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was hält der Haken fest?</h2>
+    <p>Lies beide Sätze und geh im Kopf zurück.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Setz den Haken</h2>
+    <p>Schreib das Wort, das die zwei Sätze verbindet.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Passt der zweite Satz zum ersten?</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Kein Platz im Veloraum</h2>
+    <p>Du schreibst im Namen der Nachbarn an die Verwaltung. Die Sätze stehen schon da, jetzt verbindest du sie.</p>
     <div id="partD"></div>
   </div>
 
@@ -67,7 +120,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Hier ist eine Mail von mir. Zeig mir, wo ich ein Nomen zu oft wiederhole. Verbessern will ich selbst.“</li>
+      <li>„Gib mir zehn Sätze. Ich finde für jeden ein Nomen, das ihn zusammenfasst.“</li>
+      <li>„Erklär mir den Unterschied zwischen <i>dabei</i> und <i>dadurch</i> mit Sätzen aus meinem Alltag.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -77,6 +132,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=verweis" class="los">🎯 dies, dabei, Letzteres →</a>
+    <p class="auch">Solche Wörter beim Lesen finden: <a href="0103-texte-lesen.html">Lektion „Lange Texte lesen“</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -85,10 +141,18 @@
     <a href="0084-betonung-und-wortstellung.html">Betonung →</a>
   </nav>
   <p class="related">📎 <a href="../reference/0083-texte-verknuepfen-cheatsheet.html">Spickzettel: Texte verknüpfen</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/adjektiv/adverb/pronominaladverbien/">Deutsche Grammatik 2.0 — dabei, dadurch, damit</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/dieser">Duden — dieser</a> ·
+    <a href="https://grammis.ids-mannheim.de/vggf/2194">grammis — Pronomen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/dabei">Duden — dabei</a> ·
+    <a href="https://www.duden.de/rechtschreibung/dadurch">Duden — dadurch</a> ·
+    <a href="https://www.duden.de/rechtschreibung/letztere">Duden — Letztere</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erstere">Duden — Erstere</a> ·
+    <a href="https://deutschegrammatik20.de/adjektiv/adverb/pronominaladverbien/">Deutsche Grammatik 2.0 — Pronominaladverbien</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/2602">grammis — Pronominaladverbien</a>.
     <br>Lektion 0083 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -97,22 +161,67 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Derselbe Text in sechs Schritten: vorne fertig, hinten noch roh
+const ROH=['Am Samstag haben wir die Datenbank auf einen neuen Server gebracht.',
+ 'Als wir die Datenbank auf einen neuen Server gebracht haben, sind zwei Berichte verloren gegangen.',
+ 'Dass zwei Berichte verloren gegangen sind, hat niemand bemerkt.',
+ 'Weil niemand bemerkt hat, dass zwei Berichte verloren gegangen sind, hatte der Verkauf am Montag keine Zahlen.',
+ 'Das Problem, dass der Verkauf am Montag keine Zahlen hatte, lösen wir jetzt mit einer Kopie und einer Checkliste.',
+ 'Die Checkliste ist schon fertig.'];
+const FERTIG=[ROH[0],'{Dabei} sind zwei Berichte verloren gegangen.','{Dies} hat niemand bemerkt.','{Dadurch} hatte der Verkauf am Montag keine Zahlen.',
+ '{Dieses Problem} lösen wir jetzt mit einer Kopie und einer Checkliste.','{Letztere} ist schon fertig.'];
+const zahl=t=>t.split(' ').length;
+function schritt(k){ const jetzt=ROH.map((r,i)=>i<=k?FERTIG[i]:r), w=zahl(jetzt.join(' '));
+  const teil=(t,i)=>{ if(i>k) return `<span class="roh">${t}</span>`; if(i!==k) t=t.replace(/[{}]/g,'');
+    if(k&&i===k-1) t=k===5?t.replace('einer Checkliste','<span class="bezug">einer Checkliste</span>'):`<span class="bezug">${t}</span>`; return t; };
+  return '<div class="text">'+jetzt.map(teil).join(' ')+`</div><p class="laenge">${w} Wörter${k?', am Anfang waren es '+zahl(ROH.join(' ')):''}</p>`; }
+steps('trip','stage',[
+ ['c2','Rohtext',schritt(0)+'<p class="job">Alles richtig, alles doppelt.</p><p>Wie oft steht hier „zwei Berichte verloren gegangen“? Genau.</p>'],
+ ['c5','1 · dabei',schritt(1)+'<p class="job">bei dieser Sache</p><p>Der ganze erste Satz passt in ein Wort.</p>'],
+ ['c1','2 · dies',schritt(2)+'<p class="job">die ganze Aussage davor</p><p>Was hat niemand bemerkt? Dass zwei Berichte fehlen.</p>'],
+ ['c4','3 · dadurch',schritt(3)+'<p class="job">Das ist die Ursache.</p><p>Niemand hat es bemerkt, also fehlten am Montag die Zahlen.</p>'],
+ ['c3','4 · Problem',schritt(4)+'<p class="job">Ein neues Nomen fasst zusammen.</p><p>„Dieses Problem“ sagt auch: Das war nicht gut.</p>'],
+ ['c6','5 · Letztere',schritt(5)+'<p class="job">das Zweite von zweien</p><p>Eine Kopie und eine Checkliste. Fertig ist nur die Checkliste, und der Text ist fast halb so lang wie am Anfang.</p>']
+]);
+
 Aufwaermen('ausreisser','detektiv');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Der Hausmeister hat den Keller aufgeräumt. Dabei hat er mein altes Velo gefunden.“ Wann hat er es gefunden?',['beim Aufräumen','vor dem Aufräumen','lange danach'],0,'<b>Dabei</b> = bei dieser Sache, also während er aufgeräumt hat.'],
+ ['„Seit März fährt der Bus alle sieben Minuten. Dies freut viele im Quartier.“ Was freut die Leute?',['der neue Bus','der Monat März','dass er so oft fährt'],2,'<b>Dies</b> hält die ganze Aussage fest: Der Bus fährt alle sieben Minuten.'],
+ ['„Für das Fest fehlen noch ein Grill und Geschirr. Letzteres leiht uns die Schule.“ Was kommt aus der Schule?',['der Grill','das Geschirr','beides'],1,'Das Zweite von zweien, und es passt zu „das“ → <b>das Geschirr</b>.'],
+ ['Der erste Satz ist der Grund für den zweiten: „Unser Zug hatte vierzig Minuten Verspätung. ___ haben wir den Anschluss verpasst.“',['Dabei','Dadurch'],1,'Verspätung → Anschluss weg. Die Ursache zeigst du mit <b>dadurch</b>.'],
+ ['„Herr Wyss hat mit Herrn Huber telefoniert. Er kommt morgen vorbei.“ Was stimmt mit diesem Text nicht?',['Man weiß nicht, wer kommt.','„Er“ passt nicht zu Herrn Wyss.','Hier muss „dies“ stehen.'],0,'„Er“ passt zu beiden Männern. Schreib den Namen noch einmal: <b>Herr Huber</b> kommt morgen vorbei.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Meine Tochter backt gern. ___ singt sie laut. <span class="ctx">(gleichzeitig · beginnt mit „Da“)</span>','Dabei','Backen und singen, beides zusammen → <b>dabei</b>.'],
+ ['Ab Januar dürfen wir zwei Tage pro Woche zu Hause arbeiten. ___ freut vor allem die Eltern im Team. <span class="ctx">(die ganze Nachricht · ein Wort)</span>','Dies|Das','Die Eltern freut die ganze Nachricht → <b>dies</b>, im Gespräch „das“.'],
+ ['Der Lift ist schon wieder kaputt. ___ besteht seit zwei Wochen. <span class="ctx">(dieser / das Problem · zwei Wörter)</span>','Dieses Problem','Das Nomen „Problem“ packt den ganzen Satz in ein Wort → <b>dieses Problem</b>.'],
+ ['Die Stadt will das alte Schwimmbad schließen. Gegen ___ Plan sind viele Leute. <span class="ctx">(dieser · der Plan)</span>','diesen','Gegen + Akkusativ: der Plan → gegen <b>diesen</b> Plan.'],
+ ['Es gibt einen Kurs am Morgen und eine Gruppe am Abend. ___ passt mir besser. <span class="ctx">(die zweite Möglichkeit · ein Wort)</span>','Letztere','Das Zweite ist <b>die</b> Gruppe → <b>Letztere</b>, allein immer groß.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich habe einen neuen Bürostuhl gekauft. Es ist sehr bequem.',false,'<b>Falsch.</b> Du meinst ein einzelnes Nomen, den Stuhl: <b>Er</b> ist sehr bequem.'],
+ ['Die Sitzung dauerte drei Stunden. Dies hat niemandem gefallen.',true,'<b>Richtig.</b> „Dies“ hält die ganze Aussage fest: dass sie so lange gedauert hat.'],
+ ['Zum Essen gibt es Tee oder Wasser. Letzterer kostet nichts.',false,'<b>Falsch.</b> Das Zweite ist <b>das</b> Wasser: <b>Letzteres</b> kostet nichts.'],
+ ['Morgen kommt endlich mein Paket. Darauf warte ich seit drei Wochen.',true,'<b>Richtig.</b> Auch „darauf“ ist ein Haken: Ich warte <b>auf</b> das Paket.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
-schreib('schreiben',{auftrag:'<p>TODO</p>',ziel:100,anfang:['TODO'],pruefe:['TODO','TODO','TODO'],muster:'<p>TODO</p>'});
+ ['Du beginnst so: „In unserem Veloraum stehen zwölf alte Velos ohne Besitzer. ___ haben die anderen kaum noch Platz.“',['Dies','Dadurch','Letztere'],1,'Die alten Velos sind die Ursache → <b>dadurch</b>.']]);
+wr('partD',[
+ ['Der nächste Satz: „Einige stellen ihr Velo deshalb ins Treppenhaus. ___ Zustand ist gefährlich.“ <span class="ctx">(dieser · der Zustand)</span>','Dieser','Ein neues Nomen fasst zusammen, und „dieser“ passt sich an: der Zustand → <b>dieser</b> Zustand.']]);
+mc('partD',[
+ ['Jetzt kommt deine Lösung: „Wir möchten die alten Velos am 20. Mai verschenken.“ Welcher Satz schließt am besten an?',['Er kostet die Verwaltung nichts.','Der Veloraum hat auch ein Fenster.','Dieser Vorschlag kostet die Verwaltung nichts.'],2,'<b>Dieser Vorschlag</b> hält deinen ganzen Plan fest. Bei „er“ sucht der Leser vergeblich nach einem Nomen.']]);
+wr('partD',[
+ ['Und der Schluss: „Dafür brauchen wir Ihr Einverständnis und einen Aushang im Eingang. ___ schreiben wir gern selbst.“ <span class="ctx">(das Zweite · der Aushang · ein Wort)</span>','Letzteren|Diesen','Wen oder was schreiben wir? Den Aushang → <b>Letzteren</b>.']]);
+sprich('sprechen',{auftrag:'<p>Ein Kollege fragt am Montag: <b>„Und, wie war dein Wochenende?“</b> Du hast ein Regal aufgebaut, und nicht alles lief nach Plan.</p><p>Erzähl in fünf oder sechs Sätzen. Fang keine zwei Sätze mit „ich“ an, sondern halte fest, was du gerade gesagt hast: <b>das, dabei, dadurch, diese Idee …</b></p>',zeit:45,
+ hilfe:['Am Samstag habe ich …','Das hat … gedauert.','Dabei ist mir …','Dadurch konnte ich …','Diese Aktion …'],
+ muster:'Am Samstag habe ich endlich mein neues Regal aufgebaut. Das hat fast drei Stunden gedauert. Dabei ist mir ein Brett auf den Fuß gefallen, und dadurch konnte ich am Sonntag nicht wandern gehen. Diese Aktion wiederhole ich also nicht so schnell. Aber jetzt haben alle meine Bücher Platz, und darüber freue ich mich jeden Abend.',
+ achte:'Wie viele deiner Sätze beginnen mit etwas, das der andere schon weiß?'});
+schreib('schreiben',{auftrag:'<p>Euer Innenhof soll schöner werden. Schreib den Nachbarn eine kurze Mail. Das sind die Fakten, noch ganz ohne Haken:</p><ul><li>Der Innenhof steht seit Jahren leer.</li><li>Am 3. Mai gab es ein Treffen. Beim Treffen gab es zwei Ideen: ein Gemüsegarten und ein Spielplatz.</li><li>Für den Spielplatz gibt die Stadt vielleicht Geld.</li><li>Entscheiden wollt ihr zusammen: am 12. Mai um 19 Uhr im Hof.</li></ul><p>Mach daraus <b>einen Text</b>, etwa 90 Wörter.</p>',ziel:90,
+ anfang:['Liebe Nachbarinnen und Nachbarn, unser Innenhof …','Das finden …','Dabei sind …','Für Letzteren …','Diese Frage …'],
+ pruefe:['Fast jeder Satz hält etwas aus dem Satz davor fest.','„Dies“ oder „das“, „dabei“ und „dadurch“ kommen vor.','Einmal steht „dieser, diese, dieses“ mit einem neuen Nomen.','„Letzterer“ hat die richtige Endung und steht groß.','Bei jedem „er“, „sie“ und „es“ ist klar, wer oder was gemeint ist.'],
+ muster:'<p>Liebe Nachbarinnen und Nachbarn</p><p>Unser Innenhof steht seit Jahren leer. Das finden viele von uns schade. Am 3. Mai haben wir uns deshalb getroffen, und dabei sind zwei Ideen entstanden: ein Gemüsegarten und ein Spielplatz. Für Letzteren gibt die Stadt vielleicht Geld. Dadurch würde das Projekt für uns alle billiger.</p><p>Natürlich hat auch der Garten viele Freunde. Diese Frage möchten wir gemeinsam entscheiden, und zwar am 12. Mai um 19 Uhr im Hof. Bringt gern eine Skizze mit! Das macht die Diskussion einfacher.</p><p>Herzliche Grüße<br>Jonas Imhof</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

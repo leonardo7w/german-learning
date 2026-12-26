@@ -30,7 +30,8 @@ DECK({
       ['fuehrerausweis','der Führerausweis','driving licence','D: der Führerschein','Ich muss meinen Führerausweis umtauschen.'],
       ['vortritt','der Vortritt','right of way','D: die Vorfahrt','Das Tram hat fast immer Vortritt.'],
       ['parkieren','parkieren','to park','D: parken','Hier darf man nur eine Stunde parkieren.'],
-      ['busse','die Busse','fine (penalty)','D: das Bußgeld','Ich habe eine Busse bekommen.']
+      ['busse','die Busse','fine (penalty)','D: das Bußgeld','Ich habe eine Busse bekommen.'],
+      ['pneu','der Pneu','tyre','D: der Reifen','Im November wechsle ich die Pneus.']
     ]),
     ...S('Essen & Einkaufen',[
       ['poulet','das Poulet','chicken (meat)','D: das Hähnchen','Heute gibt es Poulet mit Reis.'],
@@ -46,7 +47,10 @@ DECK({
       ['nachtessen','das Nachtessen','dinner, evening meal','D: das Abendessen','Wir laden euch zum Nachtessen ein.'],
       ['apero','der Apéro','drinks reception','D: der Umtrunk','Nach der Sitzung gibt es einen Apéro.'],
       ['aktion','die Aktion','special offer','D: das Sonderangebot','Der Käse ist diese Woche in Aktion.'],
-      ['grillieren','grillieren','to barbecue','D: grillen','Am Samstag grillieren wir am See.']
+      ['grillieren','grillieren','to barbecue','D: grillen','Am Samstag grillieren wir am See.'],
+      ['morgenessen','das Morgenessen','breakfast','D: das Frühstück · gesprochen: Zmorge','Das Morgenessen gibt es ab sieben Uhr.'],
+      ['zvieri','das Zvieri','afternoon snack','Pause gegen vier Uhr','Zum Zvieri essen die Kinder einen Apfel.'],
+      ['reservation','die Reservation','reservation, booking','D: die Reservierung','Haben Sie eine Reservation?']
     ]),
     ...S('Wohnen',[
       ['zuegeln','zügeln','to move house','D: umziehen','Wir zügeln Ende März.'],
@@ -63,7 +67,9 @@ DECK({
       ['nebenkosten','die Nebenkosten','service charges, utilities','nur Plural','Sind die Nebenkosten inbegriffen?'],
       ['kuendigungsfrist','die Kündigungsfrist','notice period','bei Wohnungen meist drei Monate','Wie lang ist die Kündigungsfrist?'],
       ['nachmieter','der Nachmieter','next tenant','','Ich suche einen Nachmieter für meine Wohnung.'],
-      ['wohnungsabgabe','die Wohnungsabgabe','handover of the flat (when moving out)','D: die Wohnungsübergabe','Vor der Wohnungsabgabe muss man putzen.']
+      ['wohnungsabgabe','die Wohnungsabgabe','handover of the flat (when moving out)','D: die Wohnungsübergabe','Vor der Wohnungsabgabe muss man putzen.'],
+      ['duvet','das Duvet','duvet','D: die Bettdecke','Im Winter brauche ich ein warmes Duvet.'],
+      ['quartier','das Quartier','neighbourhood, district','D: das Stadtviertel, das Viertel','In unserem Quartier gibt es zwei Bäckereien.']
     ]),
     ...S('Behörden',[
       ['gemeinde','die Gemeinde','municipality','','Melden Sie sich bei Ihrer Gemeinde an.'],
@@ -76,7 +82,11 @@ DECK({
       ['abstimmung','die Abstimmung','popular vote, referendum','','Am Sonntag ist eine Abstimmung.'],
       ['bundesrat','der Bundesrat','Federal Council','die Schweizer Regierung · in D eine andere Institution!','Der Bundesrat hat sieben Mitglieder.'],
       ['spital','das Spital','hospital','D: das Krankenhaus','Sie arbeitet im Spital.'],
-      ['matura','die Matura','school-leaving exam','D: das Abitur','Nach der Matura hat sie Informatik studiert.']
+      ['matura','die Matura','school-leaving exam','D: das Abitur','Nach der Matura hat sie Informatik studiert.'],
+      ['zivilstand','der Zivilstand','marital status','D: der Familienstand','Unter „Zivilstand“ schreibt man zum Beispiel „ledig“.'],
+      ['einsprache','die Einsprache','objection, appeal','D: der Einspruch','Gegen die Busse kann man Einsprache erheben.'],
+      ['identitaetskarte','die Identitätskarte','ID card','D: der Personalausweis · kurz: die ID','Für Reisen in Europa reicht die Identitätskarte.'],
+      ['primarschule','die Primarschule','primary school','D: die Grundschule','Unsere Tochter geht in die Primarschule.']
     ]),
     ...S('Geld & Versicherung',[
       ['krankenkasse','die Krankenkasse','health insurer','','Welche Krankenkasse hast du?'],
@@ -106,7 +116,13 @@ DECK({
       ['couvert','das Couvert','envelope','D: der Briefumschlag','Legen Sie das Formular in das Couvert.'],
       ['innert','innert','within (a period of time)','D: innerhalb von · + Dat oder Gen','Bitte zahlen Sie innert 30 Tagen.'],
       ['allfaellig','allfällig','possible, any (that may arise)','D: etwaig, eventuell','Allfällige Fragen beantworten wir gern.'],
-      ['speditiv','speditiv','swift, efficient','D: zügig','Danke für die speditive Antwort.']
+      ['speditiv','speditiv','swift, efficient','D: zügig','Danke für die speditive Antwort.'],
+      ['pendenz','die Pendenz','pending item, open task','D: die unerledigte Aufgabe','Vor den Ferien erledige ich noch alle Pendenzen.'],
+      ['absenz','die Absenz','absence','D: die Abwesenheit','Melden Sie Ihre Absenz bitte vor acht Uhr.'],
+      ['pressieren','pressieren','to be urgent','D: eilig sein, eilen','Es pressiert nicht, morgen reicht auch.'],
+      ['bis-anhin','bis anhin','so far, until now','D: bisher','Bis anhin hat das gut funktioniert.'],
+      ['vorgaengig','vorgängig','beforehand, in advance','D: vorher, im Voraus','Bitte melden Sie sich vorgängig an.'],
+      ['detailhandel','der Detailhandel','retail trade','D: der Einzelhandel','Sie macht eine Lehre im Detailhandel.']
     ]),
     ...S('Menschen & Alltag',[
       ['gruezi','Grüezi','hello (formal)','D: Guten Tag','Grüezi, was darf es sein?'],

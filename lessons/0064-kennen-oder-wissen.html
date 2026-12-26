@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+  .ue{display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline; margin:0 0 10px;}
+  .ue i{color:var(--muted);} .ue span{font-size:.8rem; font-weight:800; color:var(--muted);} .ue .s{margin:0;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +18,99 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 64 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 64 · Wortwahl</div>
+  <h1>Kennst du das, oder weißt du es?</h1>
+  <p class="lead">Das Englische sagt <i lang="en">I know</i> zu einer Stadt, zu einer Antwort und zu einer Sprache. Das Deutsche hat dafür drei Verben: <span class="de">kennen</span>, <span class="de">wissen</span> und <span class="de">können</span>. Zum Glück hilft eine einzige Frage.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Neuer Job, neue Stadt: Du sagst, wen du schon kennst und was du noch nicht weißt, wo du umsteigst und wofür du zu viel Geld ausgibst. Danach übersetzt du solche Verben nicht mehr aus dem Englischen, sondern wählst sofort das richtige. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Schau, was danach kommt</h2>
+    <p>Sechsmal steht im Englischen dasselbe Verb. Tippe die Knöpfe der Reihe nach an und achte auf den Teil nach dem Verb.</p>
+    <div class="trip" id="trip" role="group" aria-label="Was kommt nach dem Verb?"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Frag: Was kommt danach?</b><br>Person, Ort oder Ding → <b>kennen</b><br>„das“ oder ein ganzer Satz → <b>wissen</b><br>etwas, was man lernt → <b>können</b></div>
+    <p class="en">Kurze Informationen gehen mit beiden Verben: Ich <b>weiß</b> seinen Namen. Ich <b>kenne</b> seinen Namen. Genauso: den Weg, die Adresse, die Antwort. Aber vor einem ganzen Satz mit „dass“, „ob“, „wo“ oder „wie“ steht <b>wissen</b>, nicht „kennen“.</p>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Vier weitere Verben, dieselbe Frage</h2>
+
+    <h3>1. <i lang="en">change</i>: Ist es noch dasselbe Ding?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">ÄNDERN</span><p class="s">Wir <mark>ändern</mark> den Vertrag.</p><p class="en">Es ist noch derselbe Vertrag, aber ein paar Sätze sind anders.</p></div>
+      <div class="c2"><span class="pill">WECHSELN</span><p class="s">Wir <mark>wechseln</mark> den Anbieter.</p><p class="en">Der alte ist weg, ein neuer kommt.</p></div>
+    </div>
+    <p class="en">Dazu gehören noch zwei: Ich gebe dir etwas und bekomme deins → <b>tauschen</b>: Wir tauschen die Plätze. Aus dem Zug in einen anderen → <b>umsteigen</b>: Ich steige in Olten um.</p>
+
+    <h3>2. <i lang="en">spend</i>: Zeit oder Geld?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">ZEIT</span><p class="s">Ich <mark>verbringe</mark> den Sonntag am See.</p><p class="en">den Abend, die Ferien, viel Zeit verbringen</p></div>
+      <div class="c4"><span class="pill">GELD</span><p class="s">Ich <mark>gebe</mark> am See viel Geld <mark>aus</mark>.</p><p class="en">Trennbar: Ich habe zu viel ausgegeben.</p></div>
+    </div>
+
+    <h3>3. <i lang="en">leave</i>: Wer geht weg, und wer bleibt da?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">VERLASSEN</span><p class="s">Ich <mark>verlasse</mark> das Büro um sechs.</p><p class="en">Ich gehe weg. Der Ort oder die Person muss dabeistehen.</p></div>
+      <div class="c6"><span class="pill">LASSEN</span><p class="s">Ich <mark>lasse</mark> den Laptop im Büro.</p><p class="en">Der Laptop bleibt dort, ich nehme ihn nicht mit.</p></div>
+    </div>
+    <p class="en">Ohne Ort und ohne Person geht „verlassen“ nicht. Dann sagst du: Ich <b>gehe</b> jetzt. Der Zug <b>fährt</b> gleich <b>ab</b>.</p>
+
+    <h3>4. <i lang="en">mean</i>: Mensch oder Wort?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">MEINEN</span><p class="s">Was <mark>meinst</mark> du damit?</p><p class="en">Ein Mensch will etwas sagen.</p></div>
+      <div class="c5"><span class="pill">BEDEUTEN, HEISSEN</span><p class="s">Was <mark>bedeutet</mark> „fristlos“?</p><p class="en">Ein Wort oder ein Zeichen hat eine Bedeutung.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Alles auf einen Blick</h2>
+    <table>
+      <tr><th>Was kommt danach?</th><th>Verb</th><th>Beispiel</th></tr>
+      <tr><th colspan="3"><i lang="en">know</i></th></tr>
+      <tr class="c1"><td>Person, Ort, Ding</td><td><mark>kennen</mark></td><td>Kennst du Winterthur?</td></tr>
+      <tr class="c1"><td>„das“, ein ganzer Satz</td><td><mark>wissen</mark></td><td>Ich weiß, wo das ist.</td></tr>
+      <tr class="c1"><td>Sprache, Tätigkeit</td><td><mark>können</mark></td><td>Sie kann Polnisch.</td></tr>
+      <tr><th colspan="3"><i lang="en">change</i></th></tr>
+      <tr class="c2"><td>dasselbe Ding, nur anders</td><td><mark>ändern</mark></td><td>den Text, den Plan ändern</td></tr>
+      <tr class="c2"><td>ein anderes statt des alten</td><td><mark>wechseln</mark></td><td>die Stelle, das Thema wechseln</td></tr>
+      <tr class="c2"><td>du gibst, und du bekommst</td><td><mark>tauschen</mark></td><td>den Dienst tauschen</td></tr>
+      <tr class="c2"><td>Zug, Tram, Bus</td><td><mark>umsteigen</mark></td><td>am Hauptbahnhof umsteigen</td></tr>
+      <tr><th colspan="3"><i lang="en">think</i></th></tr>
+      <tr class="c3"><td>ein Urteil mit Adjektiv</td><td><mark>finden</mark></td><td>Ich finde die Idee gut.</td></tr>
+      <tr class="c3"><td>Ich bin nicht ganz sicher.</td><td><mark>glauben, denken</mark></td><td>Ich glaube, dass es klappt.</td></tr>
+    </table>
+    <div class="tip"><b>Lern das Verb mit seinem Partner:</b> nicht nur „ausgeben“, sondern „Geld ausgeben“, nicht nur „wechseln“, sondern „das Thema wechseln“. Dann brauchst du das Englische gar nicht mehr.</div>
+    <div class="tip" style="margin-top:10px"><b>„Das kenne ich“ gibt es auch:</b> Du erzählst von deinem Ärger mit der Heizung, und deine Kollegin sagt: „Das kenne ich!“ Sie hat das selbst schon erlebt.
+      „Das weiß ich“ heißt: Diese Information habe ich schon.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welches Verb passt?</h2>
+    <p>Lies den ganzen Satz. Was kommt nach dem Verb?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das deutsche Verb</h2>
+    <p>In Klammern steht das englische Verb. Achte auf die Form.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Die erste Woche von Davide</h2>
+    <p>Davide ist neu im Team und sitzt dir gegenüber. Es ist Donnerstag, kurz nach der Mittagspause.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +122,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Sag mir zehn englische Sätze mit <i lang="en">know</i>, <i lang="en">change</i> und <i lang="en">leave</i>. Ich sage sie auf Deutsch.“</li>
+      <li>„Frag mich, wen und was ich in Zürich schon kenne und was ich noch nicht weiß.“</li>
+      <li>„Welche anderen englischen Verben haben im Deutschen zwei oder drei Übersetzungen, zum Beispiel <i lang="en">put</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +141,25 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0065-ort-platz-stelle.html">Ort, Platz, Stelle →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0064-kennen-oder-wissen-cheatsheet.html">Spickzettel: kennen oder wissen?</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0064-kennen-oder-wissen-cheatsheet.html">Spickzettel: kennen oder wissen?</a> ·
+    <a href="0035-reflexive-verben.html">sich ändern, sich verlassen auf</a> ·
+    <a href="0028-weil-dass-ob.html">weil, dass, ob</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/verbliste/wissen/">Deutsche Grammatik 2.0 — wissen: Formen und Gebrauch</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/kennen">Duden — kennen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/wissen">Duden — wissen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/koennen">Duden — können</a> ·
+    <a href="https://www.duden.de/rechtschreibung/aendern">Duden — ändern</a> ·
+    <a href="https://www.duden.de/rechtschreibung/wechseln">Duden — wechseln</a> ·
+    <a href="https://www.duden.de/rechtschreibung/tauschen">Duden — tauschen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/umsteigen">Duden — umsteigen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/verlassen_vertrauen_weggehen_trennen">Duden — verlassen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/lassen">Duden — lassen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/verbringen">Duden — verbringen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/meinen">Duden — meinen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/finden">Duden — finden</a>.
     <br>Lektion 0064 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +170,54 @@
 <script>
 Aufwaermen('bild','tempo');
 
+// Ein englisches Verb, drei deutsche: oben Englisch, darunter Deutsch
+const ue=(en,de,was,mehr)=>`<div class="ue"><span>EN</span><i lang="en">${en}</i><span>DE</span><p class="s">${de}</p></div><p class="job">${was}</p><p>${mehr}</p>`;
+steps('trip','stage',[
+ ['c1','eine Person',ue('I know Samira.','Ich {kenne} Samira.','Eine Person → kennen','Wir haben schon zusammen gearbeitet. Auch „nur vom Sehen“ kann man jemanden kennen.')],
+ ['c1','ein Ort',ue('I know Zurich.','Ich {kenne} Zürich.','Ein Ort → kennen','Ich war schon oft dort. Genauso: das Restaurant, das Buch, das Problem.')],
+ ['c2','„das“',ue('I know that.','Das {weiß} ich.','Eine Information, kurz „das“ → wissen','„Der Lift ist kaputt.“ – „Das weiß ich.“ Auch: Ich weiß es. Ich weiß nichts. Ich weiß viel.')],
+ ['c2','ein Satz',ue('I know where she works.','Ich {weiß}, wo sie arbeitet.','Nach dem Komma kommt ein ganzer Satz → wissen','Ich weiß, dass … · Ich weiß nicht, ob … · Weißt du, wann …?')],
+ ['c4','eine Sprache',ue('I know Polish.','Ich {kann} Polnisch.','Eine Sprache → können','Man hat sie gelernt. Ganz ohne zweites Verb: Ich kann Polnisch, ein bisschen Deutsch und kein Italienisch.')],
+ ['c4','eine Tätigkeit',ue('I know how to swim.','Ich {kann} schwimmen.','Etwas tun → können','Das englische „how to“ fällt weg: Kannst du Klavier spielen? Kannst du die Heizung einstellen?')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„___ du Samira aus der Buchhaltung? Sie fängt heute bei uns an.“',['Weißt','Kennst','Kannst'],1,'Samira ist eine Person → <b>kennen</b>. Nach „weißt du“ käme ein ganzer Satz: Weißt du, <b>wo</b> Samira arbeitet?'],
+ ['Am Bahnhof fragst du eine Frau: „Entschuldigung, ___ Sie, wann der nächste Zug nach Winterthur fährt?“',['können','kennen','wissen'],2,'Nach dem Komma kommt ein ganzer Satz mit „wann“ → <b>wissen</b>.'],
+ ['Dein Internet ist langsam und teuer. Du sagst: „Ich möchte den Anbieter ___.“',['wechseln','ändern','umsteigen'],0,'Die alte Firma geht, eine neue kommt → <b>wechseln</b>. „Ändern“ hieße: Die Firma bleibt, aber du machst sie anders. „Umsteigen“ hat keinen Akkusativ.'],
+ ['„Wie waren deine Ferien?“ – „Schön! Wir haben zwei Wochen im Tessin ___.“',['ausgegeben','verbracht','gespendet'],1,'Zwei Wochen sind Zeit → <b>verbringen</b>. „Ausgeben“ passt zu Geld. „Spenden“ klingt nur wie das englische Wort. Es heißt: Geld für einen guten Zweck geben.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Wann ___ du normalerweise das Büro?“ <span class="ctx">(<i lang="en">leave</i>)</span>','verlässt','Du gehst von einem Ort weg, und der Ort steht im Satz → <b>verlassen</b>: ich verlasse, du verl<b>ä</b>sst.'],
+ ['„Ich habe das Auto heute zu Hause ___ und bin mit dem Zug gekommen.“ <span class="ctx">(<i lang="en">leave</i> · Partizip II)</span>','gelassen|stehen lassen|stehen gelassen|stehenlassen|stehengelassen','Das Auto bleibt zu Hause → <b>lassen</b>, hat gelassen. Oft sagt man auch „stehen lassen“.'],
+ ['„Gibt es eine direkte Verbindung nach Chur?“ – „Nein, Sie müssen in Zürich ___.“ <span class="ctx">(<i lang="en">change</i>)</span>','umsteigen','Von einem Zug in den anderen → <b>umsteigen</b>. „Wechseln“ braucht ein Objekt: den Zug wechseln.'],
+ ['„Was ___ dieses Zeichen auf der Waschmaschine?“ <span class="ctx">(<i lang="en">mean</i>)</span>','bedeutet|heißt','Ein Zeichen → <b>bedeuten</b>. „Heißen“ geht hier auch. „Meinen“ passt nur zu Menschen.'],
+ ['„Ich ___ leider kein Italienisch. Können wir Deutsch sprechen?“ <span class="ctx">(<i lang="en">know</i>)</span>','kann','Eine Sprache hat man gelernt → <b>können</b>.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich weiß Basel sehr gut, denn ich habe dort studiert.',false,'<b>Falsch.</b> Basel ist ein Ort → Ich <b>kenne</b> Basel sehr gut.'],
+ ['Weißt du den Weg zum Bahnhof?',true,'<b>Richtig.</b> Kurze Informationen wie der Weg, der Name oder die Adresse gehen mit „wissen“. „Kennst du den Weg?“ ist auch richtig.'],
+ ['Kennst du, ob die Post heute offen ist?',false,'<b>Falsch.</b> Ein ganzer Satz mit „ob“ → <b>Weißt</b> du, ob die Post heute offen ist?'],
+ ['Schnell, der Zug verlässt in zwei Minuten!',false,'<b>Falsch.</b> „Verlassen“ braucht einen Ort: Der Zug verlässt <b>den Bahnhof</b>. Ohne Ort: Der Zug <b>fährt</b> in zwei Minuten <b>ab</b>.'],
+ ['Der Text war zu lang, deshalb haben wir ihn geändert.',true,'<b>Richtig.</b> Es ist noch derselbe Text, aber er sieht anders aus → <b>ändern</b>.']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Davide sitzt am Fenster, und die Sonne scheint auf seinen Bildschirm. Du sitzt gern in der Sonne und fragst: „Wollen wir die Plätze ___?“',['ändern','umsteigen','tauschen'],2,'Du bekommst seinen Platz und er deinen → <b>tauschen</b>. „Die Plätze wechseln“ hörst du auch.'],
+ ['Eine Kollegin schreibt: „Bitte bald erledigen.“ Davide fragt sie: „Was ___ du mit ‚bald‘? Heute oder nächste Woche?“',['meinst','bedeutest','heißt'],0,'Er fragt einen Menschen, was er sagen will → <b>meinen</b>.'],
+ ['Du bist neugierig und fragst Davide: „Und, wie ___ du unser Büro?“',['denkst','findest','weißt'],1,'Du möchtest ein Urteil hören: gut, schön, zu laut → <b>finden</b>. Mit „denken“ fragt man: Was denkst du über das Büro?']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['Feierabend. Davide: „Kommst du mit ins Kino? Ich ___ den Film zwar schon, aber er ist sehr gut.“ <span class="ctx">(<i lang="en">know</i>)</span>','kenne','Der Film ist ein Ding, und Davide hat ihn schon gesehen → <b>kennen</b>.'],
+ ['Du: „Heute leider nicht. Meine Schwester ist da, und ich möchte den Abend mit ihr ___.“ <span class="ctx">(<i lang="en">spend</i>)</span>','verbringen','Der Abend ist Zeit → <b>verbringen</b>.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Eine Bekannte zieht bald nach Zürich und ruft dich an. Erzähl ihr von deinem Anfang hier: Wen hast du <b>gekannt</b>? Was hast du noch nicht <b>gewusst</b>? Wofür <b>gibst</b> du am meisten <b>aus</b>, und wo <b>verbringst</b> du gern deine Zeit?</p>',zeit:45,
+ hilfe:['Am Anfang habe ich hier … gekannt.','Ich wusste nicht, dass / wo / wie …','Am meisten gebe ich für … aus.','Am Wochenende verbringe ich …'],
+ muster:'Am Anfang habe ich hier fast niemanden gekannt. Ich wusste nicht einmal, dass die meisten Läden am Sonntag zu sind. Heute kenne ich viele Leute, vor allem aus dem Sport. Am meisten gebe ich für die Miete aus, das weißt du sicher schon. Aber dafür verbringe ich im Sommer fast jeden Abend am See. Und wenn du eine Frage hast, dann ruf einfach an!',
+ achte:'Steht nach „kennen“ eine Person, ein Ort oder ein Ding, und nach „wissen“ ein Satz?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

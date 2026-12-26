@@ -76,6 +76,7 @@ const other=quellen.filter(q=>!/^(lektion|uebung):/.test(q));
 if(other.length){ H('Warm-ups, cards and games'); table(['Source','Right','Last 12','Detail','Last'],other.map(q=>{ const v=hist(q), t=totals(v); return [where(q),t.r+'/'+t.n+' ('+pct(t.r,t.n)+')',last(v),subs(v),since(v.zu)]; })); }
 const decks=Object.keys(S.SPIELE).filter(q=>get('deutschgame:'+q.split(':')[1])&&q.startsWith('karten:')).map(q=>{ const id=q.split(':')[1], b=get('deutschgame:'+id), due=get('deutschgame:'+id+':due')||{}, c=Object.keys(b); return [S.SPIELE[q][0],c.length,c.filter(i=>b[i]>=4).length,c.filter(i=>b[i]===1).length,c.filter(i=>(due[i]||'')<=today).length]; }).filter(r=>r[1]);
 if(decks.length){ P('','Card boxes (4 and 5 = mastered, 1 = last answer wrong):',''); table(['Deck','Seen','Mastered','Box 1','Due'],decks); }
+{ const b=get('deutschgame:reden')||{}, z=get('deutschgame:reden:zeit')||{}, c=Object.keys(b); if(c.length||+z.n) P('','Speaking game „Redezeit“ (own verdict, nobody grades): '+(+z.n||0)+' talks, '+Math.round((+z.s||0)/60)+' minutes; went well: '+c.filter(i=>b[i]>=5).length+', to repeat: '+(c.filter(i=>b[i]<5).join(', ')||'none')+' (ids in games/data/reden.js).'); }
 
 /* ---- which case was taken for which ----
    Only what the form says. FORM = forms with one possible case. OFFEN = forms that fit two cases (den: accusative singular or dative plural; der, die, das, ihr …):

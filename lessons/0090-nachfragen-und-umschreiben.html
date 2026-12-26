@@ -3,66 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 90 — Nachfragen</title>
+<title>Lektion 90 — Nachfragen und umschreiben: Das Ding, mit dem man …</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+/* Aus zehn Dingen wird eins */
+.dinge{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:0 0 12px;}
+.dinge i{font-style:normal; font-size:1.6rem; line-height:1.5; text-align:center; border-radius:10px; background:var(--field,#fff); border:1px solid var(--line);}
+.dinge i.weg{opacity:.16; filter:grayscale(1);}
+.dinge i.da{border:2px solid var(--c);}
+.raten{display:flex; justify-content:center; gap:16px; margin:12px 0; font-size:2.6rem; line-height:1.3;}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 90 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 90 · Sprechen im Alltag</div>
+  <h1>Das Ding, mit dem man …</h1>
+  <p class="lead">Mitten im Satz ist das Wort weg. Das passiert auch Leuten, die seit ihrer Geburt Deutsch sprechen. Der Unterschied: Sie <span class="de">reden einfach
+  weiter</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Dir fehlt ein Wort, du hast etwas nicht verstanden, oder du hast dich versprochen: Du bleibst trotzdem auf Deutsch und im Gespräch. Etwa 25 Minuten.
+      Am Ende sprichst du selbst.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Sag, was du weißt</h2>
+    <p>Im Baumarkt. Du brauchst ein Werkzeug, aber das Wort fällt dir nicht ein. Jedes Stück deiner Beschreibung lässt falsche Dinge verschwinden:</p>
+    <div class="trip" id="trip" role="group" aria-label="Stück der Beschreibung wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Sag, was du <b>weißt</b>. Frag nach dem, was <b>fehlt</b>.</div>
+    <p class="en">Das hilft bei einem Wort, das dir fehlt, und genauso bei einem Satz, den du nur halb verstanden hast.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Umschreiben: Was ist es, was macht man damit, wo ist es?</h2>
+    <table>
+      <tr><th>Baustein</th><th>Beispiel</th></tr>
+      <tr class="c1"><td><mark>so ein Ding, mit dem man …</mark></td><td>so ein Ding, mit dem man Löcher ins Papier macht</td></tr>
+      <tr class="c2"><td><mark>etwas zum …</mark></td><td>etwas zum Kleben</td></tr>
+      <tr class="c5"><td><mark>eine Art …</mark></td><td>eine Art Schrank, aber für Lebensmittel</td></tr>
+      <tr class="c3"><td><mark>so etwas wie …</mark></td><td>so etwas wie eine Jacke, nur ohne Ärmel</td></tr>
+      <tr class="c4"><td><mark>der Raum, in dem …</mark></td><td>der Raum, in dem man die Wäsche wäscht</td></tr>
+      <tr class="c6"><td><mark>das Gegenteil von …</mark></td><td>das Gegenteil von „mutig“</td></tr>
+    </table>
+    <div class="tip"><b>Der Trick mit „Ding“:</b> Ohne das Wort kennst du oft auch das Genus nicht. Macht nichts: „das Ding“ ist neutral, also <b>das Ding, mit dem</b> man …,
+      <b>das Ding, in dem</b> man … Mit anderen Nomen ändert es sich: <b>die</b> Maschine, mit <b>der</b> man … Mehr dazu in <a href="0031-relativsaetze.html">Relativsätze</a>.</div>
+    <div class="tip" style="margin-top:10px"><b>Kommst du nicht auf das Wort?</b> Sag es: „Mir fällt das Wort gerade nicht ein.“ Oder: „Es liegt mir auf der Zunge.“ Dann hilft man dir gern.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Drei Stellen, an denen man leicht hängen bleibt</h2>
+    <h3>1. Nicht gehört oder nicht verstanden?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">DER TON FEHLT</span><p class="s">Das habe ich <mark>akustisch</mark> nicht verstanden. Neben dem …?</p><p class="en">Du bekommst dieselben Wörter noch einmal, nur deutlicher.</p></div>
+      <div class="c5"><span class="pill">DER SINN FEHLT</span><p class="s">Was <mark>meinen Sie mit</mark> „agil“? Was <mark>verstehen Sie unter</mark> „bald“?</p><p class="en">Du hast alles gehört. Jetzt bekommst du eine Erklärung.</p></div>
+    </div>
+    <h3>2. Versprochen oder zu ungenau?</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">DAS WAR FALSCH</span><p class="s">Am Dienstag, <mark>nein, Entschuldigung,</mark> am Mittwoch.</p><p class="en">Auch gut: „Ich meine: am Mittwoch.“ Kurz korrigieren und weiterreden.</p></div>
+      <div class="c1"><span class="pill">DAS GEHT GENAUER</span><p class="s">Am Nachmittag, <mark>genauer gesagt</mark> um drei.</p><p class="en">Das Erste war nicht falsch. „Besser gesagt“ passt, wenn du ein treffenderes Wort gefunden hast.</p></div>
+    </div>
+    <h3>3. Zeit gewinnen und dranbleiben</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">DU SUCHST NOCH</span><p class="s"><mark>Moment,</mark> wie sagt man …?</p><p class="en">Wer still ist, wird schnell unterbrochen. Wer laut sucht, bekommt Zeit.</p></div>
+      <div class="c4"><span class="pill">JEMAND UNTERBRICHT</span><p class="s"><mark>Einen Moment noch,</mark> ich bin gleich fertig.</p><p class="en">Freundlich und klar. „Lassen Sie mich bitte aussprechen!“ ist viel strenger.</p></div>
+    </div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Was hilft jetzt weiter?</h2>
+    <p>Rate Wörter, und wähle den Satz, mit dem das Gespräch weitergeht.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Stück</h2>
+    <p>Kleine Wörter, große Hilfe: Diese Sätze brauchst du jede Woche.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Noch zehn Minuten bis zum Meeting</h2>
+    <p>Wähle immer deinen nächsten Satz und sprich ihn laut. Herr Meili vom Empfang hilft gern, wenn er weiß, was du suchst. Hier gibt es keine Punkte.</p>
+    <div id="dialog"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">E</span>Szene: Das Meeting vor den Ferien</h2>
+    <p>Alle reden schnell, denn morgen ist Ferienbeginn. Du hast noch Fragen.</p>
     <div id="partD"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">E</span>Sprich selbst</h2>
+    <h2><span class="n">F</span>Sprich selbst: Sag das Wort nicht!</h2>
     <div id="sprechen"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">G</span>Sprich selbst: Halb verstanden</h2>
+    <div id="sprechen2"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">H</span>Sprich selbst: Ups, falsch gesagt</h2>
+    <div id="sprechen3"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Beschreib mir fünf Dinge aus der Küche, ohne das Wort zu sagen. Ich rate. Danach tauschen wir.“</li>
+      <li>„Sag mir einen Satz, in dem ein wichtiges Stück fehlt. Ich frage genau nach.“</li>
+      <li>„Ich erkläre dir jetzt meine Arbeit. Unterbrich mich dabei zweimal!“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +140,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=nachfrage" class="los">🎯 Wie heißt das Ding? →</a>
+    <p class="auch">Passt auch: <a href="../games/reden.html">Redezeit</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +148,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0091-laden-restaurant-schalter.html">Laden, Restaurant, Schalter →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0090-nachfragen-und-umschreiben-cheatsheet.html">Spickzettel: Nachfragen</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0090-nachfragen-und-umschreiben-cheatsheet.html">Spickzettel: Nachfragen</a> ·
+    <a href="0031-relativsaetze.html">Relativsätze</a> ·
+    <a href="0098-praesentieren-und-diskutieren.html">Präsentieren &amp; diskutieren</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-diskussion-c1.pdf">wirtschaftsdeutsch.de — Redemittel: Diskussion (PDF)</a> (nachfragen, sich korrigieren, weitersprechen)</p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://grammis.ids-mannheim.de/progr@mm/6822">grammis — Zweck: zu, für</a> ·
+    <a href="https://grammis.ids-mannheim.de/progr@mm/6823">grammis — Mittel: mit</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Art">Duden — eine Art …</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Zunge">Duden — auf der Zunge liegen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/beziehungsweise">Duden — genauer gesagt, besser gesagt</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Ding_Gegenstand">Duden — Ding</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Schraubenzieher">Duden — Schraubenzieher</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Frist">Duden — Frist</a>.
     <br>Lektion 0090 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +173,127 @@
 <script>
 Aufwaermen('detektiv','kette');
 
+/* Gespräch mit Weichen: Du wählst deinen nächsten Satz, die andere Person reagiert darauf. Zählt nicht zu den Punkten. Braucht sprechen.js (🔊).
+     gespraech(id,{wer:['👩','Nuria'],los:'Gespräch beginnen',ohr:true,start:'a',teile:{
+       a:['*Regie* Satz der anderen Person',[['dein Satz',2,'Kommentar','b'],…]],   2 passt genau · 1 geht auch · 0 holpert · 'b' = nächster Teil
+       ende:['letzter Satz']}})                                                    ohr: der Text ist erst verdeckt, man hört nur (mit deutscher Stimme)
+   Dieser Block steht gleich in den Lektionen Erzählen, Small Talk, Telefonieren, Nachfragen und gehört später nach assets/. */
+function gespraech(id,o){
+  const box=$(id), el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; if(t==='button') e.type='button'; return e; };
+  if(!gespraech.css) document.head.append(gespraech.css=el('style','',`
+.gs{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
+.gs-z{display:flex;gap:8px;align-items:flex-start;max-width:96%} .gs-z>i{flex:none;font-style:normal;font-size:1.5rem;line-height:1.35}
+.gs-b{min-width:0;padding:7px 13px 10px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--soft,#f3f5fb)} .gs-b b{display:block;font-size:.82rem;color:var(--accent)} .gs-b span{display:block;margin-bottom:7px}
+.stumm .gs-b span{margin-bottom:0} .gs-zu span{filter:blur(6px);user-select:none} .gs-b button{margin-right:7px}
+.gs-auf{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;padding:5px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
+.gs-du{align-self:flex-end;max-width:90%;padding:8px 13px;border:1px solid var(--info-line,#cfe0ff);border-radius:14px 4px 14px 14px;background:var(--info,#eaf2ff);font-weight:600;scroll-margin-top:52px}
+.gs-k{align-self:flex-end;max-width:90%;margin:-3px 0 5px;font-size:.92rem;color:var(--good)} .gs-k1{color:var(--tip-ink,#7a5b00)} .gs-k0{color:var(--bad)}
+.gs-regie{margin:2px 0;color:var(--muted);font-style:italic} .gs-w p{margin:2px 0 0;font-size:.9rem;font-weight:700;color:var(--muted)} .gs-w button.opt{font-weight:600}
+.gs-los{align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);cursor:pointer}
+.gs-ende{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--good-bg);color:var(--good-ink,#155e34)}`));
+  box.classList.add('gs'); box.setAttribute('role','log'); let gut, alle;
+  const knopf=(text,k)=>{ const b=el('button','gs-los',text); b.onclick=()=>{ gut=alle=0; box.innerHTML=''; teil(k); }; box.append(b); };
+  function teil(k){
+    const [satz,wahl]=o.teile[k], [,regie,text]=satz.match(/^(?:\*(.+?)\*)?\s*([^]*)$/);
+    if(regie) box.append(el('p','gs-regie',regie));
+    if(text){
+      const zu=o.ohr&&kannSagen(), z=el('div','gs-z'), b=el('div','gs-b'+(zu?' gs-zu':''),'<b>'+o.wer[1]+'</b><span>'+text+'</span>'), v=el('button','','Hören'); v.dataset.sag=text; b.append(v);
+      if(zu){ const a=el('button','gs-auf','Text zeigen'); a.onclick=()=>{ b.classList.remove('gs-zu'); a.remove(); }; b.append(a); sag(text); }
+      z.append(el('i','emo',o.wer[0]),b); box.append(z);
+    }
+    if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
+    const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
+    wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
+      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
+        du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
+      w.append(b); });
+    box.append(w);
+  }
+  knopf(o.los,o.start||'a');
+}
+
+// Zehn Dinge: n = wie viele noch möglich sind
+const DINGE=[['🪛',3],['🧹',0],['🔨',1],['☂️',0],['🔧',2],['🪣',0],['🧯',0],['🪚',1],['🔦',0],['🕯️',0]],
+ dinge=(n,was)=>'<div class="dinge" role="img" aria-label="'+was+'">'+DINGE.map(([d,s])=>'<i class="emo '+(s>=n?'da':'weg')+'">'+d+'</i>').join('')+'</div>';
+steps('trip','stage',[
+ ['c1','Was ist es?',dinge(1,'Vier von zehn Dingen bleiben übrig: Schraubenzieher, Hammer, Schraubenschlüssel, Säge.')+'<p class="s">„Ich suche so {ein Werkzeug} …“</p><p class="job">Sechs Dinge sind weg. Kennst du das Oberwort nicht? Dann sag „so ein Ding“.</p>'],
+ ['c2','Wozu?',dinge(2,'Zwei Dinge bleiben übrig: Schraubenzieher und Schraubenschlüssel.')+'<p class="s">„…, {mit dem man} Schrauben festmacht.“</p><p class="job">Das ist meistens das wichtigste Stück. Jetzt sind es nur noch zwei.</p>'],
+ ['c5','Wie oder wo?',dinge(3,'Ein Ding bleibt übrig: der Schraubenzieher.')+'<p class="s">„{Es ist lang und dünn} und hat einen Griff.“</p><p class="job">„Ach, einen Schraubenzieher!“ – „Genau, einen Schraubenzieher!“</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Das ist so ein Ding aus Holz oder Plastik, auf das man eine Jacke hängt. Man braucht es im Schrank.“ Was ist es?',['die Wäscheklammer','der Kleiderbügel','die Garderobe'],1,'<b>der Kleiderbügel</b>. Die Garderobe steht meistens im Flur, und mit Wäscheklammern hängt man nasse Wäsche auf.'],
+ ['Im Laden fehlt dir das Wort „Glühbirne“. Mit welchem Satz findet die Verkäuferin sie am schnellsten?',['Ich suche das Ding, das bei mir zu Hause gestern kaputtgegangen ist.','Ich suche so ein Ding aus Glas, das ich schon oft gekauft habe.','Ich suche das Ding, das man in eine Lampe dreht, damit sie leuchtet.'],2,'<b>Wozu?</b> ist das wichtigste Stück. Was gestern passiert ist oder wie oft du es kaufst, hilft der Verkäuferin nicht.'],
+ ['Im Meeting sagt Tom ganz deutlich: „Das machen wir dann agil.“ Du weißt nicht, was er damit genau will.',['Was meinst du hier mit „agil“?','Das habe ich akustisch nicht verstanden.','Kannst du bitte etwas lauter sprechen?'],0,'Der Ton war gut, der <b>Sinn</b> fehlt. Bei den anderen Sätzen sagt Tom das Gleiche noch einmal, nur lauter.'],
+ ['Du sagst: „Wir treffen uns am Dienstag …“ Halt, es ist der Mittwoch! Wie geht es weiter?',['… genauer gesagt, am Mittwoch.','… nein, Entschuldigung, am Mittwoch.','… sozusagen am Mittwoch.'],1,'Dienstag war <b>falsch</b>, also: nein, … „Genauer gesagt“ macht etwas Richtiges nur präziser, zum Beispiel: am Mittwoch, genauer gesagt um zehn.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Wie heißt das Ding, mit ___ man Flaschen aufmacht?“ <span class="ctx">(das Ding · ein Wort)</span>','dem','mit + Dativ, das Ding → mit <b>dem</b>. Gesucht ist der Flaschenöffner.'],
+ ['„Ich suche eine Maschine, mit ___ man Löcher in die Wand macht.“ <span class="ctx">(die Maschine · ein Wort)</span>','der','mit + Dativ, die Maschine → mit <b>der</b>. Gesucht ist die Bohrmaschine.'],
+ ['Dein Stift ist leer. „Hast du mal etwas zum ___?“ <span class="ctx">(Das willst du tun. · Achte auf den ersten Buchstaben.)</span>','=Schreiben','etwas <b>zum</b> + Verb als Nomen, also groß: etwas zum <b>Schreiben</b>.'],
+ ['„Das ist eine ___ Rucksack, aber für kleine Kinder. Man trägt sie darin auf dem Rücken.“ <span class="ctx">(= so ähnlich wie · beginnt mit A)</span>','Art','<b>eine Art</b> Rucksack: „eine“ gehört zu „Art“, nicht zum Rucksack. Gesucht ist die Kindertrage.'],
+ ['„Warte, mir ___ das Wort gerade nicht ein.“ <span class="ctx">(einfallen)</span>','fällt','Das Wort <b>fällt</b> mir nicht <b>ein</b> = Ich kenne es, aber ich finde es gerade nicht.']
 ]);
+const kabel=['Ich suche etwas für den Strom. Es ist lang, und damit kommt man vom Tisch bis zur Steckdose.',2,'Was, wie und wozu. Jetzt sieht er es vor sich.','b'],
+ zeit=[
+  ['Bis elf, nein, Entschuldigung, bis zwölf.',2,'Kurz korrigiert und fertig.','e'],
+  ['Bis elf … äh … das heißt … also … Moment …',1,'Die Pause ist kein Problem. Aber jetzt braucht er noch die richtige Zeit.','d1'],
+  ['Bis elf.',0,'Das stimmt nicht, euer Meeting dauert bis zwölf. Korrigieren darf man sich!','d1']];
+gespraech('dialog',{wer:['👨‍🦳','Herr Meili'],los:'🔌 Zum Empfang gehen',teile:{
+ a:['*Dein Laptop hat fast keinen Strom mehr, und das Ladekabel ist zu kurz. Du brauchst dieses … wie heißt es noch?* Guten Morgen! Kann ich helfen?',[kabel,
+  ['Ich brauche ein Ding für meinen Laptop.',1,'Ein guter Anfang. Aber Dinge für Laptops gibt es viele.','a1'],
+  ['Äh … nein, schon gut.',0,'Nicht aufgeben! Du weißt doch viel über das Ding.','a2']]],
+ a1:['Ein Ding? Eine Maus vielleicht? Oder eine Tasche?',[kabel]],
+ a2:['Sicher? Sie sehen aus, als würden Sie etwas suchen.',[kabel]],
+ b:['Ach so, Sie meinen ein Verlängerungskabel!',[
+  ['Genau, ein Verlängerungskabel! Haben Sie eins?',2,'Du sagst das neue Wort sofort selbst. So bleibt es im Kopf.','c'],
+  ['Ja, genau. Haben Sie das?',1,'Das klappt. Sag das neue Wort aber gleich selbst, dann lernst du es.','c'],
+  ['Nein, nein, ein langes Kabel!',0,'Das ist dasselbe. Frag lieber: „Ist das so ein langes Kabel?“','b1']]],
+ b1:['Ja, eben: ein Kabel zum Verlängern.',[['Ah, so heißt das! Ja, ein Verlängerungskabel, bitte.',2,'Neues Wort gelernt und gleich benutzt.','c']]],
+ c:['*Draußen fährt ein Lastwagen vorbei. Du hörst nicht alles.* Klar. Die liegen oben im zweiten Stock, im Schrank neben dem …',[
+  ['Im zweiten Stock im Schrank, gut. Und neben was genau?',2,'Du sagst, was du weißt, und fragst nur nach dem Rest.','d'],
+  ['Wie bitte?',1,'Das geht auch. Nur muss er jetzt alles noch einmal sagen.','c1'],
+  ['Alles klar, vielen Dank!',0,'Im zweiten Stock stehen zwölf Schränke. Frag lieber gleich.','c2']]],
+ c1:['Im zweiten Stock, im Schrank neben dem Kopierer.',[['Neben dem Kopierer, danke!',2,'Kurz wiederholt: Er hört, dass alles angekommen ist.','d2']]],
+ c2:['*Fünf Minuten später stehst du wieder bei ihm.* Na, nichts gefunden?',[['Nein. Neben was steht der Schrank genau?',2,'Jetzt fragst du nach dem Stück, das fehlt.','d']]],
+ d:['*Euer Meeting dauert bis zwölf.* Neben dem Kopierer. Bis wann brauchen Sie es denn?',zeit],
+ d2:['*Euer Meeting dauert bis zwölf.* Gern. Bis wann brauchen Sie es denn?',zeit],
+ d1:['Also bis elf Uhr?',[['Entschuldigung, ich meine zwölf. Um zwölf ist es wieder hier.',2,'„Ich meine …“ stellt es richtig. Niemand ist böse.','e']]],
+ e:['*Jetzt sucht er selbst nach einem Wort.* Alles klar. Und brauchen Sie auch so ein … na, für den Bildschirm …',[
+  ['Meinen Sie einen Adapter? Ja, gern!',2,'Mit „Meinen Sie …?“ hilfst du ihm. So machen das alle.','ende'],
+  ['Was für ein Ding?',1,'Die Frage ist erlaubt. Freundlicher ist ein Vorschlag: „Meinen Sie …?“','e1'],
+  ['Nein, danke, ich habe es eilig.',0,'Du weißt noch gar nicht, was er meint. Vielleicht brauchst du es!','e1']]],
+ e1:['Na, dieses kleine Teil. Das steckt man zwischen das Kabel und den Bildschirm.',[['Ach, einen Adapter! Ja, den brauche ich auch.',2,'Er hat umschrieben, du hast geraten. Teamarbeit!','ende']]],
+ ende:['Genau, einen Adapter! Sehen Sie, das passiert mir auch jeden Tag. Viel Erfolg im Meeting!']
+}});
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Das ist ein Gerät, mit der man Kaffeebohnen mahlt.',false,'<b>Falsch.</b> Das Gerät ist neutral: ein Gerät, <b>mit dem</b> man … „Mit der“ passt zu „die Maschine“.'],
+ ['Der Umbau dauert bis Ende Mai, genauer gesagt bis zum 28.',true,'<b>Richtig.</b> Ende Mai stimmt, und der 28. ist präziser. Genau dafür ist „genauer gesagt“ da.'],
+ ['Was verstehen Sie mit „flexiblen Arbeitszeiten“?',false,'<b>Falsch.</b> Was verstehen Sie <b>unter</b> …? Oder: Was <b>meinen</b> Sie <b>mit</b> …? Verb und Präposition gehören zusammen.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Du erklärst gerade etwas, und Jan redet dazwischen. Du möchtest den Satz fertig sagen und freundlich bleiben.',['Jan, jetzt lass mich endlich mal ausreden!','Einen Moment noch, Jan, ich bin gleich fertig.','Na gut, Jan, dann sag du eben zuerst.'],1,'Freundlich und klar: Du behältst das Wort, und Jan weiß, dass er gleich dran ist. „Endlich mal“ klingt gereizt.'],
+ ['Barbara sagt: „Den Rest machen wir nach den Ferien.“ Du bist nicht sicher, was alles dazugehört.',['Gehören die Tests auch zum Rest?','Kannst du das noch einmal sagen?','Welche Ferien meinst du denn?'],0,'Die Frage trifft genau die <b>Lücke</b>, und Barbara kann mit Ja oder Nein antworten. Wiederholt sie nur ihren Satz, weißt du nicht mehr als vorher.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['Du willst sicher sein: „Habe ich dich richtig ___: Die Tests machen wir erst im August?“ <span class="ctx">(verstehen)</span>','verstanden','<b>Habe ich dich richtig verstanden: …?</b> Danach sagst du mit eigenen Worten, was du verstanden hast.'],
+ ['„Das kostet ungefähr 900 Franken, ___ gesagt 912.“ <span class="ctx">(= mit der exakten Zahl · beginnt mit g)</span>','genauer|genau','<b>Genauer gesagt</b>: 900 war nicht falsch, 912 ist präziser. „Genau gesagt“ geht auch.']
+]);
+mc('partD',[
+ ['Beim Protokoll fehlt Ana ein Wort: „Na, diese Zeit, die man bekommt, um etwas zu erledigen. Und dann muss es fertig sein!“ Was meint sie?',['die Sitzung','die Pause','die Frist'],2,'<b>die Frist</b>, zum Beispiel: eine Frist von zwei Wochen. Ana hat gut umschrieben, auch ohne „Ding“.']
+]);
+sprich('sprechen',{auftrag:'<div class="raten"><span class="emo" role="img" aria-label="Leiter">🪜</span><span class="emo" role="img" aria-label="Regenschirm">☂️</span><span class="emo" role="img" aria-label="Koffer">🧳</span></div><p>Beschreib alle drei Dinge, aber <b>sag das Wort nicht</b>. Sag bei jedem: Was ist es, was macht man damit, wo oder wann braucht man es?</p>',
+ zeit:60,hilfe:['Das ist so ein Ding, mit dem man …','Das ist eine Art …','Man braucht es, wenn …','Es ist aus …','Meistens steht es …'],
+ muster:'Das Erste ist so ein Ding aus Holz oder Metall, auf das man hinaufsteigt. Man braucht es, wenn man eine Lampe wechseln will und zu klein ist. Meistens steht es im Keller. Das Zweite ist eine Art Dach zum Mitnehmen. Man macht es auf, wenn es regnet, und vergisst es dann im Tram. Das Dritte ist so etwas wie eine sehr große, harte Tasche mit Rollen. Da legt man seine Kleider hinein, wenn man in die Ferien fährt.',
+ achte:'Könnte jemand deine drei Dinge erraten, ohne die Bilder zu sehen?'});
+sprich('sprechen2',{auftrag:'<p>Drei Leute sagen etwas zu dir, aber ein Stück fehlt. Sag jedes Mal zuerst, <b>was du verstanden hast</b>, und frag dann <b>genau nach dem Rest</b>.</p><ol><li>„Bitte schick den Bericht bis Freitag an … <i>(ein Telefon klingelt)</i>.“</li><li>„Wir sehen uns um … <i>(eine Tür knallt)</i> vor dem Haupteingang.“</li><li>„Für den neuen Mitarbeiter brauchen wir ein Onboarding light.“</li></ol>',
+ zeit:45,hilfe:['Bis Freitag, gut. Und …?','Vor dem Haupteingang, ja. Aber …?','Was meinst du genau mit …?','Heißt das, dass …?'],
+ muster:'Bis Freitag, das geht. Aber an wen soll ich ihn schicken? Den Namen habe ich nicht gehört. … Vor dem Haupteingang, alles klar. Und um wie viel Uhr genau? … Dass jemand Neues kommt, weiß ich. Aber was meinst du mit Onboarding light? Heißt das, dass wir ihm nur das Wichtigste zeigen?',
+ achte:'Hast du beim dritten Satz nach dem Sinn gefragt und nicht nach dem Ton?'});
+sprich('sprechen3',{auftrag:'<p>Erzähl, was du morgen vorhast. Versprich dich dabei <b>zweimal mit Absicht</b>, bei einer Uhrzeit und bei einem Namen oder Ort, und <b>korrigier dich sofort</b>. Mach außerdem eine Angabe <b>genauer</b>. Dann rede ganz ruhig weiter.</p>',
+ zeit:40,hilfe:['… um neun, nein, Entschuldigung, um …','… ich meine natürlich …','…, genauer gesagt …','…, besser gesagt …'],
+ muster:'Morgen stehe ich früh auf, genauer gesagt um Viertel nach sechs. Um acht, nein, Entschuldigung, um neun habe ich eine Besprechung mit dem ganzen Team. Danach esse ich mit Jan, ich meine natürlich mit Tom, in der Kantine. Am Nachmittag arbeite ich von zu Hause aus, und am Abend gehe ich schwimmen. Wenn ich dann noch wach bin, lese ich ein bisschen, besser gesagt, ich schlafe mit dem Buch in der Hand ein.',
+ achte:'Hast du nach der Korrektur einfach weitergesprochen, ohne neu anzufangen?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

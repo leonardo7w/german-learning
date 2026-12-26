@@ -3,54 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 9 — Plural-Muster</title>
+<title>Lektion 9 — Plural: Häuser, Teams, Risiken</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+.weg{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
+.weg li{display:flex; justify-content:space-between; gap:10px; align-items:center; padding:8px 11px; border-radius:9px; font-size:.86rem; background:var(--field,#fff); border:1px solid var(--line,#e3e8f0);}
+.weg li>b{white-space:nowrap; font-size:.95rem;}
+.weg li.ja{border:2px solid var(--c); font-weight:700;} .weg li.ja>b{color:var(--c);}
+.weg li.nein{text-decoration:line-through; color:var(--muted,#5b6472);}
+#ziel{margin-top:10px;} #ziel .s{margin-bottom:2px;}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 09 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 09 · Nomen &amp; Artikel</div>
+  <h1>Häuser, Teams, Risiken</h1>
+  <p class="lead">Man sagt oft: „Den Plural musst du auswendig lernen.“ Das stimmt nur halb. Mit vier Fragen findest du bei den meisten Nomen die richtige Form, auch bei neuen Wörtern.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du siehst ein neues Wort und weißt meistens, wie der Plural heißt. Die wichtigsten Ausnahmen kennst du auch. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Vier Fragen in dieser Reihenfolge</h2>
+    <p>Wähle ein Nomen. Geh die Fragen von oben nach unten durch, beim ersten „Ja“ hörst du auf.</p>
+    <div class="trip" id="wort" role="group" aria-label="Nomen wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Schau zuerst auf das <b>Ende</b>, dann auf den <b>Artikel</b>:<br>Vokal oder englisch → <b>‑s</b>, die → <b>‑(e)n</b>,<br>‑er, ‑en, ‑el → <b>nichts</b>, sonst → <b>‑e</b>.</div>
+    <p class="en">Der Weg passt bei den meisten Nomen, nicht bei allen. „Haus“ und „Hand“ oben sind zwei von den kurzen Wörtern, die man lernen muss.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Paare, die alles entscheiden</h2>
+
+    <h3>1. Mit Umlaut oder ohne?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">HIER IMMER</span><p class="s">B<mark>ü</mark>cher, H<mark>ä</mark>nde</p><p class="en">Bei der Endung ‑er (Häuser, Länder, Wörter) und bei kurzen die-Wörtern mit ‑e (Städte, Nächte, Wände).</p></div>
+      <div class="c4"><span class="pill">HIER MUSST DU LERNEN</span><p class="s">Pl<mark>ä</mark>tze, aber T<mark>a</mark>ge</p><p class="en">Bei der-Wörtern mit ‑e gibt es beides: Stühle, Verträge, Züge, aber Hunde, Monate, Besuche.</p></div>
+    </div>
+
+    <h3>2. Anhängen oder tauschen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">ANHÄNGEN</span><p class="s">das Foto → die Foto<mark>s</mark></p><p class="en">Der normale Fall bei einem Vokal am Ende.</p></div>
+      <div class="c3"><span class="pill">TAUSCHEN</span><p class="s">das Them<b>a</b> → die Them<mark>en</mark></p><p class="en">Bei einer Gruppe von Fremdwörtern geht das Ende weg, und ‑en kommt.</p></div>
+    </div>
+
+    <h3>3. Dinge oder Menge?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">DINGE</span><p class="s">Im Schrank stehen drei <mark>Gläser</mark>.</p><p class="en">Ich kann sie in die Hand nehmen und zählen.</p></div>
+      <div class="c6"><span class="pill">MENGE</span><p class="s">Ich habe drei <mark>Glas</mark> Wasser getrunken.</p><p class="en">Wie viel Wasser? Auch: 48 Franken, 20 Prozent, 5 Grad, 300 Gramm, zwei Stück Kuchen.</p></div>
+    </div>
+    <p class="en">Das gilt nur für Maße mit „der“ und „das“. Maße mit „die“ stehen im Plural: zwei <b>Tassen</b> Kaffee, drei <b>Flaschen</b> Saft, zehn <b>Minuten</b>.
+      „Drei Gläser Wasser“ ist auch richtig.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Die Ausnahmen, die du im Büro brauchst</h2>
+    <table>
+      <tr><th>Muster</th><th>Ein Ding</th><th>Viele</th></tr>
+      <tr class="c3"><td><mark>‑a, ‑o → ‑en</mark></td><td>das Thema, die Firma, das Risiko, das Konto</td><td>Themen, Firmen, Risiken, Konten</td></tr>
+      <tr class="c5"><td><mark>‑um → ‑en</mark></td><td>das Datum, das Zentrum, das Kriterium</td><td>Daten, Zentren, Kriterien</td></tr>
+      <tr class="c6"><td><mark>‑um → ‑a</mark></td><td>das Praktikum, das Visum</td><td>Praktika, Visa</td></tr>
+      <tr class="c4"><td><mark>doppelt</mark></td><td>das Ergebnis, die Kollegin, der Bus</td><td>Ergebni<b>ss</b>e, Kollegi<b>nn</b>en, Bu<b>ss</b>e</td></tr>
+      <tr class="c1"><td><mark>kurze das-Wörter</mark></td><td>das Haus, das Kind, das Bild, das Buch</td><td>Häus<b>er</b>, Kind<b>er</b>, Bild<b>er</b>, Büch<b>er</b></td></tr>
+    </table>
+    <div class="tip"><b>Nur Plural:</b> die Leute, die Ferien, die Kosten. Das Verb steht dann auch im Plural: Die Kosten <b>sind</b> hoch.</div>
+    <div class="tip" style="margin-top:10px"><b>In der Schweiz</b> 🇨🇭 liest du oft <b>Pärke</b> statt Parks und manchmal <b>Konti</b> statt Konten. Beides ist hier richtig.</div>
+    <p class="en">Und nach mit, in, bei, von? Im Dativ kommt noch ein ‑n dazu: mit den Kinder<b>n</b>, in den Häuser<b>n</b>. Nach ‑s nicht: mit den Autos.
+      Das kennst du aus der Lektion <a href="0001-the-four-cases.html">Die vier Fälle</a>.</p>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Wähle die richtige Form</h2>
+    <p>Geh im Kopf die vier Fragen durch.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib den Plural</h2>
+    <p>In der Klammer steht das Wort im Singular.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Das Hausfest</h2>
+    <p>Ihr plant zu dritt ein Fest im Hof. Ines diktiert, Nick redet dazwischen, und du schreibst die Einkaufsliste.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +115,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Sag mir zwanzig Nomen mit Artikel. Ich sage den Plural und erkläre, welche Frage geholfen hat.“</li>
+      <li>„Welche Wörter aus meiner Arbeit haben einen schwierigen Plural?“</li>
+      <li>„Frag mich, was in meiner Wohnung steht, und zähl meine Fehler.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +134,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0010-mit-oder-ohne-artikel.html">Mit oder ohne Artikel →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0009-plural-cheatsheet.html">Spickzettel: Plural-Muster</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0009-plural-cheatsheet.html">Spickzettel: Plural-Muster</a> ·
+    <a href="0001-the-four-cases.html">Die vier Fälle</a> ·
+    <a href="0010-mit-oder-ohne-artikel.html">Mit oder ohne Artikel?</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://mein-deutschbuch.de/pluralbildung/">mein-deutschbuch.de — Alle Endungen im Plural mit vielen Beispielen</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://grammis.ids-mannheim.de/progr@mm/6914">grammis — Grundregeln für den Plural</a> ·
+    <a href="https://grammis.ids-mannheim.de/fragen/14">grammis — zwei Glas Wein</a> ·
+    <a href="https://mein-deutschbuch.de/pluralbildung/">mein-deutschbuch.de — Pluralbildung</a> ·
+    <a href="https://deutsch.lingolia.com/de/grammatik/nomen/plural">Lingolia — Plural</a> ·
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Plurale-mit-und-ohne-Umlaut">Duden — Plurale mit und ohne Umlaut</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Konto">Konto</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Park">Park</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Praktikum">Praktikum</a>.
     <br>Lektion 0009 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +157,61 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Der Weg: [Frage, Endung, Farbe]; Wörter: [Singular, Plural, Frage, die stimmt, Satz, 1 = Ausnahme]
+const WEG=[['Vokal am Ende (a, i, o, u, y) oder englisches Wort?','‑s','c5'],['die-Wort oder Endung ‑e?','‑n / ‑en','c6'],['Endung ‑er, ‑en, ‑el, ‑chen?','nichts','c2'],['Alles andere','‑e','c1']];
+const WORT=[
+ ['das Velo','die Velos',0,'Das Wort endet auf o. Fertig!'],
+ ['das Team','die Teams',0,'Team kommt aus dem Englischen. So auch: Meetings, Tickets, Clubs.'],
+ ['die Rechnung','die Rechnungen',1,'Fast alle die-Wörter gehen so: Wohnungen, Adressen, Fragen.'],
+ ['der Kollege','die Kollegen',1,'Ein der-Wort, aber es endet auf ‑e. Dann kommt ‑n: Kollegen, Namen, Augen.'],
+ ['das Zimmer','die Zimmer',2,'Nur der Artikel zeigt den Plural. Manchmal hilft ein Umlaut: der Garten, die Gärten.'],
+ ['der Tisch','die Tische',3,'Nichts anderes passt, also kommt ‑e. So auch: Projekte, Termine, Briefe.'],
+ ['der Platz','die Plätze',3,'Es kommt ‑e, und aus a wird ä. Diesen Umlaut lernst du mit dem Wort.'],
+ ['das Haus','die Häuser',3,'Eine Ausnahme: Kurze das-Wörter haben oft ‑er und dann immer einen Umlaut, wenn es geht.',1],
+ ['die Hand','die Hände',1,'Eine Ausnahme: Einige kurze die-Wörter haben ‑e und immer einen Umlaut.',1]
+];
+WORT.forEach(([sg,pl,n,satz,aus],i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className=aus?'c4':'c2'; b.textContent=sg; $('wort').append(b);
+  b.onclick=()=>{
+    [...$('wort').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('stage').className='stage '+(aus?'c4':WEG[n][2]);
+    $('stage').innerHTML='<ol class="weg">'+WEG.map(([f,e],k)=>'<li class="'+(k<n?'nein':k===n?'ja':'')+'"><span>'+(k+1)+'. '+f+'</span>'+(k===n?'<b>'+e+'</b>':'')+'</li>').join('')+'</ol>'+
+      '<div id="ziel"><p class="s">'+sg+' → <mark>'+pl+'</mark></p><p class="job">'+(aus?'Der Weg sagt „'+WEG[n][1]+'“, aber dieses Wort geht anders.':'Frage '+(n+1)+' passt.')+'</p><p>'+satz+'</p></div>';
+  };
+});
+$('wort').firstChild.onclick();
+
 Aufwaermen('bild','tempo');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Wie viele ___ hat eure neue Wohnung?',['Zimmers','Zimmern','Zimmer'],2,'das Zimmer endet auf ‑er → keine Endung: die <b>Zimmer</b>.'],
+ ['Welches Wort bekommt im Plural ein ‑s?',['das Hobby','die Lampe','der Tisch'],0,'„Hobby“ endet auf y und kommt aus dem Englischen → die <b>Hobbys</b>. Die anderen: Lampen, Tische.'],
+ ['Du sitzt zu dritt im Café. „Drei ___ Wasser, bitte!“',['Glase','Glas','Glasen'],1,'Hier geht es um die Menge → drei <b>Glas</b> Wasser. „Drei Gläser Wasser“ ist auch richtig.'],
+ ['„Die Lösungen der Teams waren überraschend gut.“ Wie viele Teams gab es?',['mehrere','nur eins','Das sagt der Satz nicht.'],0,'Bei einem Team steht „des Teams“. „<b>Der</b> Teams“ ist Genitiv Plural.'],
+ ['Heute sprechen wir über drei ___.',['Themas','Theme','Themen'],2,'„Thema“ gehört zu den Fremdwörtern, bei denen das Ende getauscht wird: ‑a weg, ‑en dazu → <b>Themen</b>.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Ich muss noch zwei ___ bezahlen. <span class="ctx">(die Rechnung)</span>','Rechnungen','Ein die-Wort → ‑en: <b>Rechnungen</b>. Das gilt für alle Wörter auf ‑ung.'],
+ ['Auf unserem Balkon haben nur zwei ___ Platz. <span class="ctx">(der Stuhl)</span>','Stühle','der Stuhl → ‑e, und aus u wird ü: <b>Stühle</b>.'],
+ ['Im Keller stehen fünf ___, aber nur eins fährt noch. <span class="ctx">(das Velo)</span>','Velos','Vokal am Ende → ‑s: <b>Velos</b>.'],
+ ['In der Altstadt stehen viele schmale ___. <span class="ctx">(das Haus)</span>','Häuser','Kurzes das-Wort → ‑er mit Umlaut: <b>Häuser</b>.'],
+ ['Bei der Auswahl sind uns vier ___ wichtig. <span class="ctx">(das Kriterium)</span>','Kriterien','‑um geht weg, ‑en kommt → <b>Kriterien</b>.'],
+ ['Ich habe zwei ___ bei dieser Bank. <span class="ctx">(das Konto)</span>','Konten|Konti|Kontos','‑o geht weg, ‑en kommt → <b>Konten</b>. 🇨🇭 Hier liest du auch „Konti“.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Alle Computers im dritten Stock laufen wieder.',false,'<b>Falsch.</b> Im Englischen kommt ein ‑s, im Deutschen nicht: Wörter auf ‑er bleiben gleich → alle <b>Computer</b>.'],
+ ['Zwei Kolleginnen aus Genf kommen um zehn.',true,'<b>Richtig.</b> die Kollegin → Kollegi<b>nn</b>en, mit zwei n.'],
+ ['Draußen sind es heute nur fünf Grad.',true,'<b>Richtig.</b> „Grad“ ist hier ein Maß → keine Endung nach der Zahl.'],
+ ['Unsere Nachbarn haben drei Hünde.',false,'<b>Falsch.</b> Der Hund hat keinen Umlaut → drei <b>Hunde</b>.']
 ]);
-mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['Ines diktiert: „Zehn ___ Orangensaft. Und schreib bitte leserlich!“ <span class="ctx">(die Flasche)</span>','Flaschen','Ein Maß mit „die“ steht im Plural → zehn <b>Flaschen</b> Saft.']]);
+mc('partD',[['Nick ruft: „Und zwanzig ___! Aber die kleinen, vom Bäcker an der Ecke.“',['Brötchen','Brötchens','Brötchener'],0,'Wörter auf ‑chen bekommen keine Endung → zwanzig <b>Brötchen</b>.']]);
+wr('partD',[['Am Samstagabend ist der Hof voll. In den Bäumen hängen hundert bunte ___. <span class="ctx">(das Licht)</span>','Lichter','Kurzes das-Wort → ‑er: <b>Lichter</b>. Das i kann keinen Umlaut haben.']]);
+mc('partD',[['Um elf schaut Ines unter den Tisch: „Leute, hier sitzen zwei ___. Wem gehören die?“',['Huhne','Hühne','Hühner'],2,'das Huhn → ‑er mit Umlaut: zwei <b>Hühner</b>. Wem sie gehören, weiß bis heute niemand.']]);
+sprich('sprechen',{auftrag:'<p>Du ziehst um und rufst eine Umzugsfirma an. Beschreib die Wohnung und sag, <b>was alles mitkommt</b>: mindestens <b>sechs verschiedene Dinge mit einer Zahl</b>.</p>',zeit:45,
+ hilfe:['Es ist eine Wohnung mit … Zimmern.','Mit kommen zwei …, vier … und …','Dazu etwa dreißig Kisten.','Außerdem habe ich noch …','Können Sie mir eine Offerte schicken? 🇨🇭'],
+ muster:'Guten Tag, ich ziehe Ende März um und brauche eine Offerte. Es ist eine Wohnung mit drei Zimmern im zweiten Stock, leider ohne Lift. Also, was kommt alles mit? Ein Sofa, zwei Tische, sechs Stühle, zwei Betten und zwei große Schränke. Dazu etwa dreißig Kisten, die meisten mit Büchern, die sind ziemlich schwer. Ach ja, und fünf Pflanzen, drei Velos und zwei alte Lampen von meiner Großmutter. Mit den Lampen müssen Sie bitte vorsichtig sein.',
+ achte:'Stimmt nach jeder Zahl die Endung? Zwei Tisch<b>e</b>, zwei Bett<b>en</b>, zwei Schränk<b>e</b>, zwei Sofa<b>s</b>.'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

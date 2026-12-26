@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 63 — zudem, stattdessen, wobei</title>
+<title>Lektion 63 — zudem, stattdessen, wobei, nämlich</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.trip{grid-template-columns:1fr 1fr}
+.naht{display:grid; justify-items:center; margin:0 0 6px;}
+.naht .satz{width:100%; border:1.5px solid var(--line); border-radius:10px; background:var(--field,#fff); padding:9px 12px; font-size:1.05rem; font-weight:700; line-height:1.5;}
+.naht .zeichen{width:38px; height:38px; margin:-7px 0; border-radius:50%; background:var(--c); color:var(--c-on,#fff); display:grid; place-items:center; font-size:1.3rem; font-weight:800; position:relative; z-index:1;}
+.naht mark{background:none; color:var(--c); text-decoration:underline; text-underline-offset:3px;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,91 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 63 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 63 · Satzbau: Sätze verbinden</div>
+  <h1>Plus, Tausch, Minus und Grund</h1>
+  <p class="lead">Zwei Sätze stehen nebeneinander. Ein Wort dazwischen zeigt, was der zweite tut: Er <span class="de">kommt dazu</span>, er <span class="de">ersetzt</span>, er <span class="de">schränkt ein</span> oder er <span class="de">erklärt</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> In einer Mail, in einem Testbericht oder beim Erzählen reihst du nicht mehr alles mit „und“ und „aber“ aneinander.
+    Vier Wörter reichen für viel: zudem, stattdessen, wobei, nämlich. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: ein Zeichen zwischen zwei Sätzen</h2>
+    <p>Du redest über eure Kantine. Tippe die vier Zeichen an und lies die beiden Sätze laut. Das markierte Wort macht die Verbindung.</p>
+    <div class="trip" id="trip" role="group" aria-label="Verbindung wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>zudem</b>, <b>stattdessen</b> → vorn, dann sofort das Verb<br><b>wobei</b> → Verb ans Ende<br><b>nämlich</b> → nie vorn, erst nach dem Verb</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Drei Wörter, drei Plätze</h2>
+    <table>
+      <tr><th></th><th>So steht es</th></tr>
+      <tr class="c1"><td><mark>zudem</mark></td><td><b>Zudem</b> <b>ist</b> der Kaffee gratis.<br>Der Kaffee <b>ist</b> <b>zudem</b> gratis.</td></tr>
+      <tr class="c2"><td><mark>stattdessen</mark></td><td><b>Stattdessen</b> <b>nehme</b> ich einen Tee.<br>Ich <b>nehme</b> <b>stattdessen</b> einen Tee.</td></tr>
+      <tr class="c4"><td><mark>wobei</mark></td><td>Der Kaffee ist gut, <b>wobei</b> der Automat oft kaputt <b>ist</b>.</td></tr>
+      <tr class="c3"><td><mark>nämlich</mark></td><td>Ich trinke Tee. Der Automat <b>ist</b> <b>nämlich</b> kaputt.</td></tr>
+    </table>
+    <div class="tip"><b>„Zudem“ ist die feinere Schwester von „außerdem“.</b> In Mails und Berichten passt es gut. Unter Freunden sagst du eher „außerdem“ oder „und dann noch“.
+      In der Schweiz hörst du oft <b>„erst noch“</b> 🇨🇭: „Der Kaffee ist gut und erst noch gratis.“</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Hier passieren die meisten Fehler</h2>
+    <h3>1. nämlich oder weil?</h3>
+    <p>Beide nennen den Grund. Aber „nämlich“ kann keinen Satz beginnen. Es versteckt sich hinter dem Verb.</p>
+    <div class="duo">
+      <div class="c5"><span class="pill">WEIL</span><p class="s">Ich gehe jetzt, <mark>weil</mark> ich früh <mark>rausmuss</mark>.</p><p class="en">Ein Satz, das Verb am Ende.</p></div>
+      <div class="c3"><span class="pill">NÄMLICH</span><p class="s">Ich gehe jetzt. Ich <mark>muss</mark> <mark>nämlich</mark> früh raus.</p><p class="en">Zwei Sätze. Der zweite sieht ganz normal aus.</p></div>
+    </div>
+    <h3>2. stattdessen braucht ein Nein</h3>
+    <p>Vor „stattdessen“ steht, was <b>nicht</b> passiert oder nicht mehr gilt. Danach steht der Ersatz.</p>
+    <div class="duo">
+      <div class="c6"><span class="pill">DAS NICHT</span><p class="s">Wir fahren dieses Jahr <mark>nicht</mark> ans Meer.</p><p class="en">Der alte Plan ist weg.</p></div>
+      <div class="c2"><span class="pill">SONDERN DAS</span><p class="s"><mark>Stattdessen</mark> <mark>wandern</mark> wir im Wallis.</p><p class="en">Der neue Plan. Das Verb kommt sofort.</p></div>
+    </div>
+    <div class="tip"><b>wobei beim Sprechen:</b> Im Gespräch hörst du nach „wobei“ auch eine kleine Pause und dann einen normalen Hauptsatz: „Das nehme ich. Wobei: Das <b>ist</b> ziemlich teuer.“
+      So denkt jemand laut. Beim Schreiben bleibt das Verb am Ende.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Fünf Nachbarn, die du beim Lesen triffst</h2>
+    <p>Diese Wörter musst du verstehen. Selbst benutzen kannst du sie später.</p>
+    <table>
+      <tr><th>Wort</th><th>heißt</th><th>zum Beispiel</th></tr>
+      <tr><td><b>darüber hinaus</b></td><td>zudem</td><td>Darüber hinaus bekommen Sie einen Rabatt.</td></tr>
+      <tr><td><b>währenddessen</b></td><td>in dieser Zeit</td><td>Ich bestelle. Währenddessen suchst du einen Tisch.</td></tr>
+      <tr><td><b>insofern</b></td><td>was das betrifft</td><td>Keiner wurde verletzt. Insofern hatten wir Glück.</td></tr>
+      <tr><td><b>beziehungsweise</b> (bzw.)</td><td>und im anderen Fall; oder genauer</td><td>Die Kinder sind acht bzw. elf Jahre alt.</td></tr>
+      <tr><td><b>geschweige denn</b></td><td>und das andere erst recht nicht</td><td>Ich habe keine Zeit zum Essen, geschweige denn zum Kochen.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was tut der zweite Satz?</h2>
+    <p>Kommt etwas dazu? Wird etwas ersetzt, eingeschränkt oder erklärt?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Verbinde die Sätze</h2>
+    <p>Schreib, was fehlt. Achte auf den Platz vom Verb.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Steht alles am richtigen Platz?</h2>
+    <p>Richtig oder falsch? Es sind Sätze aus Mails.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Zwei Wochen Probe</h2>
+    <p>Dein Team hat zwei Wochen lang ein neues Programm für Videositzungen getestet. Du sammelst die Meinungen und schreibst den Bericht.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +117,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Ich schreibe dir fünf kurze Sätze über meine Woche. Verbinde sie nicht selbst, sondern frag mich, welches Wort dazwischen passt.“</li>
+      <li>„Prüf in meiner Mail, ob ich <i>nämlich</i> richtig benutze.“</li>
+      <li>„Erklär mir den Unterschied zwischen <i>stattdessen</i> und <i>statt … zu</i> mit Beispielen von heute.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -80,11 +137,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0064-kennen-oder-wissen.html">kennen oder wissen? →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0063-zudem-stattdessen-wobei-cheatsheet.html">Spickzettel: zudem, stattdessen, wobei</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0063-zudem-stattdessen-wobei-cheatsheet.html">Spickzettel: zudem, stattdessen, wobei</a> ·
+    <a href="0079-formelle-konnektoren.html">Formelle Konnektoren</a> · <a href="0030-deshalb-und-trotzdem.html">deshalb und trotzdem</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/komplexer-satz/ubersicht-satzverbindung/satzverbindung-naemlich/">Deutsche Grammatik 2.0 — nämlich</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/zudem">Duden — zudem</a> ·
+    <a href="https://deutschegrammatik20.de/komplexer-satz/ubersicht-satzverbindung/satzverbindung-stattdessen-konjunktionaladverb/">Deutsche Grammatik 2.0 — stattdessen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/wobei">Duden — wobei</a> ·
+    <a href="https://www.dwds.de/wb/wobei">DWDS — wobei</a> ·
+    <a href="https://grammis.ids-mannheim.de/konnektoren/406870">grammis — nämlich</a> ·
+    <a href="https://deutschegrammatik20.de/komplexer-satz/ubersicht-satzverbindung/satzverbindung-naemlich/">Deutsche Grammatik 2.0 — nämlich</a> ·
+    <a href="https://grammis.ids-mannheim.de/konnektoren/407093">grammis — darüber hinaus</a> ·
+    <a href="https://www.duden.de/rechtschreibung/geschweige">Duden — geschweige</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erst_aber_eben">Duden — erst noch</a>.
     <br>Lektion 0063 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -93,21 +160,49 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+const naht=(eins,zeichen,zwei)=>`<div class="naht"><div class="satz">${eins}</div><span class="zeichen" aria-hidden="true">${zeichen}</span><div class="satz">${zwei}</div></div>`;
+steps('trip','stage',[
+ ['c1','+ dazu',naht('Die Kantine ist günstig.','+','{Zudem} {ist} sie gleich um die Ecke.')+'<p class="job">zudem: Es kommt noch etwas dazu.</p><p>Zwei Vorteile, die zusammenpassen. Zwei Nachteile gehen auch.</p>'],
+ ['c2','⇄ Ersatz',naht('Heute esse ich nicht in der Kantine.','⇄','{Stattdessen} {hole} ich mir ein Sandwich.')+'<p class="job">stattdessen: das eine nicht, dafür das andere.</p><p>Der erste Satz sagt Nein. Der zweite nennt den Ersatz.</p>'],
+ ['c4','− Aber',naht('Das Essen schmeckt gut,','−','{wobei} die Suppe oft kalt {ist}.')+'<p class="job">wobei: Dein Lob bekommt eine kleine Grenze.</p><p>Du bleibst bei deiner Meinung, nimmst aber ein bisschen zurück.</p>'],
+ ['c3','? Grund',naht('Morgen bringe ich mein Essen mit.','?','Die Kantine {ist} {nämlich} geschlossen.')+'<p class="job">nämlich: Hier kommt der Grund.</p><p>Der andere fragt sich „Warum?“, und du gibst sofort die Antwort.</p>']
+]);
+
 Aufwaermen('ausreisser','kiste');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Das neue Büro liegt direkt am Bahnhof. ___ ist die Miete tiefer als bisher.',['Stattdessen','Zudem','Währenddessen'],1,'Ein Vorteil und noch ein Vorteil → <b>zudem</b>. „Stattdessen“ würde heißen, dass etwas anderes nicht gilt.'],
+ ['„Reto wollte im August ans Meer. Stattdessen hat er seine Küche gestrichen.“ Was hat Reto gemacht?',['Er war am Meer und hat danach gestrichen.','Er hat gestrichen, bevor er ans Meer fuhr.','Er war nicht am Meer, er hat gestrichen.'],2,'<b>Stattdessen</b> = der alte Plan ist weg, dafür passiert etwas anderes.'],
+ ['„Die Wohnung ist schön und hell, wobei die Straße am Abend laut ist.“ Was macht der zweite Teil?',['Er nimmt vom Lob etwas zurück.','Er nennt noch einen Vorteil.','Er erklärt, warum sie hell ist.'],0,'<b>Wobei</b> schränkt ein: schön ja, aber nicht perfekt.'],
+ ['„Ich nehme heute den früheren Zug. Meine Tochter singt nämlich um fünf in der Schule.“ Was erfährst du im zweiten Satz?',['was er danach auch noch vorhat','warum er heute früher geht','was ihn am Zug stört'],1,'<b>Nämlich</b> bringt den Grund für den Satz davor.'],
+ ['Die Sitzung fällt aus. Welcher Satz geht richtig weiter?',['Nämlich ist Herr Frei krank.','Nämlich Herr Frei ist krank.','Herr Frei ist nämlich krank.'],2,'„Nämlich“ steht nie vorn, sondern nach dem Verb: Herr Frei <b>ist nämlich</b> krank.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Der Kurs ist gratis. ___ gibt es am Ende ein Zertifikat. <span class="ctx">(noch ein Vorteil · fünf Buchstaben)</span>','Zudem','Es kommt etwas dazu → <b>zudem</b>. „Außerdem“ bedeutet dasselbe, hat aber mehr Buchstaben.'],
+ ['Kannst du lauter sprechen? Die Verbindung ist ___ schlecht. <span class="ctx">(Das ist der Grund. · ein Wort)</span>','nämlich','Du erklärst deine Bitte. Nach dem Verb steht <b>nämlich</b>.'],
+ ['Wir fliegen dieses Jahr nicht. ___ fahren wir mit dem Nachtzug nach Wien. <span class="ctx">(als Ersatz · ein Wort)</span>','Stattdessen|Dafür','Kein Flug, sondern der Zug → <b>stattdessen</b>.'],
+ ['Der Montag ist voll mit Sitzungen. Zudem ___ am Abend zum Zahnarzt. <span class="ctx">(ich / müssen · Präsens · zwei Wörter)</span>','muss ich','„Zudem“ besetzt Position 1. Dann kommt sofort das Verb und erst danach „ich“ → zudem <b>muss ich</b>.'],
+ ['Der Arzt ist sehr nett, wobei man bei ihm immer lange ___. <span class="ctx">(warten müssen · Präsens · zwei Wörter)</span>','warten muss','Nach „wobei“ geht das Verb ans Ende. Das gebeugte Verb steht ganz zuletzt → <b>warten muss</b>.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Das Hotel war voll, stattdessen wir haben bei Freunden geschlafen.',false,'<b>Falsch.</b> Nach „stattdessen“ kommt sofort das Verb: stattdessen <b>haben wir</b> bei Freunden geschlafen.'],
+ ['Die Strecke ist kurz, wobei es am Schluss steil nach oben geht.',true,'<b>Richtig.</b> „Wobei“ schränkt ein, und das Verb steht am Ende.'],
+ ['Der Drucker ist schnell und braucht zudem wenig Platz.',true,'<b>Richtig.</b> „Zudem“ darf auch nach dem Verb stehen.'],
+ ['Ich komme zehn Minuten später, nämlich stehe ich noch im Stau.',false,'<b>Falsch.</b> „Nämlich“ kann den Satz nicht beginnen: Ich stehe <b>nämlich</b> noch im Stau. Oder: …, <b>denn</b> ich stehe noch im Stau.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+ ['Du beginnst mit den Vorteilen: „Das Bild ist scharf, und der Ton ist klar. ___ kostet das Programm nur die Hälfte.“',['Nämlich','Stattdessen','Zudem'],2,'Noch ein Vorteil → <b>zudem</b>. „Nämlich“ dürfte hier gar nicht vorn stehen.']]);
+wr('partD',[
+ ['Auch der Start ist jetzt einfacher: „Niemand muss mehr etwas installieren. ___ man nur noch auf einen Link.“ <span class="ctx">(stattdessen / klicken · Präsens · zwei Wörter)</span>','Stattdessen klickt','Das alte Vorgehen fällt weg. Nach „stattdessen“ kommt sofort das Verb → <b>Stattdessen klickt</b> man …']]);
+mc('partD',[
+ ['Ein Kollege schreibt dir: „Das Programm läuft nicht einmal auf meinem neuen Laptop, geschweige denn auf dem alten Tablet.“ Was meint er?',['Auf dem Tablet läuft es besser.','Auf dem Tablet läuft es erst recht nicht.','Das Tablet hat er noch nicht getestet.'],1,'<b>Geschweige denn</b> kommt nach einem Nein und macht es noch stärker: Laptop nein, Tablet schon gar nicht.']]);
+wr('partD',[
+ ['Du nennst auch einen Nachteil: „Die Bedienung ist einfach, wobei Esther den Knopf für die Untertitel zuerst nicht ___.“ <span class="ctx">(finden · Perfekt · zwei Wörter)</span>','gefunden hat','Nach „wobei“ steht „hat“ ganz am Ende → <b>gefunden hat</b>.'],
+ ['Der Bericht endet so: „Wir möchten schon im März wechseln. Der alte Vertrag ___ im April aus.“ <span class="ctx">(auslaufen / nämlich · Präsens · zwei Wörter)</span>','läuft nämlich','Der Grund für die Eile. Zuerst das Verb, dann <b>nämlich</b>: Der Vertrag <b>läuft nämlich</b> im April aus.']]);
+sprich('sprechen',{auftrag:'<p>Eine alte Schulfreundin fragt: <b>„Fährst du eigentlich immer noch mit dem Auto zur Arbeit?“</b> Nein, das ist vorbei.</p><p>Erzähl ihr: Was machst du <b>stattdessen</b>? Was ist daran <b>auch noch</b> gut? Was ist <b>nicht so toll</b>? Und <b>warum</b> bleibst du trotzdem dabei?</p>',zeit:45,
+ hilfe:['Nein, das Auto lasse ich … stehen.','Stattdessen …','…, und zudem / außerdem …','…, wobei …','Ich … nämlich …'],
+ muster:'Nein, das Auto lasse ich seit dem Sommer stehen. Stattdessen fahre ich mit dem Velo an den Bahnhof und dann mit dem Zug. Das geht schneller, und außerdem kann ich unterwegs lesen, wobei ich am Morgen manchmal keinen Sitzplatz finde. Aber ich bleibe dabei. Ich komme nämlich viel entspannter zu Hause an als früher.',
+ achte:'Kommt nach „stattdessen“ sofort das Verb? Und steht „nämlich“ hinter dem Verb?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

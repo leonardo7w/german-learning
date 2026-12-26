@@ -3,54 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 13 — viele, alle, beide</title>
+<title>Lektion 13 — Viele neue, alle neuen: Mengenwörter und Adjektive</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+.leute{display:block; width:100%; max-width:330px; height:auto; margin:0 auto 8px;}
+.leute g{fill:var(--off,#d5dbe6);} .leute .an{fill:var(--c);}
+#menge{grid-template-columns:repeat(3,1fr);}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 13 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 13 · Adjektive</div>
+  <h1>Viele neue, alle neuen</h1>
+  <p class="lead"><span class="de">Viele neue Kollegen</span>, aber <span class="de">alle neuen Kollegen</span>. Ein Buchstabe Unterschied, und er folgt einer einfachen Regel. Dazu kommen Paare wie <span class="de">viel</span> und <span class="de">viele</span>, <span class="de">alle</span> und <span class="de">ganz</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du beschreibst dein Team, dein Haus oder dein Quartier und sagst genau, wie viele du meinst. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Wie eine Zahl oder wie „die“?</h2>
+    <p>Zehn neue Kollegen fangen diese Woche an. Wie viele kommen heute? Wähle ein Wort und achte auf das Ende von „neu“.</p>
+    <div class="trip" id="menge" role="group" aria-label="Mengenwort wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>viele, einige, mehrere, wenige, ein paar</b> sind wie eine Zahl: drei neu<b>e</b>, viele neu<b>e</b>.<br><b>alle, beide, keine</b> sind wie „die“: die neu<b>en</b>, alle neu<b>en</b>.</div>
+    <p class="en">Im Dativ ist es einfach, da steht immer ‑en: mit viele<b>n</b> neu<b>en</b> Kollegen, mit alle<b>n</b> neu<b>en</b> Kollegen.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. viel oder viele?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">NICHT ZÄHLBAR</span><p class="s">Ich habe <mark>viel</mark> Arbeit.</p><p class="en">viel Zeit, viel Geld, viel Geduld. Auch: wenig Zeit.</p></div>
+      <div class="c1"><span class="pill">ZÄHLBAR, PLURAL</span><p class="s">Ich habe <mark>viele</mark> Termine.</p><p class="en">viele Stunden, viele Leute. Auch: wenige Leute.</p></div>
+    </div>
+
+    <h3>2. ein paar oder ein Paar?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">KLEIN: EINIGE</span><p class="s">in <mark>ein paar</mark> Tagen</p><p class="en">Drei, vier oder fünf. Das Wort ändert sich nie: mit ein paar Freunden.</p></div>
+      <div class="c3"><span class="pill">GROSS: ZWEI</span><p class="s"><mark>ein Paar</mark> Schuhe</p><p class="en">Zwei, die zusammengehören: links und rechts. Auch zwei Menschen sind ein Paar.</p></div>
+    </div>
+
+    <h3>3. alle oder ganz?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">PLURAL</span><p class="s"><mark>alle</mark> Zimmer</p><p class="en">Jedes Zimmer, keins fehlt.</p></div>
+      <div class="c2"><span class="pill">EIN DING</span><p class="s">die <mark>ganze</mark> Wohnung</p><p class="en">Von einem Ende bis zum anderen. Auch: den ganzen Tag, das ganze Team.</p></div>
+    </div>
+
+    <h3>4. beide oder beides?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">ZWEI PERSONEN, ZWEI DINGE</span><p class="s"><mark>Beide</mark> Kolleginnen kommen.</p><p class="en">Mit Artikel geht es auch: die beiden Kolleginnen.</p></div>
+      <div class="c6"><span class="pill">DAS EINE UND DAS ANDERE</span><p class="s">„Tee oder Kaffee?“ – „<mark>Beides</mark>!“</p><p class="en">Kein Nomen dahinter. Das Verb steht meistens im Singular: Beides ist möglich.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Und wenn „die“ davorsteht?</h2>
+    <p>Dann gewinnt „die“, und alles bekommt ‑en:</p>
+    <table>
+      <tr><th>Ohne „die“</th><th>Mit „die“</th></tr>
+      <tr class="c1"><td>viele neu<b>e</b> Gesichter</td><td>die viel<b>en</b> neu<b>en</b> Gesichter</td></tr>
+      <tr class="c4"><td>beide klein<b>en</b> Zimmer</td><td>die beid<b>en</b> klein<b>en</b> Zimmer</td></tr>
+      <tr class="c2"><td>—</td><td><mark>die meisten</mark> neu<b>en</b> Kollegen</td></tr>
+    </table>
+    <div class="tip"><b>„Die meisten“ braucht immer „die“.</b> „Meisten Leute“ gibt es nicht: <b>Die meisten</b> Leute kommen mit dem Zug. Auch: die meiste Zeit.</div>
+    <p class="en">Im Gespräch hörst du auch „die ganzen Leute“ statt „alle Leute“. In einer Mail schreibst du besser „alle“.</p>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Wähle, was passt</h2>
+    <p>Wie eine Zahl oder wie „die“? Und wie viele sind gemeint?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib, was fehlt</h2>
+    <p>In der Klammer steht das Wort ohne Endung.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Der Ausflug</h2>
+    <p>Eure Firma fährt mit dem Bus in die Berge. Rosa hat alles organisiert, und sie zählt gern.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +113,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Frag mich zehnmal: Wie viele? Ich antworte mit <i>alle, die meisten, einige, wenige</i>.“</li>
+      <li>„Gib mir Sätze mit <i>die</i> und einem Adjektiv. Ich setze <i>viele</i> oder <i>alle</i> ein.“</li>
+      <li>„Wo sagt man <i>viel</i> auch vor einem Plural?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +132,23 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0014-man-jemand-einer.html">man, jemand, einer →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0013-viele-alle-beide-cheatsheet.html">Spickzettel: viele, alle, beide</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0013-viele-alle-beide-cheatsheet.html">Spickzettel: viele, alle, beide</a> ·
+    <a href="0004-determiners-der-ein-words.html">Artikelwörter</a> ·
+    <a href="0003-adjective-endings.html">Adjektivendungen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/artikelwoerter-pronomen/viel-bzw-viele-gebrauch-als-artikelwort-pronomen-indefinitpronomen/">Deutsche Grammatik 2.0 — viel und viele</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Die-Flexion-des-Adjektivs-nach-%E2%80%9Eallalle%E2%80%9C%C2%A0">Duden — Adjektive nach „alle“</a> ·
+    <a href="https://www.duden.de/rechtschreibung/viel_zahlreich_vielerlei">viel</a> ·
+    <a href="https://www.duden.de/rechtschreibung/einige">einige</a> ·
+    <a href="https://www.duden.de/rechtschreibung/mehrere">mehrere</a> ·
+    <a href="https://www.duden.de/rechtschreibung/beide">beide</a> ·
+    <a href="https://www.duden.de/rechtschreibung/paar_einige_wenige">paar</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Paar">Paar</a> ·
+    <a href="https://www.duden.de/rechtschreibung/meiste">meiste</a> ·
+    <a href="https://www.duden.de/rechtschreibung/ganz">ganz</a> ·
+    <a href="https://deutsch.lingolia.com/de/grammatik/pronomen/indefinitpronomen">Lingolia — beide, beides</a>.
     <br>Lektion 0013 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +157,61 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Die Mengenleiste: [Wort, wie viele von zehn, 1 = wie „die“ (‑en), Satz]
+const MENGE=[
+ ['wenige',2,0,'Nicht viele, vielleicht zwei. Es klingt nach: schade.'],
+ ['ein paar',3,0,'Drei oder vier, ganz ungenau. Das sagst du oft im Gespräch.'],
+ ['einige',4,0,'Wie „ein paar“, passt aber auch in eine Mail.'],
+ ['mehrere',4,0,'Mehr als ein oder zwei. Es klingt genauer als „ein paar“, passt also gut ins Büro.'],
+ ['viele',7,0,'Eine große Zahl. Wie viele genau, bleibt offen.'],
+ ['die meisten',9,1,'Mehr als die Hälfte, aber nicht jeder.'],
+ ['alle',10,1,'Jeder einzelne. Niemand fehlt.'],
+ ['beide',2,1,'Es gibt nur zwei, und beide sind gemeint.'],
+ ['keine',0,1,'Null. Der Kaffee wird kalt.']
+];
+const leute=(n,von)=>'<svg class="leute" viewBox="0 0 330 40" role="img" aria-label="'+n+' von '+von+' Personen">'+[...Array(von)].map((_,i)=>'<g'+(i<n?' class="an"':'')+' transform="translate('+(165-von*16.5+i*33)+')"><circle cx="16.5" cy="11" r="7"/><path d="M4 37a12.5 14 0 0 1 25 0z"/></g>').join('')+'</svg>';
+MENGE.forEach(([w,n,die,satz])=>{
+  const b=document.createElement('button'); b.type='button'; b.className=die?'c4':'c1'; b.textContent=w; $('menge').append(b);
+  b.onclick=()=>{
+    [...$('menge').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('stage').className='stage '+(die?'c4':'c1');
+    $('stage').innerHTML=leute(n,w==='beide'?2:10)+'<p class="s">Heute kommen '+w+' neu<mark>'+(die?'en':'e')+'</mark> Kollegen.</p><p class="job">'+
+      (die?'Wie „die“: die neu<b>en</b>, '+w+' neu<b>en</b>.':'Wie eine Zahl: drei neu<b>e</b>, '+w+' neu<b>e</b>.')+'</p><p>'+satz+'</p>';
+  };
+});
+$('menge').children[4].onclick();
+
 Aufwaermen('bild','detektiv');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Wegen des Schnees haben mehrere ___ Züge Verspätung.',['internationalen','internationale','internationaler'],1,'„Mehrere“ ist wie eine Zahl: drei international<b>e</b> Züge, mehrere international<b>e</b> Züge.'],
+ ['Zum Fest kommen zwanzig Gäste. „Die meisten sind schon da.“ Wie viele sind da?',['17','20','3'],0,'Mehr als die Hälfte, aber nicht jeder. Bei 20 sagst du „alle“, bei 3 „nur wenige“.'],
+ ['Beide ___ Fenster gehen auf den Hof.',['großer','große','großen'],2,'„Beide“ ist wie „die“: die groß<b>en</b> Fenster, beide groß<b>en</b> Fenster.'],
+ ['Die alten sind kaputt, und am Sonntag gehst du wandern. Du brauchst ___ neue Wanderschuhe.',['ein Paar','ein paar'],0,'Links und rechts gehören zusammen → <b>ein Paar</b>, groß geschrieben. „Ein paar“ heißt: drei, vier oder fünf.'],
+ ['Nach dem großen Auftrag lädt die Chefin ___ zum Essen ein.',['alle Team','das ganze Team','ganzes Team'],1,'Ein Team ist <b>ein</b> Ding → das <b>ganze</b> Team. „Alle“ braucht den Plural: alle Kollegen.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['In unserem Quartier gibt es einige ___ Cafés. <span class="ctx">(gut)</span>','gute','„Einige“ ist wie eine Zahl: drei gut<b>e</b> Cafés → einige gut<b>e</b> Cafés.'],
+ ['Alle ___ Plätze waren leider schon weg. <span class="ctx">(billig)</span>','billigen','„Alle“ ist wie „die“: die billig<b>en</b> Plätze → alle billig<b>en</b> Plätze.'],
+ ['Ich habe heute leider nicht ___ Zeit. <span class="ctx">(viel oder viele?)</span>','viel','Zeit kann man nicht zählen → <b>viel</b> Zeit. Aber: viele Stunden.'],
+ ['Auf der Reise haben wir mit vielen ___ Leuten gesprochen. <span class="ctx">(nett)</span>','netten','Nach „mit“ steht der Dativ, und da ist es immer ‑en: mit vielen nett<b>en</b> Leuten.'],
+ ['„Möchten Sie Salat oder Suppe?“ – „Kann ich auch ___ haben?“ <span class="ctx">(beide oder beides?)</span>','beides','Das eine und das andere, ohne Nomen → <b>beides</b>.'],
+ ['Die beiden ___ Zimmer sind für die Kinder. <span class="ctx">(klein)</span>','kleinen','„Die“ steht davor, also bekommt alles ‑en: die beiden klein<b>en</b> Zimmer.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Wir haben am Montag viele neuen Ideen gesammelt.',false,'<b>Falsch.</b> „Viele“ ist wie eine Zahl: drei neue Ideen → viele neu<b>e</b> Ideen.'],
+ ['In ein paar Tagen fangen die Ferien an.',true,'<b>Richtig.</b> „Ein paar“ ändert sich nie, auch nicht im Dativ. „In einem paar Tagen“ wäre falsch.'],
+ ['Gibt es noch andere Fragen? Keine anderen Fragen? Dann machen wir Pause.',true,'<b>Richtig.</b> „Keine“ ist wie „die“: die ander<b>en</b> Fragen, keine ander<b>en</b> Fragen.'],
+ ['Meisten Kollegen arbeiten am Freitag zu Hause.',false,'<b>Falsch.</b> „Meisten“ steht nie allein → <b>Die meisten</b> Kollegen.']
 ]);
-mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+mc('partD',[['Viertel vor sieben am Bus, 28 von 30 Leuten sind da. Rosa macht einen Haken nach dem anderen und ruft: „Super, ___!“',['es fehlen nur noch wenige','es sind schon alle da','es sind erst einige da'],0,'Zwei fehlen noch → nur <b>wenige</b>. „Alle“ wären 30, und „erst einige“ wären vielleicht fünf.']]);
+wr('partD',[['Oben zeigt Rosa auf die Karte: „Nach unten gibt es mehrere ___ Wege. Wir nehmen die Seilbahn.“ <span class="ctx">(steil)</span>','steile','Wie eine Zahl: drei steil<b>e</b> Wege → mehrere steil<b>e</b> Wege.']]);
+mc('partD',[['„Wo sind denn Luis und Amir?“ – „___ fotografieren noch die Kühe.“',['Beides','Den beiden','Die beiden'],2,'Zwei Personen, Plural → <b>die beiden</b>. „Beides“ passt nur zu Dingen und Ideen.']]);
+wr('partD',[['Abends im Bus zählt Rosa noch einmal: 31! Sie flüstert: „Alle ___ Leute kenne ich. Aber wer ist der Mann in der letzten Reihe?“ <span class="ctx">(ander-)</span>','anderen','„Alle“ ist wie „die“: die ander<b>en</b> Leute → alle ander<b>en</b> Leute.']]);
+sprich('sprechen',{auftrag:'<p>Eine Freundin sucht eine Wohnung und fragt: „Wie sind eigentlich die Leute bei dir im Haus?“ Erzähl von deinem Haus oder deinem Quartier. Benutze mindestens <b>vier Wörter</b> aus dieser Liste: <b>alle, die meisten, viele, einige, ein paar, beide, keine</b>.</p>',zeit:45,
+ hilfe:['In meinem Haus wohnen …','Die meisten kenne ich nur vom …','Im Erdgeschoss wohnen ein paar …','Meine beiden …','Im letzten Jahr sind viele neue … eingezogen.'],
+ muster:'Bei uns ist es eigentlich sehr angenehm. Im Haus sind acht Wohnungen, und die meisten Leute kenne ich nur vom Grüßen im Treppenhaus. Meine beiden direkten Nachbarinnen kenne ich besser, wir gießen einander in den Ferien die Pflanzen. Im Erdgeschoss wohnen ein paar Studenten. Die sind nett, aber manchmal ein bisschen laut. Und im letzten Jahr sind viele neue Familien eingezogen. Im Sommer grillen wir zusammen im Hof, da kommen fast alle.',
+ achte:'Hörst du den Unterschied? „viele neu<b>e</b> Familien“, aber „alle neu<b>en</b> Familien“.'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

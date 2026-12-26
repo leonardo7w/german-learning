@@ -7,6 +7,11 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.trip.vier{grid-template-columns:repeat(4,1fr)} .trip.zwei{grid-template-columns:repeat(2,1fr)}
+.pfeil{display:block; width:100%; max-width:300px; height:auto; margin:0 0 6px;}
+.pfeil *{fill:none; stroke:var(--c); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;} .pfeil .boden{stroke:var(--line); stroke-width:3;} .pfeil .kopf{fill:var(--c);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +19,105 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 45 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 45 · Verben mit und ohne Akkusativ</div>
+  <h1>Passiert es, oder macht es jemand?</h1>
+  <p class="lead">„Der Preis steigt“ und „Die Firma erhöht den Preis“: Am Ende zahlst du gleich viel. Aber nur der zweite Satz sagt,
+  <span class="de">wer dahintersteckt</span>. Dafür hat das Deutsche oft zwei Verben, und man darf sie nicht mischen.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Mieten, Prämien, Kosten, Umsatz: Ständig wird etwas mehr oder weniger. Danach weißt du, wann du „steigen“ und „sinken“ brauchst
+    und wann „steigern“, „erhöhen“ und „senken“. Und du sagst nie wieder „auf eine Frage beantworten“. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Wer steckt dahinter?</h2>
+    <p>Wähle ein Thema. Wechsle dann zwischen „Es passiert“ und „Jemand macht es“. Was wird aus „der Preis“?</p>
+    <div class="trip vier" id="thema" role="group" aria-label="Thema wählen"></div>
+    <div class="stage" id="buehne" aria-live="polite"></div>
+    <div class="trip zwei" id="wer" role="group" aria-label="Wer steckt dahinter?"></div>
+    <div class="big-rule" style="margin-top:14px"><b>steigen, sinken, wachsen:</b> Es passiert.<br>Das Verb steht ohne Akkusativ.<br>
+      <b>steigern, senken, erhöhen:</b> Jemand macht es.<br>Das Verb braucht einen Akkusativ.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. steigen oder erhöhen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">ES PASSIERT</span><p class="s"><mark>Der Beitrag</mark> <mark>ist gestiegen</mark>.</p><p class="en">Der Satz sagt nicht, wer es war.</p></div>
+      <div class="c4"><span class="pill">JEMAND MACHT ES</span><p class="s">Der Verein <mark>hat den Beitrag erhöht</mark>.</p><p class="en">Jetzt weißt du, wer es war.</p></div>
+    </div>
+    <p class="en">„Steigern“ und „erhöhen“ bedeuten fast dasselbe. Oft <b>erhöht</b> man Preise, Löhne und Mieten. Und man <b>steigert</b>, was gut ist:
+      den Umsatz, die Leistung, das Tempo.</p>
+
+    <h3>2. sinken oder senken?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">SINKEN, SANK</span><p class="s">Das Fieber <mark>ist gesunken</mark>.</p><p class="en">Starkes Verb, Perfekt mit „sein“.</p></div>
+      <div class="c4"><span class="pill">SENKEN, SENKTE</span><p class="s">Die Tablette <mark>hat</mark> das Fieber <mark>gesenkt</mark>.</p><p class="en">Regelmäßiges Verb, Perfekt mit „haben“.</p></div>
+    </div>
+    <p class="en">Das Muster kennst du von „liegen, lag“ und „legen, legte“: Das regelmäßige Verb ist das mit dem Akkusativ.</p>
+
+    <h3>3. Mit oder ohne „sich“?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">MIT SICH</span><p class="s">Die Miete <mark>erhöht sich</mark>.</p><p class="en">Es passiert. Das bedeutet dasselbe wie „Die Miete steigt“.</p></div>
+      <div class="c4"><span class="pill">MIT AKKUSATIV</span><p class="s">Die Verwaltung <mark>erhöht die Miete</mark>.</p><p class="en">Jemand macht es.</p></div>
+    </div>
+    <p class="en">Etwas fehlt also in „Die Miete erhöht“: entweder „sich“ oder ein Akkusativ. Dasselbe gilt für <b>vergrößern</b>, <b>verringern</b> und
+      <b>ändern</b>.</p>
+
+    <h3>4. Mit Präposition oder mit be-?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">ANTWORTEN AUF</span><p class="s">Ich <mark>antworte auf</mark> deine Frage.</p><p class="en">Zwischen dem Verb und der Frage steht eine Präposition.</p></div>
+      <div class="c4"><span class="pill">BEANTWORTEN</span><p class="s">Ich <mark>beantworte</mark> deine Frage.</p><p class="en">Mit be- fällt die Präposition weg. Der Akkusativ kommt direkt.</p></div>
+    </div>
+    <p class="en">Die Bedeutung ist gleich. Nur mischen darfst du nicht: „auf eine Frage beantworten“ gibt es nicht.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Die wichtigsten Paare</h2>
+    <table>
+      <tr><th></th><th>Es passiert</th><th>Jemand macht es (+ Akkusativ)</th></tr>
+      <tr><td>mehr</td><td>steigen, stieg, <b>ist</b> gestiegen</td><td>steigern, <b>hat</b> gesteigert<br>erhöhen, <b>hat</b> erhöht</td></tr>
+      <tr><td>weniger</td><td>sinken, sank, <b>ist</b> gesunken</td><td>senken, <b>hat</b> gesenkt<br>verringern, <b>hat</b> verringert</td></tr>
+      <tr><td>größer</td><td>wachsen, wuchs, <b>ist</b> gewachsen</td><td>vergrößern, <b>hat</b> vergrößert</td></tr>
+    </table>
+    <table>
+      <tr><th>Mit Präposition</th><th>Mit be- (+ Akkusativ)</th></tr>
+      <tr><td>Ich antworte <b>auf</b> die Mail.</td><td>Ich <b>be</b>antworte die Mail.</td></tr>
+      <tr><td>Ich zweifle <b>an</b> dem Plan.</td><td>Ich <b>be</b>zweifle den Plan.</td></tr>
+      <tr><td>Wir sprechen <b>über</b> den Termin.</td><td>Wir <b>be</b>sprechen den Termin.</td></tr>
+    </table>
+    <div class="tip"><b>Zwei Ausnahmen beim Perfekt:</b> „Zunehmen“ und „abnehmen“ passen zu „Es passiert“, bilden das Perfekt aber mit „haben“:
+      Der Verkehr <b>hat</b> zugenommen.</div>
+    <div class="tip" style="margin-top:10px"><b>Ein Paar fürs Büro:</b> „Die Entscheidung <b>ist gefallen</b>“ sagt nicht, wer entschieden hat. „Der Vorstand
+      <b>hat</b> eine Entscheidung <b>gefällt</b>“ sagt es. Fallen und fällen sind ein Paar wie sinken und senken.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib, was fehlt</h2>
+    <p>Eine Form, ein Artikel oder ein kleines Wort. Statt ö kannst du auch oe tippen.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Deine Miete soll sinken</h2>
+    <p>Du liest auf ch.ch über den Referenzzinssatz 🇨🇭. Nach ihm richten sich in der Schweiz viele Mieten. Deine Miete beruht noch auf einem höheren Satz, also rufst du bei der Verwaltung an.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +129,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir zehn Sätze mit <i>steigen</i>, <i>sinken</i> oder <i>wachsen</i>. Ich sage sie noch einmal mit einer Person als Subjekt.“</li>
+      <li>„Ich beschreibe, was sich in meinem Projekt verändert hat. Prüfe, ob meine Verben passen.“</li>
+      <li>„Warum heißt es <i>die Miete erhöht sich</i>, aber nicht <i>die Miete steigt sich</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -80,11 +149,25 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0046-passiv-alternativen.html">Passiv-Alternativen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0045-steigen-und-steigern-cheatsheet.html">Spickzettel: steigen und steigern</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0045-steigen-und-steigern-cheatsheet.html">Spickzettel: steigen und steigern</a> ·
+    <a href="0035-reflexive-verben.html">ändern oder sich ändern?</a> ·
+    <a href="0039-verben-mit-praeposition.html">Verben mit Präposition</a> ·
+    <a href="0099-zahlen-und-trends.html">Zahlen &amp; Trends</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/der-einfache-satz/liste-transitive-und-intransitive-verben/">Deutsche Grammatik 2.0 — Verbpaare mit und ohne Akkusativ</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/der-einfache-satz/liste-transitive-und-intransitive-verben/">Deutsche Grammatik 2.0 — Verbpaare mit und ohne Akkusativ</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/verben-mit-praefix-trennbare-und-nicht-trennbare-verben/nicht-trennbare-praefixe-bedeutung/">Deutsche Grammatik 2.0 — Bedeutung von be-</a> ·
+    <a href="https://www.duden.de/rechtschreibung/steigen">Duden — steigen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/steigern">steigern</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erhoehen">erhöhen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/senken">senken</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zunehmen">zunehmen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/faellen">fällen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/beantworten">beantworten</a> ·
+    <a href="https://www.duden.de/rechtschreibung/bezweifeln">bezweifeln</a> ·
+    <a href="https://www.ch.ch/de/wohnen/miete/larm--mangel--mietzins/">ch.ch — Mietzins</a>.
     <br>Lektion 0045 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -93,21 +176,66 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Ein Thema, zwei Blickwinkel: Es passiert, oder jemand macht es
+(()=>{ const T=[
+  ['Preis',1,'{Der Preis} {steigt}.','Der Preis {ist gestiegen}.','Die Firma {erhöht} {den Preis}.','Die Firma {hat} den Preis {erhöht}.'],
+  ['Umsatz',1,'{Der Umsatz} {steigt}.','Der Umsatz {ist gestiegen}.','Das Team {steigert} {den Umsatz}.','Das Team {hat} den Umsatz {gesteigert}.'],
+  ['Verbrauch',0,'{Der Verbrauch} {sinkt}.','Der Verbrauch {ist gesunken}.','Wir {senken} {den Verbrauch}.','Wir {haben} den Verbrauch {gesenkt}.'],
+  ['Betrieb',1,'{Der Betrieb} {wächst}.','Der Betrieb {ist gewachsen}.','Die Chefin {vergrößert} {den Betrieb}.','Die Chefin {hat} den Betrieb {vergrößert}.']];
+  let t=0, w=0; const knopf=(wo,namen,an)=>{ $(wo).innerHTML=''; namen.forEach((n,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; b.className=wo==='wer'?(i?'c4':'c5'):'c2'; b.onclick=()=>an(i); $(wo).append(b); }); };
+  const mensch=(x,y)=>'<circle class="kopf" cx="'+x+'" cy="'+y+'" r="7"/><path d="M'+x+' '+(y+9)+'v22M'+x+' '+(y+31)+'l-8 16M'+x+' '+(y+31)+'l8 16M'+x+' '+(y+15)+'l16 -10"/>';
+  const zeig=()=>{ const [n,auf,p,pf,j,jf]=T[t]; [['thema',t],['wer',w]].forEach(([id,k])=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k)));
+    $('buehne').className='stage '+(w?'c4':'c5');
+    $('buehne').innerHTML='<svg class="pfeil" viewBox="0 0 300 92" role="img" aria-label="'+(auf?'Eine Linie geht nach oben':'Eine Linie geht nach unten')+(w?', eine Person bewegt sie':'')+'"><path class="boden" d="M8 86h284"/>'+
+      (auf?'<path d="M20 70C90 68 130 60 230 16"/><path d="M212 14l20 1l-10 17"/>':'<path d="M20 16C90 18 150 30 230 66"/><path d="M212 68l20 -1l-10 -17"/>')+(w?(auf?mensch(205,38):mensch(150,40)):'')+'</svg>'+
+      mark('<p class="s">'+(w?j:p)+'</p><p class="job">'+(w?'Jemand macht es → „den '+n+'“ ist Akkusativ.':'Es passiert → „der '+n+'“ ist das Subjekt.')+'</p><p>Perfekt: '+(w?jf:pf)+'</p>'); };
+  knopf('thema',T.map(x=>x[0]),i=>{t=i;zeig();}); knopf('wer',['Es passiert','Jemand macht es'],i=>{w=i;zeig();}); zeig();
+})();
+
 Aufwaermen('fehler','kette');
 
+// A — Welcher Satz passt?
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du hast Post von der Krankenkasse und bist wütend. Du willst klar sagen, wer schuld ist.',['Meine Prämie ist schon wieder gestiegen.','Meine Kasse hat die Prämie schon wieder erhöht.'],1,'Du nennst den, der es gemacht hat → <b>hat … erhöht</b> mit Akkusativ. „Ist gestiegen“ klingt, als wäre es von allein passiert.'],
+ ['Im Jahresbericht soll lieber nicht stehen, dass die Leitung schuld ist.',['Die Zahl der Stellen ist gesunken.','Die Leitung hat die Zahl der Stellen gesenkt.'],0,'„Sinken“ sagt nur, was passiert ist → <b>ist gesunken</b>. So kann man eine Person geschickt weglassen.'],
+ ['Euer Team hat ein Jahr lang hart gearbeitet. In der Präsentation willst du zeigen, dass es an euch lag.',['Wir haben die Qualität gesteigert.','Die Qualität hat sich gesteigert.'],0,'Ihr habt es gemacht → <b>wir haben … gesteigert</b>. Mit „sich“ steht das Team nicht im Satz.'],
+ ['Ein Kollege sagt: „Bis Mai sind wir fertig.“ Du glaubst das überhaupt nicht.',['Daran zweifle ich nicht.','Das bezweifle ich.'],1,'„Bezweifeln“ heißt: Ich glaube es nicht. Es braucht einen Akkusativ, hier „das“. „Daran zweifle ich <b>nicht</b>“ heißt: Ich bin sicher.']
 ]);
+
+// B — Schreiben
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Letzte Nacht ist die Temperatur auf minus acht Grad ___. <span class="ctx">(sinken)</span>','gesunken','Es ist passiert, niemand hat es gemacht: sinken, sank, ist <b>gesunken</b>.'],
+ ['Der Laden hat alle Preise um 20 Prozent ___. <span class="ctx">(senken)</span>','gesenkt','Der Laden hat es gemacht, und „alle Preise“ ist Akkusativ: hat <b>gesenkt</b>. Das regelmäßige Verb endet auf -t.'],
+ ['Die Zahl der Anfragen ___ seit März stark gestiegen. <span class="ctx">(sein oder haben?)</span>','ist','„Steigen“ bildet das Perfekt mit „sein“. „Die Zahl“ ist Singular, also <b>ist</b>.'],
+ ['Hast du schon ___ seine Mail geantwortet? <span class="ctx">(Präposition)</span>','auf','Ohne be- brauchst du die Präposition: antworten <b>auf</b>. Oder: Hast du seine Mail schon beantwortet?'],
+ ['Der Raum ist zu klein. → Wir müssen ___ Raum vergrößern. <span class="ctx">(Artikel)</span>','den|diesen','Wir machen es, also wird „der Raum“ zum Akkusativ: <b>den</b> Raum.']
 ]);
+
+// C — Finde den Fehler
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ab Oktober erhöht sich Ihre Miete um 40 Franken.',true,'<b>Richtig.</b> Mit „sich“ passiert es einfach. Ohne „sich“ müsste jemand die Miete erhöhen.'],
+ ['Im letzten Jahr haben die Strompreise stark gestiegen.',false,'<b>Falsch.</b> „Steigen“ bildet das Perfekt mit „sein“: Die Strompreise <b>sind</b> stark gestiegen.'],
+ ['Könnten Sie bitte kurz auf meine Frage beantworten?',false,'<b>Falsch.</b> Entweder „auf meine Frage <b>antworten</b>“ oder „meine Frage <b>beantworten</b>“, aber nicht beides zusammen.'],
+ ['Der Lärm auf unserer Straße hat deutlich zugenommen.',true,'<b>Richtig.</b> „Zunehmen“ heißt zwar „mehr werden“, bildet das Perfekt aber mit „haben“.'],
+ ['Unsere Firma will das Team bis zum Sommer wachsen.',false,'<b>Falsch.</b> „Wachsen“ hat keinen Akkusativ: Unsere Firma will das Team <b>vergrößern</b>. Oder: Das Team soll wachsen.']
 ]);
+
+// D — Szene: Miete
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">Auf der Webseite steht:</span> „Der Referenzzinssatz ___.“',['hat auf 1,25 Prozent gesunken','ist auf 1,25 Prozent gesunken','hat auf 1,25 Prozent gesenkt'],1,'Der Satz sagt nur, was passiert ist: sinken, sank, <b>ist gesunken</b>. Bei „hat gesenkt“ fehlt der Akkusativ.'],
+ ['<span class="ctx">Du rufst an:</span> „Der Satz ist tiefer als früher. Deshalb möchte ich Sie bitten, meine Miete zu ___.“',['senken','sinken','abnehmen'],0,'Die Verwaltung soll es machen, und „meine Miete“ ist Akkusativ → <b>senken</b>. „Sinken“ und „abnehmen“ sagen nur, dass etwas weniger wird.'],
+ ['<span class="ctx">Frau Aydin von der Verwaltung sagt:</span> „Das verstehe ich. Aber auch unsere Kosten haben ___.“',['gestiegen','gewachsen','zugenommen'],2,'Achte auf „haben“: Nur <b>zunehmen</b> bildet das Perfekt so. Die anderen brauchen „sein“: Die Kosten <b>sind</b> gestiegen, <b>sind</b> gewachsen.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['„Ihre zweite Frage kann ich leider erst morgen ___.“ <span class="ctx">(antworten oder beantworten?)</span>','beantworten','„Ihre zweite Frage“ steht direkt im Akkusativ, ohne „auf“ → <b>beantworten</b>.'],
+ ['<span class="ctx">Eine Woche später kommt ein Brief. Du bist nicht ganz einverstanden:</span> „Ich zweifle nicht ___ Ihren Zahlen, aber ich habe noch eine Frage dazu.“ <span class="ctx">(Präposition)</span>','an','Ohne be- brauchst du die Präposition: zweifeln <b>an</b> + Dativ. Mit be- geht es direkt: Ich bezweifle Ihre Zahlen nicht.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Beim Mittagessen sagt ein Freund: „Alles wird teurer, oder?“ Erzähl ihm von dir: <b>Was ist gestiegen?</b> <b>Wer hat etwas erhöht?</b> Und was macht ihr zu Hause, damit die Kosten sinken?</p>',
+ zeit:45,
+ hilfe:['Bei uns ist vor allem … gestiegen.','Die Krankenkasse hat …','Unsere Vermieterin hat …','Wir versuchen, … zu senken.','die Miete, die Prämie, der Strom, die Nebenkosten, der Verbrauch'],
+ muster:'Ja, bei uns auch. Die Krankenkasse hat die Prämie schon wieder erhöht, fast dreißig Franken im Monat. Und die Nebenkosten sind auch gestiegen, wegen der Heizung. Zum Glück hat unsere Vermieterin die Miete ein bisschen gesenkt, aber da musste ich extra einen Brief schreiben. Wir versuchen jetzt, den Verbrauch zu senken. Wir duschen kürzer und heizen nur noch auf zwanzig Grad. Mal sehen, ob das etwas bringt.',
+ achte:'Hast du nach „erhöhen“ und „senken“ immer gesagt, was: die Prämie, die Miete, den Verbrauch?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

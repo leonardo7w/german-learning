@@ -7,6 +7,13 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.vertrag{background:var(--soft,#fafbff); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; line-height:2.1;}
+.vertrag p{margin:0 0 8px;} .vertrag p:last-child{margin:0;}
+.vertrag button{font:inherit; font-weight:700; line-height:1.5; color:var(--c); background:none; border:0; border-bottom:3px solid var(--c); border-radius:6px 6px 0 0; margin:0; padding:3px 3px; cursor:pointer;}
+#klar{min-height:126px;}
+.vertrag button[aria-pressed=true]{background:var(--c); color:var(--on,#fff);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,99 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 48 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 48 · Modalverben in Verträgen und Regeln</div>
+  <h1>Darf ich, oder muss ich?</h1>
+  <p class="lead">Im Gespräch sagst du „können“, „dürfen“ und „müssen“. In Verträgen, Hausordnungen und Briefen vom Amt steht das selten so.
+  Dort bist du <span class="de">verpflichtet, berechtigt oder nicht in der Lage</span>, etwas zu tun.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du unterschreibst in Zürich Mietverträge, Arbeitsverträge und Formulare. Danach erkennst du sofort, was du darfst und was du musst.
+    Und in einer formellen Mail findest du selbst den passenden Ausdruck. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Übersetz den Vertrag</h2>
+    <p>Das ist ein erfundener Mietvertrag, aber viele echte klingen genau so. Tippe auf die markierten Stellen. Darunter steht, was sie einfach gesagt bedeuten.</p>
+    <div class="vertrag" id="vertrag">
+      <p>1. Die Mieterin <button type="button" class="c4">ist verpflichtet</button>, Schäden sofort zu melden.</p>
+      <p>2. Sie <button type="button" class="c1">ist berechtigt</button>, den Garten zu benutzen.</p>
+      <p>3. <button type="button" class="c6">Es ist nicht gestattet</button>, auf dem Balkon zu grillen.</p>
+      <p>4. Vor einem Umbau <button type="button" class="c4">ist es erforderlich</button>, die Verwaltung schriftlich zu fragen.</p>
+      <p>5. Ist die Mieterin <button type="button" class="c2">nicht in der Lage</button>, die Miete pünktlich zu bezahlen, so meldet sie sich bei der Verwaltung.</p>
+    </div>
+    <div class="stage" id="klar" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Hinter jedem Ausdruck steckt ein <b>Modalverb</b>.<br>Danach kommt <b>zu + Infinitiv</b>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Drei Paare, die alles entscheiden</h2>
+
+    <h3>1. Kann sie es, oder darf sie es?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">IN DER LAGE</span><p class="s">Sie <mark>ist in der Lage</mark>, den Safe zu öffnen.</p><p class="en">Sie kann es, denn sie weiß, wie es geht. „Imstande sein“ bedeutet dasselbe.</p></div>
+      <div class="c1"><span class="pill">BERECHTIGT</span><p class="s">Sie <mark>ist berechtigt</mark>, den Safe zu öffnen.</p><p class="en">Sie darf es, denn sie hat die offizielle Erlaubnis.</p></div>
+    </div>
+
+    <h3>2. Warum musst du?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">VERPFLICHTET</span><p class="s">Wir <mark>sind verpflichtet</mark>, Ihre Daten zu schützen.</p><p class="en">Ein Gesetz, ein Vertrag oder die Moral verlangt es.</p></div>
+      <div class="c3"><span class="pill">GEZWUNGEN</span><p class="s">Wir <mark>sind gezwungen</mark>, das Fest abzusagen.</p><p class="en">Die Situation lässt uns keine andere Wahl.</p></div>
+    </div>
+    <p class="en">Und „Es ist <b>erforderlich</b>“ heißt: Es ist notwendig, ohne das geht es nicht.</p>
+
+    <h3>3. Nicht müssen oder nicht dürfen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">NICHT VERPFLICHTET</span><p class="s">Sie <mark>sind nicht verpflichtet</mark>, zu antworten.</p><p class="en">Sie müssen nicht. Aber Sie dürfen, wenn Sie wollen.</p></div>
+      <div class="c6"><span class="pill">NICHT BERECHTIGT</span><p class="s">Sie <mark>sind nicht berechtigt</mark>, hier zu parken.</p><p class="en">Sie dürfen nicht. Genauso stark: „Es ist <b>untersagt</b>, hier zu parken.“</p></div>
+    </div>
+    <p class="en">„Berechtigt“ und „verpflichtet“ ist immer <b>jemand</b>. „Gestattet“, „untersagt“ und „erforderlich“ ist immer <b>etwas</b>: Rauchen ist untersagt. Es ist
+      untersagt, hier zu rauchen.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Vier kleine Verben mit großer Wirkung</h2>
+    <p>Diese vier Verben kennst du schon. Aber mit <b>zu + Infinitiv</b> bedeuten sie etwas anderes.</p>
+    <table>
+      <tr><th>So steht es da</th><th>Einfach gesagt</th></tr>
+      <tr class="c4"><td>Sie <mark>haben</mark> hier <mark>zu warten</mark>.</td><td>Sie <b>müssen</b> hier warten.</td></tr>
+      <tr class="c2"><td>Er <mark>scheint</mark> recht <mark>zu haben</mark>.</td><td><b>Anscheinend</b> hat er recht.</td></tr>
+      <tr class="c6"><td>Das Projekt <mark>droht zu scheitern</mark>.</td><td><b>Es besteht die Gefahr</b>, dass es scheitert.</td></tr>
+      <tr class="c5"><td>Sie <mark>pflegt</mark> früh <mark>zu kommen</mark>.</td><td><b>Normalerweise</b> kommt sie früh.</td></tr>
+    </table>
+    <p class="en">In der Vergangenheit stehen die letzten drei im Präteritum: Er <b>schien</b> recht zu haben. Das Projekt <b>drohte</b> zu scheitern. Sie
+      <b>pflegte</b> früh zu kommen.</p>
+    <div class="tip"><b>Vorsicht mit „haben zu“:</b> „Ich habe viel zu tun“ ist ganz normal. Aber „Du hast hier zu warten!“ klingt streng und unfreundlich.
+      Das passt in eine Vorschrift, nicht in eine Mail an Kollegen.</div>
+    <div class="tip" style="margin-top:10px"><b>Das Komma:</b> „Ich bin verpflichtet<b>,</b> Schäden zu melden“ hat eins. Nach „haben“, „scheinen“, „pflegen“ und diesem „drohen“ steht keins: Er
+      scheint den Weg zu kennen.</div>
+    <div class="tip" style="margin-top:10px"><b>Und im Gespräch?</b> Sag weiter „Kannst du mir helfen?“. „Bist du in der Lage, mir zu helfen?“ klingt unter Freunden steif.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Was heißt das einfach gesagt?</h2>
+    <p>Du siehst ein Schild oder liest einen Satz. Was bedeutet er?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Sag es formell</h2>
+    <p>Zuerst kommt der einfache Satz. Ergänze die Lücke im zweiten. Statt ü kannst du auch ue tippen.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Passt alles? Achte auf die Form und auf die Bedeutung.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Ein Kurs am Abend</h2>
+    <p>Du möchtest neben deiner Arbeit einen Abendkurs geben. Vorher schaust du in deinen Arbeitsvertrag. (Der Vertrag ist erfunden.)</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +125,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Hier ist ein Absatz aus meinem Mietvertrag. Ich sage dir in einfachen Worten, was ich darf und muss. Stimmt das?“</li>
+      <li>„Gib mir fünf Sätze mit <i>können</i>, <i>dürfen</i> und <i>müssen</i>. Ich mache daraus Sätze für einen Brief.“</li>
+      <li>„Was ist der Unterschied zwischen <i>er droht mir</i> und <i>das Projekt droht zu scheitern</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +144,23 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0049-nomen-verb-verbindungen.html">Nomen-Verb-Verbindungen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0048-modalverben-ersetzen-cheatsheet.html">Spickzettel: in der Lage sein</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0048-modalverben-ersetzen-cheatsheet.html">Spickzettel: in der Lage sein</a> ·
+    <a href="0040-infinitiv-mit-zu.html">Infinitiv mit „zu“</a> ·
+    <a href="0038-modalverben-im-vergleich.html">Modalverben</a> ·
+    <a href="0046-passiv-alternativen.html">„ist zu melden“</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/spezielle-verben/modalverben/modalverben-bedeutung-umschreibungen/">Deutsche Grammatik 2.0 — Modalverben umschreiben</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/spezielle-verben/modalverben/modalverben-bedeutung-umschreibungen/">Deutsche Grammatik 2.0 — Modalverben umschreiben</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/modalverben/modalverb-ersatzformen/">Deutsche Grammatik 2.0 — „haben zu“</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/modalitaetsverben/">Deutsche Grammatik 2.0 — scheinen, drohen, pflegen</a> ·
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/komma">Duden — Komma beim Infinitiv</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Lage">Duden — Lage</a> ·
+    <a href="https://www.duden.de/rechtschreibung/berechtigen">berechtigen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/verpflichten">verpflichten</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zwingen">zwingen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/untersagen">untersagen</a>.
     <br>Lektion 0048 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +169,67 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Vertrag antippen: Was heißt das einfach gesagt?
+(()=>{ const K=[
+  ['c4','Du {musst} Schäden sofort melden.','verpflichtet sein = müssen'],
+  ['c1','Du {darfst} den Garten benutzen.','berechtigt sein = dürfen'],
+  ['c6','Du {darfst} auf dem Balkon {nicht} grillen.','nicht gestattet sein = nicht dürfen'],
+  ['c4','Du {musst} vor einem Umbau die Verwaltung fragen.','erforderlich sein = notwendig sein, müssen'],
+  ['c2','Wenn du die Miete nicht pünktlich bezahlen {kannst}, melde dich.','in der Lage sein = können']];
+  const b=[...document.querySelectorAll('#vertrag button')];
+  const zeig=i=>{ b.forEach((x,k)=>x.setAttribute('aria-pressed',k===i)); $('klar').className='stage '+K[i][0];
+    $('klar').innerHTML=mark('<p class="when">Stelle '+(i+1)+', einfach gesagt</p><p class="s">'+K[i][1]+'</p><p class="job">'+K[i][2]+'</p>'); };
+  b.forEach((x,i)=>x.onclick=()=>zeig(i)); zeig(0);
+})();
+
 Aufwaermen('bild','kette');
 
+// A — Was heißt das einfach gesagt?
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">Auf einem Formular:</span> „Sie sind nicht verpflichtet, Ihre Telefonnummer anzugeben.“',['Ich darf die Nummer nicht angeben.','Ich muss die Nummer nicht angeben.','Ich kann die Nummer nicht angeben.'],1,'„Nicht verpflichtet“ heißt <b>nicht müssen</b>. Du darfst sie trotzdem angeben.'],
+ ['<span class="ctx">Auf einem Schild am Bahnhof:</span> „Das Betreten der Gleise ist untersagt.“',['Man darf die Gleise nicht betreten.','Man muss die Gleise nicht betreten.','Man soll nicht lange auf den Gleisen bleiben.'],0,'„Untersagt“ heißt verboten, also <b>nicht dürfen</b>.'],
+ ['<span class="ctx">Im Intranet:</span> „Nur zwei Personen sind berechtigt, die Datenbank zu löschen.“',['Nur zwei Personen wissen, wie das geht.','Nur zwei Personen müssen das machen.','Nur zwei Personen dürfen das machen.'],2,'„Berechtigt“ heißt: Sie haben die Erlaubnis → <b>dürfen</b>. Wissen, wie es geht, wäre „in der Lage sein“.'],
+ ['<span class="ctx">In den Nachrichten:</span> „Der Bach droht über die Ufer zu treten.“',['Der Bach steht schon auf den Straßen.','Bald steht der Bach vielleicht auf den Straßen.','Der Bach steht jedes Jahr auf den Straßen.'],1,'„Drohen zu“ heißt: <b>Es besteht die Gefahr</b>, aber noch ist es nicht passiert.']
 ]);
+
+// B — Sag es formell
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Wir können den Termin nicht verschieben. → Wir sind nicht in der ___, den Termin zu verschieben. <span class="ctx">(ein Nomen)</span>','Lage','Nicht können = nicht <b>in der Lage</b> sein.'],
+ ['Ärztinnen müssen schweigen. → Ärztinnen sind ___, zu schweigen. <span class="ctx">(verpflichten)</span>','verpflichtet','Ein Gesetz oder eine Regel verlangt es: <b>verpflichtet</b> sein. Das ist das Partizip II von „verpflichten“.'],
+ ['Anscheinend ist niemand zu Hause. → Es ___ niemand zu Hause zu sein. <span class="ctx">(scheinen)</span>','scheint','Scheinen + zu + Infinitiv = anscheinend. „Niemand“ ist Singular: es <b>scheint</b>.'],
+ ['Man muss den Ausweis mitbringen. → Es ist erforderlich, den Ausweis ___. <span class="ctx">(ein Wort)</span>','mitzubringen','Bei trennbaren Verben steht „zu“ in der Mitte: mit<b>zu</b>bringen.'],
+ ['Heute droht der Zug auszufallen. Und gestern? → Gestern ___ er auch auszufallen.','drohte','In der Vergangenheit steht hier das Präteritum: <b>drohte</b>.']
 ]);
+
+// C — Finde den Fehler
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Während der Prüfung ist es nicht gestattet, mit anderen zu sprechen.',true,'<b>Richtig.</b> Es ist nicht gestattet + zu + Infinitiv. Einfach gesagt: Man darf nicht sprechen.'],
+ ['Wegen des Schnees waren wir gezwungen, die Reise verschieben.',false,'<b>Falsch.</b> Es fehlt „zu“: Wir waren gezwungen, die Reise <b>zu verschieben</b>.'],
+ ['Meine Großmutter pflegt nach dem Essen eine Stunde zu schlafen.',true,'<b>Richtig.</b> Sie macht das normalerweise so. „Pflegen zu“ klingt etwas gehoben.'],
+ ['Der neue Drucker scheint endlich zu funktionieren.',true,'<b>Richtig.</b> So sieht es aus, aber ganz sicher bist du nicht. Vor „zu“ steht hier kein Komma.'],
+ ['Sie sind hier nicht verpflichtet, zu rauchen. Das ist verboten.',false,'<b>Falsch.</b> „Nicht verpflichtet“ heißt nur: Sie müssen nicht. Gemeint ist: Sie sind <b>nicht berechtigt</b>, hier zu rauchen. Oder: Es ist untersagt.']
+]);
+
+// D — Szene: Ein Kurs am Abend
+mc('partD',[
+ ['<span class="ctx">Im Vertrag steht:</span> „Alle Angestellten haben einen Nebenjob vor Beginn zu melden.“ <span class="ctx">Was heißt das für dich?</span>',['Ich muss den Kurs vorher melden.','Ich darf nebenbei keinen Kurs geben.','Ich kann den Kurs melden, wenn ich will.'],0,'Haben + zu + Infinitiv = <b>müssen</b>. Der Kurs ist nicht verboten, aber du musst ihn melden.']
+]);
+wr('partD',[
+ ['<span class="ctx">Darunter steht:</span> „Die Firma ist berechtigt, einen Nebenjob ___.“ <span class="ctx">(ablehnen)</span>','abzulehnen','Berechtigt sein + zu + Infinitiv. „Ablehnen“ ist trennbar: ab<b>zu</b>lehnen. Die Firma darf also Nein sagen.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['<span class="ctx">Beim Kaffee fragt dich ein Kollege: „Und, was musst du jetzt machen?“ Welche Antwort klingt natürlich?</span>',['„Ich bin verpflichtet, die Chefin zu informieren.“','„Ich habe die Chefin zu informieren.“','„Ich muss es einfach der Chefin sagen.“'],2,'Alle drei bedeuten fast dasselbe. Aber beim Kaffee sagst du <b>müssen</b>. Die anderen Sätze passen in einen Vertrag.'],
+ ['<span class="ctx">Deine Chefin schreibt zurück:</span> „Gern! Aber Ihr Formular ___ nicht vollständig zu sein. Können Sie bitte nachschauen?“',['droht','scheint','pflegt'],1,'Sie hat etwas bemerkt, ist aber nicht ganz sicher → <b>scheint</b>. So klingt Kritik höflich.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['<span class="ctx">Du antwortest:</span> „Entschuldigung, ich war krank und deshalb nicht ___, alles auszufüllen.“ <span class="ctx">(= Ich konnte es nicht · drei Wörter)</span>','in der Lage','Nicht können, formell gesagt: nicht <b>in der Lage</b> sein. Danach kommt zu + Infinitiv: auszufüllen.']
+]);
+
+sprich('sprechen',{auftrag:'<p>Deine neue Nachbarin versteht die Hausordnung nicht. Dort steht: „Es ist nicht gestattet, nach 22 Uhr zu waschen. Alle Parteien haben die Waschküche sauber zu hinterlassen. Das Abstellen von Velos im Treppenhaus ist untersagt.“</p><p>Erklär ihr <b>in einfachen Worten</b>, was sie darf und was sie muss.</p>',
+ zeit:45,
+ hilfe:['Also, das heißt einfach: …','Nach zehn Uhr darfst du …','Wenn du fertig bist, musst du …','Dein Velo darfst du nicht …','Wenn etwas nicht klar ist, kannst du …'],
+ muster:'Also, keine Angst, das klingt strenger, als es ist. Nach zehn Uhr am Abend darfst du nicht mehr waschen, weil die Maschine so laut ist. Und wenn du fertig bist, musst du kurz sauber machen, also den Boden und die Maschine. Dein Velo darfst du nicht ins Treppenhaus stellen. Stell es am besten in den Keller, da hat es genug Platz. Ach ja, und Frau Baumann im ersten Stock scheint das alles sehr genau zu nehmen. Wenn etwas nicht klar ist, kannst du mich jederzeit fragen.',
+ achte:'Hast du einfache Wörter benutzt, also „dürfen“ und „müssen“ statt „gestattet“ und „haben zu“?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

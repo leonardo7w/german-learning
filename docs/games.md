@@ -26,6 +26,7 @@ box 3 on writing (at most 5, at the end). Missed cards return up to twice in the
 | `konnektoren` | the connector; where the verb goes | „Wohin mit dem Verb?“ needs exactly one right place, so connectors with two word orders stay out |
 | `redemittel` | gaps in phrases | |
 | `endungen` | adjective endings | sentences are generated |
+| `kleine-woerter` | adverbs and other small words in a gap | id `kleinewoerter`. Two situations per word; each must rule out all three wrong words. The quiz shows no English, writing does. Words of other decks stay out |
 | `dativ` | Akkusativ or Dativ after a verb | 84 verbs. Every topic mixes both cases. No weak nouns (Kollege, Kunde, Nachbar) with dative verbs: „den Kollegen“ would also be right as a plural |
 
 What a game never asks again must not count as due on the overview (`data-steady`, `#fam`, `#blitz`). Keys: `deutschgame:<id>` = `{taskId: box}` (a task is a card, or
@@ -44,6 +45,7 @@ Built on the `DG` toolkit in `engine.js`.
 | `tresor` | wrong dial forms must not be valid in that slot |
 | `blitz` | uses the `gender` deck, without nouns of two genders |
 | `codereview` | texts with language bugs |
+| `reden` | „Redezeit“, speaking against the clock with `assets/sprechen.js`: 88 cards, 8 topics, three levels. Nobody grades: the learner's own verdict calls `DG.logAnswer()` without a record, so it counts for the day and the streak, never as right or wrong. „Nochmal üben“ = box 3 (back after 3 days), then box 4 (a week), box 5 = done. A model answer has at most two words per second of the task. Deep links: `#<topic>-<number>` one card, `#<topic>` a round, for example `reden.html#tel-5` |
 | `zeitmaschine`, `modalverben` | share `vergleich.js` (`DG.compare({…})`). The wrong options are good German with another meaning, so the situation must rule them out. Deep links: `#<sentence id>`, `#<tense id>`, `#<verb>-<form>`, `#vermuten`, `#ueben`. The percentages in „Vermuten“ come from one university handout and are marked as rough |
 
 ## Practice stops (`training.html`)

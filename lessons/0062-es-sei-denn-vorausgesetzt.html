@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 62 — es sei denn</title>
+<title>Lektion 62 — es sei denn, vorausgesetzt, je nachdem</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.trip{grid-template-columns:1fr 1fr}
+.wetter{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:0 0 12px;}
+.wetter div{border:1.5px solid var(--line); border-radius:10px; background:var(--field,#fff); text-align:center; padding:7px 3px; line-height:1.3; font-size:.9rem;}
+.wetter span{display:block; font-size:1.7rem; line-height:1.3;}
+.wetter .ja{border-color:var(--good); background:var(--good-bg); color:var(--good-ink,#155e34); font-weight:700;}
+.wetter .nein{color:var(--muted);}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +22,79 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 62 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 62 · Satzbau: genauer als „wenn“</div>
+  <h1>Ja, es sei denn …</h1>
+  <p class="lead">Kaum ein Plan gilt ohne Wenn und Aber. Mit vier Ausdrücken sagst du genauer als mit „wenn“, <span class="de">wann dein Ja gilt</span> und <span class="de">wann nicht</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> „Schafft ihr das bis Freitag?“ „Hilfst du uns am Samstag?“ Auf solche Fragen willst du nicht blind Ja sagen, aber auch nicht Nein.
+    Danach kannst du zusagen und im selben Satz die Ausnahme oder die Bedingung nennen. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: ein Plan, dreimal Wetter</h2>
+    <p>Du willst am Samstag mit Freunden am See grillen. „Wir grillen, <b>wenn</b> die Sonne scheint.“ Und bei Wolken? Das lässt „wenn“ offen.
+      Tippe die vier Knöpfe an. Jeder sagt genau, bei welchem Wetter ihr euch trefft.</p>
+    <div class="trip" id="trip" role="group" aria-label="Ausdruck wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>es sei denn</b> → nur dann nicht<br><b>vorausgesetzt</b> → nur dann<br><b>je nachdem</b> → mal so, mal so<br><b>selbst wenn</b> → auch dann</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Und wo steht das Verb?</h2>
+    <p>Nach „es sei denn“ und „vorausgesetzt“ beginnt einfach ein <b>neuer Hauptsatz</b>. Das überrascht viele, denn bei „wenn“ geht das Verb ans Ende.</p>
+    <table>
+      <tr><th></th><th>Verb auf Position 2</th><th>Verb am Ende</th></tr>
+      <tr class="c4"><td><mark>es sei denn</mark></td><td>…, es sei denn, ich <b>muss</b> arbeiten.</td><td>…, es sei denn, <b>dass</b> ich arbeiten <b>muss</b>.</td></tr>
+      <tr class="c1"><td><mark>vorausgesetzt</mark></td><td>…, vorausgesetzt, ich <b>habe</b> frei.</td><td>…, vorausgesetzt, <b>dass</b> ich frei <b>habe</b>.</td></tr>
+      <tr class="c2"><td><mark>je nachdem</mark></td><td>—</td><td>je nachdem, <b>ob</b> ich frei <b>habe</b><br>je nachdem, <b>wann</b> ich fertig <b>bin</b></td></tr>
+      <tr class="c3"><td><mark>selbst wenn</mark></td><td>—</td><td>selbst <b>wenn</b> ich arbeiten <b>muss</b></td></tr>
+    </table>
+    <div class="tip"><b>Merk dir die kleinen Wörter:</b> Steht dort <b>dass</b>, <b>ob</b>, <b>wenn</b> oder ein Fragewort, geht das Verb ans Ende. Steht dort nichts, geht der Satz ganz normal weiter.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Zwei Paare, die man leicht verwechselt</h2>
+    <h3>1. Das „nicht“ verschwindet</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">WENN … NICHT</span><p class="s">Ich komme, <mark>wenn</mark> der Zug <mark>nicht</mark> ausfällt.</p><p class="en">Du nennst den normalen Fall.</p></div>
+      <div class="c4"><span class="pill">ES SEI DENN</span><p class="s">Ich komme, <mark>es sei denn</mark>, der Zug fällt aus.</p><p class="en">Du nennst nur das Problem. „Es sei denn“ ist schon die Ausnahme, also kein „nicht“ mehr.</p></div>
+    </div>
+    <h3>2. Steht es fest, oder ist es offen?</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">OBWOHL</span><p class="s"><mark>Obwohl</mark> es regnet, gehen wir los.</p><p class="en">Es regnet wirklich. Schau aus dem Fenster!</p></div>
+      <div class="c3"><span class="pill">SELBST WENN</span><p class="s"><mark>Selbst wenn</mark> es regnet, gehen wir los.</p><p class="en">Vielleicht regnet es, vielleicht nicht. Uns ist es egal. „Auch wenn“ geht hier genauso.</p></div>
+    </div>
+    <div class="tip"><b>Was darf vorn stehen?</b> „Vorausgesetzt“, „je nachdem“ und „selbst wenn“ dürfen den Satz beginnen: „Je nachdem, wie voll der Zug ist, arbeite ich unterwegs.“
+      „Es sei denn“ nicht: Zuerst sagst du, was normalerweise gilt, <b>dann</b> kommt die Ausnahme.</div>
+    <div class="tip" style="margin-top:10px"><b>Und wenn alles egal ist?</b> „<b>Was auch immer</b> passiert, wir grillen am Samstag.“ Dasselbe, nur lockerer: „<b>Egal, was</b> passiert, wir grillen.“
+      Genauso: wer auch immer, wann auch immer, wo auch immer.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was gilt hier?</h2>
+    <p>Lies die Situation genau. Nur eine Antwort passt.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib den fehlenden Teil</h2>
+    <p>Mal fehlt der Ausdruck, mal das Verb.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Stimmt der Satzbau?</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Die Datenbank zieht um</h2>
+    <p>Am Samstag wollt ihr eure Datenbank auf einen neuen Server bringen. In der Sitzung hat jeder noch eine Frage.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +106,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Stell mir fünf Fragen, auf die ich nicht einfach Ja sagen kann. Ich antworte mit <i>es sei denn</i> oder <i>vorausgesetzt</i>.“</li>
+      <li>„Ich schreibe dir drei Regeln aus unserem Team. Hilf mir, die Ausnahmen klar zu sagen.“</li>
+      <li>„Wann nehme ich <i>selbst wenn</i> und wann <i>obwohl</i>? Gib mir Beispiele aus dem Büro.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +118,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=bedingung-zwei" class="los">🎯 es sei denn, je nachdem →</a>
+    <p class="auch">Noch unsicher bei „wenn“? <a href="0042-bedingungen.html">Lektion „Bedingungen“</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +126,18 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0063-zudem-stattdessen-wobei.html">zudem, stattdessen, wobei →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0062-es-sei-denn-vorausgesetzt-cheatsheet.html">Spickzettel: es sei denn</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0062-es-sei-denn-vorausgesetzt-cheatsheet.html">Spickzettel: es sei denn</a> ·
+    <a href="0030-deshalb-und-trotzdem.html">obwohl und trotzdem</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/komplexer-satz/wenn-varianten-selbst-wenn-ausser-wenn-es-sei-denn-sonst-andernfalls/">Deutsche Grammatik 2.0 — Varianten von „wenn“</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/komplexer-satz/wenn-varianten-selbst-wenn-ausser-wenn-es-sei-denn-sonst-andernfalls/">Deutsche Grammatik 2.0 — Varianten von „wenn“</a> ·
+    <a href="https://deutschegrammatik20.de/komplexer-satz/indirekte-fragesatze-w-frage-auch-immer-wie-auch-immer/">Deutsche Grammatik 2.0 — was auch immer</a> ·
+    <a href="https://grammis.ids-mannheim.de/konnektoren/407127">grammis — es sei denn</a> ·
+    <a href="https://grammis.ids-mannheim.de/konnektoren/406964">grammis — vorausgesetzt</a> ·
+    <a href="https://grammis.ids-mannheim.de/konnektoren/406985">grammis — vorausgesetzt, dass</a> ·
+    <a href="https://grammis.ids-mannheim.de/konnektoren/407202">grammis — je nachdem</a>.
     <br>Lektion 0062 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +146,49 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Dreimal Wetter: was passiert bei Sonne, Wolken, Regen? '+' = Treffen am See
+const wetter=(...w)=>'<div class="wetter">'+['☀️','☁️','🌧️'].map((z,i)=>`<div class="${w[i][0]==='+'?'ja':'nein'}"><span class="emo" aria-hidden="true">${z}</span>${w[i][0]==='+'?'✓':'✗'} ${w[i].slice(1)}</div>`).join('')+'</div>';
+steps('trip','stage',[
+ ['c4','es sei denn',wetter('+am See','+am See','-kein Fest')+'<p class="s">Wir grillen am See, {es sei denn}, es {regnet}.</p><p class="job">Ja, mit einer Ausnahme.</p><p>Bei Sonne und bei Wolken trefft ihr euch. Nur Regen stoppt euch.</p>'],
+ ['c1','vorausgesetzt',wetter('+am See','-kein Fest','-kein Fest')+'<p class="s">Wir grillen am See, {vorausgesetzt}, die Sonne {scheint}.</p><p class="job">Nur, wenn genau das stimmt.</p><p>Die Sonne ist Pflicht. Schon ein paar Wolken sind zu viel.</p>'],
+ ['c2','je nachdem',wetter('+am See','+am See','-zu Hause')+'<p class="s">Wir grillen am See oder kochen zu Hause, {je nachdem}, wie das Wetter {wird}.</p><p class="job">Es kommt darauf an.</p><p>Es gibt zwei Pläne. Welcher gilt, entscheidet das Wetter.</p>'],
+ ['c3','selbst wenn',wetter('+am See','+am See','+am See')+'<p class="s">Wir grillen am See, {selbst wenn} es {regnet}.</p><p class="job">Auch dann!</p><p>Sogar im schlimmsten Fall bleibt es dabei. Bringt Regenjacken mit.</p>']
+]);
+
 Aufwaermen('detektiv','rueckwaerts');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Am Samstag willst du wandern. Nur bei einem Gewitter bleibst du zu Hause.',['Ich gehe wandern, es sei denn, es gibt ein Gewitter.','Ich gehe wandern, vorausgesetzt, es gibt ein Gewitter.'],0,'Das Gewitter ist die Ausnahme → <b>es sei denn</b>. Mit „vorausgesetzt“ würdest du nur bei Blitz und Donner losgehen.'],
+ ['Die Waschküche gehört am Mittwoch dir. Deine Nachbarin darf sie benutzen, wenn sie um 18 Uhr fertig ist.',['Du kannst gern waschen, es sei denn, du bist um 18 Uhr fertig.','Du kannst gern waschen, vorausgesetzt, du bist um 18 Uhr fertig.'],1,'Nur unter dieser Bedingung darf sie waschen → <b>vorausgesetzt</b>. Der andere Satz verbietet ihr, pünktlich zu sein.'],
+ ['Eine Kollegin sagt: „Selbst wenn ich mehr Lohn bekomme, kündige ich.“ Was heißt das?',['Mit mehr Lohn bleibt sie.','Sie bekommt jetzt mehr Lohn.','Sie geht auf jeden Fall.'],2,'Mehr Lohn ändert nichts, sie geht <b>auch dann</b>. Ob sie mehr bekommt, ist noch offen.'],
+ ['„Wann kommst du heim?“ – „Um sechs oder um acht, je nachdem, wie lange die Sitzung dauert.“ Was weißt du jetzt?',['Es hängt von der Sitzung ab.','Um sechs ist er sicher da.','Die Sitzung dauert bis acht.'],0,'<b>Je nachdem</b> = es kommt darauf an. Beide Zeiten sind möglich.'],
+ ['Der Himmel ist blau, und für morgen ist die Vorhersage unsicher. Ihr wandert aber auf jeden Fall.',['Obwohl es morgen regnet, gehen wir los.','Selbst wenn es morgen regnet, gehen wir los.'],1,'Der Regen ist nur möglich → <b>selbst wenn</b>. Bei „obwohl“ steht schon fest, dass es regnet.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['___ nachdem, wie viele Leute kommen, brauchen wir einen oder zwei Kuchen. <span class="ctx">(ein Wort)</span>','Je','Es kommt auf die Zahl an → <b>je nachdem</b>, immer zwei Wörter.'],
+ ['Der Laden hat sonntags zu, ___, es ist Dezember. <span class="ctx">(Nur dann ist er offen. · drei Wörter)</span>','es sei denn','Dezember ist die Ausnahme → <b>es sei denn</b>. Danach folgt ein Hauptsatz: es ist Dezember.'],
+ ['Ich bin um neun im Büro, es sei denn, mein Zug ___ wieder aus. <span class="ctx">(ausfallen · Präsens)</span>','fällt','Ohne „dass“ geht der Satz normal weiter: Das Verb steht auf Position 2, „aus“ am Ende → mein Zug <b>fällt</b> wieder aus.'],
+ ['___ wenn du jetzt rennst, erreichst du den Bus nicht mehr. <span class="ctx">(ein Wort)</span>','Selbst|Auch|Sogar','Rennen hilft nicht mehr → <b>selbst wenn</b>. „Auch wenn“ und „sogar wenn“ gehen hier ebenfalls.'],
+ ['Du kannst mein Velo nehmen, vorausgesetzt, dass ___. <span class="ctx">(du / es / morgen / zurückbringen · Präsens · vier Wörter)</span>','du es morgen zurückbringst|du es mir morgen zurückbringst','Mit „dass“ geht das Verb ans Ende, und dort steht es in einem Wort: dass du es morgen <b>zurückbringst</b>.']
 ]);
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Vorausgesetzt, der Vermieter ist einverstanden, streichen wir die Küche gelb.',true,'<b>Richtig.</b> „Vorausgesetzt“ darf vorn stehen, und danach folgt ein normaler Hauptsatz: der Vermieter <b>ist</b> einverstanden.'],
+ ['Wir essen vorher oder nachher, je nachdem, wann fängt der Film an.',false,'<b>Falsch.</b> Nach „je nachdem, wann“ geht das Verb ans Ende: je nachdem, wann der Film <b>anfängt</b>.'],
+ ['Es sei denn, es gibt Stau, sind wir um acht Uhr bei euch.',false,'<b>Falsch.</b> Zuerst kommt der normale Fall, dann die Ausnahme: Wir sind um acht Uhr bei euch, <b>es sei denn</b>, es gibt Stau.'],
+ ['Wir sitzen auf der Terrasse, es sei denn, dass es zu kalt wird.',true,'<b>Richtig.</b> Mit „dass“ steht das Verb am Ende. Ohne „dass“ heißt es: es sei denn, es <b>wird</b> zu kalt.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+ ['Der Projektleiter erklärt: „Wir beginnen um sechs Uhr früh, ___, jemand von euch hat etwas dagegen.“',['vorausgesetzt','selbst wenn','es sei denn'],2,'Ein Nein aus der Runde wäre die Ausnahme → <b>es sei denn</b>. Nach „selbst wenn“ stünde das Verb am Ende.']]);
+wr('partD',[
+ ['„Wie lange ist die Webseite weg?“ – „Zwei bis vier Stunden, je nachdem, wie schnell das Kopieren ___.“ <span class="ctx">(gehen · Präsens)</span>','geht|gehen wird','Eine indirekte Frage nach „je nachdem“, also steht das Verb am Ende → wie schnell das Kopieren <b>geht</b>.']]);
+mc('partD',[
+ ['Der Kundendienst ist nervös: „Und wenn etwas schiefgeht?“ Du beruhigst ihn. Die Kunden bemerken in keinem Fall einen Fehler.',['Selbst wenn etwas schiefgeht, sehen die Kunden nur die alte Version.','Vorausgesetzt, etwas geht schief, sehen die Kunden nur die alte Version.','Je nachdem, ob etwas schiefgeht, sehen die Kunden die alte Version oder einen Fehler.'],0,'Auch im schlimmsten Fall passiert den Kunden nichts → <b>selbst wenn</b>. Mit „je nachdem“ wäre ein Fehler möglich.']]);
+wr('partD',[
+ ['Deine Chefin sagt am Schluss: „Gut, ihr bekommt den Samstag, ___, dass am Montag um acht alles läuft.“ <span class="ctx">(Das ist ihre Bedingung. · ein Wort)</span>','vorausgesetzt','Nur unter dieser Bedingung sagt sie Ja → <b>vorausgesetzt</b>, dass alles läuft.']]);
+sprich('sprechen',{auftrag:'<p>Dein Chef fragt am Montag: <b>„Ist die neue Version am Freitag fertig?“</b> Du bist ziemlich sicher, aber etwas kann immer dazwischenkommen.</p><p>Antworte ihm. Sag zu und nenne <b>eine Ausnahme</b>, <b>eine Bedingung</b> und <b>eine Sache, die auf jeden Fall klappt</b>.</p>',zeit:45,
+ hilfe:['Ja, am Freitag …, es sei denn, …','Das schaffen wir, vorausgesetzt, …','Je nachdem, wie viele …, …','Selbst wenn …, …'],
+ muster:'Ja, am Freitag sind wir fertig, es sei denn, beim Testen kommt noch ein großer Fehler heraus. Das schaffen wir, vorausgesetzt, Lena hat am Mittwoch und am Donnerstag Zeit für uns. Je nachdem, wie viele kleine Fehler wir finden, bekommst du die Version am Mittag oder erst am Abend. Und selbst wenn das neue Design nicht ganz fertig wird, funktioniert am Freitag alles Wichtige.',
+ achte:'Geht dein Satz nach „es sei denn“ normal weiter, mit dem Verb auf Position 2?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

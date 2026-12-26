@@ -3,54 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 109 — Technisch schreiben</title>
+<title>Lektion 109 — Technisch schreiben: Ticket, Anleitung, Entscheidung</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+.zettel{border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:8px;background:var(--bg);padding:11px 14px;line-height:1.5}
+.zettel .kopf{margin:0 0 8px;font-weight:700}
+.zettel dl{margin:0} .zettel dt{font-size:.86rem;font-weight:700;color:var(--muted);margin-top:8px} .zettel dd{margin:0}
+.zettel ol{margin:0;padding-left:1.3em}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 109 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 109 · Schreiben: Technische Texte</div>
+  <h1>Schreib für jemanden, der nicht dabei war</h1>
+  <p class="lead">Du hast den Fehler gesehen, du kennst die Schritte, du warst in der Sitzung. Die anderen nicht. Ein Ticket, eine Anleitung und eine Notiz zu einer Entscheidung haben deshalb
+  <span class="de">dieselbe Aufgabe</span>: Jemand soll ohne dich weiterarbeiten können.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Am Freitag um 17.40 Uhr findest du einen Fehler, und am Montag bist du in den Ferien. Danach schreibst du ein Ticket, mit dem Mira am Montag sofort anfangen kann. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Ein Fehler, drei Texte</h2>
+    <p>Der gleiche Fehler, aber dreimal eine andere Frage. Tippe die Knöpfe der Reihe nach an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Text wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Schreib für jemanden, der nicht dabei war.</b><br>Ticket: <b>Was sieht man?</b> · Anleitung: <b>Was tut man?</b> · Entscheidung: <b>Warum ist es so?</b></div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Vier Paare aus dem Alltag</h2>
+
+    <h3>1. Im Ticket: beobachten, nicht bewerten</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">BEWERTET</span><p class="s">Der Export ist <mark>total kaputt</mark>.</p><p class="en">Man hört deinen Ärger, aber nicht, was passiert.</p></div>
+      <div class="c3"><span class="pill">BEOBACHTET</span><p class="s">Nach drei Sekunden erscheint <mark>„Fehler 500“</mark>.</p><p class="en">Das können andere nachmachen und prüfen.</p></div>
+    </div>
+
+    <h3>2. Im Ticket: erwartet und tatsächlich</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">ERWARTET</span><p class="s">Die PDF-Datei <mark>wird heruntergeladen</mark>.</p><p class="en">So soll es sein.</p></div>
+      <div class="c3"><span class="pill">TATSÄCHLICH</span><p class="s">Es <mark>erscheint</mark> eine Fehlermeldung, aber keine Datei.</p><p class="en">So ist es. Beides steht im Präsens.</p></div>
+    </div>
+
+    <h3>3. In der Anleitung: zwei Formen, aber nie gemischt</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">IMPERATIV</span><p class="s"><mark>Öffne</mark> die Einstellungen und <mark>wähle</mark> „Sprache“.</p><p class="en">Direkt und persönlich, zum Beispiel für dein Team. Das Verb steht vorn.</p></div>
+      <div class="c1"><span class="pill">INFINITIV</span><p class="s">Die Einstellungen <mark>öffnen</mark> und „Sprache“ <mark>wählen</mark>.</p><p class="en">Kurz und neutral, wie in einem Rezept. Das Verb steht am Ende.</p></div>
+    </div>
+
+    <h3>4. In der Entscheidung: mit Grund und Preis</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">NUR DAS ERGEBNIS</span><p class="s">Wir nehmen Anbieter B.</p><p class="en">In einem Jahr fragt jemand: Warum eigentlich?</p></div>
+      <div class="c5"><span class="pill">MIT GRUND UND PREIS</span><p class="s">Wir nehmen Anbieter B, <mark>weil</mark> er Umlaute kann. <mark>Dafür</mark> kostet er mehr.</p><p class="en">„Dafür“ nennt ehrlich den Nachteil.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Dein Baukasten</h2>
+    <table>
+      <tr><th>Text</th><th>Sätze, die immer passen</th></tr>
+      <tr class="c3"><td><mark>Ticket</mark></td><td>Beim Klicken auf … <b>erscheint</b> …<br>Der Fehler <b>tritt</b> nur <b>auf</b>, wenn …<br>Der Fehler <b>lässt sich</b> (nicht) <b>reproduzieren</b>.</td></tr>
+      <tr class="c1"><td><mark>Anleitung</mark></td><td><b>Zuerst</b> … · <b>Danach</b> … · <b>Zum Schluss</b> …<br>… <b>erst</b> starten, <b>wenn</b> …<br><b>Achtung:</b> … nicht schließen.</td></tr>
+      <tr class="c5"><td><mark>Entscheidung</mark></td><td>Wir haben uns <b>für</b> … entschieden, <b>weil</b> …<br><b>Dafür</b> müssen wir …<br>… haben wir <b>verworfen</b>, weil … (= nicht genommen)</td></tr>
+    </table>
+    <div class="tip"><b>Warnung und Bedingung stehen vor dem Schritt.</b> „Update starten. Vorher Daten sichern!“ Wer Schritt für Schritt arbeitet, hat das Update dann schon gestartet.</div>
+    <div class="tip" style="margin-top:10px">Ein Schritt, ein Satz. Und jedes Ding behält seinen Namen: Heißt es einmal „Eintrag“, dann heißt es später nicht „Zeile“. In der Schule ist Abwechslung schön, in einer Anleitung verwirrt sie.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Das Ticket</h2>
+    <p>Die Kollegin am anderen Ende kennt nur, was du schreibst.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Die Anleitung</h2>
+    <p>Einheitlich, kurz und in der richtigen Reihenfolge.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Die Entscheidung</h2>
+    <p>Diese Notiz liest vielleicht erst in zwei Jahren jemand.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Freitag, 17.40 Uhr</h2>
+    <p>Im Buchungssystem kann man das gleiche Sitzungszimmer zweimal buchen. Du hast den Fehler gerade gefunden. Ab Montag kümmert sich Mira darum, und du bist nicht erreichbar.</p>
     <div id="partD"></div>
   </div>
 
@@ -67,7 +116,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Ich beschreibe dir einen Fehler. Stell mir die Fragen, die im Ticket noch offen sind.“</li>
+      <li>„Hier ist eine Anleitung von mir. Mach nur, was darin steht, und sag mir, wo du nicht weiterkommst.“</li>
+      <li>„Hilf mir, eine Entscheidung aus meinem Projekt in sechs Sätzen festzuhalten.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -77,6 +128,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=technik" class="los">🎯 Ticket, Anleitung, Entscheidung →</a>
+    <p class="auch">Passt auch: <a href="../games/codereview.html">Code-Review auf Deutsch</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -84,11 +136,19 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0110-protokoll-und-zusammenfassung.html">Protokoll &amp; Zusammenfassung →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0109-technisch-schreiben-cheatsheet.html">Spickzettel: Technisch schreiben</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0109-technisch-schreiben-cheatsheet.html">Spickzettel: Technisch schreiben</a> ·
+    <a href="0100-architektur-besprechen.html">Architektur besprechen</a> ·
+    <a href="0036-imperativ.html">Auffordern und bitten</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/konjunktiv/konjunktiv-i-gebrauch/">Deutsche Grammatik 2.0 — ein Rezept in vier Formen (Abschnitt „Kochrezepte“)</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/konjunktiv/konjunktiv-i-gebrauch/">Deutsche Grammatik 2.0 — Anleitung im Imperativ und im Infinitiv</a> ·
+    <a href="https://grammis.ids-mannheim.de/vggf/2289">grammis — Anweisungen im Infinitiv</a> ·
+    <a href="https://mein-deutschbuch.de/imperativ/">mein-deutschbuch.de — Der Imperativ</a> ·
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-bericht.pdf">Wirtschaftsdeutsch — Sachlich berichten (PDF)</a> ·
+    Duden: <a href="https://www.duden.de/rechtschreibung/verwerfen">verwerfen</a>,
+    <a href="https://www.duden.de/rechtschreibung/auftreten">auftreten</a>.
     <br>Lektion 0109 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -99,20 +159,64 @@
 <script>
 Aufwaermen('bild','fehler');
 
+// Ein Zettel mit Titel und mehreren Teilen
+const zettel=(kopf,teile,tipp)=>'<div class="zettel"><p class="kopf">'+kopf+'</p><dl>'+teile.map(([t,d])=>'<dt>'+t+'</dt><dd>'+d+'</dd>').join('')+'</dl></div><p>'+tipp+'</p>';
+steps('trip','stage',[
+ ['c3','Ticket',zettel('PDF-Export bricht ab, wenn der Dateiname einen Umlaut enthält',[['Schritte','<ol><li>Einen Bericht unter dem Namen „Übersicht“ speichern.</li><li>Auf „Als PDF exportieren“ klicken.</li></ol>'],['Erwartet','Die PDF-Datei wird heruntergeladen.'],['Tatsächlich','Nach drei Sekunden erscheint „Fehler 500“. Es gibt keine Datei.'],['Noch gut zu wissen','Mit dem Namen „Bericht“ funktioniert der Export.']],'Schon der Titel sagt, {was} passiert und {wann}. Niemand muss raten, und niemand muss dich fragen.')],
+ ['c1','Anleitung',zettel('So speicherst du deinen Bericht trotzdem als PDF',[['Schritte','<ol><li>Den Bericht unter einem Namen ohne ä, ö, ü und ß speichern.</li><li>Auf „Als PDF exportieren“ klicken.</li><li>Die fertige Datei auf dem Computer umbenennen.</li></ol>'],['Achtung','Den Browser während des Exports nicht schließen.']],'Drei Schritte, drei Sätze, immer der {Infinitiv am Ende}. Die Ursache des Fehlers interessiert hier niemanden.')],
+ ['c5','Entscheidung',zettel('Umlaute in Dateinamen ersetzen',[['Kontext','Der PDF-Dienst kann Dateinamen mit Umlauten nicht lesen. Ein Update gibt es noch nicht.'],['Entscheidung','Wir ersetzen Umlaute beim Export automatisch. Aus „Übersicht“ wird „Uebersicht“.'],['Folgen','Der Export funktioniert wieder. Dafür sieht der Dateiname anders aus als der Titel.'],['Verworfen','Einen anderen PDF-Dienst nehmen: Das hätte drei Wochen gedauert.']],'Die Lage, die Wahl, der {Preis}. So muss in einem Jahr niemand dieselbe Diskussion noch einmal führen.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Im Kalender stehen alle Termine eine Stunde zu spät. Welcher Titel hilft am meisten?',['Kalender: großes Problem, bitte dringend anschauen','Kalender zeigt alle Termine eine Stunde zu spät an','Kalender funktioniert seit heute irgendwie nicht richtig'],1,'<b>Was</b> passiert und <b>wo</b>? „Problem“ und „nicht richtig“ passen auf jedes Ticket.'],
+ ['Welcher Satz beschreibt nur, was man sieht?',['Die Suche ist in letzter Zeit unglaublich langsam.','Wahrscheinlich hat gestern jemand die Suche kaputt gemacht.','Die Suche braucht 20 Sekunden bis zum ersten Ergebnis.'],2,'Eine <b>Zahl</b> kann man prüfen. „Unglaublich langsam“ ist eine Bewertung, und „wahrscheinlich“ zeigt: Das ist nur eine Vermutung.'],
+ ['Du klickst auf „Speichern“. Das Fenster geht zu, und deine Änderungen sind weg. Was gehört unter „Erwartet“?',['Die Änderungen werden gespeichert.','Die Änderungen sind weg, das Fenster ist zu.','Ein Entwickler repariert das noch heute.'],0,'„Erwartet“ beschreibt, was das <b>Programm</b> tun soll. Dass die Änderungen weg sind, gehört unter „Tatsächlich“.']
 ]);
+wr('partA',[
+ ['„Der Fehler ___ nur auf, wenn der Name einen Umlaut enthält.“ <span class="ctx">(auftreten)</span>','tritt','auftreten ist trennbar und unregelmäßig: Der Fehler <b>tritt</b> … <b>auf</b>. Gemeint ist: Er kommt vor.'],
+ ['Du hast es dreimal versucht, und der Fehler kam jedes Mal. „Der Fehler lässt sich ___.“ <span class="ctx">(= noch einmal auslösen · beginnt mit „repro…“)</span>','reproduzieren','lässt sich + Infinitiv = man kann es: Man kann den Fehler <b>reproduzieren</b>.']
+]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Öffne die Einstellungen.“ In der neutralen Anleitung steht: „Die Einstellungen ___.“ <span class="ctx">(ein Wort)</span>','öffnen','Zuerst das Objekt, am Ende der <b>Infinitiv</b>.'],
+ ['„Zuerst den Stecker ziehen.“ Du schreibst es für einen Kollegen, per du: „___ zuerst den Stecker.“ <span class="ctx">(ein Wort)</span>','Zieh|Ziehe','Beim <b>Imperativ</b> steht das Verb vorn: Zieh zuerst den Stecker.'],
+ ['Das Fenster muss offen bleiben. „Achtung: Das Fenster nicht ___.“ <span class="ctx">(das Gegenteil von „öffnen“)</span>','schließen|zumachen','Eine Warnung im Infinitiv: <b>nicht</b> steht direkt vor dem Verb.']
 ]);
-rf('partC',[
- ['TODO',true,'TODO']
+mc('partB',[
+ ['Welche Anleitung ist sicher?',['Zuerst die Daten sichern. Danach das Update starten.','Das Update starten. Achtung: Vorher die Daten sichern!','Das Update starten. Wenn Daten fehlen, die Sicherung suchen.'],0,'Man liest einen Schritt und macht ihn sofort. Was <b>vorher</b> passieren muss, steht deshalb auch vorher.'],
+ ['„1. Die App schließen. 2. Das Kabel einstecken. 3. …“ Wie geht es einheitlich weiter?',['Jetzt musst du die App wieder öffnen.','Öffne bitte wieder die App.','Die App wieder öffnen.'],2,'Schritt 1 und 2 stehen im <b>Infinitiv</b>, also auch Schritt 3. Die anderen Sätze sind richtig, passen aber nicht zur Liste.']
+]);
+
+mc('partC',[
+ ['„Ein Testlauf dauert im Moment 50 Minuten.“ In welchen Teil der Notiz gehört dieser Satz?',['Kontext','Folgen','Verworfen'],0,'Der <b>Kontext</b> beschreibt die Lage vor der Entscheidung. Hier sieht man, welches Problem ihr hattet.']
+]);
+wr('partC',[
+ ['„Variante B haben wir ___, weil sie doppelt so teuer ist.“ <span class="ctx">(= nicht genommen · beginnt mit „verw…“)</span>','verworfen','einen Vorschlag <b>verwerfen</b> – verwarf – hat verworfen. Notier das, dann schlägt in einem Jahr niemand noch einmal Variante B vor.']
+]);
+mc('partC',[
+ ['Welcher Satz unter „Folgen“ ist am ehrlichsten?',['Die Tests laufen jetzt viel besser und schneller als früher.','Ein Testlauf dauert nur noch 10 Minuten. Dafür kostet der Server mehr.','Mit der neuen Lösung sind im Team alle sehr zufrieden.'],1,'Vorteil <b>und</b> Nachteil, dazu eine Zahl. Jede Entscheidung hat einen Preis.'],
+ ['Welchen Satz versteht eine neue Kollegin auch in zwei Jahren?',['Wir machen es jetzt doch so, wie Ben am Dienstag gesagt hat.','Die andere Lösung ging wegen der bekannten Probleme nicht.','Wir speichern die Bilder selbst, weil wir sie auch ohne Internet brauchen.'],2,'„Wie Ben gesagt hat“ und „bekannte Probleme“ versteht nur, wer dabei war.']
+]);
+
+mc('partD',[
+ ['Welche Schritte helfen Mira?',['Einfach ein paar Zimmer buchen, dann sieht man das Problem ziemlich schnell.','Das Zimmer „Linde“ für 14 Uhr buchen. Das Gleiche in einem zweiten Browser noch einmal tun.','Genau das machen, was ich am Donnerstag in der Sitzung schon gezeigt habe.'],1,'Ein genaues Beispiel, das Mira <b>nachmachen</b> kann. Sie war am Donnerstag vielleicht gar nicht dabei.']
+]);
+wr('partD',[
+ ['„Tatsächlich: Das Zimmer wird zweimal ___.“ <span class="ctx">(buchen)</span>','gebucht','Passiv: wird + Partizip. Wer bucht, ist im Ticket nicht wichtig.'],
+ ['Eine kurze Anleitung für alle anderen: „Das Zimmer <b>erst</b> buchen, ___ niemand sonst im Kalender steht.“ <span class="ctx">(ein Wort)</span>','wenn|sobald|falls','<b>erst …, wenn …</b>: vorher nicht. Zuerst muss die Bedingung stimmen.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Ihr habt entschieden: Bis zum Update prüft der Empfang jede Buchung. Was gehört unbedingt in die Notiz?',['wie lange ihr darüber gesprochen habt und wer dabei war','wer das Buchungssystem damals ausgesucht hat','warum ihr das so macht und welchen Nachteil es hat'],2,'<b>Grund und Preis</b>. Zum Beispiel: Es gibt keine doppelten Buchungen mehr, dafür hat der Empfang mehr Arbeit.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
-schreib('schreiben',{auftrag:'<p>TODO</p>',ziel:100,anfang:['TODO'],pruefe:['TODO','TODO','TODO'],muster:'<p>TODO</p>'});
+
+sprich('sprechen',{auftrag:'<p>In der kurzen Morgenrunde fragt das Team: „Gibt es etwas Neues?“ Du hast gestern den Fehler mit den doppelten Buchungen gefunden.</p><p><b>Erzähl es in 30 Sekunden:</b> Was passiert, wann passiert es, was machst du heute?</p>',zeit:30,
+ hilfe:['Ich habe gestern einen Fehler … gefunden.','Man kann …, wenn …','Das passiert jedes Mal, wenn …','Bis das repariert ist, …','Heute …'],
+ muster:'Ich habe gestern einen Fehler im Buchungssystem gefunden. Man kann das gleiche Zimmer zweimal buchen, wenn zwei Leute es fast gleichzeitig versuchen. Ich habe es fünfmal ausprobiert, und es hat jedes Mal geklappt, leider. Bis das repariert ist, schaut der Empfang jede Buchung kurz an. Das Ticket ist geschrieben, und heute suche ich die Ursache.',
+ achte:'Kann jemand, der gestern nicht da war, den Fehler jetzt nachmachen?'});
+schreib('schreiben',{auftrag:'<p>Ihr schreibt eure Arbeitszeit in einer App auf. Gestern hast du einen Fehler bemerkt. Deine Notizen:</p><p>Eintrag 8 bis 17 Uhr, 45 Minuten Pause → Ende auf 17.30 Uhr geändert → gespeichert → Pause steht auf 0! Jedes Mal. Im Browser geht alles.</p><p><b>Mach daraus zwei kurze Texte:</b></p><ul><li>ein Ticket: Titel, Schritte, erwartet, tatsächlich</li><li>eine Anleitung in drei Schritten: Was sollen die anderen tun, bis der Fehler weg ist?</li></ul>',ziel:80,
+ anfang:['Titel: App …, wenn …','Schritte: 1. …','Erwartet: … Tatsächlich: …','So änderst du …: 1. …'],
+ pruefe:['Schon der Titel sagt, was passiert und wann.','Jemand anders kann deine Schritte genau nachmachen.','„Erwartet“ und „Tatsächlich“ passen zusammen, ohne Ärger und ohne Vermutung.','In der Anleitung haben alle Schritte dieselbe Form.'],
+ muster:'<p><b>App setzt die Pause auf 0, wenn man einen Eintrag ändert</b></p><p>Schritte:<br>1. In der App einen Eintrag von 8 bis 17 Uhr mit 45 Minuten Pause öffnen.<br>2. Das Ende auf 17.30 Uhr ändern.<br>3. Auf „Speichern“ tippen.</p><p>Erwartet: Nur das Ende ändert sich.<br>Tatsächlich: Die Pause steht danach auf 0 Minuten. Der Fehler tritt jedes Mal auf, aber nur in der App.</p><p><b>So änderst du deine Zeiten, bis der Fehler behoben ist</b></p><p>1. Die Zeiterfassung im Browser öffnen, nicht in der App.<br>2. Den Eintrag dort ändern und speichern.<br>3. Zum Schluss die Pause kontrollieren.</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

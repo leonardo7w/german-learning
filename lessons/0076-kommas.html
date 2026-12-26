@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 76 — Kommas</title>
+<title>Lektion 76 — Kommas: Komma oder kein Komma?</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.zug{display:flex; flex-wrap:wrap; align-items:center; margin:2px 0 8px; font-weight:700;}
+.wg{--w:var(--c2); position:relative; border:2px solid var(--w); border-radius:9px 9px 4px 4px; padding:6px 9px; margin:3px 0 12px; background:var(--field,#fff); max-width:100%;}
+.wg.n{--w:var(--c4);} .wg u{text-decoration-color:var(--w); text-decoration-thickness:3px; text-underline-offset:3px;}
+.wg::after{content:""; position:absolute; left:4px; right:4px; bottom:-11px; height:10px;
+  background:radial-gradient(circle at 10px 5px,var(--w) 4px,transparent 4.6px),radial-gradient(circle at calc(100% - 10px) 5px,var(--w) 4px,transparent 4.6px);}
+.kp{flex:none; min-width:24px; padding:0 5px 9px; text-align:center;} .kp.k{font-size:1.9rem; line-height:1; color:var(--c6);}
+.nein{border-left:4px solid var(--c2); padding:6px 12px; background:var(--soft,#fafbff); border-radius:6px; margin:6px 0;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +23,87 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 76 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 76 · Rechtschreibung</div>
+  <h1>Komma oder kein Komma?</h1>
+  <p class="lead">Viele setzen Kommas nach Gefühl, dort, wo man beim Sprechen Luft holt. Im Deutschen hilft das nicht. <span class="de">Das Komma zeigt, wo ein Satz aufhört und der nächste beginnt.</span></p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du findest in jeder Mail die Stellen für ein Komma und lässt die anderen in Ruhe, zum Beispiel nach „Am Montag“ oder vor „und“. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Ein Satz ist ein Zug</h2>
+    <p>Jeder Wagen hat sein eigenes Verb (unterstrichen). Das Komma ist die Kupplung zwischen zwei Wagen. Tippe die Züge an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Satz wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Suche die Verben.</b><br>Zwei Sätze: ein Komma dazwischen.<br>Ein Satz: kein Komma, auch wenn er lang ist.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Hier steht immer ein Komma</h2>
+    <table>
+      <tr><th>Stelle</th><th>Beispiel</th></tr>
+      <tr class="c4"><td><mark>am Nebensatz</mark><br>(weil, dass, wenn, ob …)</td><td>Ruf an<b>,</b> wenn du da bist.</td></tr>
+      <tr class="c4"><td><mark>um den Relativsatz</mark></td><td>Der Brief<b>,</b> der gestern kam<b>,</b> ist für dich.</td></tr>
+      <tr class="c5"><td><mark>an einer Gruppe mit „zu“</mark></td><td>Er ging<b>,</b> ohne die Rechnung zu bezahlen.</td></tr>
+      <tr class="c3"><td><mark>vor aber, sondern, doch</mark></td><td>Das Zimmer ist klein<b>,</b> aber hell.</td></tr>
+      <tr class="c1"><td><mark>beim Namen</mark>, wenn du jemanden ansprichst</td><td>Danke<b>,</b> Nora! · Jan<b>,</b> kommst du?</td></tr>
+    </table>
+    <p>Ein Nebensatz in der Mitte braucht <b>zwei</b> Kommas: eins am Anfang, eins am Ende. Das zweite vergisst man leicht. Mehr zu diesen Sätzen steht in <a href="0031-relativsaetze.html">„Relativsätze“</a>.</p>
+    <div class="tip"><b>Neu seit 2024:</b> Vor einer Gruppe mit „zu“ ist das Komma jetzt Pflicht. In älteren Texten fehlt es oft. Kein Komma steht nach <b>brauchen, scheinen, haben</b> und <b>sein</b>:
+      Du brauchst nicht zu warten. Mehr Beispiele: <a href="0040-infinitiv-mit-zu.html">„Infinitiv mit zu“</a>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Hier steht keins</h2>
+    <h3>Nach einem langen Anfang</h3>
+    <p class="nein"><b>Nach dem Treffen mit den Kollegen aus Wien</b> war ich sehr müde.</p>
+    <p class="en">Es gibt nur ein Verb: war. Hier macht man beim Sprechen eine Pause, aber eine Pause ist kein Komma.</p>
+    <h3>Vor „und“ und „oder“</h3>
+    <p class="nein">Ich nehme die Suppe <b>und</b> einen Salat.</p>
+    <p class="en">Verbindet „und“ zwei ganze Hauptsätze, darfst du ein Komma setzen, du musst aber nicht.</p>
+    <h3>Vor „als“ und „wie“ ohne Verb</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">KEIN VERB DANACH</span><p class="s">Es war teurer <mark>als</mark> letztes Jahr.</p></div>
+      <div class="c4"><span class="pill">MIT VERB</span><p class="s">Es war teurer<mark>,</mark> als ich dachte.</p></div>
+    </div>
+    <div class="tip"><b>Die eine Falle:</b> Endet vor „und“ ein Nebensatz, bleibt sein Komma stehen.<br>Ich hoffe, dass es dir gut geht<b>,</b> und freue mich auf Montag.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>In der Mail: am Anfang und am Ende</h2>
+    <div class="duo">
+      <div class="c2"><span class="pill">DEUTSCHLAND, ÖSTERREICH</span><p class="s">Liebe Frau Moser<mark>,</mark><br><mark>v</mark>ielen Dank für …</p><p class="en">Komma, danach klein weiter.</p></div>
+      <div class="c6"><span class="pill">🇨🇭 SCHWEIZ, MEISTENS</span><p class="s">Liebe Frau Moser<br><mark>V</mark>ielen Dank für …</p><p class="en">Kein Zeichen, danach groß weiter.</p></div>
+    </div>
+    <p>Nach dem Gruß am Ende steht überall nichts: <b>Freundliche Grüße</b>, neue Zeile, dein Name.</p>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Wo fehlt etwas?</h2>
+    <p>In den Sätzen fehlen die Kommas. Suche zuerst die Verben.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib die zwei Wörter noch einmal</h2>
+    <p>Setz ein Komma dazwischen, <b>wenn</b> dort eins hingehört. Manchmal gehört dort keins hin.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Stimmen die Kommas?</h2>
+    <p>Prüfe jedes Komma: Steht es richtig? Fehlt eins?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Eine Mail nach Hamburg</h2>
+    <p>Du schreibst Frau Albrecht, einer Kundin in Hamburg. Du kannst zum Termin am Montag nicht kommen.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +115,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Nimm den Kommas in diesem Text ihre Plätze weg, und ich setze sie neu.“</li>
+      <li>„Hier sind drei Sätze aus meiner Mail. Wo fehlt ein Komma, und wo ist eins zu viel?“</li>
+      <li>„Warum steht in „Ich glaube, er kommt“ ein Komma, obwohl es kein <i>dass</i> gibt?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +134,15 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0077-wortakzent-und-melodie.html">Betonung &amp; Melodie →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0076-kommas-cheatsheet.html">Spickzettel: Kommas</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0076-kommas-cheatsheet.html">Spickzettel: Kommas</a> ·
+    <a href="0028-weil-dass-ob.html">weil, dass, ob</a> · <a href="0082-apposition.html">Apposition</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/komma">Duden: Komma</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/rechtschreibregeln/komma">Duden — Komma</a> ·
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Das-Komma-bei-Infinitivgruppen">Duden — Komma bei Infinitivgruppen</a> ·
+    <a href="https://grammis.ids-mannheim.de/rechtschreibung/6203">Amtliches Regelwerk, § 73</a>.
     <br>Lektion 0076 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +153,55 @@
 <script>
 Aufwaermen('ausreisser','bild');
 
+// Züge: .wg = Wagen (Hauptsatz), .wg.n = Wagen (Nebensatz), .kp.k = Komma
+const wg=(t,n)=>'<span class="wg'+(n?' n':'')+'">'+t+'</span>', k='<span class="kp k">,</span>', zug=(...x)=>'<div class="zug">'+x.join('')+'</div>';
+steps('trip','stage',[
+ ['c4','Nebensatz hinten',zug(wg('Ich <u>glaube</u>'),k,wg('dass der Bus gleich <u>kommt</u>',1))+'<p class="job">zwei Verben, ein Komma</p><p>Mit „dass“ beginnt ein neuer Satz. Das Komma steht davor, nie danach.</p>'],
+ ['c4','Nebensatz vorn',zug(wg('Wenn der Bus <u>kommt</u>',1),k,wg('<u>steigen</u> wir ein'))+'<p class="job">zwei Verben, ein Komma</p><p>Hier treffen sich die beiden Verben: kommt, steigen. Genau dazwischen steht das Komma.</p>'],
+ ['c4','in der Mitte',zug(wg('Der Bus'),k,wg('der gerade <u>kommt</u>',1),k,wg('<u>fährt</u> zum See'))+'<p class="job">zwei Verben, zwei Kommas</p><p>Der Nebensatz steckt im Hauptsatz. Er braucht vorn und hinten eine Kupplung.</p>'],
+ ['c5','Gruppe mit „zu“',zug(wg('Ich <u>habe vergessen</u>'),k,wg('ein Ticket zu <u>kaufen</u>',1))+'<p class="job">zwei Verben, ein Komma</p><p>Eine Gruppe mit „zu“ ist fast ein eigener Satz. Oft beginnt sie mit um, ohne oder statt.</p>'],
+ ['c2','Sätze mit „und“',zug(wg('Ich <u>kaufe</u> die Tickets'),'<span class="kp">und</span>',wg('du <u>suchst</u> zwei Plätze'))+'<p class="job">zwei Verben, meistens kein Komma</p><p>„Und“ ist selbst die Kupplung. Mehr braucht es nicht.</p>'],
+ ['c2','nur ein Verb',zug(wg('Nach der langen Reise mit Bus und Schiff <u>waren</u> alle müde'))+'<p class="job">ein Verb, kein Komma</p><p>Der Wagen ist lang, aber es ist nur einer.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Ich habe gehört dass Nora umzieht.',['Komma nach „gehört“','Komma nach „dass“','Komma nach „Nora“'],0,'Der Nebensatz beginnt mit „dass“, das Komma steht davor: Ich habe <b>gehört, dass</b> Nora umzieht.'],
+ ['Wenn es morgen regnet bleiben wir zu Hause.',['Komma nach „Wenn“','Komma nach „morgen“','Komma nach „regnet“'],2,'Die Verben treffen sich: Wenn es morgen <b>regnet, bleiben</b> wir zu Hause.'],
+ ['Nach dem Umzug in die neue Stadt hatte ich kaum Zeit.',['Komma nach „Umzug“','Hier fehlt kein Komma.','Komma nach „Stadt“'],1,'Es gibt nur ein Verb: hatte. Also steht <b>kein Komma</b>, auch nicht nach dem langen Anfang.'],
+ ['Die Frau die nebenan wohnt ist Ärztin.',['nur nach „Frau“','nach „Frau“ und nach „wohnt“','nur nach „wohnt“'],1,'Der Relativsatz steht in der Mitte: Die <b>Frau, die nebenan wohnt, ist</b> Ärztin.'],
+ ['Das Sofa ist alt aber sehr bequem.',['Komma vor „aber“','Komma nach „aber“','Hier fehlt kein Komma.'],0,'Vor „aber“ steht immer ein Komma: <b>alt, aber</b> sehr bequem.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Ich weiß nicht <b>genau ob</b> der Laden heute offen ist. → ___','=genau, ob|genau,ob','Nach „ob“ kommt ein Nebensatz mit eigenem Verb: <b>genau, ob</b>.'],
+ ['Zum Frühstück gibt es <b>Brot und</b> eine kleine Schüssel Obst. → ___','=Brot und','Nur ein Verb, und „und“ verbindet zwei Dinge: <b>Brot und</b>, ohne Komma.'],
+ ['Sie verließ das <b>Haus ohne</b> die Tür zu schließen. → ___','=Haus, ohne|Haus,ohne','Ohne + zu ist eine eigene Gruppe: <b>Haus, ohne</b>.'],
+ ['Heute ist es viel <b>wärmer als</b> gestern. → ___','=wärmer als','Nach „als“ kommt kein Verb: <b>wärmer als</b>, ohne Komma.'],
+ ['Das ist nicht mein <b>Schirm sondern</b> der von Paul. → ___','=Schirm, sondern|Schirm,sondern','Vor „sondern“ steht immer ein Komma: <b>Schirm, sondern</b>.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Am Ende der langen Sitzung, waren alle hungrig.',false,'<b>Falsch.</b> Der Satz hat nur ein Verb: waren. Das Komma muss weg.'],
+ ['Ich habe vor, im Sommer nach Schweden zu fahren.',true,'<b>Richtig.</b> „Im Sommer nach Schweden zu fahren“ ist eine Gruppe mit „zu“.'],
+ ['Er sagt, dass er krank ist und bleibt heute im Bett.',false,'<b>Falsch.</b> Der Nebensatz endet nach „ist“, dort fehlt das zweite Komma: Er sagt, dass er krank ist<b>,</b> und bleibt …'],
+ ['Weil der Lift kaputt war, nahmen wir die Treppe.',true,'<b>Richtig.</b> Zuerst der Nebensatz, dann das Komma, dann sofort das Verb.']
+]);
+
+wr('partD',[
+ ['„Liebe Frau Albrecht,<br>___ Dank für Ihre schnelle Antwort.“ <span class="ctx">(viel · groß oder klein?)</span>','=vielen','In Deutschland geht es nach dem Komma klein weiter: <b>vielen</b> Dank. In der Schweiz: kein Komma, dafür groß.'],
+ ['„Es ist mir leider nicht <b>möglich am</b> Montag zu kommen.“ → ___','=möglich, am|möglich,am','„Am Montag zu kommen“ ist eine Gruppe mit „zu“: <b>möglich, am</b>.'],
+ ['„Falls Sie am Dienstag Zeit <b>haben rufen</b> Sie mich bitte an.“ → ___','=haben, rufen|haben,rufen','Zwei Verben treffen sich, dazwischen gehört das Komma: <b>haben, rufen</b>.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Am Ende steht „Freundliche Grüße“ und darunter dein Name. Welches Zeichen kommt nach „Grüße“?',['ein Punkt','ein Komma','keins'],2,'Nach dem Gruß steht <b>kein Zeichen</b>, nicht in Hamburg und nicht in Zürich.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{
+ auftrag:'<p>Du hast beide Hände voll und <b>diktierst deinem Handy</b> eine Nachricht. Es schreibt genau, was du sagst, darum sprichst du die Zeichen mit: „Komma“, „Punkt“.</p><p>Die Nachricht geht an Reto: Du kommst zwanzig Minuten später. Der Grund ist der Zug. Die anderen sollen schon anfangen und nicht auf dich warten. Du rufst ihn an, sobald du in Olten bist.</p>',
+ zeit:45,
+ hilfe:['Hallo Reto, Komma, …','…, Komma, weil …','…, Komma, ohne … zu …','…, Komma, sobald …'],
+ muster:'Hallo Reto, Komma, ich komme leider zwanzig Minuten später, Komma, weil mein Zug vor Aarau steht. Punkt. Bitte fangt schon an, Komma, ohne auf mich zu warten. Punkt. Ich rufe dich an, Komma, sobald ich in Olten bin. Punkt. Die Zahlen für heute liegen auf meinem Schreibtisch und die Folien hat Mia. Punkt. Bis gleich!',
+ achte:'Hast du bei „weil“, „ohne“ und „sobald“ das Komma gesagt, und bei „und“ keins?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

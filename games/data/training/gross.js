@@ -1,6 +1,29 @@
 /* Practice for „Groß oder klein“. Exercise types and rules: see training.js. */
 TRAINING('gross',{levels:[[
-  [1,'w','TODO ___',['richtig','falsch','auch falsch'],'TODO']
+  [1,'s','Groß oder klein? Es geht um das Wort in GROSSBUCHSTABEN.',{'groß':['am DIENSTAG','gestern ABEND','beim LESEN','nichts NEUES'],'klein':['immer DIENSTAGS','ABENDS um acht','ein BISSCHEN Salz','am SCHNELLSTEN']},'Mit -s am Ende (dienstags, abends), nach „ein“ (bisschen) und bei „am schnellsten“ bleibt es klein.'],
+  [2,'w','Das passiert jede Woche: ¦ Das Altpapier wird ___ abgeholt.',['donnerstags','am donnerstag','jeden donnerstag'],'Jede Woche, mit -s → klein: donnerstags. Mit „am“ oder „jeden“ ist es ein Nomen: am Donnerstag, jeden Donnerstag.'],
+  [3,'w','Nur eine Zeit ist richtig geschrieben. ¦ Also dann, bis ___!',['morgen Abend','heute abend','nächsten montag'],'Die Tageszeit nach „morgen“ und „heute“ ist ein Nomen → groß: morgen Abend, heute Abend. Auch der Tag ist ein Nomen: nächsten Montag.'],
+  [4,'w','Welcher Satz ist richtig geschrieben?',['Zum Lesen brauche ich eine Brille.','Beim kochen höre ich Radio.','Das lange warten macht mich müde.'],'Nach „zum“, „beim“ und „das“ arbeitet das Verb als Nomen → groß: beim Kochen, das lange Warten.'],
+  [5,'p','Welche zwei bedeuten dasselbe?',[['jeden Abend','abends'],['jeden Freitag','freitags'],['jeden Morgen','morgens'],['jede Nacht','nachts'],['jeden Mittag','mittags']],'„Jeden Abend“ hat ein Nomen, „abends“ ist keins mehr.'],
+  [6,'w','Ein Kunde schreibt dir: ¦ „Ich habe Sie gestern im Tram gesehen.“ Wen hat er gesehen?',['dich','eine andere Frau','mehrere Leute'],'„Sie“ mitten im Satz und groß → die Person, mit der er spricht. Klein wäre es eine andere Frau oder eine Gruppe.'],
+  [7,'s','ß oder ss? Sag die Wörter laut.',{'ß (Vokal lang)':['die Stra__e','viele Grü__e','drau__en','zu Fu__'],'ss (Vokal kurz)':['die Kla__e','der Schlü__el','me__en','be__er']},'Langer Vokal oder au → ß. Kurzer Vokal → ss. In der Schweiz schreibt man überall ss.'],
+  [8,'w','Nur einmal ist „paar“ richtig geschrieben. Wo?',['Ich habe noch ein paar Fragen.','Ihr zwei seid ein schönes paar.','Ich brauche ein neues paar Schuhe.'],'„Ein paar Fragen“ = einige Fragen → klein. Zwei, die zusammengehören, sind ein Paar → groß.']
 ],[
+  [101,'l','testen ¦ Beim ___ haben wir zwei Fehler gefunden.','=Testen','„Beim“ = bei dem → Nomen, groß.'],
+  [102,'l','jeden Samstag ¦ Wir gehen ___ auf den Markt. <small>(ein Wort)</small>','=samstags','Immer wieder, mit -s → klein.'],
+  [103,'l','Nacht oder nacht? ¦ Vorgestern ___ hat es zum ersten Mal geschneit.','=Nacht','Nach vorgestern, gestern, heute und morgen ist die Tageszeit groß.'],
+  [104,'l','gut ¦ Ich wünsche dir alles ___ für die Prüfung!','=Gute','Nach „alles“ arbeitet das Adjektiv als Nomen.'],
+  [105,'l','wissen ¦ Ich ___ leider nicht, wo der Schlüssel ist.','=weiß|weiss','Nach „ei“ steht ß: ich weiß. In der Schweiz ist „weiss“ richtig.'],
+  [106,'l','Sie oder sie? Sich oder sich? ¦ „Frau Meier, haben ___ ___ schon angemeldet?“',['=Sie','=sich'],'Die höfliche Form ist groß, „sich“ bleibt immer klein.'],
+  [107,'b','Das Verb „warten“ arbeitet hier als Nomen.','Das / lange / Warten / hat / mich / müde / gemacht.','Vor dem Nomen „Warten“ stehen ein Artikel und ein Adjektiv.'],
+  [108,'f','Zwei Fehler im Team-Chat','Bin heute [morgen>Morgen>Die Tageszeit nach „heute“ ist ein Nomen] mit dem Velo gekommen. Hat jemand nach der Arbeit Lust auf ein [bier>Bier>Nomen] am See? Ich bin bis sechs da.']
 ],[
+  [201,'t','Eine Mail an die Vermieterin','Sehr geehrte Frau Rossi, seit {gestern Abend/gestern abend/Gestern Abend|„Gestern“ ist klein, die Tageszeit ist ein Nomen} ist die Heizung kalt. Diesen {Montag/montag/montags|„Diesen“ ist ein Artikelwort → Nomen} bin ich ab vier Uhr zu Hause. Könnten {Sie/sie/Ihr|Du sprichst Frau Rossi an} jemanden schicken? Letztes Jahr hat das {Reparieren/reparieren/Reparierens|„Das“ macht aus dem Verb ein Nomen} nur eine Stunde gedauert. Vielen Dank im {Voraus/voraus/Vorraus|„Im“ = in dem → Nomen, und nur ein r}!'],
+  [202,'t','Aus einem Reiseblog','Am {schönsten/Schönsten/schönste|Wie war es? Am schönsten → klein} war der Weg am Wasser. Ich glaube, {dass/das/daß|Nebensatz, kurzes a → dass} ich noch nie so viele Schafe gesehen habe. Nach dem {Wandern/wandern/Wanderns|„Dem“ macht daraus ein Nomen} haben wir in einem {Berner/berner/Bernischer|Wörter auf -er, die von einem Ort kommen, sind immer groß} Dorf Kuchen gegessen. Sonst ist nichts {Besonderes/besonderes/Besonderer|Nach „nichts“ → Nomen mit -es} passiert, und genau das war schön.'],
+  [203,'w','Welcher Satz ist richtig?',['Das Lesen fällt mir abends schwer.','Das lesen fällt mir am Abend schwer.','Langes Lesen fällt mir Abends schwer.'],'„Das Lesen“ ist ein Nomen, „abends“ mit -s ist keins.'],
+  [204,'w','Dein Chef fragt dich: ¦ „Haben Sie schon mit ihr gesprochen?“ Wer ist „ihr“?',['eine Frau, die nicht dabei ist','du selbst','dein Chef'],'Klein geschrieben: „ihr“ ist der Dativ von „sie“, also eine andere Frau. Du bist „Sie“, groß.'],
+  [205,'w','Der Koffer ist fast voll. ¦ „Ich packe noch ein Paar Socken ein.“ Wie viele Socken sind das?',['genau zwei','drei oder vier','so viele, wie noch passen'],'Ein Paar, groß geschrieben = zwei, die zusammengehören.'],
+  [206,'l','folgend ¦ Im ___ zeige ich Ihnen drei Lösungen.','=Folgenden','Danach kommt kein Nomen → groß. Aber: im folgenden Kapitel.'],
+  [207,'f','Vier Fehler im Protokoll','Das Team trifft sich neu [Dienstags>dienstags>Jede Woche, mit -s → klein] um neun. Beim [planen>Planen>„Beim“ = bei dem → Nomen] fehlt uns noch etwas [wichtiges>Wichtiges>Nach „etwas“ → groß]: ein Termin mit dem Kunden. Am [Besten>besten>Wie? Am besten → klein] rufen wir ihn noch heute an.'],
+  [208,'w','Warum ist „grünen“ hier klein? ¦ Die roten Äpfel sind süß, die grünen nicht.',['Das Nomen „Äpfel“ steht schon im Satz.','Farben sind immer klein.','Nach „die“ schreibt man Adjektive klein.'],'Du denkst das Nomen mit: die grünen Äpfel. Ohne ein solches Nomen wäre es groß: ein helles Grün.']
 ]]});

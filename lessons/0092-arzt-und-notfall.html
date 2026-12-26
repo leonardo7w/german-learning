@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 92 — Arzt & Notfall</title>
+<title>Lektion 92 — Arzt &amp; Notfall: Mir tut der Rücken weh</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.koerper{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:360px;margin:10px auto}
+.koerper figure{margin:0;text-align:center} .koerper figcaption{font-size:.88rem;font-weight:700;color:var(--muted)}
+.koerper svg{display:block;width:100%;height:auto} .koerper .haut{fill:var(--line)}
+.pt{cursor:pointer;outline:none} .pt .ziel{fill:transparent} .pt .punkt{fill:var(--accent);stroke:var(--field,#fff);stroke-width:3}
+.pt:focus-visible .ziel{stroke:var(--accent);stroke-width:2} .pt[aria-pressed=true] .punkt{fill:var(--c6);r:11px}
+#wehtext{min-height:0;margin-bottom:14px} #wehtext p{margin:.4em 0}
+.nummern b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +23,104 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 92 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 92 · Gespräche im Alltag</div>
+  <h1>Mir tut der Rücken weh</h1>
+  <p class="lead">Beim Arzt musst du keine Krankheit beim Namen nennen. Es reicht, wenn du beschreibst, <span class="de">was du spürst</span>. Das geht mit wenigen Mustern.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du erklärst in der Praxis, wo es wehtut, seit wann und wie stark. Du verstehst die Fragen, die dann kommen, und kannst im Notfall unter der Nummer 144 kurz sagen, was los ist.
+    Hier übst du Deutsch, medizinischen Rat gibt dir die Praxis. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: zeigen, wo es wehtut</h2>
+    <p>Tippe auf einen Punkt. Lies den Satz laut mit.</p>
+    <div class="koerper" id="koerper"></div>
+    <div class="stage c1" id="wehtext" aria-live="polite"></div>
+    <div class="tip"><b>Zwei Muster.</b> „Mir tut … weh“ geht mit jedem Körperteil. Mit „-schmerzen“ gibt es feste Wörter: Kopf-, Hals-, Nacken-, Rücken-, Bauch-, Ohren- und Zahnschmerzen.
+      Sonst sagst du: Ich habe <b>Schmerzen im</b> Knie, <b>in der</b> Schulter, <b>in den</b> Füßen.</div>
+    <div class="big-rule" style="margin-top:14px">Beschreib deinen Schmerz mit drei Angaben:<br><b>wo</b> + <b>seit wann</b> + <b>wie stark</b>.<br>Mir tut das Knie weh, seit Samstag, und zwar ziemlich stark.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die man leicht verwechselt</h2>
+
+    <h3>1. „tut weh“ oder „tun weh“?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">EIN KÖRPERTEIL</span><p class="s">Mir <mark>tut</mark> das Knie <mark>weh</mark>.</p><p class="en">Das Knie ist das Subjekt. Du selbst stehst im Dativ: mir.</p></div>
+      <div class="c1"><span class="pill">MEHRERE</span><p class="s">Mir <mark>tun</mark> die Knie <mark>weh</mark>.</p><p class="en">Zwei Knie, also steht das Verb im Plural.</p></div>
+    </div>
+
+    <h3>2. „seit“ oder „vor“?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">ES DAUERT NOCH</span><p class="s"><mark>Seit</mark> drei Tagen <mark>tut</mark> mir der Fuß weh.</p><p class="en">Der Schmerz ist noch da, deshalb Präsens.</p></div>
+      <div class="c4"><span class="pill">EIN MOMENT</span><p class="s"><mark>Vor</mark> drei Tagen <mark>bin</mark> ich <mark>umgeknickt</mark>.</p><p class="en">Das war einmal und ist vorbei, deshalb Vergangenheit.</p></div>
+    </div>
+
+    <h3>3. „Mir ist …“ oder „Ich bin …“?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">WAS ICH SPÜRE</span><p class="s"><mark>Mir ist</mark> schlecht.</p><p class="en">Dein Magen macht Probleme. Genauso: Mir ist übel, schwindlig, kalt, heiß.</p></div>
+      <div class="c3"><span class="pill">WIE ICH BIN</span><p class="s"><mark>Ich bin</mark> schlecht in Mathe.</p><p class="en">Hier geht es ums Können. Mit „ich bin“ sagst du aber auch: Ich bin krank, erkältet, müde.</p></div>
+    </div>
+
+    <h3>4. Stechend oder dumpf?</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">STECHEND</span><p class="s">Es ist ein <mark>stechender</mark> Schmerz.</p><p class="en">Es fühlt sich an wie Nadelstiche.</p></div>
+      <div class="c6"><span class="pill">DUMPF</span><p class="s">Es ist ein <mark>dumpfer</mark> Schmerz.</p><p class="en">Du spürst ihn, aber nicht so klar und scharf.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Die Fragen in der Praxis</h2>
+    <table>
+      <tr><th>Du hörst</th><th>Das heißt</th><th>Zum Beispiel</th></tr>
+      <tr class="c1"><td><mark>Was fehlt Ihnen?</mark></td><td>Was haben Sie für Beschwerden?</td><td>Ich habe seit gestern Fieber.</td></tr>
+      <tr class="c2"><td><mark>Strahlt der Schmerz aus?</mark></td><td>Spüren Sie ihn auch an anderen Stellen?</td><td>Ja, bis in den Arm.</td></tr>
+      <tr class="c4"><td><mark>Wie stark ist er von eins bis zehn?</mark></td><td>eins = kaum, zehn = kaum auszuhalten</td><td>Ungefähr sechs.</td></tr>
+      <tr class="c5"><td><mark>Sind Sie nüchtern?</mark></td><td>Haben Sie seit dem Aufstehen nichts gegessen und getrunken?</td><td>Nein, ich habe gefrühstückt.</td></tr>
+      <tr class="c3"><td><mark>Machen Sie bitte den Oberkörper frei.</mark></td><td>Ziehen Sie oben alles aus.</td><td>Das Unterhemd auch?</td></tr>
+      <tr class="c6"><td><mark>Brauchen Sie ein Arztzeugnis?</mark> 🇨🇭</td><td>ein Papier für die Arbeit: Sie sind krank</td><td>Ja, bitte, bis Freitag.</td></tr>
+    </table>
+    <p class="en">In Deutschland sagt man für das Arztzeugnis „Krankschreibung“ oder „Krankmeldung“.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Im Notfall: kurze Sätze</h2>
+    <p>Am Telefon zählen wenige klare Angaben. Kurze Hauptsätze reichen, und Fehler stören dabei nicht.</p>
+    <table>
+      <tr class="c1"><td><mark>Wo?</mark></td><td>Ich bin an der Seestraße 12, im zweiten Stock.</td></tr>
+      <tr class="c6"><td><mark>Was?</mark></td><td>Ein Mann ist von der Leiter gefallen.</td></tr>
+      <tr class="c4"><td><mark>Wie viele?</mark></td><td>Es ist eine Person verletzt.</td></tr>
+      <tr class="c2"><td><mark>Wer?</mark></td><td>Mein Name ist …, meine Nummer ist …</td></tr>
+    </table>
+    <div class="tip nummern">🇨🇭 <b>144</b> Ambulanz · <b>118</b> Feuerwehr · <b>117</b> Polizei · <b>145</b> bei Vergiftung<br><b>112</b> geht in jeder Notlage: Dort meldet sich die Alarmzentrale der Polizei.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welche Antwort passt?</h2>
+    <p>Lies die Frage genau. Manche Fragen klingen anders, als sie gemeint sind.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>In jede Lücke kommt ein Wort.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Anruf bei 144</h2>
+    <p>Du kommst morgens ins Büro. Im Treppenhaus sitzt eine Kollegin auf dem Boden. Sie ist gestürzt und kann nicht aufstehen. Du wählst die 144.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +132,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Du bist die Ärztin. Frag mich aus, eine Frage nach der anderen, und korrigiere mich am Schluss.“</li>
+      <li>„Ich rufe in der Praxis an und brauche heute noch einen Termin. Du hast eigentlich keinen frei.“</li>
+      <li>„Gib mir zehn Körperteile, und ich sage jedes Mal, was wehtut.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +151,23 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0093-konflikt-und-entschuldigung.html">Konflikt &amp; Entschuldigung →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0092-arzt-und-notfall-cheatsheet.html">Spickzettel: Arzt &amp; Notfall</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0092-arzt-und-notfall-cheatsheet.html">Spickzettel: Arzt &amp; Notfall</a> ·
+    <a href="0006-dativ-verben.html">Dativ-Verben</a> ·
+    <a href="0020-zeit-praepositionen.html">seit, vor, ab, bis</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.ch.ch/de/sicherheit-und-recht/gefahren-und-notfalle/">ch.ch — Gefahren und Notfälle, alle Nummern</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/wehtun">Duden — wehtun</a> ·
+    <a href="https://www.duden.de/rechtschreibung/schwindlig">Duden — schwindlig</a> ·
+    <a href="https://www.duden.de/rechtschreibung/uebel">Duden — übel</a> ·
+    <a href="https://www.duden.de/rechtschreibung/stechen">Duden — stechen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/dumpf">Duden — dumpf</a> ·
+    <a href="https://www.duden.de/rechtschreibung/nuechtern">Duden — nüchtern</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Arztzeugnis">Duden — Arztzeugnis</a> ·
+    <a href="https://learngerman.dw.com/de/beim-arzt/l-40505561">Deutsche Welle — Beim Arzt</a> ·
+    <a href="https://www.srf.ch/sendungen/kassensturz-espresso/services/services-erste-hilfe-wie-war-das-nochmal">SRF — die Fragen beim Notruf</a> ·
+    <a href="https://www.ch.ch/de/sicherheit-und-recht/gefahren-und-notfalle/">ch.ch — Notfallnummern</a>.
     <br>Lektion 0092 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +176,61 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Körper zum Antippen: zwei Figuren, jeder Punkt zeigt zwei Sätze
+const PUNKTE=[
+ [[65,30,'der Kopf','Mir tut der Kopf weh.','Ich habe Kopfschmerzen.'],
+  [65,68,'der Hals','Mir tut der Hals weh.','Ich habe Halsschmerzen.'],
+  [65,145,'der Bauch','Mir tut der Bauch weh.','Ich habe Bauchschmerzen.'],
+  [51,226,'das Knie','Mir tut das Knie weh.','Ich habe Schmerzen im Knie.'],
+  [47,290,'die Füße','Mir tun die Füße weh.','Ich habe Schmerzen in den Füßen.']],
+ [[65,60,'der Nacken','Mir tut der Nacken weh.','Ich habe Nackenschmerzen.'],
+  [90,84,'die Schulter','Mir tut die Schulter weh.','Ich habe Schmerzen in der Schulter.'],
+  [58,130,'der Rücken','Mir tut der Rücken weh.','Ich habe Rückenschmerzen.'],
+  [105,138,'der Ellbogen','Mir tut der Ellbogen weh.','Ich habe Schmerzen im Ellbogen.'],
+  [52,248,'die Waden','Mir tun die Waden weh.','Ich habe Schmerzen in den Waden.']]];
+const FIGUR='<g class="haut"><circle cx="65" cy="32" r="23"/><rect x="57" y="50" width="16" height="24"/><rect x="33" y="70" width="64" height="108" rx="20"/><rect x="24" y="74" width="19" height="118" rx="9.5" transform="rotate(8 33 80)"/><rect x="87" y="74" width="19" height="118" rx="9.5" transform="rotate(-8 97 80)"/><rect x="40" y="160" width="23" height="136" rx="11"/><rect x="67" y="160" width="23" height="136" rx="11"/><rect x="31" y="283" width="32" height="15" rx="7"/><rect x="67" y="283" width="32" height="15" rx="7"/></g>';
+$('koerper').innerHTML=PUNKTE.map((l,i)=>'<figure><svg viewBox="0 0 130 310" role="group" aria-label="'+(i?'Körper von hinten':'Körper von vorn')+'">'+FIGUR+l.map((p,j)=>'<g class="pt" role="button" tabindex="0" aria-pressed="false" aria-label="'+p[2]+'" data-p="'+i+','+j+'"><circle class="ziel" cx="'+p[0]+'" cy="'+p[1]+'" r="18"/><circle class="punkt" cx="'+p[0]+'" cy="'+p[1]+'" r="8"/></g>').join('')+'</svg><figcaption>'+(i?'von hinten':'von vorn')+'</figcaption></figure>').join('');
+const zeig=g=>{const [i,j]=g.dataset.p.split(',');const p=PUNKTE[i][j];document.querySelectorAll('.pt').forEach(x=>x.setAttribute('aria-pressed',x===g));
+ $('wehtext').innerHTML='<p><span class="pill">'+p[2]+'</span></p><p><b>'+p[3]+'</b></p><p>'+p[4]+'</p><button type="button" data-sag="'+p[3]+' '+p[4]+'">Anhören</button>';};
+document.querySelectorAll('.pt').forEach(g=>{g.onclick=()=>zeig(g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zeig(g);}};});
+zeig(document.querySelector('.pt'));
+
 Aufwaermen('kiste','tempo');
 
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du warst gestern lange wandern. Heute schmerzen beide Knie.',['Mir tut die Knie weh.','Mir tun die Knie weh.','Mich tun die Knie weh.'],1,'Zwei Knie → <b>tun</b> weh. Die Person steht im Dativ: <b>mir</b>.'],
+ ['Die Ärztin fragt: „Was fehlt Ihnen?“',['Meine Versichertenkarte, die liegt zu Hause.','Nichts, ich habe alles dabei.','Ich habe seit gestern starke Halsschmerzen.'],2,'„Was fehlt Ihnen?“ heißt in der Praxis: <b>Welche Beschwerden haben Sie?</b> Es geht nicht um Sachen, die du vergessen hast.'],
+ ['Vor der Blutabnahme: „Sind Sie nüchtern?“ Du hattest um sieben Kaffee und Brot.',['Nein, ich habe schon gefrühstückt.','Ja, ich trinke nie Alkohol.','Ja, ich habe gut geschlafen.'],0,'In der Praxis heißt <b>nüchtern</b>: seit dem Aufstehen nichts gegessen und getrunken. Im Alltag denkt man bei dem Wort zuerst an Alkohol.'],
+ ['Dein Magen macht Probleme, und du willst nichts essen. Was sagst du?',['Ich bin schlecht.','Mir geht es schlecht zu essen.','Mir ist schlecht.'],2,'Was du spürst, sagst du mit <b>mir ist</b>: Mir ist schlecht. „Ich bin schlecht“ würde heißen: Ich kann etwas nicht gut.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Seit dem Umzug tut ___ der Rücken weh.“ <span class="ctx">(ich)</span>','mir','„Wehtun“ steht mit Dativ: Der Rücken tut <b>mir</b> weh.'],
+ ['„Ich habe ___ zwei Wochen Husten, und er geht nicht weg.“ <span class="ctx">(vor oder seit?)</span>','seit|schon seit','Der Husten ist noch da → <b>seit</b> + Präsens.'],
+ ['„___ einer Woche bin ich vom Velo gefallen.“ <span class="ctx">(vor oder seit?)</span>','Vor','Der Sturz war ein Moment und ist vorbei → <b>vor</b> + Vergangenheit.'],
+ ['„Wenn ich lange am Bildschirm sitze, ___ mir die Augen weh.“ <span class="ctx">(tun)</span>','tun','Die Augen sind Plural → sie <b>tun</b> weh.'],
+ ['„Ich möchte meinem Chef etwas zeigen. Bekomme ich ein ___?“ <span class="ctx">(= Papier vom Arzt für die Arbeit · 🇨🇭 · beginnt mit „Arzt…“)</span>','Arztzeugnis','In der Schweiz heißt es <b>das Arztzeugnis</b>, in Deutschland „die Krankschreibung“ oder „die Krankmeldung“.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Mir tut die Ohren weh.',false,'<b>Falsch.</b> Die Ohren sind Plural: Mir <b>tun</b> die Ohren weh. Kurz: Ich habe Ohrenschmerzen.'],
+ ['Ich bin allergisch gegen Nüsse.',true,'<b>Richtig.</b> allergisch <b>gegen</b> + Akkusativ. Auch möglich: Ich habe eine Allergie gegen Nüsse.'],
+ ['Seit gestern habe ich starke Schmerzen im Schulter.',false,'<b>Falsch.</b> Es heißt „die Schulter“, also: Schmerzen <b>in der</b> Schulter.'],
+ ['Der Schmerz strahlt bis in den linken Arm aus.',true,'<b>Richtig.</b> Ausstrahlen ist trennbar, und die Richtung steht im Akkusativ: in <b>den</b> Arm.']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['„Notruf 144. Wo sind Sie?“ <span class="ctx">Womit findet dich die Ambulanz?</span>',['Bei der Arbeit, im Treppenhaus, ganz oben.','An der Seestraße 12, im Treppenhaus, zweiter Stock.','In Zürich, in einem Bürohaus neben dem Bahnhof.'],1,'<b>Straße, Nummer, Stockwerk</b>: Nur damit findet dich jemand, der das Haus nicht kennt.'],
+ ['„Was ist passiert?“ <span class="ctx">Welche Antwort beschreibt, was du weißt?</span>',['Eine Kollegin ist die Treppe hinuntergefallen und kann nicht aufstehen.','Ich glaube, meine Kollegin hat etwas gebrochen, das sieht man sofort.','Unsere Treppe ist sehr rutschig, das habe ich schon oft gesagt.'],0,'Beschreib, <b>was geschehen ist und was du siehst</b>. Eine Vermutung oder eine Beschwerde hilft am Telefon nicht weiter.'],
+ ['„Ist Ihre Kollegin ansprechbar?“ <span class="ctx">Was will die Frau am Telefon wissen?</span>',['Spricht sie Deutsch?','Hat sie gerade Zeit?','Reagiert sie, wenn ich mit ihr rede?'],2,'<b>Ansprechbar</b> heißt hier: Sie hört dich und reagiert.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['„Ja, sie ist wach. Sie sagt, dass ihr der Fuß sehr ___.“ <span class="ctx">(wehtun)</span>','wehtut|weh tut','Im Nebensatz steht das Verb am Ende und kommt wieder zusammen: … dass ihr der Fuß <b>wehtut</b>.']]);
+mc('partD',[['Eine andere Szene: Im Keller gegenüber brennt es. Welche Schweizer Nummer gehört zur Feuerwehr?',['144','117','118'],2,'<b>118</b> ist die Feuerwehr, 117 die Polizei, 144 die Ambulanz. Auch 112 funktioniert.']]);
+
+sprich('sprechen',{auftrag:'<p>Am Samstag hast du beim Umzug geholfen. Seitdem tut dir der Rücken weh. Jetzt sitzt du in der Praxis, und die Ärztin sagt: „So, was führt Sie zu mir?“</p><p><b>Sag, wo es wehtut, seit wann, wie stark und wann es schlimmer wird.</b></p>',zeit:45,
+ hilfe:['Also, seit Samstag …','Ich habe beim Umzug …','Es ist ein … Schmerz, vor allem wenn ich …','Von eins bis zehn würde ich sagen: …','Könnte ich ein … bekommen?'],
+ muster:'Also, seit Samstag tut mir der Rücken weh, hier unten rechts. Ich habe einer Freundin beim Umzug geholfen, und am Abend hat es angefangen. Es ist ein stechender Schmerz, vor allem wenn ich aufstehe oder mich bücke. Von eins bis zehn würde ich sagen: sechs. Manchmal strahlt er bis ins Bein aus. Im Liegen geht es besser. Ach ja, und könnte ich ein Arztzeugnis für die Arbeit bekommen?',
+ achte:'Hast du alle drei Angaben gemacht: wo, seit wann, wie stark? Und kam nach „seit“ das Präsens?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

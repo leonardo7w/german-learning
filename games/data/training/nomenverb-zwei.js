@@ -1,6 +1,29 @@
 /* Practice for „Nomen-Verb: Ausbau“. Exercise types and rules: see training.js. */
 TRAINING('nomenverb-zwei',{levels:[[
-  [1,'w','TODO ___',['richtig','falsch','auch falsch'],'TODO']
+  [1,'s','Was sagt das Verb?',{'es beginnt':['in Kraft treten','in Verzug geraten','in Gang kommen'],'jemand löst es aus':['in Kraft setzen','unter Druck setzen','in Gang bringen'],'es ist so':['in Kraft sein','unter Druck stehen','im Gang sein']},'treten, geraten, kommen: Es beginnt. setzen, bringen: Jemand macht es. sein, stehen: ein Zustand.'],
+  [2,'p','Dasselbe in einem Verb',[['in Angriff nehmen','anfangen'],['in Anspruch nehmen','nutzen'],['in Auftrag geben','bestellen'],['ums Leben kommen','sterben'],['Anzeige erstatten','anzeigen']],'„Nehmen“ steht oft dabei, aber die Bedeutung kommt vom ganzen Ausdruck.'],
+  [3,'w','Ab Juli gilt ein neuer Tarif. ¦ Der neue Tarif ___ im Juli in Kraft.',['tritt','setzt','gerät'],'Er beginnt zu gelten → in Kraft treten.'],
+  [4,'w','Endlich eine eigene Wohnung! ¦ Dein großer Wunsch ist in Erfüllung ___.',['gegangen','getreten','gesetzt'],'in Erfüllung gehen = wahr werden.'],
+  [5,'w','Jemand hat ihr Fahrrad gestohlen. ¦ Frau Ott hat bei der Polizei Anzeige ___.',['erstattet','gebracht','genommen'],'Fest: Anzeige erstatten.'],
+  [6,'w','„Die Idee mit dem Hühnerstall stößt bei den Nachbarn auf Ablehnung.“ ¦ Was heißt das?',['Die Nachbarn sind dagegen.','Die Nachbarn kennen die Idee nicht.','Die Nachbarn hatten die Idee.'],'auf Ablehnung stoßen = abgelehnt werden.'],
+  [7,'w','Alle hatten Streit, aber am Ende gab es eine Lösung. ¦ Ein Kompromiss ist ___ gekommen.',['zustande','in Anspruch','unter Druck'],'zustande kommen = entstehen, klappen, oft nach Schwierigkeiten.'],
+  [8,'p','Welches Verb gehört dazu?',[['die Verantwortung','übernehmen'],['Maßnahmen','ergreifen'],['Zustimmung','finden'],['Bezug','nehmen'],['Einsprache','erheben']],'Lern Nomen und Verb zusammen.']
 ],[
+  [101,'l','Die Möbel sollten im April kommen, jetzt ist Juni. ¦ Die Firma ist mit der Lieferung in ___ geraten. <small>(V…)</small>','Verzug','in Verzug geraten = zu spät dran sein.'],
+  [102,'l','ich ¦ Gestern habe ich ___ mit der Versicherung in Verbindung gesetzt.','mich','sich in Verbindung setzen: ich setze mich in Verbindung.'],
+  [103,'l','stehen oder stellen? ¦ Heute ___ der Umzug in ein kleineres Büro zur Diskussion. <small>(Präsens)</small>','steht','Der Umzug ist das Thema, ein Zustand → stehen.'],
+  [104,'l','Die Wohnung liegt super. ¦ Die winzige Küche nehmen wir dafür in ___. <small>(= akzeptieren · K…)</small>','Kauf','in Kauf nehmen = akzeptieren, was nicht schön ist.'],
+  [105,'l','übernehmen, Perfekt ¦ Die Trainerin hat für die Niederlage die Verantwortung ___.','übernommen','übernehmen ist nicht trennbar, deshalb ohne ge-.'],
+  [106,'b','Ein Brief an die Verwaltung','Ich / nehme / Bezug / auf / Ihr Schreiben / vom 4. Juni.','Bezug nehmen auf + Akkusativ: auf Ihr Schreiben.',['Ich / nehme / auf / Ihr Schreiben / vom 4. Juni / Bezug.']],
+  [107,'b','Fast alle sind dafür.','Die Idee / hat / im ganzen Haus / viel Zustimmung / gefunden.','Zustimmung finden: „gefunden“ steht am Ende.',['Die Idee / hat / viel Zustimmung / im ganzen Haus / gefunden.']],
+  [108,'f','Drei falsche Verben','Der Vermieter [steht uns unter Druck>setzt uns unter Druck>Er macht den Druck → setzen.]. Er will, dass wir bis Freitag unterschreiben. Wir haben uns mit einer Beratungsstelle [in Verbindung gestellt>in Verbindung gesetzt>Fest: sich in Verbindung setzen.]. Dort sagt man: Der alte Vertrag gilt weiter. Er [tritt in Kraft>bleibt in Kraft>Er gilt schon und gilt weiter → bleiben.], bis wir den neuen unterschreiben.']
 ],[
+  [201,'t','Aus einem Protokoll','Die Arbeiten am neuen Eingang {sind/kommen/bringen|Sie laufen schon seit Montag → im Gang sein} seit Montag im Gang. Wegen des Regens {geriet/setzte/stellte|Es passiert, niemand will es → geraten} die Baufirma aber in Verzug. Frau Roth {setzt/steht/tritt|sich in Verbindung setzen = anrufen, schreiben} sich heute mit der Firma in Verbindung. Der Plan für den Garten {stieß/fand/nahm|auf Ablehnung stoßen = abgelehnt werden} auf Ablehnung. Herr Vogt {stellt/steht/kommt|Er schlägt das Thema vor → stellen} deshalb eine andere Idee zur Diskussion.'],
+  [202,'w','„Diese Regel findet nur auf neue Verträge Anwendung.“ ¦ Was heißt das?',['Für alte Verträge gilt die Regel nicht.','Für neue Verträge gilt die Regel nicht.','Alle Verträge werden neu geschrieben.'],'Anwendung finden = gelten, angewendet werden. „Nur“ schließt die alten Verträge aus.'],
+  [203,'w','Welcher Satz sagt, wer es gemacht hat?',['Der Stadtrat hat die Regel in Kraft gesetzt.','Die Regel ist im Mai in Kraft getreten.','Die Regel ist seit Mai in Kraft.'],'Nur bei „setzen“ gibt es eine Person oder ein Amt, das handelt.'],
+  [204,'w','„Frau Sommer brachte ihre Enttäuschung zum Ausdruck.“ ¦ Was hat sie getan?',['Sie hat gezeigt, dass sie enttäuscht ist.','Sie hat niemandem etwas davon erzählt.','Sie hat jemanden sehr enttäuscht.'],'zum Ausdruck bringen = zeigen oder sagen.'],
+  [205,'f','Drei Fehler in einem Brief','Sehr geehrte Frau Lang, ich nehme Bezug [auf Ihrem Brief>auf Ihren Brief>Bezug nehmen auf + Akkusativ.] vom 2. Mai. Gegen die neue Rechnung [stelle ich Einsprache>erhebe ich Einsprache>Fest: Einsprache erheben.]. Die Beratung im März habe ich nie [in den Anspruch genommen>in Anspruch genommen>Fest und ohne Artikel.]. Bitte schicken Sie mir eine neue Rechnung.'],
+  [206,'l','Sag es formell. ¦ Wir haben Gartenmöbel bestellt. → Wir haben Gartenmöbel in ___ gegeben. <small>(A…)</small>','Auftrag','in Auftrag geben = bestellen.'],
+  [207,'l','bringen und kommen ¦ Lisa hat das Projekt in Gang ___. Ohne sie wäre es nie in Gang ___. <small>(zwei Partizipien)</small>',['gebracht','gekommen'],'Lisa löst es aus → bringen. Das Projekt beginnt von selbst → kommen.'],
+  [208,'b','Aus der Zeitung','Der Stadtrat / will / gegen den Lärm / neue Maßnahmen / ergreifen.','Maßnahmen ergreifen = etwas gegen ein Problem tun.',['Der Stadtrat / will / neue Maßnahmen / gegen den Lärm / ergreifen.']]
 ]]});

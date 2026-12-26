@@ -14,43 +14,115 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 32 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 32 · Verben im Präsens</div>
+  <h1>Was machst du gerade?</h1>
+  <p class="lead">„Ich <span class="de">entwickle</span> eine App“, „Du <span class="de">hältst</span> den Vortrag“, „Sie <span class="de">lädt</span> uns ein“: Das Präsens kennst du längst.
+  Hier geht es um die Formen, die man leicht falsch schreibt, und um das, was genau jetzt passiert.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Jemand ruft an und fragt: „Störe ich?“ Du sagst ohne Pause, was du gerade machst, und die Formen stimmen.
+    Du kennst drei Wege für „genau jetzt“ und weißt, welcher in eine E-Mail passt. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: vier kleine Sprünge</h2>
+    <p>Bei „wir“ und „sie“ (Plural) ist das Präsens einfach: Es sieht aus wie der Infinitiv. Die Sprünge kommen bei „ich“, „du“ und „er, sie, es“. Tippe sie an.</p>
+    <div class="trip" id="trip" role="group" aria-label="Form wählen" style="grid-template-columns:repeat(2,1fr)"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>ich, du und er springen, und „gerade“ heißt: genau jetzt.</b><br>ich entwick<b>le</b> · du l<b>ie</b>st · er h<b>ä</b>lt · Ich koche <b>gerade</b>.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. ich oder wir?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">ICH</span><p class="s">Ich <mark>entwickle</mark> Software.</p><p class="en">Das e rutscht ans Ende: entwickel- → entwickle.</p></div>
+      <div class="c1"><span class="pill">WIR</span><p class="s">Wir <mark>entwickeln</mark> Software.</p><p class="en">Genau wie der Infinitiv.</p></div>
+    </div>
+
+    <h3>2. du mit e oder ohne?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">MIT E</span><p class="s">Du <mark>arbeitest</mark> zu viel. Du <mark>wartest</mark> schon lange.</p><p class="en">Der Stamm endet auf -t oder -d. Ein e hilft beim Sprechen.</p></div>
+      <div class="c4"><span class="pill">OHNE E</span><p class="s">Du <mark>hältst</mark> den Vortrag. Du <mark>lädst</mark> Gäste ein.</p><p class="en">Hier ist der Vokal neu. Darum fällt das e weg.</p></div>
+    </div>
+
+    <h3>3. sie oder ihr?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">SIE (EINE PERSON)</span><p class="s">Sie <mark>lädt</mark> uns zum Essen ein.</p><p class="en">Neuer Vokal: ä.</p></div>
+      <div class="c6"><span class="pill">IHR</span><p class="s">Ihr <mark>ladet</mark> uns zum Essen ein.</p><p class="en">Bei „ihr“ bleibt der Vokal wie im Infinitiv. Und das e ist wieder da.</p></div>
+    </div>
+
+    <h3>4. Immer oder genau jetzt?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">IMMER</span><p class="s">Ich <mark>koche</mark> gern.</p><p class="en">Hobby, Beruf, Gewohnheit. Im Moment sitze ich vielleicht im Zug.</p></div>
+      <div class="c5"><span class="pill">JETZT</span><p class="s">Ich <mark>koche gerade</mark>.</p><p class="en">In diesem Moment stehe ich am Herd.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Drei Wege für „genau jetzt“</h2>
+    <svg viewBox="0 0 320 92" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Zeitlinie: Das Suchen beginnt vor jetzt und geht nach jetzt weiter.">
+      <path d="M8 60h298m-8-6 9 6-9 6" fill="none" stroke="var(--pic-axis,#c3c9da)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="82" y="30" width="156" height="24" rx="6" fill="var(--c5,#0b6b74)"/>
+      <text x="118" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on,#fff)">suchen</text>
+      <line x1="160" x2="160" y1="20" y2="68" stroke="var(--warm,#b8521a)" stroke-width="3"/>
+      <text x="160" y="14" text-anchor="middle" font-size="14" font-weight="700" fill="var(--warm,#b8521a)">jetzt</text>
+      <text x="40" y="82" text-anchor="middle" font-size="14" fill="var(--muted,#5b6172)">vorher</text>
+      <text x="280" y="82" text-anchor="middle" font-size="14" fill="var(--muted,#5b6172)">nachher</text>
+    </svg>
+    <table>
+      <tr><th>Weg</th><th>Beispiel</th><th>Wann?</th></tr>
+      <tr class="c1"><td><mark>gerade</mark></td><td>Ich suche gerade den Fehler.</td><td>Passt fast überall, auch in der E-Mail.</td></tr>
+      <tr class="c2"><td><mark>dabei sein, … zu</mark></td><td>Ich bin dabei, den Fehler zu suchen.</td><td>Du steckst mitten in einer Aufgabe. Auch in der E-Mail gut.</td></tr>
+      <tr class="c4"><td><mark>am</mark> + Verb, großgeschrieben</td><td>Ich bin noch am Suchen.</td><td>Im Gespräch, auch in der Schweiz jeden Tag. In einer Bewerbung lieber nicht.</td></tr>
+    </table>
+    <div class="tip"><b>„Am“ mag es kurz:</b> Steht noch etwas dabei, nimm „gerade“: Ich <b>suche gerade den Fehler</b>. Und es passt nur zu Dingen, die eine Weile dauern: am Suchen, aber nicht „am Finden“.</div>
+    <div class="tip" style="margin-top:10px"><b>Gerade vorbei:</b> „Ich komme <b>gerade</b> aus der Sitzung“ heißt: Die Sitzung war vor einer Minute zu Ende.</div>
+    <div class="tip" style="margin-top:10px"><b>Kein „ich bin suchend“:</b> „Sein“ plus „suchend“ ist im Deutschen keine Zeitform. Sag einfach: Ich suche.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Die wichtigsten Formen</h2>
+    <table>
+      <tr><th>Infinitiv</th><th>ich</th><th>du</th><th>er, sie, es</th></tr>
+      <tr class="c1"><td>sammeln</td><td><mark>sammle</mark></td><td>sammelst</td><td>sammelt</td></tr>
+      <tr class="c1"><td>ändern</td><td><mark>ändere</mark></td><td>änderst</td><td>ändert</td></tr>
+      <tr class="c2"><td>lesen</td><td>lese</td><td><mark>liest</mark></td><td><mark>liest</mark></td></tr>
+      <tr class="c2"><td>helfen</td><td>helfe</td><td><mark>hilfst</mark></td><td><mark>hilft</mark></td></tr>
+      <tr class="c2"><td>fahren</td><td>fahre</td><td><mark>fährst</mark></td><td><mark>fährt</mark></td></tr>
+      <tr class="c4"><td>halten</td><td>halte</td><td><mark>hältst</mark></td><td><mark>hält</mark></td></tr>
+      <tr class="c4"><td>laden</td><td>lade</td><td><mark>lädst</mark></td><td><mark>lädt</mark></td></tr>
+      <tr><td>arbeiten</td><td>arbeite</td><td>arbeitest</td><td>arbeitet</td></tr>
+      <tr><td>reisen</td><td>reise</td><td>reist</td><td>reist</td></tr>
+    </table>
+    <p>Bei „reisen“, „lesen“ und „tanzen“ endet der Stamm auf s oder z. Darum kommt bei „du“ nur noch ein -t dazu: du reist, du tanzt.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Immer, jetzt oder gerade vorbei?</h2>
+    <p>Die Formen stimmen fast alle. Welcher Satz passt zur Situation?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das Verb im Präsens</h2>
+    <p>In Klammern steht der Infinitiv.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch? Achte auf die Form und auf „genau jetzt“.</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Um sieben kommen die Gäste</h2>
+    <p>Es ist halb sieben, sechs Leute sind eingeladen, und in der Küche herrscht Chaos. Du kochst mit Tina und Marco.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +134,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Nenn mir zehn Verben. Ich sage schnell die Form mit <i>ich</i> und mit <i>du</i>, und du korrigierst mich.“</li>
+      <li>„Beschreib eine Szene im Büro. Ich sage, was die Leute gerade machen, jedes Mal auf einem anderen Weg.“</li>
+      <li>„Schau dir meine letzte E-Mail an: Wo passt <i>dabei sein, … zu</i> besser als <i>gerade</i>?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +153,24 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0033-perfekt-praeteritum.html">Perfekt &amp; Präteritum →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0032-praesens-und-gerade-cheatsheet.html">Spickzettel: Präsens genau</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0032-praesens-und-gerade-cheatsheet.html">Spickzettel: Präsens genau</a> ·
+    <a href="0036-imperativ.html">Imperativ: lies, hilf, nimm</a> ·
+    <a href="0040-infinitiv-mit-zu.html">Infinitiv mit „zu“</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/verbformen/die-konjugation-praesens/">Deutsche Grammatik 2.0 — Konjugation im Präsens</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutschegrammatik20.de/verbformen/die-konjugation-praesens/">Deutsche Grammatik 2.0 — Präsens</a> ·
+    <a href="https://deutschegrammatik20.de/verbformen/die-konjugation-praesens/endungen-d-und-t/">Deutsche Grammatik 2.0 — Verben auf -d und -t</a> ·
+    <a href="https://deutschegrammatik20.de/verbformen/die-konjugation-praesens/endungen-s-m-n-eln/">Deutsche Grammatik 2.0 — Verben auf -s, -n, -eln</a> ·
+    <a href="https://www.duden.de/rechtschreibung/entwickeln">Duden — entwickeln</a> ·
+    <a href="https://www.duden.de/rechtschreibung/aendern">Duden — ändern</a> ·
+    <a href="https://www.duden.de/rechtschreibung/halten">Duden — halten</a> ·
+    <a href="https://www.duden.de/rechtschreibung/einladen_spendieren">Duden — einladen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/gerade_soeben_direkt_knapp">Duden — gerade</a> ·
+    <a href="https://www.duden.de/rechtschreibung/dabei">Duden — dabei</a> ·
+    <a href="https://grammis.ids-mannheim.de/fragen/4551">grammis — am Suchen</a> ·
+    <a href="https://deutschegrammatik20.de/deutsche-grammatik-inhaltsverzeichnis-3/glossar-grammatik/glossar-v/grammatikglossar-verlaufsform/">Deutsche Grammatik 2.0 — Verlaufsform</a>.
     <br>Lektion 0032 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +181,46 @@
 <script>
 Aufwaermen('kette','rueckwaerts');
 
+steps('trip','stage',[
+ ['c1','ich wechsle','<p>wechseln, sammeln, klingeln …</p><p class="s">Ich {wechsle} den Job.</p><p class="job">-eln: Bei „ich“ rutscht das e ans Ende.</p><p>„Ich wechsele“ ist auch richtig. Genauso: ich {sammle}, ich {klingle}, ich {entwickle}.</p>'],
+ ['c5','ich ändere','<p>ändern, erinnern, verbessern …</p><p class="s">Ich {ändere} den Text.</p><p class="job">-ern: Bei „ich“ kommt ein e ans Ende.</p><p>Genauso: ich {erinnere} mich, ich {verbessere} den Satz. Und wie immer: wir ändern.</p>'],
+ ['c2','du liest','<p>lesen, helfen, fahren, schlafen …</p><p class="s">Du {liest} zu schnell.</p><p class="job">e → i oder ie, a → ä</p><p>Der neue Vokal kommt nur bei „du“ und „er, sie, es“: du {hilfst}, sie {fährt}, es {schläft}.</p>'],
+ ['c4','er hält','<p>halten, laden, raten, braten …</p><p class="s">Er {hält} einen Vortrag.</p><p class="job">Neuer Vokal und kein e mehr</p><p>du {hältst}, er {hält} · du {lädst}, er {lädt} · du {rätst}, er {rät}. Bei „hältst“ schreibst du beide t.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Du bist am Handy. Ein Kollege steht vor dir und will etwas fragen. Was flüsterst du?',['Ich telefoniere gern.','Ich telefoniere gerade.','Ich habe gerade telefoniert.'],1,'Es passiert in diesem Moment → Ich telefoniere <b>gerade</b>. Der dritte Satz heißt: Das Gespräch ist schon vorbei.'],
+ ['Auf einer Party fragt dich jemand nach deinem Beruf. Was sagst du?',['Ich entwickle Software für Banken.','Ich bin dabei, Software zu entwickeln.','Ich entwickle in diesem Moment Software.'],0,'Es geht um den Beruf und nicht um den Moment → einfaches <b>Präsens</b>.'],
+ ['Lena sagt: „Ich komme gerade aus der Sitzung.“ Wo ist Lena?',['Sie sitzt noch in der Sitzung.','Sie geht jetzt zur Sitzung.','Sie ist nicht mehr in der Sitzung.'],2,'„Gerade“ mit „kommen aus“ → vor ganz kurzer Zeit. Die Sitzung ist <b>vorbei</b>.'],
+ ['Die Verwaltung wartet auf deine Unterlagen. Welcher Satz passt am besten in die E-Mail?',['Ich bin noch voll am Sammeln.','Ich bin dabei, die Unterlagen zu sammeln.','Ich bin die Unterlagen sammelnd.'],1,'In einer E-Mail an ein Amt passt <b>dabei sein, … zu</b>. „Am Sammeln“ klingt nach Gespräch, und „sammelnd sein“ gibt es nicht.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Moment, ich ___ nur noch schnell den Titel. <span class="ctx">(ändern)</span>','ändere|ändre','Verben auf -ern: ich → <b>ändere</b>.'],
+ ['___ du morgen mit dem Auto oder mit dem Zug? <span class="ctx">(fahren)</span>','Fährst','Bei „du“ wird a zu ä → <b>Fährst</b> du?'],
+ ['Du ___ jeden Tag deinen Schlüssel! <span class="ctx">(vergessen)</span>','vergisst','Bei „du“ wird e zu i. Der Stamm endet auf ss, darum nur -t → <b>vergisst</b>.'],
+ ['Achtung, dieser Zug ___ heute nicht in Baden. <span class="ctx">(halten)</span>','hält','Neuer Vokal, und das e fällt weg: er → <b>hält</b>.'],
+ ['Ich ___ alte Postkarten. Hast du welche für mich? <span class="ctx">(sammeln)</span>','sammle|sammele','Verben auf -eln: ich → <b>sammle</b>. „Sammele“ ist auch richtig.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Meine Chefin ladet uns am Freitag zum Essen ein.',false,'<b>Falsch.</b> Bei „sie“ wird a zu ä, und das e fällt weg → Meine Chefin <b>lädt</b> uns ein.'],
+ ['Liest du die Zeitung auf Papier?',true,'<b>Richtig.</b> lesen: du liest, er liest, aber ihr lest.'],
+ ['Wir sind dabei, den Fehler zu suchen.',true,'<b>Richtig.</b> „Dabei sein“ mit „zu“ und Infinitiv. Das Komma trennt die beiden Teile.'],
+ ['Du arbeitst zu viel, mach mal eine Pause!',false,'<b>Falsch.</b> Der Stamm endet auf -t, und der Vokal bleibt gleich. Dann hilft ein e → Du <b>arbeitest</b> zu viel.'],
+ ['Ruf mich später noch einmal an, ich bin kochend.',false,'<b>Falsch.</b> Im Deutschen sagst du: ich <b>koche gerade</b> oder ich bin <b>am Kochen</b>.']
 ]);
-mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+wr('partD',[['„Tina, ___ du mir schnell beim Salat? Danach ist alles fertig.“ <span class="ctx">(helfen)</span>','hilfst','Bei „du“ wird e zu i → <b>hilfst</b> du mir?']]);
+mc('partD',[['„Warum ist es im Bad dunkel?“, fragt Tina. Du rufst von der Leiter: „Ich ___ gerade die Glühbirne!“',['wechseln','wechselt','wechsle'],2,'Verben auf -eln: ich → <b>wechsle</b>.']]);
+wr('partD',[['„Und was macht Marco so lange am Herd?“ – „Der ___ gerade die Zwiebeln an.“ <span class="ctx">(anbraten)</span>','brät','Bei „er“ wird a zu ä, und das e fällt weg → Er <b>brät</b> die Zwiebeln an.']]);
+wr('partD',[['„Haben wir genug Gläser?“ – „Ich bin gerade ___, sie zu spülen.“ <span class="ctx">(mitten in der Arbeit)</span>','dabei','Du steckst mitten in der Aufgabe → Ich bin <b>dabei</b>, sie zu spülen.']]);
+mc('partD',[['Um zehn vor sieben klingelt es. Marco steht unter der Dusche. Was ruft er?',['Ich dusche sehr gern!','Ich bin gerade am Duschen!','Ich bin am duschend!'],1,'Es passiert in diesem Moment → Ich bin gerade <b>am Duschen</b>. Nach „am“ steht das Verb als Nomen, also groß und mit -en.']]);
+
+sprich('sprechen',{auftrag:'<p><b>„Wie weit seid ihr?“</b> Deine Chefin sitzt im Zug und ruft an. In einer Stunde beginnt die Präsentation beim Kunden. Sag ihr, was du gerade machst, was die anderen gerade machen und was danach kommt.</p>',
+ zeit:45,hilfe:['Ich ändere gerade noch …','Lena ist dabei, … zu …','Timo ist noch am …','Danach … wir noch …'],
+ muster:'Hallo Sandra! Ja, wir sind gut in der Zeit. Ich ändere gerade noch die letzte Folie, die Zahlen vom Mai haben gefehlt. Lena ist dabei, den Beamer zu testen, der macht heute wieder Probleme. Und Timo ist noch am Drucken. Ach nein, er kommt gerade herein, die Unterlagen sind also fertig. Danach lese ich meinen Text noch einmal laut durch. Du hältst die Begrüßung, oder? Super. Wo bist du denn gerade? In Olten? Gut, dann sehen wir uns gleich!',
+ achte:'Hast du mindestens zwei von den drei Wegen für „genau jetzt“ benutzt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

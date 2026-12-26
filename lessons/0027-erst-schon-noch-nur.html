@@ -14,43 +14,92 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 27 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 27 · Kleine Wörter, große Wirkung</div>
+  <h1>Erst drei oder schon drei?</h1>
+  <p class="lead">Die Uhr zeigt drei. Du sagst „<span class="de">erst</span> drei“, deine Kollegin sagt „<span class="de">schon</span> drei“. Beide haben recht.
+  Mit solchen kleinen Wörtern zeigst du, was du erwartet hast.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du sagst, wie weit du bist, wie spät es ist und wie viel fehlt, und die anderen hören sofort, ob das gut oder schlecht ist. Du trennst „erst“ und „nur“,
+    und du antwortest sicher mit „noch nicht“ oder „nicht mehr“. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: eine Zahl, vier Gefühle</h2>
+    <p>Du organisierst ein Konzert mit 100 Karten. In jedem Bild sind 40 Karten verkauft. Tippe die Wörter an und schau, was du erwartet hast.</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort wählen" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Die Zahl bleibt gleich, das kleine Wort zeigt deine Erwartung:</b><br><b>schon</b> = mehr oder früher als gedacht<br><b>erst</b> = weniger oder später, es geht weiter<br><b>nur</b> = weniger, und dabei bleibt es<br><b>noch</b> = es ist nicht zu Ende</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Früh oder spät?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">SCHON</span><p class="s">Die Bäckerei macht <mark>schon</mark> um sechs auf.</p><p class="en">So früh! Du bekommst Brot, bevor du zur Arbeit gehst.</p></div>
+      <div class="c4"><span class="pill">ERST</span><p class="s">Der Buchladen macht <mark>erst</mark> um zehn auf.</p><p class="en">So spät! Du musst noch warten.</p></div>
+    </div>
+
+    <h3>2. Geht es weiter oder nicht?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">ERST</span><p class="s">Ich habe <mark>erst</mark> drei Kapitel gelesen.</p><p class="en">Bis jetzt. Du liest weiter.</p></div>
+      <div class="c6"><span class="pill">NUR</span><p class="s">Das Buch hat <mark>nur</mark> drei Kapitel.</p><p class="en">Mehr gibt es nicht. Die Zahl wächst nicht mehr.</p></div>
+    </div>
+
+    <h3>3. Seit wann?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">SCHON SEIT</span><p class="s">Pia arbeitet <mark>schon</mark> seit zwölf Jahren hier.</p><p class="en">Das ist eine lange Zeit.</p></div>
+      <div class="c4"><span class="pill">ERST SEIT</span><p class="s">Ich arbeite <mark>erst</mark> seit zwei Wochen hier.</p><p class="en">Das ist eine kurze Zeit, und sie läuft weiter. Darum steht hier „erst“ und nicht „nur“.</p></div>
+    </div>
+
+    <h3>4. Rest oder Ende?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">NOCH</span><p class="s">Wir haben <mark>noch</mark> zehn Minuten.</p><p class="en">So viel ist übrig. Mit „nur noch zehn Minuten“ klingt es knapp.</p></div>
+      <div class="c5"><span class="pill">KEIN … MEHR</span><p class="s">Wir haben <mark>keine</mark> Zeit <mark>mehr</mark>.</p><p class="en">Vorher war Zeit da, jetzt ist sie vorbei.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Fragen mit „schon“ und „noch“</h2>
+    <p>Bei „nein“ wechselt das kleine Wort: Auf <b>schon</b> antwortest du mit <b>noch</b>, auf <b>noch</b> antwortest du mit <b>mehr</b>.</p>
+    <table>
+      <tr><th>Frage</th><th>Ja</th><th>Nein</th></tr>
+      <tr class="c1"><td>Ist Eva <b>schon</b> da?</td><td>Ja, schon seit acht.</td><td>Nein, <mark>noch nicht</mark>.</td></tr>
+      <tr class="c1"><td>Hast du <b>schon</b> ein Ticket?</td><td>Ja, seit gestern.</td><td>Nein, <mark>noch keins</mark>.</td></tr>
+      <tr class="c2"><td>Ist Eva <b>noch</b> da?</td><td>Ja, sie ist noch da.</td><td>Nein, <mark>nicht mehr</mark>.</td></tr>
+      <tr class="c2"><td>Hast du <b>noch</b> Fragen?</td><td>Ja, noch zwei.</td><td>Nein, <mark>keine mehr</mark>.</td></tr>
+    </table>
+    <p>Mehr zu diesen vier Antworten steht in <a href="0026-nicht-und-kein.html">nicht &amp; kein</a>.</p>
+    <div class="tip"><b>Der Platz:</b> Das kleine Wort steht direkt vor dem, was es bewertet: <b>erst</b> um zehn, <b>nur</b> drei Kapitel, <b>schon</b> seit zwölf Jahren.</div>
+    <div class="tip" style="margin-top:10px"><b>Drei Verwandte:</b> <b>bereits</b> = schon, klingt formeller. <b>immer noch</b> = noch, und das wundert mich. <b>noch ein</b> Kaffee = ein Kaffee dazu.</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Das hörst du in der Schweiz:</b> „Das Lokal ist schön und <b>erst noch</b> günstig.“ Hier heißt „erst noch“ <b>außerdem</b>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Was hat die Person erwartet?</h2>
+    <p>Die Zahl oder die Uhrzeit ist klar. Achte nur auf das kleine Wort.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das kleine Wort</h2>
+    <p>In Klammern steht, was gemeint ist.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Kurz vor dem Release</h2>
+    <p>Es ist 15 Uhr. Um 17 Uhr soll die neue Version der App online gehen. Im Team-Chat wird der Ton nervös.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +111,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Frag mich zehnmal, ob ich etwas <i>schon</i> gemacht oder <i>noch</i> habe. Ich antworte immer mit Nein.“</li>
+      <li>„Gib mir fünf Sätze ohne kleines Wort. Ich setze <i>erst</i> oder <i>nur</i> ein und erkläre, warum.“</li>
+      <li>„Erklär mir den Unterschied zwischen <i>noch</i>, <i>nur noch</i> und <i>immer noch</i> an einem Beispiel aus dem Büro.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +130,20 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0028-weil-dass-ob.html">weil, dass, ob →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0027-erst-schon-noch-nur-cheatsheet.html">Spickzettel: erst, schon, noch, nur</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0027-erst-schon-noch-nur-cheatsheet.html">Spickzettel: erst, schon, noch, nur</a> ·
+    <a href="0026-nicht-und-kein.html">nicht &amp; kein</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://grammis.ids-mannheim.de/progr@mm/6757">grammis — schon, erst, noch</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://grammis.ids-mannheim.de/progr@mm/6757">grammis — schon, erst, noch bei Zeitangaben</a> ·
+    <a href="https://grammis.ids-mannheim.de/kontrastive-grammatik/3784">grammis — erst und nur</a> ·
+    <a href="https://deutschegrammatik20.de/fokuspartikeln-rangattribute/">Deutsche Grammatik 2.0 — Fokuspartikeln</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erst_zuvor_anfangs">Duden — erst</a> ·
+    <a href="https://www.duden.de/rechtschreibung/schon_bereits_eh_laengst">Duden — schon</a> ·
+    <a href="https://www.duden.de/rechtschreibung/noch_nun_bis_jetzt_viel">Duden — noch</a> ·
+    <a href="https://www.duden.de/rechtschreibung/nur_blosz_aber_ausnahmslos">Duden — nur</a> ·
+    <a href="https://www.duden.de/rechtschreibung/erst_aber_eben">Duden — erst noch 🇨🇭</a>.
     <br>Lektion 0027 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +152,57 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Balken: 40 von 100 Karten. marke = erwartet, ende = was rechts vom Balken passiert.
+const balken=(marke,ende,text)=>{
+  const x=v=>10+v*2.6,m=marke==null?'':'<line x1="'+x(marke)+'" x2="'+x(marke)+'" y1="22" y2="62" stroke="var(--ink,#1a1a2e)" stroke-width="2.5" stroke-dasharray="4 3"/><text x="'+x(marke)+'" y="15" text-anchor="middle" font-size="14" fill="var(--ink,#1a1a2e)">erwartet</text>';
+  const rest=ende==='rest'?'<rect x="'+x(40)+'" y="30" width="156" height="24" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="'+x(70)+'" y="47" text-anchor="middle" font-size="14" fill="var(--ink,#1a1a2e)">60 übrig</text>':'';
+  const pfeil=ende==='weiter'?'<path d="M'+(x(40)+6)+' 42h30m-9-7 9 7-9 7" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'';
+  const stopp=ende==='stopp'?'<rect x="'+(x(40)-1)+'" y="24" width="6" height="36" rx="2" fill="var(--ink,#1a1a2e)"/>':'';
+  return '<svg viewBox="0 0 280 68" style="width:100%;max-width:420px;display:block" role="img" aria-label="'+text+'"><rect x="10" y="30" width="260" height="24" rx="5" fill="var(--pic-axis,#c3c9da)" opacity=".45"/><rect x="10" y="30" width="104" height="24" rx="5" fill="var(--c)"/><text x="'+x(marke===20?30:20)+'" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on,#fff)">40</text>'+rest+pfeil+stopp+m+'</svg>';
+};
+
 Aufwaermen('kiste','rueckwaerts');
 
+steps('trip','stage',[
+ ['c1','schon',balken(20,'','40 Karten sind verkauft, erwartet waren 20.')+'<p class="s">{Schon} 40 Karten sind verkauft!</p><p class="job">Mehr als gedacht.</p><p>Du hast bis heute nur mit 20 gerechnet und freust dich.</p>'],
+ ['c4','erst',balken(70,'weiter','40 Karten sind verkauft, erwartet waren 70. Der Verkauf geht weiter.')+'<p class="s">{Erst} 40 Karten sind verkauft.</p><p class="job">Weniger als gedacht, aber es geht weiter.</p><p>Das Konzert ist in zwei Wochen. Bis dahin kaufen noch andere Leute Karten.</p>'],
+ ['c6','nur',balken(70,'stopp','40 Karten wurden verkauft, erwartet waren 70. Der Verkauf ist zu Ende.')+'<p class="s">Wir haben {nur} 40 Karten verkauft.</p><p class="job">Weniger als gedacht, und dabei bleibt es.</p><p>Das Konzert war gestern. Die Zahl ändert sich nicht mehr.</p>'],
+ ['c2','noch',balken(null,'rest','40 Karten sind verkauft, 60 sind übrig.')+'<p class="s">Es gibt {noch} 60 Karten.</p><p class="job">Der Rest: Es ist nicht zu Ende.</p><p>Wer mitkommen will, kann eine kaufen. Später heißt es: Es gibt {keine} Karten {mehr}.</p>']
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Was, es ist erst drei Uhr?“ Was hat die Person gedacht?',['Es ist schon später.','Es ist noch früher.','Es ist genau drei Uhr.'],0,'„Erst“ = weniger als gedacht. Sie hat also mit <b>mehr</b> gerechnet, zum Beispiel mit vier Uhr.'],
+ ['„Du hast schon 300 Seiten gelesen?“ Was denkt die Person?',['Das Buch ist jetzt zu Ende.','Das sind mehr Seiten als gedacht.','Das sind weniger Seiten als gedacht.'],1,'„Schon“ = <b>mehr</b> als gedacht. Ob das Buch zu Ende ist, sagt der Satz nicht.'],
+ ['Das Fest ist vorbei. Du hast 200 Gäste erwartet, aber es waren 60. Was erzählst du?',['Es sind erst 60 Leute gekommen.','Es sind schon 60 Leute gekommen.','Es sind nur 60 Leute gekommen.'],2,'Das Fest ist vorbei, die Zahl wächst nicht mehr → <b>nur</b> 60.'],
+ ['Das Fest beginnt in einer Stunde. 60 Leute sind da, viele andere sind noch unterwegs. Was sagst du?',['Es sind nur noch 60 Leute da.','Es sind erst 60 Leute da.','Es sind noch 60 Leute da.'],1,'Es kommen weitere Gäste → <b>erst</b> 60. „Nur noch“ und „noch“ passen, wenn Gäste schon gegangen sind.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Frag lieber Rosa nach dem Weg. Ich wohne ___ seit zwei Wochen hier. <span class="ctx">(das ist eine kurze Zeit)</span>','erst|gerade erst','Eine kurze Zeit, und sie läuft weiter → <b>erst</b> seit zwei Wochen.'],
+ ['Beeil dich, der Zug fährt ___ in drei Minuten! <span class="ctx">(früher, als du denkst)</span>','schon|bereits','Früher als gedacht → <b>schon</b> in drei Minuten.'],
+ ['Eigentlich wollte ich viel einkaufen. Am Ende habe ich ___ zwei Äpfel mitgenommen. <span class="ctx">(und sonst nichts)</span>','nur|bloß|lediglich','Nicht mehr als zwei, und dabei bleibt es → <b>nur</b>.'],
+ ['Bist du satt, oder hast du Hunger? Es ist ___ Reis im Topf. <span class="ctx">(ein Rest)</span>','noch','Etwas ist übrig → <b>noch</b> Reis.'],
+ ['„Arbeitet Herr Roth noch bei euch?“ – „Nein, seit Januar ___.“ <span class="ctx">(zwei Wörter)</span>','nicht mehr','Vorher ja, jetzt nein → <b>nicht mehr</b>.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Ich lerne nur seit einem Jahr Deutsch.',false,'<b>Falsch.</b> Ein Jahr ist kurz, aber es läuft weiter → <b>erst</b> seit einem Jahr.'],
+ ['Mira ist erst 24 und leitet schon ein Team.',true,'<b>Richtig.</b> Sie ist jünger als gedacht (erst), und das Team kam früher als gedacht (schon).'],
+ ['Gestern bin ich erst um zwei Uhr ins Bett gegangen.',true,'<b>Richtig.</b> „Erst“ mit einer Uhrzeit heißt: später als normal.'],
+ ['Ist der Kaffee schon fertig? – Nein, nicht mehr.',false,'<b>Falsch.</b> Auf „schon“ antwortest du mit „noch“ → Nein, <b>noch nicht</b>.'],
+ ['Den Käse haben wir gestern aufgegessen. Es ist kein Käse noch da.',false,'<b>Falsch.</b> Vorher war Käse da, jetzt nicht → Es ist <b>kein Käse mehr</b> da.']
 ]);
-mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
-]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+mc('partD',[['Der Projektleiter schreibt: „So spät, und ___ die Hälfte der Tests ist durch! Der Rest läuft.“',['schon','erst','nur noch'],1,'Weniger als gedacht, und es geht weiter → <b>erst</b> die Hälfte.']]);
+wr('partD',[['Du schreibst: „Keine Panik! Wir haben ___ zwei Stunden.“ <span class="ctx">(so viel Zeit ist übrig)</span>','noch','Der Rest der Zeit → <b>noch</b> zwei Stunden.']]);
+mc('partD',[['„Kann Lena helfen?“ – „Leider nein. Ihr Zug kommt ___ um 18 Uhr an.“',['erst','schon','noch'],0,'18 Uhr ist zu spät, der Release ist um 17 Uhr → <b>erst</b>.']]);
+wr('partD',[['Es ist 16:40 Uhr. „Alles grün! Wir sind ___ fertig, zwanzig Minuten zu früh.“ <span class="ctx">(früher als geplant)</span>','schon|bereits','Früher als geplant → <b>schon</b> fertig.']]);
+wr('partD',[['„Super! Ist die Anleitung auch schon online?“ – „Nein, ___. Die kommt morgen.“ <span class="ctx">(zwei Wörter)</span>','noch nicht','Auf „schon“ folgt bei Nein → <b>noch nicht</b>. Morgen ist sie da.']]);
+
+sprich('sprechen',{auftrag:'<p><b>Kurz vor dem Umzug.</b> In drei Tagen ziehst du um. Deine Schwester ruft an und fragt, wie weit du bist. Sag ihr, was fertig ist, was fehlt und wobei du Hilfe brauchst.</p>',
+ zeit:45,hilfe:['Ich habe schon …, aber erst …','… ist noch nicht …','Ich brauche nur noch …','Ich habe keine … mehr.'],
+ muster:'Hallo! Du, es geht so. Die Küche ist schon leer, das ging schneller als gedacht. Aber im Wohnzimmer habe ich erst zwei Kisten gepackt, und da stehen noch alle Bücher. Den Transporter habe ich schon reserviert, der kommt aber erst um elf. Die Lampen habe ich noch nicht abgenommen, das ist mir allein zu hoch. Und ich habe keine Kisten mehr! Hast du noch welche im Keller? Ich brauche nur noch fünf oder sechs. Wenn du morgen kommst, koche ich uns etwas. Einen Topf habe ich nämlich noch nicht eingepackt.',
+ achte:'Hast du „erst“ für alles benutzt, was noch weitergeht, und „nicht mehr“ oder „kein … mehr“ für das, was vorbei ist?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>.ton{position:relative;height:12px;border-radius:6px;margin:6px 8px 4px;background:linear-gradient(90deg,var(--c4),var(--c1) 50%,var(--c3))} .ton i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c);transform:translate(-50%,-50%)}
+.enden{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);font-weight:700;margin:10px 0 12px}</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,55 +16,111 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 97 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 97 · Sprechen im Büro</div>
+  <h1>Feedback geben</h1>
+  <p class="lead">Zu hart, und die andere Person macht dicht. Zu weich, und sie merkt nichts. Der Weg dazwischen beginnt mit
+  <span class="de">„Mir ist aufgefallen, dass …“</span></p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Elena ist neu im Team und programmiert gut. Aber ihre Änderungen sind riesig, und du brauchst jedes Mal einen Tag dafür.
+    Heute sagst du es ihr so, dass sie danach weiß, was sie tun kann. Und dann hat Elena auch etwas für dich. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
-  <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: ein Ton, der ankommt</h2>
+    <p>Fünfmal dieselbe Botschaft an Elena. Tippe die Knöpfe der Reihe nach an und lies, was danach passiert.</p>
+    <div class="trip" id="trip" role="group" aria-label="Ton wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Sag, <b>was du gesehen hast</b>, <b>was es bewirkt hat</b> und <b>was du dir wünschst</b>.<br>Nicht, wie die Person ist.</div>
   </div>
 
-  <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">ii</span>Die drei Teile</h2>
+
+    <h3>1. Beobachtung: Was war genau?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">URTEIL ÜBER DIE PERSON</span><p class="s">Du bist so unzuverlässig.</p><p class="en">Dazu kann man nur Nein sagen. „Immer“ und „nie“ wirken genauso.</p></div>
+      <div class="c1"><span class="pill">WAS MAN SEHEN KONNTE</span><p class="s"><mark>Mir ist aufgefallen, dass</mark> die letzten zwei Berichte einen Tag später kamen.</p><p class="en">Zwei Berichte, ein Tag. Das kann man prüfen.</p></div>
+    </div>
+
+    <h3>2. Wirkung: Was hat es bei dir gemacht?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">DU-SATZ</span><p class="s">Du machst uns allen Stress.</p><p class="en">Ein neuer Vorwurf.</p></div>
+      <div class="c1"><span class="pill">ICH-SATZ</span><p class="s"><mark>Deshalb konnte ich</mark> die Zahlen nicht mehr prüfen.</p><p class="en">Jetzt versteht die andere Person, warum es dir wichtig ist.</p></div>
+    </div>
+
+    <h3>3. Wunsch: Was soll anders werden?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">VORWURF: ZURÜCK</span><p class="s">Du hättest mir das sagen müssen!</p><p class="en">Das ist vorbei. Niemand kann es mehr ändern.</p></div>
+      <div class="c1"><span class="pill">BITTE: NACH VORN</span><p class="s"><mark>Könntest du</mark> mir nächstes Mal kurz <mark>schreiben</mark>?</p><p class="en">Eine Frage, ein Schritt. Dazu kann man leicht Ja sagen.</p></div>
+    </div>
+    <div class="tip"><b>Auch ein Lob braucht eine Beobachtung.</b> „Super!“ ist nett. „Mir hat gefallen, dass du mit einem Beispiel angefangen hast“ hilft beim nächsten Vortrag.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Der Wunsch steht im Konjunktiv II</h2>
+    <p>Der Imperativ „Schreib kleinere Änderungen!“ klingt schnell wie ein Befehl. Mit dem Konjunktiv II wird daraus eine Bitte.</p>
+    <table>
+      <tr><th>Form</th><th>So klingt es</th></tr>
+      <tr class="c1"><td><mark>Könntest du …?</mark></td><td>Könntest du die Änderung in zwei Teile aufteilen?</td></tr>
+      <tr class="c2"><td><mark>Es würde mir helfen, wenn …</mark></td><td>Es würde mir helfen, wenn du mir vorher schreiben <b>würdest</b>.</td></tr>
+      <tr class="c3"><td><mark>Ich fände es gut, wenn …</mark></td><td>Ich fände es gut, wenn wir mehr Zeit dafür <b>hätten</b>.</td></tr>
+      <tr class="c5"><td><mark>Ich an deiner Stelle würde …</mark></td><td>Ich an deiner Stelle würde mit dem Test anfangen. <span class="en">(ein Rat)</span></td></tr>
+    </table>
+
+    <h3>Du bekommst selbst Kritik</h3>
+    <table>
+      <tr><th>Was tust du?</th><th>Das kannst du sagen</th></tr>
+      <tr class="c1"><td><mark>annehmen</mark></td><td>Danke, dass du das ansprichst. · Da hast du recht.</td></tr>
+      <tr class="c2"><td><mark>nachfragen</mark></td><td>Hast du ein Beispiel für mich? · Was würde dir helfen?</td></tr>
+      <tr class="c6"><td><mark>Zeit nehmen</mark></td><td>Das sehe ich etwas anders. Lass mich kurz darüber nachdenken.</td></tr>
+    </table>
+    <p>Du musst nicht sofort zustimmen. Aber hör zuerst zu, und erkläre dich erst danach.</p>
+    <div class="tip"><b>Im Code-Review</b> sag dazu, wie wichtig es dir ist: <b>„Muss noch rein:</b> ein Test für leere Listen.“ · <b>„Vorschlag:</b> Ich würde die Funktion teilen.“ · <b>„Frage:</b> Warum prüfst du das zweimal?“
+      Und schreib über den Code, nicht über den Menschen.</div>
+    <div class="tip" style="margin-top:10px"><b>In der Retrospektive</b> reichen drei Anfänge: „<b>Gut gelaufen ist</b> …“ · „<b>Schwierig war für mich, dass</b> …“ · „<b>Nächstes Mal würde ich</b> …“</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Beobachtung, Wirkung, Wunsch</h2>
+    <p>Lies genau: Kann man das sehen oder zählen? Oder ist es schon ein Urteil?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt jedes Mal genau ein Wort.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Ist der Satz richtig gebaut?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: ein Kaffee mit Elena</h2>
+    <p>Ihr sitzt zu zweit in der Küche. Elenas letzte Änderung hatte zwölfhundert Zeilen und kam am Freitag um halb sechs.</p>
     <div id="partD"></div>
   </div>
 
   <div class="card">
     <h2><span class="n">E</span>Sprich selbst</h2>
+    <h3>1. Du gibst Feedback</h3>
     <div id="sprechen"></div>
+    <h3>2. Du bekommst Feedback</h3>
+    <div id="sprechen2"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Spiel meinen Kollegen. Ich gebe dir Feedback, und du reagierst zuerst ein bisschen beleidigt.“</li>
+      <li>„Hier ist mein Kommentar aus einem Code-Review. Klingt er hart?“</li>
+      <li>„Wie sage ich meiner Chefin, dass mir ihr Feedback zu allgemein ist?“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +130,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=feedback" class="los">🎯 Mir ist aufgefallen, dass … →</a>
+    <p class="auch">Passt auch: <a href="../games/redemittel.html">Redemittel fürs Büro</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +138,18 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0098-praesentieren-und-diskutieren.html">Präsentieren &amp; diskutieren →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0097-feedback-geben-cheatsheet.html">Spickzettel: Feedback geben</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0097-feedback-geben-cheatsheet.html">Spickzettel: Feedback geben</a> ·
+    <a href="0043-wuensche-und-als-ob.html">Wünsche mit Konjunktiv II</a> ·
+    <a href="0093-konflikt-und-entschuldigung.html">Konflikt &amp; Entschuldigung</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://deutschegrammatik20.de/konjunktiv/der-gebrauch-des-konjunktivs-ii/">Deutsche Grammatik 2.0 — Wann braucht man den Konjunktiv II?</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.srf.ch/audio/sternstunde-philosophie-zimmer-42-mit-barbara-bleisch/gewaltfreie-kommunikation-wie-geht-das-benjamin-kuentzel?id=AUDI20260922_NR_0001">SRF — Gewaltfreie Kommunikation: beobachten, fühlen, bitten</a> ·
+    <a href="https://www.srf.ch/kultur/gesellschaft-religion/bewusster-umgang-mit-kindern-erklaeren-statt-drohen-wie-gewaltfreie-erziehung-gelingen-kann">SRF — Ich-Botschaften</a> ·
+    <a href="https://deutschegrammatik20.de/konjunktiv/der-gebrauch-des-konjunktivs-ii/">Deutsche Grammatik 2.0 — Gebrauch des Konjunktivs II</a> ·
+    <a href="https://mein-deutschbuch.de/files/grammatik/verben/konj_ratschlag.pdf">mein-deutschbuch.de — Ratschläge (PDF)</a> ·
+    <a href="https://www.duden.de/rechtschreibung/auffallen">Duden — auffallen</a>.
     <br>Lektion 0097 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +160,59 @@
 <script>
 Aufwaermen('detektiv','rueckwaerts');
 
+// Der Ton als Regler: links zu hart, rechts zu weich, in der Mitte kommt die Botschaft an
+const ton=(wo,satz,folge)=>'<div class="ton" aria-hidden="true"><i style="left:'+wo+'%"></i></div><div class="enden"><span>zu hart</span><span>zu weich</span></div><p class="s">„'+satz+'“</p><p class="job">'+folge+'</p>';
+steps('trip','stage',[
+ ['c4','Angriff',ton(4,'{Immer} machst du alles so riesig! Du denkst {nie} an uns.','Elena verteidigt sich: „Stimmt gar nicht!“ Ab jetzt redet ihr über Elena und nicht mehr über den Code.')],
+ ['c4','Befehl',ton(27,'{Mach} die Änderungen kleiner.','Elena tut es vielleicht. Aber sie weiß nicht, warum.')],
+ ['c1','Klar',ton(50,'{Mir ist aufgefallen, dass} deine letzten drei Änderungen sehr groß waren. {Ich habe} für jede einen Tag {gebraucht}. {Könntest du} sie aufteilen?','Elena weiß, was du gesehen hast, warum es wichtig ist und was sie tun kann.')],
+ ['c3','Watte',ton(73,'{Vielleicht könnte man} die Änderungen {irgendwann eventuell} ein bisschen kleiner machen?','Elena denkt: Das ist wohl nicht so wichtig.')],
+ ['c3','Nebel',ton(96,'{Alles super!} Weiter so.','Du ärgerst dich weiter, und Elena weiß nichts davon.')]
+]);
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„In den letzten vier Sitzungen hast du dreimal gefehlt.“ Welcher Teil des Feedbacks ist das?',['Beobachtung','Wirkung','Wunsch'],0,'Man kann es zählen: vier Sitzungen, dreimal. Das ist eine <b>Beobachtung</b>.'],
+ ['„Deshalb mussten wir die Entscheidung zweimal verschieben.“ Und dieser Satz?',['Beobachtung','Wirkung','Wunsch'],1,'„Deshalb“ zeigt, was danach passiert ist. Das ist die <b>Wirkung</b>.'],
+ ['Eine Kollegin hat einen Vortrag gehalten. Welcher Satz ist kein Urteil, sondern eine Beobachtung?',['„Der Vortrag war ziemlich chaotisch.“','„Du warst schlecht vorbereitet.“','„Auf Folie drei fehlten die Zahlen.“'],2,'Dass die Zahlen fehlten, konnte jeder sehen. „Chaotisch“ und „schlecht“ sind Urteile.'],
+ ['Paolo kommt in letzter Zeit oft später. Womit fängst du an?',['„Paolo, du kommst wirklich immer zu spät zur Arbeit!“','„Paolo, du warst diese Woche dreimal erst um zehn da.“','„Paolo, du nimmst unsere Arbeit leider nicht mehr ernst.“'],1,'Eine Zahl und ein Zeitraum, kein <b>immer</b> und keine Vermutung darüber, was Paolo denkt.'],
+ ['Der Bericht einer Kollegin ist gut. Mit welchem Lob kann sie am meisten anfangen?',['„Die Zusammenfassung am Anfang hat mir sehr geholfen.“','„Das hast du wirklich ganz toll gemacht, weiter so!“','„Deine Berichte sind einfach immer die besten im Team.“'],0,'Jetzt weiß sie, <b>was</b> gut war, und macht es wieder so. Auch ein Lob braucht eine Beobachtung.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Mir ist ___, dass bei zwei Aufgaben der Termin fehlt. <span class="ctx">(auffallen)</span>','aufgefallen','<b>Mir</b> ist etwas aufgefallen: Perfekt mit „sein“, die Person steht im Dativ.'],
+ ['___ du mir die Datei nächstes Mal einen Tag früher schicken? <span class="ctx">(können · als höfliche Bitte)</span>','Könntest','<b>Könntest du …?</b> „Kannst du …?“ ist auch erlaubt, aber der Konjunktiv II klingt weicher.'],
+ ['Mir hat gefallen, ___ du mit einem Beispiel angefangen hast.','dass|wie','Was hat dir gefallen? → <b>dass</b> du … angefangen <b>hast</b>. Auch „wie“ geht: Dann lobst du die Art.'],
+ ['Ich fände es gut, wenn wir am Freitag weniger Termine ___. <span class="ctx">(haben · ein Wunsch, noch nicht so)</span>','hätten','ich fände … , wenn wir … <b>hätten</b>: In beiden Teilen steht der Konjunktiv II.'],
+ ['Ich an deiner Stelle ___ zuerst mit Mirjam reden. <span class="ctx">(werden · ein Rat)</span>','würde','<b>Ich an deiner Stelle würde …</b> So gibst du einen Rat, ohne zu befehlen.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Danke, dass du das so offen ansprichst.',true,'<b>Richtig.</b> etwas ansprechen = ein Thema nennen. Im dass-Satz steht das ganze Verb am Ende.'],
+ ['Ich bin aufgefallen, dass die Tests fehlen.',false,'<b>Falsch.</b> <b>Mir ist</b> aufgefallen, dass … „Ich bin aufgefallen“ heißt: Alle haben mich bemerkt.'],
+ ['Mir ist aufgefallen, dass du hast die Beschreibung vergessen.',false,'<b>Falsch.</b> Das Verb steht am Ende: dass du die Beschreibung vergessen <b>hast</b>.'],
+ ['Es würde mir helfen, wenn du mich vorher anrufen würdest.',true,'<b>Richtig.</b> Die Bitte steht im Konjunktiv II, und im wenn-Satz steht „würdest“ am Ende.']
+]);
+
+mc('partD',[
+ ['Du hast Elena gesagt, was dir aufgefallen ist, und sie nickt. Jetzt kommt die Wirkung. Was sagst du?',['„Das war von dir nicht besonders kollegial.“','„Ich habe am Montag bis vier daran gesessen.“','„Du solltest eigentlich wissen, dass das nicht geht.“'],1,'Ein <b>Ich-Satz</b> mit einer Tatsache. Elena kann sich jetzt vorstellen, wie dein Montag war.'],
+ ['Und nun der Wunsch. Welcher Satz ist klar und trotzdem freundlich?',['„Könntest du große Änderungen in Zukunft aufteilen?“','„Du hättest die Änderung natürlich aufteilen müssen.“','„Na ja, vielleicht achtest du mal ein bisschen darauf.“'],0,'Eine Bitte, die nach vorn schaut. Der zweite Satz ist ein Vorwurf, und beim dritten weiß Elena nicht, was sie tun soll.'],
+ ['Elena sagt: „Gern. Darf ich auch etwas sagen? Dein letzter Kommentar hat mich verletzt.“ Was antwortest du zuerst?',['„Na ja, deine Änderung war auch wirklich viel zu groß.“','„So war das nicht gemeint, da bist du zu empfindlich.“','„Danke, dass du das sagst. Welchen Satz meinst du?“'],2,'Zuerst <b>annehmen und nachfragen</b>. Die anderen Antworten verteidigen dich, bevor du weißt, worum es geht.']
+]);
+wr('partD',[
+ ['Es war der Kommentar „Wer schreibt denn so etwas?“. Du siehst es ein: „Da hast du ___. Das tut mir leid.“','recht|Recht','<b>recht haben</b> = etwas Richtiges sagen. Danach reicht eine kurze Entschuldigung.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Am Nachmittag prüfst du Elenas neuen Code. Ein Name gefällt dir nicht ganz, aber alles funktioniert. Was schreibst du?',['„Muss geändert werden: Dieser Name geht so nicht.“','„Vorschlag: Ich würde die Funktion ladeKunden nennen.“','„Frage: Hast du dir den Namen gut überlegt?“'],1,'Es ist nur eine Idee, also schreibst du <b>Vorschlag</b> dazu. Die „Frage“ ist hier keine echte Frage, sondern Kritik.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{auftrag:'<p>Paolo schreibt eure Protokolle. Die letzten zwei kamen erst nach einer Woche. Du hast deshalb eine Aufgabe vergessen. <b>Sag es ihm</b> in vier bis fünf Sätzen: Beobachtung, Wirkung, Wunsch. Sag auch, was an seinen Protokollen gut ist.</p>',zeit:45,
+ hilfe:['Paolo, hast du kurz Zeit?','Mir gefällt, dass …','Mir ist aufgefallen, dass …','Deshalb habe ich …','Könntest du …?'],
+ muster:'Paolo, hast du kurz Zeit? Es geht um die Protokolle. Mir gefällt, dass sie so kurz sind, da finde ich alles sofort. Mir ist aber aufgefallen, dass die letzten zwei erst nach einer Woche gekommen sind. Deshalb habe ich eine Aufgabe für den Kunden vergessen, und das war mir ziemlich peinlich. Könntest du sie in Zukunft am selben Tag schicken? Sie müssen auch nicht perfekt sein. Oder ist das für dich schwierig?',
+ achte:'Hast du „immer“ und „nie“ weggelassen und einen klaren Wunsch gesagt?'});
+sprich('sprechen2',{auftrag:'<p>Eine Kollegin sagt: „In der Sitzung hast du mich zweimal unterbrochen. Danach habe ich nichts mehr gesagt.“ <b>Antworte ihr:</b> Nimm es an, frag nach und sag, was du nächstes Mal anders machst.</p>',zeit:30,
+ hilfe:['Danke, dass du …','Das habe ich gar nicht …','Wann genau …?','Da hast du …','Nächstes Mal …'],
+ muster:'Oh. Danke, dass du mir das sagst. Das habe ich in dem Moment gar nicht gemerkt. War das bei der Diskussion über das Budget? … Ja, da hast du recht, da war ich zu schnell. Das tut mir leid. Nächstes Mal warte ich, bis du fertig bist. Und wenn es mir doch wieder passiert, dann sag es ruhig sofort.',
+ achte:'Hast du zuerst zugehört und dich nicht gleich verteidigt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

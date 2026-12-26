@@ -3,66 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 89 — Telefonieren</title>
+<title>Lektion 89 — Telefonieren: Wer bin ich, wen suche ich, worum geht es?</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+/* Anruf-Anzeige und Buchstabieren */
+.vier{grid-template-columns:repeat(4,1fr);}
+.anruf{display:flex; align-items:center; gap:10px; margin:0 0 10px; padding:8px 14px; border-radius:999px; background:var(--c); color:var(--on,#fff); font-weight:700; font-size:.95rem;}
+.anruf b{margin-left:auto; font-variant-numeric:tabular-nums;}
+.tafel{display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:6px; margin:12px 0; padding:0; list-style:none; font-size:.92rem;}
+.tafel li{padding:5px 8px; border:1px solid var(--line); border-radius:8px; background:var(--soft,#fafbff); overflow-wrap:anywhere;}
+.tafel b{color:var(--accent);}
+.namen{display:block; width:100%; max-width:320px; min-height:46px; margin:6px 0 0; padding:8px 12px; font:inherit; color:inherit; background:var(--field,#fff); border:1.5px solid var(--line); border-radius:10px;}
+#buch{min-height:28px; font-weight:600;}
+.stumm .nur-ton{display:none;}
+</style>
 </head>
 <body>
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 89 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 89 · Sprechen im Alltag</div>
+  <h1>Hier ist … Es geht um …</h1>
+  <p class="lead">Am Telefon siehst du kein Gesicht, und niemand sieht deine Hände. Deshalb helfen <span class="de">feste Sätze</span>. Die gute
+  Nachricht: Fast alle Anrufe laufen gleich ab.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du rufst bei der Hausverwaltung oder in einer Praxis an, lässt dich verbinden, hinterlässt eine Nachricht und buchstabierst deinen Namen, ohne
+      den Anruf drei Tage lang zu verschieben. Etwa 25 Minuten. Am Ende sprichst du selbst.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: ein Anruf in vier Schritten</h2>
+    <p>Elif Kaya ruft ihre Hausverwaltung an. Tippe die Schritte der Reihe nach an.</p>
+    <div class="trip vier" id="trip" role="group" aria-label="Schritt im Anruf wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Sag am Anfang drei Dinge: <b>wer</b> du bist, <b>wen</b> du suchst und <b>worum</b> es geht.</div>
+    <p class="en">Schreib dir diese drei Dinge vor dem Anruf auf einen Zettel. Dann ist der erste Satz schon fertig.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Kleiner Unterschied, große Wirkung</h2>
+    <h3>1. Höflich fragen</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">HART</span><p class="s">Ich <mark>will</mark> Herrn Steiner sprechen.</p><p class="en">Klar, aber es klingt wie ein Befehl.</p></div>
+      <div class="c1"><span class="pill">FREUNDLICH</span><p class="s">Ich <mark>würde gern</mark> mit Herrn Steiner sprechen.</p><p class="en">Oder: Könnten Sie mich bitte mit Herrn Steiner verbinden?</p></div>
+    </div>
+    <h3>2. Wer gibt die Nachricht weiter?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">AUSRICHTEN</span><p class="s">Könnten Sie ihm bitte etwas <mark>ausrichten</mark>?</p><p class="en">Die andere Person sagt es ihm später.</p></div>
+      <div class="c3"><span class="pill">HINTERLASSEN</span><p class="s">Kann ich eine Nachricht <mark>hinterlassen</mark>?</p><p class="en">Du lässt eine Nachricht da, zum Beispiel auf der Combox 🇨🇭.</p></div>
+    </div>
+    <h3>3. Etwas nicht verstehen</h3>
+    <div class="duo">
+      <div class="c6"><span class="pill">ZU KURZ</span><p class="s">Was?</p><p class="en">Klingt schroff. Und niemand weiß, was genau fehlt.</p></div>
+      <div class="c5"><span class="pill">GENAU</span><p class="s">Das Letzte habe ich <mark>akustisch</mark> nicht verstanden.</p><p class="en">Es liegt am Ton, nicht am Inhalt. Jetzt kommt das Letzte noch einmal.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Namen buchstabieren: M wie Marie</h2>
+    <p>Am Telefon klingen M und N oder B und P fast gleich. Darum sagt man zu jedem Buchstaben ein Wort. Diese Wörter sind in der Schweiz üblich 🇨🇭:</p>
+    <ul class="tafel" id="tafel"></ul>
+    <p><label for="name"><b>Tippe deinen Namen</b> und lies dann laut mit:</label>
+      <input class="namen" id="name" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="z. B. Jäggi"></p>
+    <p id="buch" aria-live="polite"></p>
+    <p><button type="button" id="vor" data-sag="" hidden>Hören</button></p>
+    <p class="en">Dein Name bleibt nur in diesem Feld und wird nicht gespeichert. Andere Wörter sind auch erlaubt, zum Beispiel „M wie Mond“. In Deutschland hörst du auch
+      Städte, zum Beispiel „E wie Essen“.</p>
+    <table>
+      <tr><th>Zeichen</th><th>So sagst du es</th></tr>
+      <tr class="c1"><td><mark>@</mark></td><td>at (wie im Englischen)</td></tr>
+      <tr class="c2"><td><mark>.</mark> und <mark>-</mark></td><td>Punkt · Bindestrich</td></tr>
+      <tr class="c3"><td><mark>_</mark></td><td>Unterstrich</td></tr>
+      <tr class="c4"><td><mark>tt</mark></td><td>Doppel-T</td></tr>
+      <tr class="c5"><td><mark>2</mark></td><td>zwei, oft auch „zwo“ (klingt nicht wie „drei“)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Was du oft hörst, und was du dann sagst</h2>
+    <table>
+      <tr><th>Du hörst</th><th>Du sagst</th></tr>
+      <tr class="c1"><td>Einen Moment, ich <mark>verbinde</mark> Sie.</td><td>Vielen Dank.</td></tr>
+      <tr class="c2"><td>Da ist gerade <mark>besetzt</mark>.</td><td>Dann versuche ich es später noch einmal.</td></tr>
+      <tr class="c3"><td>Bleiben Sie bitte <mark>dran</mark>.</td><td>Ja, gern. (Nicht auflegen!)</td></tr>
+      <tr class="c4"><td><mark>Am Apparat</mark>.</td><td>Ah, guten Tag, Herr Steiner! (Er ist es selbst.)</td></tr>
+      <tr class="c5"><td>Wie war Ihr Name, bitte?</td><td>Kaya. Ich buchstabiere: K wie Kaiser …</td></tr>
+      <tr class="c6"><td>Hier gibt es keinen Herrn Steiner.</td><td>Oh, dann habe ich mich <mark>verwählt</mark>. Entschuldigung!</td></tr>
+    </table>
+    <div class="tip"><b>🇨🇭 Nicht erschrecken:</b> Viele Leute, vor allem ältere, melden sich nur mit dem Nachnamen: „Steiner.“ Das ist nicht unfreundlich gemeint.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Was sagst du, was hörst du?</h2>
+    <p>Du bist heute Elif Kaya.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Lies jeden Satz danach laut, am besten mit dem Handy am Ohr.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
+    <h2><span class="n">C</span>Ruf an! 📞</h2>
+    <p>Deine Heizung ist seit gestern kalt, und du möchtest mit Herrn Steiner von der Hausverwaltung sprechen. <span class="nur-ton">Hör zuerst nur zu, wie am echten Telefon. Den Text kannst du
+      aufdecken.</span> Wähle dann deinen Satz und sprich ihn laut. Hier gibt es keine Punkte.</p>
+    <div id="dialog"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Finde den Fehler</h2>
     <p>Richtig oder falsch?</p>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">E</span>Szene: Anruf in der Zahnarztpraxis</h2>
+    <p>Du musst deinen Termin verschieben. In der Leitung rauscht es ein bisschen.</p>
     <div id="partD"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">E</span>Sprich selbst</h2>
+    <h2><span class="n">F</span>Sprich selbst: Nach dem Signalton</h2>
     <div id="sprechen"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">G</span>Sprich selbst: Einen Termin abmachen</h2>
+    <div id="sprechen2"></div>
   </div>
 
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Spiel die Frau am Empfang. Ich rufe an, und du machst es mir jedes Mal ein bisschen schwerer.“</li>
+      <li>„Buchstabiere mir drei Schweizer Nachnamen. Ich schreibe sie auf.“</li>
+      <li>„Ich muss morgen bei ___ anrufen. Hilf mir, meinen ersten Satz vorzubereiten.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -72,6 +158,7 @@
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=telefon" class="los">🎯 Am Apparat! →</a>
+    <p class="auch">Passt auch: <a href="../games/redemittel.html">Redemittel fürs Büro</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -79,11 +166,21 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0090-nachfragen-und-umschreiben.html">Nachfragen →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0089-telefonieren-cheatsheet.html">Spickzettel: Telefonieren</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0089-telefonieren-cheatsheet.html">Spickzettel: Telefonieren</a> ·
+    <a href="0090-nachfragen-und-umschreiben.html">Nachfragen &amp; umschreiben</a> ·
+    <a href="0094-schweizerdeutsch-verstehen.html">Schweizerdeutsch verstehen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/redemittel-telefon-allgemein.pdf">wirtschaftsdeutsch.de — Redemittel: Telefonieren (PDF)</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Das-Buchstabieralphabet">Duden — Das Buchstabieralphabet</a> ·
+    <a href="https://www.duden.de/rechtschreibung/ausrichten">Duden — ausrichten</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Apparat">Duden — Apparat</a> ·
+    <a href="https://www.duden.de/rechtschreibung/dranbleiben">Duden — dranbleiben</a> ·
+    <a href="https://www.duden.de/rechtschreibung/verwaehlen">Duden — verwählen</a> ·
+    <a href="https://www.duden.de/rechtschreibung/zwo">Duden — zwo</a> ·
+    <a href="https://www.srf.ch/radio-srf-1/mundart/dialektatlas-schweiz-gruessen-beim-wandern-siezen-im-buero-alt-und-jung-im-vergleich">SRF — Dialektatlas: Wie meldet man sich am Telefon?</a> ·
+    <a href="https://www.srf.ch/sendungen/kassensturz-espresso/multimedia-gauner-hacken-private-combox">SRF — Combox</a>.
     <br>Lektion 0089 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +191,140 @@
 <script>
 Aufwaermen('bild','tempo');
 
+/* Gespräch mit Weichen: Du wählst deinen nächsten Satz, die andere Person reagiert darauf. Zählt nicht zu den Punkten. Braucht sprechen.js (🔊).
+     gespraech(id,{wer:['👩','Nuria'],los:'Gespräch beginnen',ohr:true,start:'a',teile:{
+       a:['*Regie* Satz der anderen Person',[['dein Satz',2,'Kommentar','b'],…]],   2 passt genau · 1 geht auch · 0 holpert · 'b' = nächster Teil
+       ende:['letzter Satz']}})                                                    ohr: der Text ist erst verdeckt, man hört nur (mit deutscher Stimme)
+   Dieser Block steht gleich in den Lektionen Erzählen, Small Talk, Telefonieren, Nachfragen und gehört später nach assets/. */
+function gespraech(id,o){
+  const box=$(id), el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; if(t==='button') e.type='button'; return e; };
+  if(!gespraech.css) document.head.append(gespraech.css=el('style','',`
+.gs{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
+.gs-z{display:flex;gap:8px;align-items:flex-start;max-width:96%} .gs-z>i{flex:none;font-style:normal;font-size:1.5rem;line-height:1.35}
+.gs-b{min-width:0;padding:7px 13px 10px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--soft,#f3f5fb)} .gs-b b{display:block;font-size:.82rem;color:var(--accent)} .gs-b span{display:block;margin-bottom:7px}
+.stumm .gs-b span{margin-bottom:0} .gs-zu span{filter:blur(6px);user-select:none} .gs-b button{margin-right:7px}
+.gs-auf{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;padding:5px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
+.gs-du{align-self:flex-end;max-width:90%;padding:8px 13px;border:1px solid var(--info-line,#cfe0ff);border-radius:14px 4px 14px 14px;background:var(--info,#eaf2ff);font-weight:600;scroll-margin-top:52px}
+.gs-k{align-self:flex-end;max-width:90%;margin:-3px 0 5px;font-size:.92rem;color:var(--good)} .gs-k1{color:var(--tip-ink,#7a5b00)} .gs-k0{color:var(--bad)}
+.gs-regie{margin:2px 0;color:var(--muted);font-style:italic} .gs-w p{margin:2px 0 0;font-size:.9rem;font-weight:700;color:var(--muted)} .gs-w button.opt{font-weight:600}
+.gs-los{align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);cursor:pointer}
+.gs-ende{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--good-bg);color:var(--good-ink,#155e34)}`));
+  box.classList.add('gs'); box.setAttribute('role','log'); let gut, alle;
+  const knopf=(text,k)=>{ const b=el('button','gs-los',text); b.onclick=()=>{ gut=alle=0; box.innerHTML=''; teil(k); }; box.append(b); };
+  function teil(k){
+    const [satz,wahl]=o.teile[k], [,regie,text]=satz.match(/^(?:\*(.+?)\*)?\s*([^]*)$/);
+    if(regie) box.append(el('p','gs-regie',regie));
+    if(text){
+      const zu=o.ohr&&kannSagen(), z=el('div','gs-z'), b=el('div','gs-b'+(zu?' gs-zu':''),'<b>'+o.wer[1]+'</b><span>'+text+'</span>'), v=el('button','','Hören'); v.dataset.sag=text; b.append(v);
+      if(zu){ const a=el('button','gs-auf','Text zeigen'); a.onclick=()=>{ b.classList.remove('gs-zu'); a.remove(); }; b.append(a); sag(text); }
+      z.append(el('i','emo',o.wer[0]),b); box.append(z);
+    }
+    if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
+    const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
+    wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
+      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
+        du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
+      w.append(b); });
+    box.append(w);
+  }
+  knopf(o.los,o.start||'a');
+}
+
+const anzeige=(t,was)=>'<div class="anruf"><span class="emo" aria-hidden="true">📱</span> '+was+' <b>'+t+'</b></div>';
+steps('trip','stage',[
+ ['c1','Melden',anzeige('0:04','Hausverwaltung')+'<p class="s">„Guten Tag, {hier ist} Elif Kaya.“</p><p class="job">Wer? Name zuerst. Im Beruf auch die Firma: „… von der Firma Nordlicht“.</p>'],
+ ['c2','Anliegen',anzeige('0:09','Hausverwaltung')+'<p class="s">„{Ich würde gern} mit Herrn Steiner {sprechen}. {Es geht um} meine Heizung.“</p><p class="job">Wen und worum? Zwei kurze Sätze. Die lange Geschichte kommt später.</p>'],
+ ['c5','Sichern',anzeige('1:52','Hausverwaltung')+'<p class="s">„{Ich fasse kurz zusammen:} Der Techniker kommt am Mittwoch um acht. {Stimmt das?}“</p><p class="job">Tag, Uhrzeit, Nummer: Sag das Wichtigste noch einmal. So merkt man Fehler sofort.</p>'],
+ ['c4','Abschied',anzeige('2:06','Hausverwaltung')+'<p class="s">„{Vielen Dank für Ihre Hilfe.} Auf {Wiederhören}!“</p><p class="job">Danken, verabschieden, auflegen. Am Telefon hört man sich wieder, darum „Wiederhören“.</p>']
+]);
+
+// Buchstabieren mit den Wörtern, die in der Schweiz üblich sind (Duden)
+const ABC={A:'Anna',B:'Berta',C:'Cäsar',D:'Daniel',E:'Emil',F:'Friedrich',G:'Gustav',H:'Heinrich',I:'Ida',J:'Jakob',K:'Kaiser',L:'Leopold',M:'Marie',N:'Niklaus',O:'Otto',P:'Peter',Q:'Quasi',R:'Rosa',S:'Sophie',T:'Theodor',U:'Ulrich',V:'Viktor',W:'Wilhelm',X:'Xaver',Y:'Yverdon',Z:'Zürich','Ä':'Äsch','Ö':'Örlikon','Ü':'Übermut'},
+ ZEICHEN={'ß':'Eszett','-':'Bindestrich','.':'Punkt','_':'Unterstrich','@':'at',' ':'neues Wort','\'':'Apostroph','’':'Apostroph'};
+$('tafel').innerHTML=Object.entries(ABC).map(([b,w])=>'<li><b>'+b+'</b> '+w+'</li>').join('');
+function buchstabieren(){
+ $('buch').textContent=[...$('name').value.trim().normalize('NFC')].map(z=>{
+  if(ZEICHEN[z]) return ZEICHEN[z];
+  const g=z.toUpperCase(), ohne=g.normalize('NFD')[0];
+  return ABC[g]?g+' wie '+ABC[g]:ABC[ohne]?ohne+' wie '+ABC[ohne]+' mit Akzent':z;
+ }).join(', ');
+ $('vor').hidden=!(($('vor').dataset.sag=$('buch').textContent));
+}
+$('name').oninput=buchstabieren;
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Die Hausverwaltung nimmt ab: „Berisha, guten Tag.“ Womit fängst du an?',['Guten Tag, meine Heizung ist seit gestern kalt! Was mache ich jetzt?','Guten Tag, hier ist Elif Kaya. Es geht um meine Heizung.','Guten Tag, ich wohne in Ihrem Haus. Haben Sie kurz Zeit?'],1,'<b>Wer</b> und <b>worum</b>, in einem Atemzug. Bei den anderen Sätzen muss Frau Berisha zuerst nach deinem Namen fragen.'],
+ ['Du möchtest mit Herrn Steiner sprechen. Er ist im Büro und hat Zeit. Was sagt Frau Berisha?',['Einen Moment, ich verbinde Sie.','Einen Moment, Sie sind falsch verbunden.','Einen Moment, Sie haben sich verwählt.'],0,'<b>verbinden</b> = am Telefon weitergeben. „Falsch verbunden“ und „verwählt“ heißen beide: Das ist die falsche Nummer.'],
+ ['„Herr Steiner ist heute nicht im Haus.“ Frau Berisha soll ihm etwas von dir sagen. Wie bittest du sie darum?',['Könnten Sie ihm bitte etwas hinterlassen?','Könnten Sie ihn bitte ausrichten?','Könnten Sie ihm bitte etwas ausrichten?'],2,'<b>jemandem etwas ausrichten</b>: Sie gibt es weiter. „Hinterlassen“ machst du selbst: Ich möchte eine Nachricht hinterlassen.'],
+ ['Du rufst beim Steueramt an und möchtest mit Frau Lüthi sprechen. Was klingt freundlich?',['Ich muss jetzt mit Frau Lüthi sprechen.','Ich würde gern mit Frau Lüthi sprechen.','Geben Sie mir bitte mal Frau Lüthi.'],1,'<b>Ich würde gern …</b> ist ein Wunsch. „Ich muss jetzt“ macht Druck, und „Geben Sie mir“ bleibt auch mit „bitte“ ein Befehl.']
 ]);
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['„Guten Tag, Elif Kaya hier. Ich rufe ___ meiner Rechnung an.“ <span class="ctx">(der Grund · beginnt mit w)</span>','wegen','Ich rufe <b>wegen</b> … an = Es geht um …'],
+ ['„Könnten Sie mich bitte mit der Buchhaltung ___?“ <span class="ctx">(= am Telefon weitergeben · ein Verb)</span>','verbinden','<b>verbinden mit</b> + Dativ: Könnten Sie mich mit der Buchhaltung <b>verbinden</b>?'],
+ ['Niemand nimmt ab, dann kommt der Signalton. Zum Glück kannst du auf der Combox eine Nachricht ___. <span class="ctx">(= dalassen · beginnt mit h)</span>','hinterlassen','eine Nachricht <b>hinterlassen</b>. Combox 🇨🇭 = das Gerät oder der Dienst, der Anrufe aufnimmt, wenn du nicht da bist.'],
+ ['„Ich bin bis fünf Uhr erreichbar. Könnten Sie mich bitte ___?“ <span class="ctx">(= selbst noch einmal anrufen · beginnt mit z)</span>','zurückrufen','<b>zurückrufen</b>, ein Wort im Infinitiv. Aber: Ich <b>rufe</b> Sie <b>zurück</b>.'],
+ ['„Moment, ich schaue schnell im Kalender nach. ___ Sie bitte dran!“ <span class="ctx">(= nicht auflegen · bleiben)</span>','Bleiben','<b>dranbleiben</b> = am Telefon warten. Im Imperativ mit „Sie“: <b>Bleiben</b> Sie dran!']
 ]);
+const meldung=['Die Heizung ist seit gestern kalt. Könnte er mich bitte heute noch zurückrufen?',2,'Problem und Bitte in zwei Sätzen. Das passt auf einen Notizzettel.','d'];
+gespraech('dialog',{wer:['👩‍💼','Frau Berisha'],los:'📞 Anrufen',ohr:true,teile:{
+ a:['*Es klingelt zweimal.* Hausverwaltung, Berisha, guten Tag.',[
+  ['Guten Tag, hier ist … Ich würde gern mit Herrn Steiner sprechen. Es geht um meine Heizung.',2,'Wer, wen, worum: alles da. Sag deinen Namen laut.','b'],
+  ['Guten Tag, ist Herr Steiner da?',1,'Höflich, aber jetzt muss Frau Berisha zweimal nachfragen.','a1'],
+  ['Meine Heizung ist kalt! Schon seit gestern!',0,'Das Problem ist klar. Aber wer bist du?','a2']]],
+ a1:['Wer spricht denn, bitte? Und worum geht es?',[['Entschuldigung, hier ist … Es geht um meine Heizung, sie ist kalt.',2,'Jetzt weiß sie alles. Sag deinen Namen laut.','b']]],
+ a2:['Oje, das ist unangenehm. Wie ist denn Ihr Name?',[['Entschuldigung, hier ist … Könnte ich bitte mit Herrn Steiner sprechen?',2,'Name und Wunsch: Jetzt kann sie helfen. Sag deinen Namen laut.','b']]],
+ b:['Herr Steiner ist leider gerade in einer Besprechung.',[
+  ['Könnten Sie ihm bitte etwas ausrichten?',2,'So kommt deine Nachricht an, auch wenn er nicht da ist.','c'],
+  ['Wann ist er denn wieder erreichbar?',1,'Eine gute Frage. Aber dann musst du noch einmal anrufen.','b1'],
+  ['Ach so. Dann auf Wiederhören.',0,'Und deine Heizung bleibt kalt. Lass eine Nachricht da!','b2']]],
+ b1:['So gegen vier, aber versprechen kann ich es nicht.',[['Könnten Sie ihm dann bitte etwas ausrichten?',2,'Gut, so musst du nicht bis vier warten.','c']]],
+ b2:['Moment, soll ich ihm vielleicht etwas ausrichten?',[['Ja, gern! Das wäre sehr nett.',2,'Zum Glück hat sie gefragt.','c']]],
+ c:['Natürlich. Was soll ich ihm sagen?',[meldung,
+  ['Er soll mich zurückrufen.',1,'„Er soll“ klingt streng, und der Grund fehlt.','c1'],
+  ['Also, gestern war mir schon ein bisschen kalt, und zuerst habe ich gedacht, es liegt am Fenster …',0,'Frau Berisha schreibt mit. Am Telefon kommt das Wichtigste zuerst.','c1']]],
+ c1:['Moment, ich notiere. Was genau darf ich aufschreiben?',[meldung]],
+ d:['Das richte ich ihm aus. Wie war noch einmal Ihr Name?',[
+  ['Ich buchstabiere: …',2,'Buchstabiere jetzt laut deinen Nachnamen, mit „… wie …“.','e'],
+  ['Der ist ganz einfach. Man schreibt ihn, wie man ihn spricht.',1,'Für dich ist er einfach. Am Telefon hört man die Buchstaben schlecht.','d1'],
+  ['Den habe ich doch schon gesagt!',0,'Das stimmt, klingt aber genervt. Namen versteht man am Telefon oft nicht sofort.','d1']]],
+ d1:['Die Verbindung ist nicht so gut. Könnten Sie den Namen bitte buchstabieren?',[['Ja, gern: …',2,'Buchstabiere jetzt laut deinen Nachnamen, mit „… wie …“.','e']]],
+ e:['*Deine Nummer endet auf 86.* Danke. Ich habe hier noch eine Nummer von Ihnen, am Ende achtundsechzig. Stimmt die?',[
+  ['Nicht ganz: Am Ende kommt acht, sechs.',2,'Einzelne Ziffern sind am Telefon am sichersten.','f'],
+  ['Nein, die stimmt nicht.',1,'Gut gehört! Aber sag auch gleich die richtige Zahl.','e1'],
+  ['Ja, genau.',0,'Achtundsechzig ist 68. Jetzt klingelt es bei jemand anderem!','e2']]],
+ e1:['Oh. Wie ist sie denn richtig?',[['Am Ende kommt acht, sechs, also sechsundachtzig.',2,'Ziffern und Zahl: doppelt sicher.','f']]],
+ e2:['Gut, also am Ende sechs, acht.',[['Oh nein, Entschuldigung, umgekehrt: acht, sechs!',2,'Sofort korrigiert. Das ist völlig normal.','f']]],
+ f:['Acht, sechs. Gut, jetzt habe ich alles.',[
+  ['Super. Also ruft mich Herr Steiner heute noch zurück. Vielen Dank für Ihre Hilfe!',2,'Zusammengefasst und bedankt. Besser geht es nicht.','ende'],
+  ['Danke für Ihre Hilfe.',1,'Freundlich. Ob Herr Steiner heute anruft, weißt du aber nicht sicher.','ende'],
+  ['Hoffentlich vergessen Sie es nicht.',0,'Das klingt, als würdest du ihr nicht trauen.','f1']]],
+ f1:['Nein, nein. Es steht alles auf dem Zettel.',[['Sehr gut. Vielen Dank für Ihre Hilfe!',2,'Ein Dank am Ende rettet die Stimmung.','ende']]],
+ ende:['Gern geschehen. Auf Wiederhören!']
+}});
 rf('partC',[
- ['TODO',true,'TODO']
+ ['Guten Tag, ich rufe wegen einen Termin an.',false,'<b>Falsch.</b> Nach „wegen“ steht der Genitiv, beim Sprechen oft auch der Dativ, aber nicht der Akkusativ: wegen <b>eines Termins</b>.'],
+ ['Könnten Sie ihr bitte ausrichten, dass ich zehn Minuten später komme?',true,'<b>Richtig.</b> <b>jemandem</b> ausrichten, dass …: Das Verb steht am Ende.'],
+ ['Einen Augenblick, bitte. Ich verbinde Ihnen mit Frau Lüthi.',false,'<b>Falsch.</b> verbinden + Akkusativ: Ich verbinde <b>Sie</b> mit Frau Lüthi.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['„Für Terminänderungen gibt es eine andere Nummer, am Ende siebenundvierzig.“ Was notierst du?',['… 74','… 47','… 407'],1,'Man <b>sagt</b> zuerst die Sieben, aber man <b>schreibt</b> zuerst die Vier: siebenundvierzig = 47. Unsicher? Frag: „Also vier, sieben?“']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['„Fragen Sie dort nach Frau … Ich buchstabiere: Z wie Zürich, E wie Emil, H wie Heinrich, N wie Niklaus, D wie Daniel, E wie Emil, R wie Rosa.“ Wie heißt sie? Frau ___. <span class="ctx">(Schreib den Namen.)</span>','Zehnder','Z – E – H – N – D – E – R: Frau <b>Zehnder</b>. Schreib am Telefon Buchstabe für Buchstabe mit.']
+]);
+mc('partD',[
+ ['„Dann hätte ich etwas am Donnerstag um … <i>krrrk</i>.“ Den Tag hast du gehört. Was sagst du?',['Können Sie bitte alles noch einmal langsam erklären?','Um wie viel Uhr? Das habe ich akustisch nicht verstanden.','Was meinen Sie damit? Das habe ich nicht verstanden.'],1,'Frag nur nach dem, was fehlt: der <b>Uhrzeit</b>. „Was meinen Sie damit?“ passt, wenn du die Wörter hörst, aber den Sinn nicht verstehst.'],
+ ['„Um Viertel nach acht.“ Du möchtest sicher sein, dass alles stimmt. Welcher Satz hilft am meisten?',['Gut, dann bis Donnerstag, ich freue mich!','Alles klar, ich schreibe es mir gleich auf.','Also am Donnerstag um 8.15 Uhr, richtig?'],2,'Wiederhole <b>Tag und Uhrzeit</b> und frag kurz nach. Bei den anderen Sätzen merkt niemand, wenn du dich verhört hast.']
+]);
+wr('partD',[['Du rufst Frau Zehnder an, aber es meldet sich eine Pizzeria. „Oh, Entschuldigung, da habe ich mich ___!“ <span class="ctx">(= die falsche Nummer gewählt · beginnt mit v)</span>','verwählt','sich <b>verwählen</b> → ich habe mich <b>verwählt</b>. Die andere Person kann auch sagen: „Sie sind falsch verbunden.“']]);
+sprich('sprechen',{auftrag:'<p>Herr Steiner hat nicht zurückgerufen, und jetzt meldet sich nur seine Combox. Sprich ihm eine Nachricht auf: <b>Wer bist du? Was ist das Problem, und seit wann? Was soll er tun? Wann und wo erreicht er dich?</b></p><p>Sprich ruhig, ohne neu anzufangen. Nach dem Signalton geht das auch nicht. <span class="emo">📼</span> Piep!</p>',
+ zeit:40,hilfe:['Guten Tag, Herr Steiner, hier ist …','Ich rufe wegen … an.','Könnten Sie mich bitte …?','Ich bin bis … unter der Nummer … erreichbar.','Vielen Dank, auf Wiederhören.'],
+ muster:'Guten Tag, Herr Steiner, hier ist Elif Kaya aus der Rosenstraße. Ich rufe noch einmal wegen meiner Heizung an. Sie ist seit zwei Tagen kalt, und in der Wohnung sind es nur noch sechzehn Grad. Könnten Sie mich bitte heute noch zurückrufen? Ich bin bis achtzehn Uhr auf dem Handy erreichbar. Am Ende kommt acht, sechs. Falls Sie mich nicht erreichen, sprechen Sie mir bitte auf die Combox. Vielen Dank und auf Wiederhören.',
+ achte:'Kann Herr Steiner dich zurückrufen, ohne die Nachricht zweimal zu hören?'});
+sprich('sprechen2',{auftrag:'<p>Du rufst zum ersten Mal in einer Praxis an und möchtest einen Termin abmachen. Sprich deine Sätze zu diesen Fragen:</p><ol><li>„Praxis am See, guten Tag.“</li><li>„Wie schreibt man Ihren Namen?“</li><li>„Geht es am Montag um halb acht?“ (Da kannst du nicht.)</li><li>„Dann am Mittwoch um Viertel nach fünf?“</li></ol>',
+ zeit:60,hilfe:['Guten Tag, hier ist … Ich hätte gern einen Termin …','Ich buchstabiere: … wie …','Da kann ich leider nicht. Haben Sie auch …?','Ich fasse zusammen: …'],
+ muster:'Guten Tag, hier ist Elif Kaya. Ich bin neu bei Ihnen und hätte gern einen Termin für eine Kontrolle. … Ich buchstabiere: K wie Kaiser, A wie Anna, Y wie Yverdon, A wie Anna. … Da kann ich leider nicht, am Montagmorgen habe ich ein Meeting. Haben Sie auch etwas am Nachmittag? … Ja, das passt gut. Also am Mittwoch um siebzehn Uhr fünfzehn, richtig? Vielen Dank, und auf Wiederhören!',
+ achte:'Hast du am Ende den Tag und die Uhrzeit wiederholt?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>
