@@ -9,7 +9,7 @@ TRAINING('imperativ',{levels:[[
   [7,'s','Freundlich oder hart?',{'freundlich':['Setz dich doch!','Komm mal kurz!','Könntest du mir helfen?'],'hart':['Setz dich endlich hin!','Komm sofort!','Hilf mir gefälligst!']},'„Doch“, „mal“ und „bitte“ machen es weicher.'],
   [8,'p','du-Form',[['geben','Gib!'],['nehmen','Nimm!'],['sprechen','Sprich!'],['sein','Sei!'],['laufen','Lauf!']],'e → i bleibt, a → ä und au → äu fallen weg.']
 ],[
-  [101,'l','warten, zu einer Freundin ¦ ___ bitte einen Moment!','Warte|Wart','Nach -t steht ein -e: Warte!'],
+  [101,'l','warten, zu einer Freundin ¦ ___ bitte einen Moment!','Warte|Wart','Nach -t steht meistens ein -e: Warte!'],
   [102,'l','essen, zu deinem Kind ¦ ___ bitte langsam!','Iss|Iß','du isst → Iss!'],
   [103,'l','sein, zu einem Kunden ¦ ___ Sie bitte vorsichtig!','Seien','Sie-Form von „sein“ → Seien Sie!'],
   [104,'l','anrufen, zu einer Freundin ¦ ___ mich heute Abend ___!',['Ruf|Rufe','an'],'Trennbar: Ruf mich an!'],

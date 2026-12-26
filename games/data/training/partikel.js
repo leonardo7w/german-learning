@@ -4,7 +4,7 @@ TRAINING('partikel',{levels:[[
   [2,'s','Welche Partikel fehlt?',{'denn':['Wo wohnst du …?','Was ist … passiert?','Wie spät ist es …?'],'mal':['Gib mir … das Salz!','Schau … aus dem Fenster!','Komm … kurz her!']},'denn macht Fragen freundlicher, mal macht Bitten locker.'],
   [3,'s','Überraschung oder Vermutung?',{'Überraschung':['Das ist ja teuer!','Du bist ja schon da!','Hier ist es ja kalt!'],'Vermutung':['Sie hat wohl den Bus verpasst.','Er schläft wohl noch.','Das war wohl ein Fehler.']},'ja: Damit habe ich nicht gerechnet. wohl: Ich glaube es, aber ich weiß es nicht.'],
   [4,'w','Deine Freundin hat Angst vor der Fahrprüfung. Du willst sie beruhigen. ¦ Du schaffst das ___!',['schon','denn','wohl'],'schon macht Mut. „Wohl“ wäre nur eine Vermutung und beruhigt nicht.'],
-  [5,'w','Dein Kollege war beim Friseur, und du bist überrascht. ¦ Du hast ___ ganz kurze Haare!',['ja','denn','eigentlich'],'Eine überraschte Aussage → ja. „Denn“ steht nur in Fragen.'],
+  [5,'w','Dein Kollege war beim Friseur, und du bist überrascht. ¦ Du hast ___ ganz kurze Haare!',['ja','denn','eigentlich'],'Eine überraschte Aussage → ja. Als Partikel steht „denn“ im Alltag fast nur in Fragen.'],
   [6,'w','Im Wartezimmer ist ein Stuhl frei. Du bietest ihn freundlich an. ¦ Setzen Sie sich ___!',['doch','denn','wohl'],'Ein freundlicher Vorschlag → doch.'],
   [7,'w','Ein Kind steht allein im Laden. Du fragst freundlich. ¦ Wie heißt du ___?',['denn','halt','ja'],'Eine Frage mit Interesse → denn.'],
   [8,'w','Der Ofen ist kaputt, und der Techniker kommt erst am Montag. ¦ Dann essen wir ___ kalt.',['halt','denn','eigentlich'],'Man kann es nicht ändern → halt, genauso eben.']

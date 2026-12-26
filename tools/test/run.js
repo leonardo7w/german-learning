@@ -1,0 +1,20 @@
+// All checks with one command:  node tools/test/run.js            (about a minute)
+// Only some of them:            node tools/test/run.js files pages lessons practice cards
+// Needs Playwright with Chromium (npm install --no-save playwright && npx playwright install chromium).
+// Runs on every push, see .github/workflows/test.yml. Exit code 1 = something is wrong; every line says what and where.
+const {start}=require('./lib');
+const ALL=['files','pages','lessons','practice','cards'];
+(async()=>{
+  const want=process.argv.slice(2), names=want.length?want:ALL, unknown=names.filter(n=>!ALL.includes(n));
+  if(unknown.length){ console.error('Unknown check: '+unknown.join(', ')+'. There are: '+ALL.join(', ')); process.exit(2); }
+  const t=await start(names.some(n=>n!=='files')); let bad=0;
+  for(const n of names){
+    const t0=Date.now(), fails=[]; let ok=0;
+    const T=(good,what)=>{ if(good) ok++; else fails.push(what); return good; };
+    try{ await require('./'+n)(t,T); }catch(e){ fails.push('crashed: '+e.stack.split('\n').slice(0,4).join(' ')); }
+    if(!ok) fails.push('nothing was checked');
+    console.log((fails.length?'✗ ':'✓ ')+n.padEnd(9)+(ok+' ok, '+fails.length+' wrong').padEnd(24)+Math.round((Date.now()-t0)/1000)+' s');
+    fails.slice(0,40).forEach(f=>console.log('    '+f)); if(fails.length>40) console.log('    … and '+(fails.length-40)+' more'); bad+=fails.length;
+  }
+  await t.stop(); process.exit(bad?1:0);
+})();

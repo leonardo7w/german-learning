@@ -74,7 +74,7 @@
   <section id="stand"></section>
 
   <h2 class="top" id="lektionen">Lektionen</h2>
-  <nav class="jump" aria-label="Direkt zu"><a href="#spiele">🎮 Spiele</a><a href="#spickzettel">📎 Spickzettel</a></nav>
+  <nav class="jump" aria-label="Direkt zu"><a href="games/index.html">🎮 Spiele</a><a href="#spickzettel">📎 Spickzettel</a></nav>
   <div class="suche"><input type="search" id="suche" placeholder="Suchen: trotzdem, Passiv, aufgrund …" aria-label="Lektionen und Spickzettel durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><p class="hint" id="suchinfo" role="status"></p></div>
   <p class="hint">Zehn Teile, und die Reihenfolge ist auch der Weg: erst die Lektion, dann gleich die Übung darunter. Jede Übung hat drei Stufen und bis zu drei Sterne.</p>
 
@@ -545,12 +545,12 @@
     <a class="ueb zw" href="games/training.html?z=10" data-k="z10"><span>🏁 Zwischenstopp: alles aus Teil 10 gemischt</span><i aria-hidden="true">★</i></a>
   </details>
 
-  <h2 id="spiele">Spiele 🎮</h2>
+  <h2>Spiele 🎮</h2>
 
   <a class="tile" href="games/index.html">
     <span class="num" style="background:var(--warm,#b8521a);">ARCADE</span>
     <h3>Mini-Spiele</h3>
-    <p>Fünf Minuten? Dann die <b>Tages-Challenge</b> oder das Wort des Tages bei <b>Wörtle</b>. Mehr Zeit? <b>Geschichten mit 16 Enden</b>, <b>Code-Review auf Deutsch</b>, <b>Hörtraining</b>, <b>Zeitmaschine</b>, <b>Modal-Mischpult</b>, <b>Verb-Tresor</b>, <b>Artikel-Blitz</b> und <b>Satzbau</b>. Dazu neun Kartenspiele von Der/Die/Das bis Schweizer Alltag. Dein Fortschritt wird automatisch gespeichert.</p>
+    <p>Fünf Minuten? Dann die <b>Tages-Challenge</b> oder das Wort des Tages bei <b>Wörtle</b>. Mehr Zeit? <b>Geschichten mit 16 Enden</b>, <b>Code-Review auf Deutsch</b>, <b>Hörtraining</b>, <b>Zeitmaschine</b>, <b>Modal-Mischpult</b>, <b>Verb-Tresor</b>, <b>Artikel-Blitz</b> und <b>Satzbau</b>. Dazu zehn Kartenspiele von Der/Die/Das bis Schweizer Alltag. Dein Fortschritt wird automatisch gespeichert.</p>
     <span class="go">Arcade öffnen →</span>
   </a>
 
@@ -558,7 +558,7 @@
   <p class="hint">Zum Nachschlagen und Ausdrucken. Die Nummer ist dieselbe wie bei der Lektion.</p>
   <details class="blatt"><summary>Fälle &amp; Endungen</summary>
   <div class="sheets">
-    <a href="reference/0001-case-system-cheatsheet.html"><b>01</b> Kasussystem</a>
+    <a href="reference/0001-case-system-cheatsheet.html" data-w="Kasus Nominativ Akkusativ Dativ Genitiv"><b>01</b> Die vier Fälle</a>
     <a href="reference/0002-prepositions-cheatsheet.html"><b>02</b> Präpositionen &amp; Fälle</a>
     <a href="reference/0003-adjective-endings-cheatsheet.html"><b>03</b> Adjektivendungen</a>
     <a href="reference/0004-determiners-cheatsheet.html"><b>04</b> Artikelwörter</a>
@@ -697,7 +697,7 @@ document.querySelectorAll('[data-k]').forEach(a=>{const k=a.dataset.k,i=a.queryS
   i.innerHTML=L.map(x=>(+b[x]||0)>=75?'<b>★</b>':'★').join('');});}catch(e){}};
 sterne();addEventListener('stand',sterne);   // stand.js fires it after an import
 </script>
-<script src="fortschritt.js?v=3"></script>
+<script src="fortschritt.js?v=4"></script>
 <script src="stand.js?v=5"></script>
 </body>
 </html>

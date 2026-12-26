@@ -12,7 +12,7 @@ examples + scenarios + spot-the-error + games/quizzes/flashcards), at **20–30 
 - Don't re-teach absolute beginner material; the job is **reinforcement and precision**, not
   first exposure. Calibrate quizzes above A1 — assume vocabulary is known, target accuracy.
 - Start from the **case system** as the keystone, then build outward (adjective endings →
-  prepositions → word order → tenses → fluency/vocab). See NOTES.md sequence.
+  prepositions → word order → tenses → fluency/vocab). See docs/lessons.md.
 - Every lesson must include an interactive, auto-feedback component — text-only won't land.
 
 ## Open (not yet known)

@@ -3,7 +3,7 @@
      node tools/progress-report.js <file> [--all] [--today YYYY-MM-DD]
    --all lists every recorded mistake, --today sets the day for "not touched" and "due" (default: the day of the export).
    Needs nothing but node. Names and the "wobbles" rule come from fortschritt.js and games/data/training/index.js, so that the report and the
-   website say the same. The report quotes the learner: do not commit it (see NOTES.md, "Learner data"). */
+   website say the same. The report quotes the learner: do not commit it (see docs/learner-data.md). */
 'use strict';
 const fs=require('fs'), path=require('path'), S=require('../fortschritt.js');
 const arg=process.argv.slice(2), file=arg.find((a,i)=>!a.startsWith('--')&&arg[i-1]!=='--today'), ALL=arg.includes('--all');
@@ -56,7 +56,9 @@ P(...(sug.length?sug.map(s=>'- '+s):['Nothing stands out'+(sum.antworten<30?': t
 
 if(lessons.length){ H('Lessons');
   table(['Lesson','Right','Parts','Earlier','Min.','Difficulty','Clear?','Length','Last'],lessons.map(({k,l,v})=>{ const e=result(l), u=l.um||{}; return [k.nr+' '+k.name,e.n?e.r+'/'+e.n+(e.n<e.all?' ('+(e.all-e.n)+' open)':''):'–',subs(v),(l.fertig?l.alt:l.alt.slice(0,-1)).map(x=>x.r+'/'+x.g).join(', ')||'–',minutes(l)||'–',en(u.schwer),en(u.klar),en(u.lang),since(l.zu||(l.alt.length?l.alt[l.alt.length-1].zu:''))]; }));
-  const notes=lessons.filter(x=>x.l.um&&typeof x.l.um.text==='string'&&x.l.um.text); if(notes.length) P('','What was unclear, in the learner\'s words:','',...notes.map(({k,l})=>'- '+k.nr+' '+k.name+': „'+l.um.text.replace(/\s+/g,' ')+'“')); }
+  const notes=lessons.filter(x=>x.l.um&&typeof x.l.um.text==='string'&&x.l.um.text); if(notes.length) P('','What was unclear, in the learner\'s words:','',...notes.map(({k,l})=>'- '+k.nr+' '+k.name+': „'+l.um.text.replace(/\s+/g,' ')+'“'));
+  const own=lessons.filter(x=>x.l.um&&typeof x.l.um.satz==='string'&&x.l.um.satz).sort((a,b)=>String(b.l.um.satzZu||'').localeCompare(String(a.l.um.satzZu||'')));
+  if(own.length) P('','Own sentences to correct with the learner, newest first (skip those written before the last session):','',...own.map(({k,l})=>'- '+String(l.um.satzZu||'?').slice(0,10)+', '+k.nr+' '+k.name+': „'+l.um.satz.replace(/\s+/g,' ')+'“')); }
 
 const practice=quellen.filter(q=>q.startsWith('uebung:')); const best=get('deutschgame:training:best')||{};
 if(practice.length){ H('Practice stops'); table(['Topic','Right','Last 12','Levels','Best round','Rating','Last'],practice.map(q=>{ const v=hist(q), t=totals(v), id=q.slice(7); return [where(q).replace(/^Practice /,''),t.r+'/'+t.n+' ('+pct(t.r,t.n)+')',last(v),subs(v,k=>'★'.repeat(+k||1)),[0,1,2].map(i=>best[id+':'+i]!=null?'★'.repeat(i+1)+' '+(+best[id+':'+i]||0)+' %':'').filter(Boolean).join(', ')||'–',ratings.filter(x=>x.q===q).map(x=>'★'.repeat(+x.lv||1)+' '+en(x.u)).join(', ')||'–',since(v.zu)]; })); }
@@ -128,7 +130,7 @@ const never=kurs.filter(k=>!lessons.some(x=>x.k===k)); if(lessons.length&&never.
 
 // ---- for the workspace files ----
 H('For the workspace files'); const log=lessons.map(x=>[x,result(x.l)]).filter(([,e])=>e.n>=S.GENUG&&e.n>=e.all);
-if(log.length) P('Score log lines (check them, then copy to NOTES.md):','',...log.map(([{k,l,v},e])=>{ const u=l.um||{}, parts=Object.entries(v.u||{}).filter(([,x])=>Array.isArray(x)&&x[0]+x[1]>=3).sort((a,b)=>a[1][0]/(a[1][0]+a[1][1])-b[1][0]/(b[1][0]+b[1][1])); return '- `'+k.slug+'` ('+k.nr+'): **'+e.r+'/'+e.n+'**, '+(l.zu||(l.alt[l.alt.length-1]||{}).zu||'?').slice(0,10)+(parts.length&&parts[0][1][1]?', weakest part '+parts[0][0]+' ('+parts[0][1][0]+'/'+(parts[0][1][0]+parts[0][1][1])+')':'')+(u.schwer?', '+en(u.schwer):'')+'.'; }),'');
+if(log.length) P('Result lines (check them, then add them to the table in NOTES.md):','',...log.map(([{k,l,v},e])=>{ const u=l.um||{}, parts=Object.entries(v.u||{}).filter(([,x])=>Array.isArray(x)&&x[0]+x[1]>=3).sort((a,b)=>a[1][0]/(a[1][0]+a[1][1])-b[1][0]/(b[1][0]+b[1][1])); return '- `'+k.slug+'` ('+k.nr+'): **'+e.r+'/'+e.n+'**, '+(l.zu||(l.alt[l.alt.length-1]||{}).zu||'?').slice(0,10)+(parts.length&&parts[0][1][1]?', weakest part '+parts[0][0]+' ('+parts[0][1][0]+'/'+(parts[0][1][0]+parts[0][1][1])+')':'')+(u.schwer?', '+en(u.schwer):'')+'.'; }),'');
 const solid=log.filter(([{k},e])=>{ const q=k.ueb.map(([h])=>S.quelleVon(h)).find(Boolean), x=q&&S.ergebnis(get,q); return e.r/e.n>=.85&&x&&x.r/x.n>=.8; });
 P(solid.length?'Candidates for a learning record "understood" (lesson ≥ 85 % and practice ≥ 80 %): '+solid.map(([{k}])=>k.nr+' '+k.name).join(', ')+'.':'No topic has enough evidence yet for a learning record "understood" (needs lesson ≥ 85 % and practice ≥ 80 %).',
   'Repeated mistakes above are candidates for "misconception corrected", once the learner has explained the right answer.','Do not commit the export, this report or the learner\'s free-text notes without asking first.');

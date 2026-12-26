@@ -23,7 +23,7 @@ lessons is drawn from here, not from memory.
   Use for: the function of a tense, not just its form (Lektion 27).
 - [QuillBot — Zeitformen](https://quillbot.com/de/blog/category/zeitformen/)
   Overview tables, examples and exercises for all six tenses, in German. Use for: extra tense practice.
-- [Duden — Modalverben](https://duden.de/sprachwissen/sprachratgeber/modalverben)
+- [Duden — Modalverben](https://www.duden.de/sprachwissen/sprachratgeber/modalverben)
   Short German overview from the standard dictionary. Use for: checking meaning and usage of a modal verb (Lektion 28).
 - [Masaryk University — Subjektive Bedeutung der Modalverben (PDF)](https://is.muni.cz/el/phil/podzim2012/NJI_01/Subjektive_Bedeutung_der_Modalverben.pdf)
   University handout, in German: modal verbs for assumptions, hearsay and claims, with rough percentages.

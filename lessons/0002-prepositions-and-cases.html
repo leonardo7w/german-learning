@@ -275,8 +275,6 @@ const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',
  ['<b>durch</b>','akk','„durch“ steht immer mit dem Akkusativ (DOGFU).'],
  ['<b>mit</b>','dat','„mit“ steht immer mit dem Dativ — eine der häufigsten Präpositionen.'],
  ['<b>zwischen</b>','two','„zwischen“ ist eine Wechselpräposition: Wohin?→Akk, Wo?→Dat.'],
- ['<b>seit</b>','dat','„seit“ steht immer mit dem Dativ.'],
- ['<b>ohne</b>','akk','„ohne“ steht immer mit dem Akkusativ.'],
  ['<b>auf</b>','two','„auf“ ist eine Wechselpräposition — der Fall hängt von Wohin/Wo ab.']
 ].forEach(([p,c,e])=>makeMC($('partA'),{prompt:p,options:[['akk','nur AKK'],['dat','nur DAT'],['two','WECHSEL']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c})),explain:e}));
 
@@ -286,27 +284,21 @@ const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',
  ['Sie <b>stellt</b> die Tassen in ___ Schrank.','akk','„stellen“ = Wohin? → Akkusativ: in <b>den</b> Schrank.'],
  ['Das Poster <b>hängt</b> an ___ Wand.','dat','Es ist schon dort = Wo? → Dativ: an <b>der</b> Wand.'],
  ['Die Katze <b>springt</b> vom Tisch auf ___ Sofa.','akk','Sie kommt an einem neuen Ort an = Wohin? → Akkusativ: auf <b>das</b> Sofa.'],
- ['Wir <b>treffen</b> uns vor ___ Bahnhof.','dat','Ihr trefft euch <i>an</i> einem Ort = Wo? → Dativ: vor <b>dem</b> Bahnhof.'],
- ['Er <b>arbeitet</b> in ein___ Start-up in Zürich.','dat','„arbeiten“ passiert an einem Ort = Wo? → Dativ: in ein<b>em</b> Start-up.'],
- ['<b>Leg</b> den Schlüssel unter ___ Matte.','akk','„legen“ = Wohin? → Akkusativ: unter <b>die</b> Matte.'],
- ['Der Hund <b>schläft</b> unter ___ Tisch.','dat','„schlafen“ = feste Position, Wo? → Dativ: unter <b>dem</b> Tisch.']
+ ['Wir <b>treffen</b> uns vor ___ Bahnhof.','dat','Ihr trefft euch <i>an</i> einem Ort = Wo? → Dativ: vor <b>dem</b> Bahnhof.']
 ].forEach(([p,c,e])=>makeMC($('partB'),{prompt:p,options:[['akk','Akkusativ'],['dat','Dativ']].map(([k,n])=>({label:'<span class="pill '+k+'">'+n+'</span>',correct:k===c})),explain:e}));
 
 wr('partC',[
- ['Ich fahre mit ___ Bus zur Arbeit. <span class="ctx">(maskulin)</span>','dem','„mit“ → immer Dativ, maskulin → <b>dem</b> Bus.'],
  ['Nach ___ Arbeit gehe ich joggen. <span class="ctx">(feminin)</span>','der','„nach“ → immer Dativ, feminin → <b>der</b> Arbeit.'],
  ['Wir spazieren durch ___ Park. <span class="ctx">(maskulin)</span>','den','„durch“ → immer Akkusativ, maskulin → <b>den</b> Park.'],
  ['Stell die Pflanze auf ___ Balkon. <span class="ctx">(maskulin)</span>','den','„stellen“ = Wohin? → Akkusativ, maskulin → <b>den</b> Balkon.'],
- ['Das Fahrrad steht vor ___ Haus. <span class="ctx">(neutrum)</span>','dem','„stehen“ = Wo? → Dativ, neutrum → <b>dem</b> Haus.'],
- ['Sie kommt aus ___ Schweiz. <span class="ctx">(feminin)</span>','der','„aus“ → immer Dativ, feminin → <b>der</b> Schweiz.']
+ ['Das Fahrrad steht vor ___ Haus. <span class="ctx">(neutrum)</span>','dem','„stehen“ = Wo? → Dativ, neutrum → <b>dem</b> Haus.']
 ]);
 
 rf('partD',[
  ['Das Buch liegt auf den Tisch.',false,'<b>Falsch.</b> „liegen“ = Wo? → Dativ: auf <b>dem</b> Tisch.'],
  ['Ich gehe in die Schule.',true,'<b>Richtig.</b> „gehen“ = Wohin? → Akkusativ, feminin: in <b>die</b> Schule.'],
  ['Wir fahren mit dem Auto nach Bern.',true,'<b>Richtig.</b> „mit“ → Dativ (dem Auto); „nach“ + Stadt ist korrekt.'],
- ['Er stellt die Flasche in dem Kühlschrank.',false,'<b>Falsch.</b> „stellen“ = Wohin? → Akkusativ: in <b>den</b> Kühlschrank.'],
- ['Die Lampe hängt über dem Tisch.',true,'<b>Richtig.</b> Die Lampe ist schon dort = Wo? → Dativ: über <b>dem</b> Tisch.']
+ ['Er stellt die Flasche in dem Kühlschrank.',false,'<b>Falsch.</b> „stellen“ = Wohin? → Akkusativ: in <b>den</b> Kühlschrank.']
 ]);
 
 mc('partE',[
@@ -316,7 +308,7 @@ mc('partE',[
 ]);
 tally();
 </script>
-<script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=4"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="merken.js?v=5"></script>
 </body>
 </html>

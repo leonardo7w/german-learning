@@ -14,21 +14,28 @@ root as the workspace and reads/writes the following state:
 - `MISSION.md` — why I'm learning German and what success looks like. Grounds every lesson.
 - `RESOURCES.md` — curated, high-trust sources for German learning.
 - `GLOSSARY.md` — canonical terminology (built up only as concepts are genuinely understood).
-- `NOTES.md` — my teaching preferences and working notes.
-- `lessons/*.html` — beautiful HTML lessons (`0001-<slug>.html`; the number is the position in the course, see
-  "Teaching sequence" in `NOTES.md`). They share only the warm-up, `lessons/warmup.js`, and the
+- `NOTES.md` — my learning preferences, results and open questions. Read it before teaching or changing content.
+- `lessons/*.html` — beautiful HTML lessons (`0001-<slug>.html`; the number is the position in the course,
+  so refer to a lesson by its name). They share only the warm-up, `lessons/warmup.js`, and the
   text size, `schrift.css`, and the dark theme, `farben.css` (both used by all pages).
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 
 - **Learner data** — the site records answers, mistakes and lesson ratings in the user's browser only. At the start of a teaching session, ask for the
-  file from the hub („Lernstand für deinen Lehrer speichern“) and run `node tools/progress-report.js <file>`; what to do with it is in `NOTES.md`,
-  "Learner data". The repo is public: never commit the file, the report or free-text answers without asking.
+  file from the hub („Lernstand für deinen Lehrer speichern“) and run `node tools/progress-report.js <file>`; what to do with it is in
+  `docs/learner-data.md`. The repo is public: never commit the file, the report or free-text answers without asking.
 
-- `games/*.html` — vocabulary and grammar games on one shared engine (`games/engine.js`); see the
-  games section in `NOTES.md` before changing them.
+- `games/*.html` — vocabulary and grammar games on one shared engine (`games/engine.js`).
 
 See `.claude/skills/teach/` for the formats.
+
+Read when needed:
+
+- `docs/lessons.md` — before writing, changing or moving a lesson or cheat sheet; also which sources can be opened.
+- `docs/review-checklist.md` — when reviewing a lesson or practice pack. Give it to every reviewer.
+- `docs/games.md` — before changing anything in `games/`.
+- `docs/learner-data.md` — when I give you my progress file, or before touching what the site stores.
+- `docs/coverage-gaps.md` — when choosing what to build next.
 
 ## Conventions for the teacher (Claude)
 
@@ -39,8 +46,9 @@ See `.claude/skills/teach/` for the formats.
   German** (full immersion, pitched ~B1): explanations, instructions, headings and quiz feedback.
   The hub and the games UI are German too; only the explicit vocabulary translations (English
   meanings in the games) stay English. Workspace docs (MISSION/NOTES/RESOURCES/learning-records,
-  GLOSSARY definitions) stay English. See `learning-records/0006` and the language policy in NOTES.md.
-- Every new lesson opens with the shared case warm-up (`lessons/warmup.js`, two formats per lesson, see `NOTES.md`),
+  GLOSSARY definitions) stay English. See `learning-records/0006` and the language policy in `NOTES.md`.
+- Every new lesson opens with the shared case warm-up (`lessons/warmup.js`, two formats per lesson),
   new vocabulary introduced in a lesson gets added to the games in `games/`,
-  and every lesson is followed by a practice stop with three levels (`games/training.html`, see "Practice stops" in `NOTES.md`).
+  and every lesson is followed by a practice stop with three levels (`games/training.html`).
+- Run `node tools/test/run.js` before every push (under a minute). The same checks run on GitHub after it. A mistake that a machine can find gets a check there.
 - Keep lessons openable with a single command (e.g. `open lessons/0001-*.html`).

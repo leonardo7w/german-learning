@@ -13,7 +13,7 @@ TRAINING('partizip',{levels:[[
   [102,'l','kochen, fertig ¦ zwei ___ Eier <small>(ohne Artikel)</small>','gekochte','gekocht + e (Plural ohne Artikel).'],
   [103,'l','folgen ¦ Bitte beantworten Sie die ___ Fragen. <small>(= die nächsten)</small>','folgenden','folgend + en.'],
   [104,'l','stehlen, fertig ¦ Die Polizei hat das ___ Auto gefunden.','gestohlene','gestohlen + e (das, Akkusativ).'],
-  [105,'l','spielen, gerade ¦ Wir hören den ___ Kindern zu. <small>(Dativ Plural)</small>','spielenden','Dativ → immer -en.'],
+  [105,'l','spielen, gerade ¦ Wir hören den ___ Kindern zu. <small>(Dativ Plural)</small>','spielenden','Dativ Plural → immer -en: den spielenden Kindern.'],
   [106,'b','','Der / gestern / geschriebene / Brief / liegt / auf dem Tisch.','Alles zwischen Artikel und Nomen gehört zum Brief.'],
   [107,'b','','Die im Regen / stehenden / Fahrräder / werden / langsam / rostig.','= die Fahrräder, die im Regen stehen.'],
   [108,'w','der Mann, der an der Tür wartet ¦ = ___',['der an der Tür wartende Mann','der wartende an der Tür Mann','der Mann an der Tür wartende'],'Das Partizip steht direkt vor dem Nomen.']
@@ -21,7 +21,7 @@ TRAINING('partizip',{levels:[[
   [201,'t','Aus einem Bericht','Die {gestiegenen/steigen/gestiegene|schon passiert, Plural nach „die“} Preise der letzten Jahre machen vielen Familien Sorgen. Das {kommende/gekommene/kommend|Es kommt noch → Partizip I} Jahr wird nicht einfacher. Die Firma plant, die 2019 {gebaute/bauende/gebaut|schon passiert, feminin} Halle zu verkaufen. Alle {betroffenen/betreffenden sein/betroffene|nach „alle“ → -en} Mitarbeiter werden informiert.'],
   [202,'f','Drei Fehler in einem Text','Die [schlafene>schlafende>Partizip I: schlafen + d] Katze hört nichts. Neben ihr liegt ein [zerbrechenes>zerbrochenes>Partizip II von zerbrechen] Glas. Niemand war in der Küche. Hinter der [geöffnete>geöffneten>Dativ → -en] Tür versteckt sich der Hund.'],
   [203,'w','„Der von allen erwartete Brief ist da.“ Das heißt: ___',['Alle haben auf den Brief gewartet.','Alle haben einen Brief geschrieben.','Der Brief wartet auf alle.'],'Partizip II mit „von“ = Passiv: Er wurde erwartet.'],
-  [204,'w','„die zu bezahlende Rechnung“ heißt: ___',['Man muss sie noch bezahlen.','Man hat sie bezahlt.','Sie bezahlt sich selbst.'],'zu + Partizip I = muss … werden.'],
+  [204,'w','„die zu bezahlende Rechnung“ heißt: ___',['Man muss sie noch bezahlen.','Man hat sie bezahlt.','Sie bezahlt sich selbst.'],'zu + Partizip I heißt hier: Man muss es noch tun. Mit „leicht“ oder „schwer“ heißt es: Man kann es tun.'],
   [205,'w','Welche Form ist richtig? ¦ ein ___ Film',['spannender','gespannter','spannend'],'spannend = er spannt mich. „Gespannt“ bin ich selbst.'],
   [206,'l','die Preise, die ständig steigen ¦ = die ständig ___ Preise','steigenden','Gerade und immer weiter → Partizip I + en.'],
   [207,'l','ein Problem, das man nicht gelöst hat ¦ = ein nicht ___ Problem','gelöstes','Partizip II + es (ein Problem).'],

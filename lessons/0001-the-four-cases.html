@@ -200,7 +200,7 @@
     <b style="font-size:1.05rem;">Jetzt vertiefen</b>
     <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
     <a href="../games/training.html?t=faelle" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Die vier Fälle →</a>
-    <p style="margin:6px 0 0;font-size:.9rem;">Passt auch: <a href="../games/gender.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Der · Die · Das</a> · <a href="../games/blitz.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Artikel-Blitz</a></p>
+    <p style="margin:6px 0 0;font-size:.9rem;">Passt auch: <a href="../games/dativ.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Wem oder wen?</a> · <a href="../games/gender.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Der · Die · Das</a> · <a href="../games/blitz.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Artikel-Blitz</a></p>
   </div>
   <!-- /practice -->
   <nav class="lessonnav" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 4px;padding-top:16px;border-top:1px solid var(--line,#e6e9f2);font-size:.92rem;font-weight:600;">
@@ -216,7 +216,7 @@
   <footer>
     Quellen:
     <a href="https://learngerman.dw.com/en/overview">Deutsche Welle — Learn German</a> ·
-    <a href="https://deutsch.lingolia.com/en/grammar/nouns-and-articles/cases">Lingolia — German Cases</a> ·
+    <a href="https://deutsch.lingolia.com/de/grammatik/deklination">Lingolia — Die vier Fälle</a> ·
     <a href="https://www.goethe.de/en/spr/ueb.html">Goethe-Institut — Practise German</a> ·
     <a href="https://german.net/exercises/cases/">german.net — Case exercises</a>.
     <br>Lektion 0001 · Deutsch für Leben &amp; Arbeit in Zürich.
@@ -287,14 +287,12 @@ const FAELLE=[['nom','Nominativ'],['akk','Akkusativ'],['dat','Dativ'],['gen','Ge
  ['Ich kaufe <b>den Apfel</b>.','akk','Frage: <b>wen/was</b> kaufe ich? → den Apfel. Direktes Objekt = Akkusativ („der Apfel“ → „den“).'],
  ['Sie hilft <b>dem Kind</b>.','dat','<b>helfen</b> steht immer mit dem Dativ — hier gibt es kein Akkusativobjekt. wem? → dem Kind.'],
  ['Das ist das Fahrrad <b>des Lehrers</b>.','gen','<b>wessen</b> Fahrrad? → des Lehrers. Besitz = Genitiv (das Nomen bekommt ein -s).'],
- ['Er gibt <b>der Frau</b> einen Tipp.','dat','wem gibt er den Tipp? → der Frau. Der Empfänger bei „geben“ steht im Dativ.'],
- ['<b>Der Zug</b> kommt zu spät.','nom','wer/was kommt? → der Zug. Subjekt = Nominativ.']
+ ['Er gibt <b>der Frau</b> einen Tipp.','dat','wem gibt er den Tipp? → der Frau. Der Empfänger bei „geben“ steht im Dativ.']
 ].forEach(([p,c,e])=>makeMC($('partA'),{prompt:p,options:FAELLE.map(([k,name])=>({label:'<span class="pill '+k+'">'+k.toUpperCase()+'</span> '+name,correct:k===c})),explain:e}));
 
 wr('partB',[
  ['Ich sehe ___ Mann. <span class="ctx">(maskulin)</span>','den','Wen sehe ich? Direktes Objekt → Akkusativ maskulin: der → <b>den</b> Mann.'],
  ['Er gibt ___ Frau Blumen. <span class="ctx">(feminin)</span>','der','Wem gibt er Blumen? Die Frau ist die Empfängerin → Dativ feminin = <b>der</b> Frau.'],
- ['Wir fahren mit ___ Bus. <span class="ctx">(maskulin)</span>','dem','<b>mit</b> steht immer mit dem Dativ → maskulin <b>dem</b> Bus.'],
  ['Ich helfe ___ Kindern. <span class="ctx">(Plural)</span>','den','Wem helfe ich? „helfen“ + Dativ, und Dativ Plural = <b>den</b> (Nomen: Kinder → Kinder<b>n</b>).'],
  ['Sie liest ___ Buch. <span class="ctx">(neutrum)</span>','das','Was liest sie? Akkusativ. Neutrum ändert sich von Nom zu Akk nicht: <b>das</b> Buch.'],
  ['Das ist das Haus ___ Familie. <span class="ctx">(feminin)</span>','der','Wessen Haus? Genitiv feminin = <b>der</b>: das Haus <b>der</b> Familie.'],
@@ -306,7 +304,6 @@ rf('partC',[
  ['Ich helfe den Mann.',false,'<b>Falsch.</b> „helfen“ steht mit dem Dativ → <b>dem</b> Mann. (den = Akkusativ.)'],
  ['Er gibt dem Kind einen Ball.',true,'<b>Richtig.</b> dem Kind = Dativ (Empfänger), einen Ball = Akkusativ (Objekt).'],
  ['Ich fahre mit dem Auto zur Arbeit.',true,'<b>Richtig.</b> „mit“ → Dativ, neutrum „das Auto“ → <b>dem</b> Auto.'],
- ['Sie dankt den Lehrer.',false,'<b>Falsch.</b> „danken“ + Dativ → <b>dem</b> Lehrer.'],
  ['Das ist die Tasche der Frau.',true,'<b>Richtig.</b> Genitiv feminin = der: die Tasche der Frau.'],
  ['Ich besuche dem Freund.',false,'<b>Falsch.</b> „besuchen“ verlangt ein direktes Objekt → Akkusativ <b>den</b> Freund.']
 ]);
@@ -329,7 +326,7 @@ mc('partE',[
 ]);
 tally();
 </script>
-<script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=4"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="merken.js?v=5"></script>
 </body>
 </html>

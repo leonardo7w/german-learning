@@ -24,9 +24,11 @@ thing at a time — and track your progress across sessions.
 | `GLOSSARY.md` | Canonical German terms you've mastered |
 | `lessons/` | 58 HTML lessons in ten parts, from the cases to C1 style, reading, listening, writing and speaking (`0001-…html`), with a shared warm-up (`warmup.js`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
-| `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus nine spaced-repetition card decks |
+| `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus ten spaced-repetition card decks |
 | `fortschritt.js`, `stand.js`, `lessons/merken.js` | Remember answers, mistakes and lesson ratings in the browser; save and load them as a file |
 | `tools/progress-report.js` | Turns that file into a report for the teacher: `node tools/progress-report.js <file>` |
+| `tools/test/` | Checks for the whole site: `node tools/test/run.js`; they also run on every push |
+| `docs/` | How lessons, games and learner data work, a checklist for reviewers, topics still missing |
 | `schrift.css` | The text size of all pages, in one place |
 | `farben.css` | The dark theme of all pages; it follows the system setting |
 | `learning-records/` | Decision-grade records of what you've learned |

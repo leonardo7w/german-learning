@@ -347,8 +347,6 @@ const hilfsverb=(id,list)=>list.forEach(([p,c,e])=>makeMC($(id),{prompt:p,option
 hilfsverb('partB',[
  ['<b>gehen</b> — ich ___ gegangen','sein','Bewegung von A nach B → <b>sein</b>. ich bin gegangen.'],
  ['<b>essen</b> — ich ___ gegessen','haben','Verb mit Akkusativobjekt → <b>haben</b>. ich habe gegessen.'],
- ['<b>lesen</b> — ich ___ gelesen','haben','Akkusativobjekt → <b>haben</b>. ich habe gelesen.'],
- ['<b>fahren</b> — ich ___ nach Basel gefahren','sein','Bewegung von A nach B → <b>sein</b>. ich bin nach Basel gefahren.'],
  ['<b>warten</b> — ich ___ gewartet','haben','Kein Weg, keine Zustandsänderung → <b>haben</b>. ich habe gewartet.'],
  ['<b>einschlafen</b> — ich ___ eingeschlafen','sein','Zustandsänderung → <b>sein</b>. ich bin eingeschlafen.']
 ]);
@@ -356,7 +354,6 @@ hilfsverb('partB',[
 wr('partC',[
  ['kaufen → ich habe ___','gekauft','Schwach: ge- + Stamm + -t → <b>gekauft</b>.'],
  ['sprechen → ich habe ___','gesprochen','Stark: ge- + neuer Vokal + -en → <b>gesprochen</b>.'],
- ['reparieren → ich habe ___','repariert','Verben auf <b>-ieren</b> bekommen <u>kein</u> ge- → repariert.'],
  ['besuchen → ich habe ___','besucht','Untrennbare Vorsilbe <b>be-</b> → kein ge- → besucht.'],
  ['aufstehen → ich bin ___','aufgestanden','Trennbare Vorsilbe: ge- kommt in die <b>Mitte</b> → auf<b>ge</b>standen.'],
  ['arbeiten → ich habe ___','gearbeitet','Stamm auf -t → ein <b>-e-</b> dazwischen → gearbeit<b>e</b>t.']
@@ -366,15 +363,13 @@ rf('partD',[
  ['Ich habe gestern nach Bern gefahren.',false,'<b>Falsch.</b> „fahren“ ist Bewegung → sein: Ich <b>bin</b> nach Bern gefahren.'],
  ['Ich habe den ganzen Tag geprogrammiert.',false,'<b>Falsch.</b> -ieren bekommt kein ge-: Ich habe <b>programmiert</b>.'],
  ['Wir haben das Problem schnell gelöst.',true,'<b>Richtig.</b> „lösen“ hat ein Akkusativobjekt → haben.'],
- ['Ich habe gestern nicht kommen gekonnt.',false,'<b>Falsch.</b> Modalverben sagt man am besten im Präteritum: Ich <b>konnte</b> gestern nicht kommen. (Im Perfekt hieße es: nicht kommen <b>können</b>, nicht „gekonnt“.)'],
- ['Sie ist um sieben Uhr aufgestanden.',true,'<b>Richtig.</b> Zustandsänderung → sein, und ge- steht in der Mitte.']
+ ['Ich habe gestern nicht kommen gekonnt.',false,'<b>Falsch.</b> Modalverben sagt man am besten im Präteritum: Ich <b>konnte</b> gestern nicht kommen. (Im Perfekt hieße es: nicht kommen <b>können</b>, nicht „gekonnt“.)']
 ]);
 
 hilfsverb('partE',[
  ['„Das Deployment ___ heute Nacht gelaufen.“','sein','„laufen“ = Bewegung/Verlauf → <b>ist</b> gelaufen.'],
  ['„Gestern ___ ich den Bug behoben.“','haben','„beheben“ + Akkusativobjekt → <b>habe</b>. (Partizip: behoben, untrennbar → kein ge-.)'],
- ['„Ich ___ lange mit dem Kunden telefoniert.“','haben','Kein Weg, keine Zustandsänderung → <b>habe</b> telefoniert.'],
- ['„Danach ___ ich noch ins Review gegangen.“','sein','„gehen“ = Bewegung → <b>bin</b> gegangen.']
+ ['„Ich ___ lange mit dem Kunden telefoniert.“','haben','Kein Weg, keine Zustandsänderung → <b>habe</b> telefoniert.']
 ]);
 
 // Karteikarten
@@ -389,7 +384,7 @@ hilfsverb('partE',[
 });
 tally();
 </script>
-<script src="../fortschritt.js?v=3"></script>
-<script src="merken.js?v=4"></script>
+<script src="../fortschritt.js?v=4"></script>
+<script src="merken.js?v=5"></script>
 </body>
 </html>

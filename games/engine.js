@@ -89,7 +89,7 @@
   .opts.row{flex-direction:row;} .opts.row button{flex:1;text-align:center;}
   button.opt{cursor:pointer;border:1.5px solid var(--line);background:var(--field,#fff);padding:12px;border-radius:10px;font-weight:700;text-align:left;}
   button.opt:hover:enabled{border-color:var(--accent);} button.opt:disabled{cursor:default;opacity:1;}
-  button.opt kbd{font:inherit;font-size:.8rem;font-weight:700;color:var(--faint,#9aa1b5);margin-right:8px;}
+  button.opt kbd{font:inherit;font-size:.8rem;font-weight:700;color:var(--faint,#6d748a);margin-right:8px;}
   @media (hover:none){button.opt kbd{display:none}}
   button.opt.correct{background:var(--good-bg);border-color:var(--good)!important;color:var(--good)!important;}
   button.opt.wrong{background:var(--bad-bg);border-color:var(--bad)!important;color:var(--bad)!important;}

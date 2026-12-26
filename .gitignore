@@ -8,5 +8,8 @@ Thumbs.db
 # Claude Code local-only settings (keep shared settings.json tracked if added later)
 .claude/settings.local.json
 
-# The learner's exported progress is personal (see NOTES.md, "Learner data")
+# The learner's exported progress is personal (see docs/learner-data.md)
 deutsch-lernstand*
+
+# Playwright for tools/test
+node_modules/
