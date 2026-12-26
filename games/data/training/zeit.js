@@ -1,4 +1,4 @@
-/* Practice for lesson 14. Exercise types and rules: see training.js. */
+/* Practice for lesson 13. Exercise types and rules: see training.js. */
 TRAINING('zeit',{levels:[[
   [1,'w','Wann war das? ¦ Ich habe ___ drei Jahren angefangen.',['vor','seit','in'],'Ein Punkt in der Vergangenheit → vor.','zeit:vor'],
   [2,'w','Seit wann? ¦ Ich wohne ___ drei Jahren hier.',['seit','vor','ab'],'Eine Strecke bis jetzt, sie läuft noch → seit.','zeit:seit'],

@@ -1,4 +1,4 @@
-/* Practice for lesson 59. Exercise types and rules: see training.js. */
+/* Practice for lesson 58. Exercise types and rules: see training.js. */
 TRAINING('mundart',{levels:[[
   [1,'p','Links steht Züritüütsch. Welches hochdeutsche Wort steckt darin?',[['d Muur','die Mauer'],['d Lüüt','die Leute'],['d Ziit','die Zeit'],['de Chopf','der Kopf'],['d Hoffnig','die Hoffnung']],'uu → au, üü → eu, ii → ei, ch → k, -ig → -ung.'],
   [2,'s','Jetzt oder vorbei?',{'jetzt':['Er isch i de Chuchi.','Ich gseh öppis.','Si schaffet im Büro.'],'vorbei':['Er isch i de Chuchi gsi.','Ich ha öppis gseh.','Si hät im Büro gschaffet.']},'Vergangenheit erkennst du an „haben“ oder „sein“ plus Partizip: gsi, gseh, gschaffet.'],

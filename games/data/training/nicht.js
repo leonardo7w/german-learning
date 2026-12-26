@@ -1,4 +1,4 @@
-/* Practice for lesson 19. Exercise types and rules: see training.js. */
+/* Practice for lesson 18. Exercise types and rules: see training.js. */
 TRAINING('nicht',{levels:[[
   [1,'w','Du bist ein Einzelkind. ¦ Ich habe ___ Geschwister.',['keine','nicht','keinen'],'Nomen ohne Artikel, Plural → keine.'],
   [2,'w','Dein Bruder? Den habe ich noch nie getroffen. ¦ Ich kenne deinen Bruder ___.',['nicht','kein','keinen'],'Hier steht schon „deinen“. Der ganze Satz ist verneint, also steht „nicht“ am Ende.'],

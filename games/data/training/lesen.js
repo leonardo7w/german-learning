@@ -1,4 +1,4 @@
-/* Practice for lesson 53. Exercise types and rules: see training.js. */
+/* Practice for lesson 52. Exercise types and rules: see training.js. */
 TRAINING('lesen',{levels:[[
   [1,'w','Titel: „Ab Juli ohne Auto in die Altstadt“ ¦ Worum geht es in dem Artikel wahrscheinlich?',['um eine neue Verkehrsregel','um ein neues Automodell','um die Geschichte der Stadt'],'„Ab Juli“ zeigt in die Zukunft, und „ohne Auto“ sagt, was neu ist.'],
   [2,'w','Der Kochabend ist kostenlos. Für die Zutaten zahlt man allerdings 15 Franken. ¦ Wie viel bezahlst du, wenn du mitkochst?',['15 Franken','gar nichts','mehr als 15 Franken'],'Nach „allerdings“ kommt die Einschränkung: Die Zutaten kosten etwas.'],

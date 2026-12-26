@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — hin und her: hinein, heraus, raus</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — hin und her: hinein, heraus, raus</h1>
+  <p class="sub">Richtungswörter ohne Nomen. Referenz 0011 (zu Lektion 11).</p>
+
+  <div class="rule"><b>Mit Nomen:</b> Er geht <b>aus dem</b> Haus. · <b>Ohne Nomen:</b> Er geht <b>raus</b>.<br><b>hin</b> = weg von mir (gehen) · <b>her</b> = zu mir (kommen)</div>
+
+  <h2>Alle Richtungen</h2>
+  <table>
+    <tr><th></th><th>weg von mir</th><th>zu mir</th><th>im Gespräch</th><th>Wo?</th><th>Woher?</th></tr>
+    <tr class="c1"><td class="z">nach innen</td><td><b>hinein</b></td><td><b>herein</b></td><td>rein</td><td>drinnen, drin</td><td>von drinnen</td></tr>
+    <tr class="c2"><td class="z">nach außen</td><td><b>hinaus</b></td><td><b>heraus</b></td><td>raus</td><td>draußen</td><td>von draußen</td></tr>
+    <tr class="c3"><td class="z">nach oben</td><td><b>hinauf</b></td><td><b>herauf</b></td><td>rauf, hoch</td><td>oben</td><td>von oben</td></tr>
+    <tr class="c4"><td class="z">nach unten</td><td><b>hinunter</b></td><td><b>herunter</b></td><td>runter</td><td>unten</td><td>von unten</td></tr>
+    <tr class="c5"><td class="z">auf die andere Seite</td><td><b>hinüber</b></td><td><b>herüber</b></td><td>rüber</td><td>drüben</td><td>von drüben</td></tr>
+  </table>
+  <p class="ex">Statt hinein, hinaus, hinauf … geht auch: nach drinnen, nach draußen, nach oben, nach unten.</p>
+
+  <h2>Fragen und Ortswörter</h2>
+  <table>
+    <tr><th>Wo?</th><th>Wohin?</th><th>Woher?</th></tr>
+    <tr class="c6"><td>Wo bist du?</td><td>Wo gehst du <b>hin</b>? = Wohin gehst du?</td><td>Wo kommst du <b>her</b>? = Woher kommst du?</td></tr>
+    <tr class="c6"><td>hier, dort</td><td>hier<b>her</b>, dort<b>hin</b></td><td>von hier, von dort</td></tr>
+    <tr class="c6"><td>irgendwo, nirgends, überall</td><td>irgendwo<b>hin</b>, nirgendwo<b>hin</b>, überall<b>hin</b></td><td>irgendwo<b>her</b>, überall<b>her</b></td></tr>
+  </table>
+
+  <h2>Feste Verben (niemand bewegt sich)</h2>
+  <p class="ex"><b>heraus</b>finden · <b>her</b>stellen · <b>herunter</b>laden · <b>hin</b>weisen auf · <b>hinzu</b>fügen · <b>hin</b>fallen (= auf den Boden) · sich <b>hin</b>setzen, sich <b>hin</b>legen</p>
+  <p class="ex">hin und her = in beide Richtungen · hin und wieder = manchmal · Hin- und Rückfahrt</p>
+
+  <div class="warn"><b>Drei typische Fehler:</b> „Komm in!“ → Komm <b>rein</b>! · „Ich bin raus“ (Ort) → Ich bin <b>draußen</b> · „Stell es dort“ → Stell es <b>dorthin</b></div>
+
+  <footer>
+    Üben: <a href="../lessons/0011-hin-und-her.html">Lektion 11</a> ·
+    <a href="0010-woher-aus-von-cheatsheet.html">Spickzettel Woher: aus &amp; von</a><br>
+    Quellen:
+    <a href="https://www.dwds.de/wb/herein">DWDS — herein</a> ·
+    <a href="https://quillbot.com/de/blog/adverbien/lokaladverbien/">QuillBot — Lokaladverbien</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

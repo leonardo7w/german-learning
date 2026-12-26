@@ -9,10 +9,7 @@
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
-  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--on,#fff);font-weight:800;font-size:1.12rem;padding:14px;cursor:pointer;}
-  .go small{display:block;font-weight:600;font-size:.86rem;opacity:.92;}
   .path{list-style:none;margin:18px 0 0;padding:0;}
-  .path h2,h2.sub{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 8px;}
   .topic{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--field,#fff);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;cursor:pointer;}
   .topic:hover{border-color:var(--accent);} .topic.next{border-color:var(--warm);}
   .topic .nr{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--off,#e9ecf5);font-weight:800;font-size:.92rem;}
@@ -21,10 +18,7 @@
   .topic .meta em{font-style:normal;font-weight:700;color:var(--warm);}
   .topic .track{display:block;height:6px;background:var(--off,#e9ecf5);border-radius:4px;margin-top:4px;overflow:hidden;} .topic .track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--das));}
   .stars{flex:none;letter-spacing:1px;font-size:.95rem;color:var(--tip-ink,#8a5a00);}
-  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;}
-  .bar2 .skip{min-height:40px;}
-  .dots{display:flex;gap:4px;margin:2px 0 14px;} .dots i{flex:1;max-width:44px;height:20px;border-radius:5px;background:var(--off,#e9ecf5);font-style:normal;font-size:.8rem;font-weight:800;line-height:20px;text-align:center;color:var(--on,#fff);}
-  .dots .ok{background:var(--good)} .dots .no{background:var(--bad)} .dots .odd{background:var(--tip-ink,#8a5a00)} .dots .now{box-shadow:inset 0 0 0 2px var(--accent);}
+  .dots .odd{background:var(--tip-ink,#8a5a00)}
   .line,.pool{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;align-items:center;}
   .line{border:1.5px dashed var(--edge,#cfd5e6);border-radius:12px;padding:10px;}
   .pool{margin-top:14px;justify-content:center;}
@@ -53,9 +47,9 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/satzbau.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/satzbau.js?v=14"></script>
 <script>
 (()=>{
 'use strict';
@@ -65,7 +59,7 @@ const ALL=topics.flatMap(t=>t.items), P=DG.progress('satzbau');
 const {panel,$}=DG.page({title:'Satzbau 🧱',tag:'Wortstellung',
   subtitle:'Bring die Teile in die richtige Reihenfolge. Achte auf die <b>Satzklammer</b>: Sie zeigt dir, wo die Verben stehen.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="konnektoren.html">Konnektoren →</a></nav>'+
-    '<footer>Bereitet die Lektion zu Nebensätzen und Wortstellung vor. Regeln zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
+    '<footer>Zu <a href="../lessons/0017-satzmitte.html">Lektion 17</a> und <a href="../lessons/0050-betonung-und-wortstellung.html">Lektion 50</a>. Regeln zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
 store(KEY+':n',ALL.length);
 
 let best=load(KEY+':best',{}); if(!best||typeof best!=='object') best={}; best.stars=best.stars||{};
@@ -109,9 +103,15 @@ function status(){
   DG.status('satzbau',!seen?'':(safe?safe+' von '+ALL.length+' Sätzen sicher':seen+' von '+ALL.length+' Sätzen geübt')+(best.points?' · Rekord '+best.points:''),seen?Math.round(pct(ALL)):null);
 }
 // Due sentences first (weakest on top), then new ones along the path, then the weakest of the rest.
+// With stars in three topics, the new ones come from the next three topics in turn instead of ten of the same kind.
 function pick(items){
+  let fresh=items.filter(it=>!P.seen(it.id));
+  if(items===ALL&&topics.filter(t=>best.stars[t.id]).length>=3){
+    const next=topics.map(t=>t.items.filter(it=>!P.seen(it.id))).filter(l=>l.length).slice(0,3);
+    fresh=next.flatMap(l=>l.map((it,i)=>[i,it])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  }
   const low=(a,b)=>box(a)-box(b), due=shuffle(items.filter(it=>P.isDue(it.id))).sort(low);
-  return due.concat(items.filter(it=>!P.seen(it.id)),shuffle(items.filter(it=>P.seen(it.id)&&!P.isDue(it.id))).sort(low)).slice(0,SIZE);
+  return due.concat(fresh,shuffle(items.filter(it=>P.seen(it.id)&&!P.isDue(it.id))).sort(low)).slice(0,SIZE);
 }
 
 // ---- start screen ----

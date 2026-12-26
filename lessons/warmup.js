@@ -367,7 +367,7 @@ window.Aufwaermen=(...names)=>{
   };
   const finish=()=>{
     const e=add(card,'div','wu-end'),ok=log.reduce((s,x)=>s+x[1],0),all=log.reduce((s,x)=>s+x[2],0),p=all?ok/all:0;
-    add(e,'p','',p>=.8?'<b>Aufgewärmt!</b> Die Fälle sitzen heute. Weiter geht’s mit der Lektion.':p>=.5?'<b>Aufgewärmt!</b> Lies die roten Erklärungen beim nächsten Mal langsam, dann wird es sicherer.':'<b>Die Fälle wackeln heute noch.</b> Nimm dir später fünf Minuten für die <a href="0005-mixed-review-cases-endings.html">Gemischte Wiederholung</a>.');
+    add(e,'p','',p>=.8?'<b>Aufgewärmt!</b> Die Fälle sitzen heute. Weiter geht’s mit der Lektion.':p>=.5?'<b>Aufgewärmt!</b> Lies die roten Erklärungen beim nächsten Mal langsam, dann wird es sicherer.':'<b>Die Fälle wackeln heute noch.</b> Nimm dir später fünf Minuten für die <a href="../games/training.html?z=1">Zwischenstopp Teil 1</a>.');
     const b=add(e,'button','wu-go soft','Noch eine Runde');
     b.onclick=()=>{e.remove();const f=shuffle(Object.keys(PLAY).filter(x=>!played.includes(x)))[0]||shuffle(Object.keys(PLAY))[0];names=[f];round(f,0);};
   };

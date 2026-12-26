@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   [hidden]{display:none!important;}
-  .tabs.two{grid-template-columns:1fr 1fr;} .tabs.two button{min-height:44px;} .tabs.two small{font-weight:600;opacity:.85;}
+  .tabs.two{grid-template-columns:1fr 1fr;} .tabs.two button{min-height:44px;} .tabs.two small{font-size:.8rem;font-weight:600;opacity:.85;}
   .board{--t:clamp(38px,min(13vw,5.6vh),54px);display:grid;gap:5px;justify-content:center;outline:none;}
   .line{display:grid;grid-auto-flow:column;grid-auto-columns:var(--t);gap:5px;}
   .t{position:relative;display:grid;place-items:center;width:var(--t);height:var(--t);border:2px solid var(--edge,#d4d9e6);border-radius:9px;
@@ -63,13 +63,13 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/gender.js?v=13"></script>
-<script src="data/verbs.js?v=13"></script>
-<script src="data/perfekt.js?v=13"></script>
-<script src="data/adjektive.js?v=13"></script>
-<script src="data/woertle.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/gender.js?v=14"></script>
+<script src="data/verbs.js?v=14"></script>
+<script src="data/perfekt.js?v=14"></script>
+<script src="data/adjektive.js?v=14"></script>
+<script src="data/woertle.js?v=14"></script>
 <script>
 const {esc,day,load,store}=DG, KEY='deutschgame:woertle:', TRIES=6;
 

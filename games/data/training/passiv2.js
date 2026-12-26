@@ -1,4 +1,4 @@
-/* Practice for lesson 35. Exercise types and rules: see training.js. */
+/* Practice for lesson 34. Exercise types and rules: see training.js. */
 TRAINING('passiv2',{levels:[[
   [1,'w','„Das muss geprüft werden.“ Das heißt: ___',['Jemand muss das prüfen.','Jemand hat das geprüft.','Das prüft man nie.'],'Modalverb + Partizip + werden.'],
   [2,'w','Das Problem ___ lösen. (= Man kann es lösen.)',['lässt sich','lässt','wird'],'sich lassen + Infinitiv = kann … werden.'],

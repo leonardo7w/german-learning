@@ -17,7 +17,6 @@
   .goals li::before{content:'○';color:var(--muted);font-weight:800;} .goals li.ok::before{content:'★';color:var(--tip-ink,#b07c00);}
   .goals li.ok{font-weight:700;} .goals small{color:var(--muted);font-weight:400;}
   .hub{text-align:center;} .hub .date{font-size:1.35rem;font-weight:800;line-height:1.3;}
-  .go{display:block;width:100%;font-weight:800;font-size:1.15rem;cursor:pointer;border:0;border-radius:12px;padding:15px;background:var(--accent);color:var(--on,#fff);}
   .tiles{display:flex;gap:8px;margin:12px 0;}
   .tiles div{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.3;}
   .tiles b{display:block;font-size:1.4rem;color:var(--ink);line-height:1.25;}
@@ -53,19 +52,19 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/answers.js?v=13"></script>
-<script src="data/gender.js?v=13"></script>
-<script src="data/verbs.js?v=13"></script>
-<script src="data/verb-prepositions.js?v=13"></script>
-<script src="data/perfekt.js?v=13"></script>
-<script src="data/adjektive.js?v=13"></script>
-<script src="data/konnektoren.js?v=13"></script>
-<script src="data/redemittel.js?v=13"></script>
-<script src="data/schweiz.js?v=13"></script>
-<script src="data/endungen.js?v=13"></script>
-<script src="data/challenge.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/answers.js?v=14"></script>
+<script src="data/gender.js?v=14"></script>
+<script src="data/verbs.js?v=14"></script>
+<script src="data/verb-prepositions.js?v=14"></script>
+<script src="data/perfekt.js?v=14"></script>
+<script src="data/adjektive.js?v=14"></script>
+<script src="data/konnektoren.js?v=14"></script>
+<script src="data/redemittel.js?v=14"></script>
+<script src="data/schweiz.js?v=14"></script>
+<script src="data/endungen.js?v=14"></script>
+<script src="data/challenge.js?v=14"></script>
 <script>
 /* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
    Storage (deutschgame:challenge:…):
@@ -74,82 +73,33 @@
      run   the challenge in progress {d, t, ms, i, q, rev, h}, see start()
    One exercise is stored as [format, deck, card id, flag]. Formats:
      q quiz (flag 1 = English → German) · t typing · r „Richtig oder falsch?“ (flag 1 = true statement) · m four pairs (id = list) */
-const C=DG.challenge, KEY='deutschgame:challenge:', N=20, LIMIT=5*60e3, MILES=[7,14,30,60,100], GAP='<span class="gap">&nbsp;</span>';
+const KEY='deutschgame:challenge:', N=20, LIMIT=5*60e3, MILES=[7,14,30,60,100], GAP='<span class="gap">&nbsp;</span>';
 const PAGE={gender:'gender.html',verbs:'verbs.html',verbprep:'verb-prepositions.html',perfekt:'perfekt.html',adjektive:'adjektive.html',
   konnektoren:'konnektoren.html',redemittel:'redemittel.html',schweiz:'schweiz.html',endungen:'endungen.html'};
 const DECKS=Object.keys(PAGE).filter(d=>DG.decks[d]);
-const EN='Was heißt das auf Englisch?', DE='Was heißt das auf Deutsch?', WORT='Schreib das deutsche Wort', OKAY='Stimmt die Übersetzung?', LUECKE='Was passt in die Lücke?';
-const TASK={   // q, e = quiz English → German, t, r (no r: a „wrong“ sentence could still be correct German)
-  gender:{q:'Der, die oder das?',t:'Schreib den Plural',r:'Stimmt der Artikel?'},
-  verbs:{q:EN,e:DE,t:WORT,r:OKAY}, adjektive:{q:EN,e:DE,t:WORT,r:OKAY},
-  schweiz:{q:EN,e:'Wie heißt das in der Schweiz?',t:'Schreib das Schweizer Wort',r:OKAY},
-  verbprep:{q:'Welche Präposition, welcher Fall?',t:'Schreib die Präposition',r:'Stimmen Präposition und Fall?'},
-  perfekt:{q:'Perfekt mit „haben“ oder „sein“?',t:'Schreib das Partizip II'},
-  konnektoren:{q:LUECKE,t:'Schreib den Konnektor',r:'Ist dieser Satz richtig?'},
-  redemittel:{q:LUECKE,t:'Schreib das fehlende Wort'},
-  endungen:{q:LUECKE,t:'Schreib die richtige Form',r:'Stimmen die Endungen?'}
-};
+// Decks with „Richtig oder falsch?“ and the question. The others don't have it: a „wrong“ sentence could still be correct German.
+const TRUE={gender:'Stimmt der Artikel?',verbs:'Stimmt die Übersetzung?',adjektive:'Stimmt die Übersetzung?',schweiz:'Stimmt die Übersetzung?',
+  verbprep:'Stimmen Präposition und Fall?',konnektoren:'Ist dieser Satz richtig?',endungen:'Stimmen die Endungen?'};
 const INDEX={}; DECKS.forEach(d=>INDEX[d]=new Map(DG.decks[d].items.map(it=>[it.id,it])));
 const item=(d,id)=>INDEX[d]&&INDEX[d].get(id), any=a=>a[Math.random()*a.length|0], en=s=>'<span lang="en">'+s+'</span>';
-const bare=s=>s.replace(/^(der|die|das|sich) /i,''), shape=s=>bare(s)[0].toLowerCase()+bare(s).length;
-const byText=(deck,t)=>deck.items.find(y=>y.a===t||y.q===t);
-const near=(d,a,b)=>(C.near[d]||[]).some(l=>l.includes(a)&&l.includes(b));
-const listed=(table,d,id)=>(C[table][d]||{})[id]||[];
+const bare=s=>s.replace(/^(der|die|das|sich) /i,'');
 
 // ---- one exercise ----
-function reallyWrong(f,d,it,t){
-  if(DG.decks[d].kind==='meaning'){ const y=byText(DG.decks[d],t); return !y||!near(d,it.id,y.id); }
-  return !((d==='verbprep'||f==='r')&&listed('no',d,it.id).includes(t));
-}
 // Card + format → {task, prompt, sub, opts | pairs | type, row, explain, say, why(option)}
 function exercise([f,d,id,flag]){
   const deck=DG.decks[d];
   if(f==='m') return {task:'Finde die vier Paare',pairs:id.map(i=>item(d,i))};
-  const it=item(d,id), kind=deck.kind; let x, bad=null;
-  // DG.ask picks new wrong answers each time; take a set without near-synonyms.
-  for(let i=0;i<60&&!(bad&&!bad.length);i++){
-    const y=DG.ask(deck,it,{dir:f==='q'&&flag?'en':''}), b=y.quiz.opts.filter(o=>!o.ok&&!reallyWrong(f,d,it,o.t));
-    if(!bad||b.length<bad.length){ x=y; bad=b; }
-  }
-  const z=x.quiz, opts=z.opts.filter(o=>!bad.includes(o)), T=TASK[d];
-  const sub=kind==='gender'?en(it.en):z.sub||'';
-  const e={task:f==='q'&&flag?T.e:T[f],explain:x.explain,rule:x.explain,say:x.say,why:()=>''};
-  if(f==='t') return Object.assign(e,{prompt:x.type.prompt,sub:x.type.sub||'',type:x.type,judge:v=>judge(d,it,x.type,v)});
-  if(f==='q') return Object.assign(e,{prompt:z.prompt,sub,opts,row:z.row,why:o=>why(d,it,o.t)});
-  let t=flag?opts.find(o=>o.ok).t:any(opts.filter(o=>!o.ok)).t;
-  const trap=(it.sub||'').match(/nicht „([^“]+)“/);
-  if(!flag&&trap&&(it.group==='Falsche Freunde'||/falscher Freund/.test(it.sub))&&!C.notFalse.includes(id)) t=(d==='verbs'?'to ':'')+trap[1];
+  const it=item(d,id), kind=deck.kind, back=f==='t'||(f==='q'&&flag), x=DG.ask(deck,it,{dir:!back?'':d==='schweiz'?deck.cue.dir:'en'}), z=x.quiz;
+  const e={explain:x.explain,rule:x.explain,say:x.say,why:()=>''};
+  if(f==='t') return Object.assign(e,{task:x.type.what,prompt:x.type.prompt,sub:x.type.sub||'',type:x.type});
+  if(f==='q') return Object.assign(e,{task:z.what,prompt:z.prompt,sub:kind==='gender'?en(it.en):z.sub||'',opts:z.opts,row:z.row,why:o=>x.why?x.why(o.t):''});
+  // In the gap of a connector some wrong answers sound odd, but are not clearly wrong (list „no“ in data/answers.js).
+  const odd=kind==='konn'&&DG.answers.no.konnektoren[id]||[];
+  const t=flag?z.opts.find(o=>o.ok).t:DG.trap(deck,it)||any(z.opts.filter(o=>!o.ok&&!odd.includes(o.t))).t;
   const prompt=kind==='gender'?'<span class="art '+t+'">'+t+'</span> '+it.q:kind==='meaning'?it.q+' = '+en(t):
     kind==='prep'?it.v+' <b>'+t+'</b>':z.prompt.replace(GAP,'<b>'+t+'</b>');
-  return Object.assign(e,{prompt,sub:kind==='meaning'?'':sub,row:true,opts:[{t:'Richtig',ok:!!flag},{t:'Falsch',ok:!flag}],
+  return Object.assign(e,{task:TRUE[d],prompt,sub:kind==='gender'?en(it.en):kind==='meaning'?'':z.sub||'',row:true,opts:[{t:'Richtig',ok:!!flag},{t:'Falsch',ok:!flag}],
     explain:(flag?'So ist es richtig: ':'Da war ein Fehler drin. Richtig ist: ')+x.explain});
-}
-// Extra line for a wrong choice: what the chosen answer would have been, or the rule behind the card.
-function why(d,it,t){
-  const kind=DG.decks[d].kind;
-  if(kind==='meaning'){ const y=byText(DG.decks[d],t); return y?'„'+(y.q===t?t+'“ heißt '+en(y.a):en(t)+'“ heißt <b>'+y.q+'</b>')+'.':''; }
-  if(kind==='prep') return t.split(' ')[0]===it.p?'Die Präposition stimmt, aber nicht der Fall. Er ist hier fest: '+it.a+'.':'Dieses Verb hat eine feste Präposition.';
-  if(kind==='aux') return it.a==='haben'?'Grundregel: „sein“ nur bei Ortswechsel oder Zustandsänderung ohne Akkusativobjekt, sonst „haben“.':
-    /Bewegung/.test(it.group)?'Bewegung von A nach B, ohne Akkusativobjekt → „sein“.':'Etwas verändert sich oder geschieht → „sein“ (auch: sein, bleiben).';
-  return '';
-}
-const NEAR='Ganz nah dran! Gesucht ist aber ein anderes Wort. Schau auf den Tipp.';
-// → 'ok', 'no', or a sentence: the answer is not what we want, but not a mistake either – free second try.
-function judge(d,it,type,input){
-  const v=DG.norm(input), is=a=>DG.norm(a)===v, deck=DG.decks[d];
-  if(type.accept.concat(listed('same',d,it.id)).some(is)) return 'ok';
-  if(deck.kind==='prep') return (it.no||[]).concat(listed('no',d,it.id)).some(s=>is(s.split(' ')[0])&&s.endsWith(it.a.slice(0,3)))?
-    'Das geht auch. Gesucht ist hier aber eine andere Präposition.':'no';
-  const alt=listed('alt',d,it.id).find(is);
-  if(alt) return shape(alt)===shape(type.accept[0])?'ok':NEAR;   // the hint on screen can't rule it out
-  if(type.other&&type.other(v)) return NEAR;
-  if(deck.kind==='meaning'){
-    if(deck.items.some(y=>y!==it&&[y.q,bare(y.q)].some(is)&&near(d,it.id,y.id))) return NEAR;
-    if(/^(der|die|das) /i.test(input.trim())&&DG.norm(bare(input.trim()))===DG.norm(bare(it.q))) return 'Das Wort stimmt, der Artikel noch nicht. Probier es noch einmal.';
-    const elsewhere=(it.sub||'').match(/^(?:D|heute meist): ([^·]+)/);
-    if(elsewhere&&elsewhere[1].split(',').some(w=>is(w)||is(bare(w.trim())))) return 'So kann man es auch sagen. Gesucht ist hier das Schweizer Wort.';
-  }
-  return 'no';
 }
 const help=a=>bare(a).split(' ').map(w=>[...w].map((c,i)=>i%2?'_':c).join(' ')).join('   ');
 
@@ -214,27 +164,24 @@ function goals(date){
 // ---- today's mix: weak cards, then due ones, then new ones, then the rest from the lowest box up ----
 function plan(todo){
   const cards=DECKS.flatMap(d=>{
-    const deck=DG.decks[d], P=DG.progress(d), split=DG.cid(deck,deck.items[0],true)!==deck.items[0].id;   // typing has its own progress track
-    return deck.items.flatMap(it=>(split?[false,true]:[false]).filter(w=>w?DG.canType(deck,it):!it.noquiz).map(w=>{
-      const cid=DG.cid(deck,it,w), box=P.seen(cid)?P.box(cid):0, hard=d==='endungen'&&(it.c===3||it.pat==='stark');
-      return {d,id:it.id,w,box,rank:P.weak(cid)?0:P.isDue(cid)?1:box?2+box:hard?2.5:2,r:Math.random()};
-    }));
+    const P=DG.progress(d);
+    return DG.tasks(DG.decks[d]).filter(t=>!t.typing||!t.it.extra||P.seen(t.cid)).map(({it,cid,typing})=>{
+      const box=P.seen(cid)?P.box(cid):0, hard=d==='endungen'&&(it.c===3||it.pat==='stark');
+      return {d,id:it.id,w:typing,box,rank:P.weak(cid)?0:P.isDue(cid)?1:box?2+box:hard?2.5:2,r:Math.random()};
+    });
   });
   const used=new Set(), count={}, out=[], cap=Math.max(4,Math.ceil(N/DECKS.length)+1), key=c=>c.d+'/'+c.id; let typed=0;
   const add=(c,f)=>{ used.add(key(c)); count[c.d]=(count[c.d]||0)+1; if(c.w) typed++; out.push(Object.assign({f},c)); };
   const free=c=>!used.has(key(c))&&(count[c.d]||0)<cap&&!(c.w&&typed>=4);
   const best=list=>list.reduce((a,b)=>!a||(b.rank-a.rank||(count[b.d]||0)-(count[a.d]||0)||b.r-a.r)<0?b:a,null);
 
-  // Four pairs. The quiz options of DG.ask never share a meaning, so they make a safe set.
+  // Four pairs of one deck
   let set=null;
   DECKS.filter(d=>DG.decks[d].kind==='meaning').forEach(d=>{
     const deck=DG.decks[d], rank=new Map(cards.filter(c=>c.d===d).map(c=>[c.id,c.rank])), luck=Math.random();
     cards.filter(c=>c.d===d).sort((a,b)=>a.rank-b.rank||a.r-b.r).slice(0,8).forEach(c=>{
-      for(let k=0;k<5;k++){
-        const ids=[c.id].concat(DG.ask(deck,item(d,c.id)).quiz.opts.filter(o=>!o.ok).map(o=>byText(deck,o.t).id));
-        if(new Set(ids).size<4||ids.some((a,i)=>ids.some((b,j)=>i<j&&near(d,a,b)))) continue;
-        const cost=ids.reduce((s,i)=>s+rank.get(i),luck); if(!set||cost<set.cost) set={cost,d,ids:DG.shuffle(ids)};
-      }
+      const ids=[c.id].concat(DG.rivals(deck,item(d,c.id),3).map(x=>x.id)); if(ids.length<4) return;
+      const cost=ids.reduce((s,i)=>s+rank.get(i),luck); if(!set||cost<set.cost) set={cost,d,ids:DG.shuffle(ids)};
     });
   });
   if(set){ set.ids.forEach(id=>used.add(set.d+'/'+id)); count[set.d]=1; out.push({f:'m',d:set.d,id:set.ids}); }
@@ -248,10 +195,10 @@ function plan(todo){
     const c=out.filter(c=>!c.f&&ok(c)).sort((a,b)=>score(a)+same(a)-score(b)-same(b)||a.r-b.r)[0]; if(!c) return; c.f=f;
   }};
   out.forEach(c=>{ if(c.w) c.f='t'; });
-  take(4-typed,'t',c=>DG.canType(DG.decks[c.d],item(c.d,c.id)),c=>c.box>1?0:!c.box&&/verbprep|konnektoren/.test(c.d)?.5:c.box?3:4);
-  take(3,'r',c=>TASK[c.d].r&&!(c.d==='konnektoren'&&c.id==='sondern'),()=>0);
+  take(4-typed,'t',c=>DG.cid(DG.decks[c.d],item(c.d,c.id),true)===c.id,c=>c.box>1?0:!c.box&&/verbprep|konnektoren/.test(c.d)?.5:c.box?3:4);
+  take(3,'r',c=>TRUE[c.d]&&!(c.d==='konnektoren'&&c.id==='sondern'),()=>0);
   const truth=DG.shuffle([1,0,any([0,1])]);
-  out.forEach(c=>{ if(!c.f) c.f='q'; c.flag=c.f==='r'?truth.pop():c.f==='q'&&TASK[c.d].e&&(c.box>2||(c.box===2&&any([0,1])))?1:0; });
+  out.forEach(c=>{ if(!c.f) c.f='q'; c.flag=c.f==='r'?truth.pop():c.f==='q'&&DG.decks[c.d].kind==='meaning'&&(c.box>2||(c.box===2&&any([0,1])))?1:0; });
 
   // Order: never the same deck twice in a row, a quiz to warm up, special formats apart, the pairs in the middle.
   const cost=a=>a.reduce((s,c,i)=>s+(i&&a[i-1].d===c.d?100:0)+(i&&c.f!=='q'&&a[i-1].f===c.f?5:0)+(c.f==='m'&&(i<6||i>13)?5:0),a[0].f!=='q'?20:a[0].rank===0?3:0);
@@ -268,7 +215,7 @@ function plan(todo){
    h = answers so far [f,deck,id,result,isRematch]; result: 0 wrong, 1 right, 2 right with help, 3 wrong with help;
    for pairs the list of missed ids. Points, combo and goals are always derived from h. */
 let run=null;
-const known=e=>Array.isArray(e)&&DECKS.includes(e[1])&&['q','t','r','m'].includes(e[0])&&(e[0]==='m'?Array.isArray(e[2])&&e[2].length===4&&e[2].every(i=>item(e[1],i)):!!item(e[1],e[2])&&!!TASK[e[1]][e[0]]);
+const known=e=>Array.isArray(e)&&DECKS.includes(e[1])&&['q','t','r','m'].includes(e[0])&&(e[0]==='m'?Array.isArray(e[2])&&e[2].length===4&&e[2].every(i=>item(e[1],i)):!!item(e[1],e[2])&&(e[0]!=='r'||!!TRUE[e[1]]));
 function loadRun(){
   const r=DG.load(KEY+'run',run), lists=isObj(r)&&[r.q,r.rev,r.h].every(Array.isArray);
   run=lists&&isDay(r.d)&&[r.t,r.ms,r.i].every(isNum)&&r.q.length&&(r.h.length||r.ms<LIMIT)&&r.i<=r.q.length&&r.q.concat(r.rev,r.h).every(known)&&
@@ -439,7 +386,7 @@ function typing(cur,x){
   const end=(res,html)=>{ if(input.disabled||calm()) return; input.disabled=true; $('form').lastChild.disabled=true; $('play').lastChild.remove(); done(cur,x,res,html,html?DG.esc(input.value):''); };
   $('form').onsubmit=e=>{
     e.preventDefault(); if(!DG.norm(input.value)||input.disabled) return;
-    const r=x.judge(input.value);
+    const r=DG.judge(x.type,input.value);
     if(r==='ok') return end(helped?2:1,'');
     if(r!=='no'){ say(r); input.select(); return; }
     end(helped?3:0,'Deine Antwort: <s>'+DG.esc(input.value)+'</s>');

@@ -5,17 +5,15 @@
    deutsch:lektion:<slug> = {v:1, n questions, lauf run number, von, zu first and last answer, s active seconds,
      a:{question id:{k 1 right 0 wrong, z when, p part, t question, a answer}}   answers of the current run
      alt:[[von,zu,right,answered,n,s],…]                                          finished or restarted runs
-     um:{schwer,klar,lang,text,zu}                                                rating
-     drill:1}                                                                     lesson with random rounds: not restored, every round goes to alt
+     um:{schwer,klar,lang,text,zu}}                                               rating
    The question id is a hash of the prompt without punctuation. If a prompt was corrected, the most similar one is used, see zuordnen(). */
 (()=>{
 'use strict';
 const S=window.STAND; if(!S||!S.geht()) return;
 const slug=decodeURIComponent(location.pathname).split('/').pop().replace(/^\d{4}-|\.html$/g,''), KEY=S.LEKTION+slug, Q='lektion:'+slug;
-const drill=!!document.getElementById('newRound');
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const lies=()=>{ const v=S.lies(KEY); if(v){ if(!obj(v.a)) v.a={}; Object.keys(v.a).forEach(i=>{ if(!obj(v.a[i])) delete v.a[i]; }); if(!Array.isArray(v.alt)) delete v.alt; if(!obj(v.um)) delete v.um; } return v; };
-const aender=fn=>{ const v=lies()||{v:1,n:0,lauf:1,von:'',zu:'',s:0,a:{}}; if(drill) v.drill=1; fn(v); const ok=S.schreib(KEY,v); if(!ok) voll(); return v; };
+const aender=fn=>{ const v=lies()||{v:1,n:0,lauf:1,von:'',zu:'',s:0,a:{}}; fn(v); const ok=S.schreib(KEY,v); if(!ok) voll(); return v; };
 const el=(tag,cls,text)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; if(tag==='button') e.type='button'; return e; };
 
 // ---- questions ----
@@ -40,13 +38,11 @@ function pruefe(e){
   const a=inp?(keine?'':inp.value.trim()):S.klar((ok?optionen(b).find(x=>x.classList.contains('correct')):b.querySelector('.opt.wrong')||wahl||b).innerHTML), r=inp&&!ok?S.klar((b.querySelector('.fb b')||b).innerHTML):i.r;
   zeit(); const n=bloecke().length, wann=S.jetzt();
   aender(v=>{ v.n=n; v.zu=wann; v.von=v.von||wann; v.s=(+v.s||0)+Math.round(sek); sek=0;
-    const x=v.a[i.id]={k:ok?1:0,z:wann,p:i.p,t:i.t}; if(!ok||inp) x.a=a;
-    if(drill&&bloecke().every(fertig)){ const l=bloecke(); v.alt=(v.alt||[]).concat([[v.von,wann,l.filter(gut).length,l.length,l.length,v.s]]).slice(-30); v.a={}; v.von=''; v.s=0; } });
+    const x=v.a[i.id]={k:ok?1:0,z:wann,p:i.p,t:i.t}; if(!ok||inp) x.a=a; });
   S.log({q:Q,id:i.id,ok,sub:i.p,t:S.flucht(i.t),a:S.flucht(a),r:S.flucht(r)});
   ende=bloecke().every(fertig); zeige();
 }
 ['click','submit'].forEach(t=>document.addEventListener(t,pruefe));
-document.addEventListener('click',lerne,true);   // new rounds of the drill
 
 // ---- time: only while something happens, a pause counts at most 90 seconds ----
 let sek=0, zuletzt=Date.now();
@@ -65,7 +61,7 @@ function zuordnen(v){
   return {paare,umzug};
 }
 function zurueck(){
-  if(drill) return; const v=lies(); if(!v) return; const {paare,umzug}=zuordnen(v); let anders=umzug.length>0; spielt=true;
+  const v=lies(); if(!v) return; const {paare,umzug}=zuordnen(v); let anders=umzug.length>0; spielt=true;
   try{ paare.forEach(([id,b])=>{ const x=v.a[id], f=b.querySelector('form.gap');
     if(f){ if(x.a){ f.querySelector('input').value=x.a; f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})); } else f.querySelector('.dunno').click(); }
     else{ const o=optionen(b), y=x.k?o.find(y=>y.dataset.c||y.dataset.correct):o.find(y=>S.klar(y.innerHTML)===x.a); if(y) y.click(); }
@@ -114,7 +110,7 @@ function bauen(){
     if(f.length){
       da.append(el('div','',offen.length?'Willkommen zurück! '+f.length+' von '+l.length+' Fragen hast du schon beantwortet.':'Diese Lektion hast du schon gemacht: '+f.filter(gut).length+' von '+l.length+' richtig.'));
       if(offen.length) da.append(knopf('Weiter zur nächsten Frage',()=>hin(offen.find(b=>!fertig(b))||offen[0]))); da.append(knopf('Von vorn anfangen',vonVorn));
-    }else if(Array.isArray(x)) da.append(el('div','',(drill?'Deine letzte Runde: ':'Beim letzten Mal: ')+(+x[2]||0)+' von '+(+x[3]||0)+' richtig'+(S.datum(x[1])?', am '+S.datum(x[1]):'')+'.'));
+    }else if(Array.isArray(x)) da.append(el('div','','Beim letzten Mal: '+(+x[2]||0)+' von '+(+x[3]||0)+' richtig'+(S.datum(x[1])?', am '+S.datum(x[1]):'')+'.'));
     if(da.firstChild) lead.after(da);
   }
   // at the end: result and rating

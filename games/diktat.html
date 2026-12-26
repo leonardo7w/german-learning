@@ -10,13 +10,16 @@
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   body.run #app{padding-top:10px;} body.run .eyebrow,body.run h1,body.run .lead,body.run #app>footer{display:none;}
-  h2{font-size:1.1rem;margin:20px 0 2px;} h2:first-of-type{margin-top:16px;} .panel p{margin:4px 0 10px;}
+  .panel p{margin:4px 0 10px;}
   .kats{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;}
   .kats button{display:flex;align-items:center;gap:8px;min-height:54px;padding:6px 10px;text-align:left;cursor:pointer;border:1.5px solid var(--line);
     background:var(--field,#fff);border-radius:10px;font-weight:700;font-size:.9rem;line-height:1.25;}
   .kats button:hover{border-color:var(--accent);} .kats small{display:block;font-weight:600;color:var(--muted);font-size:.8rem;}
-  .kats .mix{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:var(--on,#fff);} .kats .mix small{color:var(--on,#dce8f8);}
-  .stats .today button{min-height:40px;padding:0 4px;} .wide{width:100%;min-height:46px;cursor:pointer;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);font-weight:700;padding:10px;}
+  .go{margin-top:14px;text-align:left;padding:11px 16px;} .go:disabled{opacity:.5;} .kats{padding-top:2px;}
+  .stats{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.9rem;}
+  .stats .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;}
+  .stats .barwrap{flex:1;min-width:110px;height:9px;background:var(--off,#e9ecf5);border-radius:6px;overflow:hidden;} .stats .bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--das));}
+  .stats .today{color:var(--muted);font-size:.84rem;margin-top:2px;} .stats button{border:0;background:none;padding:0 4px;min-height:40px;cursor:pointer;color:var(--muted);font-size:.82rem;} .stats button:hover{color:var(--ink);text-decoration:underline;}
   .panel .controls{margin-bottom:8px;} .panel .controls label{flex-basis:120px;}
   .box{border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:.92rem;margin-top:12px;} .box[open]{padding-bottom:12px;}
   .box summary{cursor:pointer;padding:10px 0;font-weight:700;} .box .say,.note .say{min-height:40px;margin:8px 6px 0 0;}
@@ -29,8 +32,8 @@
   .play.on{animation:puls 1.1s ease-in-out infinite;} @keyframes puls{50%{box-shadow:0 0 0 10px rgba(31,95,176,.16);}}
   .ear .say{min-height:40px;margin:0;padding:4px 16px;} .ear .small{min-height:1.5em;margin-top:4px;}
   .flash{margin-top:12px;padding:12px;border:2px solid var(--accent);border-radius:10px;font-weight:700;font-size:1.1rem;overflow-wrap:anywhere;hyphens:auto;}
-  .frage{display:block;font-weight:700;margin:12px 0 6px;} .typed input{font-size:1.2rem;min-height:48px;} .typed button{min-height:48px;}
-  .typed.block{flex-direction:column;} .typed textarea{font:inherit;font-size:1.1rem;font-weight:600;color:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--edge,#cfd5e6);border-radius:10px;resize:vertical;}
+  .frage{display:block;font-weight:700;margin:12px 0 6px;} .typed input{min-height:48px;} .typed button{min-height:48px;}
+  .typed.block{flex-direction:column;} .typed textarea{font:inherit;font-size:1.24rem;font-weight:600;color:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--edge,#cfd5e6);border-radius:10px;resize:vertical;}
   .skip{min-height:40px;} .fb{text-align:left;} .fb .tip{margin-top:6px;} .fb .big{font-size:1.25rem;} .fb .say{min-height:40px;color:var(--ink);}
   .diff{font-size:1.12rem;line-height:1.9;font-weight:600;overflow-wrap:anywhere;} .panel del{color:var(--bad);font-weight:500;}
   .panel ins{color:var(--good-ink,#155e34);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
@@ -45,9 +48,9 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/diktat.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/diktat.js?v=14"></script>
 <script>
 (()=>{
 const D=DG.diktat, P=DG.progress('diktat'), KEY='deutschgame:diktat:', {esc,load,store,shuffle}=DG;
@@ -351,17 +354,17 @@ const wahl=(id,label,list,value)=>'<label>'+label+'<select id="'+id+'">'+list.ma
 const offen=items=>{ const due=items.filter(it=>P.isDue(cid(it))).length, neu=items.filter(it=>!P.seen(cid(it))).length; return 'Heute fällig: '+due+' · Neu: '+neu; };
 function menu(){
   run=null; const i=rang(), [from,name,idiom]=RANG[i], next=RANG[i+1];
-  const kat=(k,icon,name)=>'<button type="button" data-k="'+k+'"'+(k==='mix'?' class="mix"':'')+'><span aria-hidden="true">'+icon+'</span><span>'+name+
-    '<small>'+(best[k]?'Rekord: Serie '+best[k].s:k==='mix'?'alles durcheinander':'noch offen')+'</small></span></button>';
+  const kat=(k,icon,name)=>'<button type="button" data-k="'+k+'"><span aria-hidden="true">'+icon+'</span><span>'+name+
+    '<small>'+(best[k]?'Rekord: Serie '+best[k].s:'noch offen')+'</small></span></button>';
   stage('<div class="stats"><div class="top"><span>👂 '+name+'</span><div class="barwrap"><div class="bar" style="width:'+(next?100*(pts-from)/(next[0]-from):100).toFixed(1)+'%"></div></div>'+
       '<span>'+pts+(next?' / '+next[0]:'')+' P.</span></div><div class="today">'+idiom+(pts?' · <button type="button" id="reset">zurücksetzen</button>':'')+'</div></div><div id="stimme"></div>'+
-    '<h2>1 · Zahlen &amp; Daten</h2><p class="small">Schreib Ziffern. Bei drei Fehlern ist Schluss. Wie lang wird deine Serie?</p><div class="kats">'+
-      kat('mix','🎲','Gemischt')+Object.entries(D.kategorien).map(([k,c])=>kat(k,c.icon,c.name)).join('')+'</div>'+
-    '<h2>2 · Sätze</h2><p class="small">Fünf Sätze pro Runde, Wort für Wort geprüft. Großschreibung, Kommas und ae statt ä sind egal.</p><div class="controls">'+
+    '<button type="button" class="go" data-k="mix">🔢 Zahlen &amp; Daten<small>Schreib Ziffern. Bei drei Fehlern ist Schluss.'+(best.mix?' Rekord: Serie '+best.mix.s:'')+'</small></button>'+
+    '<details class="box"><summary>Nur Preise, nur Uhrzeiten …</summary><div class="kats">'+Object.entries(D.kategorien).map(([k,c])=>kat(k,c.icon,c.name)).join('')+'</div></details>'+
+    '<button type="button" class="go" id="go2">✍️ Sätze<small>Fünf Sätze, Wort für Wort geprüft. <span id="n2"></span></small></button>'+
+    '<details class="box"'+(opts.topic||opts.lv?' open':'')+'><summary>Thema und Niveau wählen</summary><div class="controls">'+
       wahl('topic','Thema',[['','Alle Themen']].concat([...new Set(D.saetze.map(x=>x.group))].map(g=>[g,g])),opts.topic)+
-      wahl('lv','Niveau',[['','Alle Niveaus']].concat(LV.map(l=>[l,l])),opts.lv)+'</div><button type="button" class="wide" id="go2">Runde starten</button><p class="small" id="n2"></p>'+
-    '<h2>3 · Durchsagen &amp; Nachrichten</h2><p class="small">Drei kurze Nachrichten, zu jeder zwei oder drei Fragen. Du musst nichts schreiben.</p>'+
-      '<button type="button" class="wide" id="go3">Runde starten</button><p class="small" id="n3"></p>'+
+      wahl('lv','Niveau',[['','Alle Niveaus']].concat(LV.map(l=>[l,l])),opts.lv)+'</div><p class="small">Großschreibung, Kommas und ae statt ä sind egal.</p></details>'+
+    '<button type="button" class="go" id="go3">📢 Durchsagen &amp; Nachrichten<small>Drei Nachrichten mit Fragen. Du musst nichts schreiben. <span id="n3"></span></small></button>'+
     '<div class="note">Die Stimme spricht Hochdeutsch, kein Schweizerdeutsch. Das hilft dir bei Durchsagen, Behörden und am Telefon. Den Dialekt lernst du damit nicht: Dafür brauchst du echte Gespräche.</div>');
   panel.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>zahlen(b.dataset.k));
   $('topic').onchange=e=>{ opts.topic=e.target.value; save(); zaehlen(); }; $('lv').onchange=e=>{ opts.lv=e.target.value; save(); zaehlen(); };
@@ -370,7 +373,7 @@ function menu(){
     P.reset(); pts=0; store(KEY+'pts',0); Object.keys(best).forEach(k=>delete best[k]); store(KEY+'best',best); DG.status('diktat',''); menu(); } };
   stimme(); zaehlen();
 }
-function zaehlen(){ $('n2').textContent=pool().length+' Sätze · '+offen(pool()); $('go2').disabled=!pool().length; $('n3').textContent=D.nachrichten.length+' Nachrichten · '+offen(D.nachrichten); }
+function zaehlen(){ $('n2').textContent=offen(pool()); $('go2').disabled=!pool().length; $('n3').textContent=offen(D.nachrichten); }
 
 const HILFE='<details class="box"><summary>So bekommst du eine deutsche Stimme</summary><ul>'+
   '<li><b>iPhone, iPad:</b> Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch. Dort eine Stimme laden.</li>'+

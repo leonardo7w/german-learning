@@ -1,4 +1,4 @@
-/* Practice for lesson 57. Exercise types and rules: see training.js. */
+/* Practice for lesson 56. Exercise types and rules: see training.js. */
 TRAINING('vortrag',{levels:[[
   [1,'w','Du hast die Geschichte vom Verein erzählt. Über Zahlen hast du noch nicht gesprochen. ¦ Wie geht es weiter?',['So viel zur Geschichte. Jetzt kommen wir zu den Zahlen.','Um auf die Zahlen zurückzukommen: …','Vielen Dank, das war alles.'],'Ein Teil ist fertig, der nächste beginnt → eine Brücke.'],
   [2,'s','Wo im Vortrag hörst du das?',{'am Anfang':['Mein Thema ist heute …','Zuerst zeige ich Ihnen …','Schön, dass Sie da sind.'],'in der Mitte':['Damit komme ich zum nächsten Punkt.','Auf dieser Grafik sehen Sie …','So viel zum ersten Teil.'],'am Ende':['Ich fasse noch einmal zusammen: …','Vielen Dank fürs Zuhören.','Welche Fragen haben Sie?']},'Mit diesen Sätzen wissen alle, wo du gerade bist.'],

@@ -1,7 +1,7 @@
 (()=>{
-/* Fairness data for the mixed challenge (challenge.html). The nine decks were written for „pick the best of four“.
-   „Richtig oder falsch?“, matching and free typing are stricter: here a near-synonym would be a second right answer.
-   All keys are card ids of the decks. */
+/* Words that are too close in meaning: in a quiz, a pair game, „Richtig oder falsch?“ or free typing a near-synonym would be a
+   second right answer. engine.js uses the lists for every question that asks by meaning (decks verbs, adjektive, schweiz), so
+   the pages of these decks and challenge.html load this file. All keys are card ids of the decks. */
 const lists=s=>s.trim().split('\n').map(l=>l.trim().split(/\s+/));
 
 DG.challenge={
@@ -78,7 +78,7 @@ DG.challenge={
       abgeben einreichen beilegen übertragen
       mitteilen sagen sagen2 melden2 erwähnen erklären ansprechen bestätigen
       ansprechen sprechen erwähnen sagen sagen2 vorschlagen
-      bitten fragen nachfragen verlangen beantragen wünschen
+      bitten fragen nachfragen verlangen fordern beantragen wünschen
       warnen verbieten raten befürchten
       sich-vorstellen kennenlernen melden2
       sich-einigen vereinbaren zustimmen verhandeln
@@ -168,7 +168,14 @@ DG.challenge={
       aufgeschlossen neugierig
       stabil konsequent zuverlässig
       nachvollziehbar sinnvoll vernünftig
-      aktuell gültig`),
+      aktuell gültig
+      gelassen selbstbewusst
+      fleißig sorgfältig
+      zurückhaltend brav
+      streng sorgfältig
+      notwendig sinnvoll
+      anspruchsvoll gründlich
+      gemeinsam vielseitig`),
     schweiz:lists(`
       aufenthaltsbewilligung niederlassungsbewilligung
       krankenkasse grundversicherung
@@ -180,8 +187,6 @@ DG.challenge={
   },
 
   // English loan-word trap named in the card, but too close to a real meaning to call it wrong.
-  notFalse:['seriös','engagiert'],
-
-  ...DG.answers   // no, hint, same, alt: see answers.js
+  notFalse:['seriös','engagiert']
 };
 })();

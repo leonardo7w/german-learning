@@ -1,4 +1,4 @@
-/* Practice for lesson 08. Exercise types and rules: see training.js. */
+/* Practice for lesson 07. Exercise types and rules: see training.js. */
 TRAINING('vergleich',{levels:[[
   [1,'w','Beide Laptops wiegen 1,2 Kilo. ¦ Der rote ist genauso leicht ___ der blaue.',['wie','als','wie als'],'Kein Unterschied: genauso … wie.'],
   [2,'w','Der Zug braucht eine Stunde, der Bus zwei. ¦ Der Zug ist schneller ___ der Bus.',['als','wie','als wie'],'Ein Unterschied, das Adjektiv endet auf ‑er → als.'],

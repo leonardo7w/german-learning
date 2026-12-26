@@ -1,4 +1,4 @@
-/* Practice for lesson 17. Exercise types and rules: see training.js. */
+/* Practice for lesson 16. Exercise types and rules: see training.js. */
 TRAINING('formell',{levels:[[
   [1,'p','Das formelle Wort und das normale Wort',[['aufgrund','wegen'],['hinsichtlich','zu, über'],['mithilfe','mit'],['anstelle','statt'],['innerhalb','in (Zeit oder Ort)']],'Beim Lesen übersetzt du sie im Kopf.'],
   [2,'w','„Aufgrund eines Defekts fährt der Lift nicht.“ Das heißt: ___',['Der Lift ist kaputt und fährt deshalb nicht.','Der Lift fährt, obwohl er kaputt ist.','Der Lift fährt nicht bis in den Keller.'],'aufgrund = wegen.'],

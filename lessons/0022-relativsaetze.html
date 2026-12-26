@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 22 — Relativsätze: der Mann, den ich kenne</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:var(--faint,#6d748a);}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:var(--field,#fff);
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:var(--on,#fff);}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:var(--soft,#fafbff); min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:var(--soft,#fafbff);}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 22 · Satzbau: ein Nomen genauer beschreiben</div>
+  <h1>Der Mann, der … / den … / dem …</h1>
+  <p class="lead">Aus zwei Sätzen wird einer: „Das ist der Nachbar. Ich helfe ihm.“ → „Das ist der Nachbar, <span class="de">dem</span> ich helfe.“
+  Das kleine Wort in der Mitte musst du aus zwei Informationen bauen.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Du stehst im Fundbüro und suchst deinen Rucksack: den, den du im Zug vergessen hast, mit der Tasche, auf der dein Name steht.
+    Du beschreibst Dinge und Menschen so genau, dass jeder weiß, wen oder was du meinst. Etwa 20 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: zwei Informationen, ein Wort</h2>
+    <p>Es geht um deinen Nachbarn. Tippe die Knöpfe an und achte auf die Kästchen: „Maskulin“ bleibt gleich, der Fall ändert sich. Erst beim letzten Knopf sind es mehrere Nachbarn.</p>
+    <div class="trip" id="trip" role="group" aria-label="Pronomen wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Das <b>Nomen davor</b> gibt das Geschlecht: der, die, das oder Plural.<br>Die <b>Aufgabe im Nebensatz</b> gibt den Fall: er → der, ihn → den, ihm → dem.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Wer macht es?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">NOMINATIV</span><p class="s">Das ist der Kollege, <mark>der</mark> mich angerufen hat.</p><p class="en"><b>Er</b> hat mich angerufen.</p></div>
+      <div class="c2"><span class="pill">AKKUSATIV</span><p class="s">Das ist der Kollege, <mark>den</mark> ich angerufen habe.</p><p class="en">Ich habe <b>ihn</b> angerufen.</p></div>
+    </div>
+
+    <h3>2. die oder denen? Der Plural</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">AKKUSATIV</span><p class="s">die Gäste, <mark>die</mark> ich einlade</p><p class="en">Ich lade <b>sie</b> ein.</p></div>
+      <div class="c4"><span class="pill">DATIV</span><p class="s">die Gäste, <mark>denen</mark> ich danke</p><p class="en">Ich danke <b>ihnen</b>. Nicht „den“, sondern „denen“.</p></div>
+    </div>
+
+    <h3>3. Mit Präposition</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">AUF + AKKUSATIV</span><p class="s">die Freundin, <mark>auf die</mark> ich warte</p><p class="en">Ich warte <b>auf sie</b>.</p></div>
+      <div class="c4"><span class="pill">MIT + DATIV</span><p class="s">die Freundin, <mark>mit der</mark> ich verreise</p><p class="en">Ich verreise <b>mit ihr</b>.</p></div>
+    </div>
+    <p class="en">Die Präposition steht immer vorn, direkt vor dem Pronomen. Im Englischen darf sie ans Ende: „the friend I’m waiting <b>for</b>“. Im Deutschen nicht.</p>
+
+    <h3>4. dessen oder deren?</h3>
+    <div class="duo">
+      <div class="c3"><span class="pill">SEIN → DESSEN</span><p class="s">der Mann, <mark>dessen</mark> Tochter singt</p><p class="en"><b>Seine</b> Tochter singt.</p></div>
+      <div class="c6"><span class="pill">IHR → DEREN</span><p class="s">die Frau, <mark>deren</mark> Tochter singt</p><p class="en"><b>Ihre</b> Tochter singt.</p></div>
+    </div>
+    <p class="en">Es zählt nur das Nomen davor: der Mann oder die Frau. Danach kommt kein Artikel, sondern sofort das Nomen.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Alle Formen</h2>
+    <table>
+      <tr><th></th><th>mask.</th><th>fem.</th><th>neutr.</th><th>Plural</th></tr>
+      <tr class="c1"><td><b>Nominativ</b></td><td>der</td><td>die</td><td>das</td><td>die</td></tr>
+      <tr class="c2"><td><b>Akkusativ</b></td><td>den</td><td>die</td><td>das</td><td>die</td></tr>
+      <tr class="c4"><td><b>Dativ</b></td><td>dem</td><td>der</td><td>dem</td><td><mark>denen</mark></td></tr>
+      <tr class="c3"><td><b>Genitiv</b></td><td><mark>dessen</mark></td><td><mark>deren</mark></td><td><mark>dessen</mark></td><td><mark>deren</mark></td></tr>
+    </table>
+    <p class="en">Alles wie beim Artikel. Nur die farbigen Formen sind länger.</p>
+    <div class="tip"><b>Das Wort darf nie fehlen.</b> Englisch: „the film I saw“. Deutsch: der Film, <b>den</b> ich gesehen habe.</div>
+    <div class="tip" style="margin-top:10px"><b>Komma davor, Komma danach, Verb am Ende:</b> Der Zug<b>,</b> den ich <b>nehme,</b> fährt um acht.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das Relativpronomen</h2>
+    <p>Es fehlt jedes Mal genau ein Wort. Frag dich zuerst: er, ihn, ihm oder sein?</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Im Fundbüro</h2>
+    <p>Du bist gestern zu schnell aus dem Zug gestiegen. Jetzt stehst du im Fundbüro am Bahnhof. Der Mitarbeiter sucht im Regal.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Ich denke an eine Person. Stell mir Fragen mit Relativsätzen: <i>Ist es jemand, der …?</i>“</li>
+      <li>„Gib mir zwei kurze Sätze, und ich mache daraus einen Relativsatz.“</li>
+      <li>„Erklär mir <i>dessen</i> und <i>deren</i> mit Leuten aus meinem Haus.“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=relativ" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 der Mann, den ich kenne →</a>
+    <p style="margin:6px 0 0;font-size:.9rem;">Passt auch: <a href="../games/satzbau.html" style="color:var(--cta-ink,#a4470f);font-weight:700;">Satzbau</a></p>
+    <p style="margin:6px 0 0;font-size:.9rem;">🏁 Teil 3 ist geschafft: <a href="../games/training.html?z=3" style="color:var(--cta-ink,#a4470f);font-weight:700;">Zwischenstopp mit zwölf gemischten Aufgaben</a></p>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0021-deshalb-und-trotzdem.html">← deshalb &amp; trotzdem</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0023-perfekt-praeteritum.html">Perfekt &amp; Präteritum →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0022-relativsaetze-cheatsheet.html">Spickzettel: Relativsätze</a> ·
+    <a href="0001-the-four-cases.html">Lektion 1: Die vier Fälle</a> ·
+    <a href="../games/satzbau.html">Spiel: Satzbau</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/pronomen/relativpronomen/">QuillBot — Relativpronomen</a> ·
+    <a href="https://studyflix.de/deutsch/relativpronomen-3497">Studyflix — Relativpronomen</a> ·
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/grammatik-relativsatz-A1.pdf">Forum Wirtschaftsdeutsch — Relativsatz (PDF)</a> ·
+    <a href="https://sites.lsa.umich.edu/german-resources/grammatik/relative/">University of Michigan — Relativsätze</a>.
+    <br>Lektion 0022 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=5"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+Aufwaermen('detektiv','fehler');
+
+const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
+const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
+const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// Geschlecht vom Nomen + Fall vom Nebensatz = Relativpronomen
+const kasten=(k,w,voll)=>`<span style="flex:1 1 84px;text-align:center;border:1.5px solid ${voll?'var(--c)':'var(--line)'};border-radius:9px;padding:4px 6px;background:${voll?'var(--c)':'var(--bg)'};color:${voll?'var(--bg)':'var(--ink)'}"><small style="display:block;font-size:.8rem;opacity:.85">${k}</small><b>${w}</b></span>`;
+const bau=(satz,nomen,g,woher,fall,wort,neu)=>`<p style="margin:0 0 8px">Das ${nomen}. ${satz}</p><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">${kasten('vom Nomen',g)}<b>+</b>${kasten(woher,fall)}<b>=</b>${kasten('zusammen',wort,1)}</div><p class="s">Das ${nomen}, ${neu}.</p>`;
+const N='ist der Nachbar';
+steps('trip','stage',[
+ ['c1','er → der',bau('{Er} wohnt oben.',N,'maskulin','Wer wohnt?','Nominativ','der','{der} oben wohnt')],
+ ['c2','ihn → den',bau('Ich mag {ihn}.',N,'maskulin','mögen +','Akkusativ','den','{den} ich mag')],
+ ['c4','ihm → dem',bau('Ich helfe {ihm}.',N,'maskulin','helfen +','Dativ','dem','{dem} ich helfe')],
+ ['c5','mit ihm → mit dem',bau('Ich koche {mit ihm}.',N,'maskulin','mit +','Dativ','mit dem','{mit dem} ich koche')],
+ ['c3','sein → dessen',bau('{Seine} Katze ist weg.',N,'maskulin','seine Katze','Genitiv','dessen','{dessen} Katze weg ist')],
+ ['c6','ihnen → denen',bau('Ich helfe {ihnen}.','sind die Nachbarn','Plural','helfen +','Dativ','denen','{denen} ich helfe')]
+]);
+
+mc('partA',[
+ ['Dein Telefon hat geklingelt. Jetzt steht der Anrufer vor dir.',['Das ist der Mann, den ich angerufen habe.','Das ist der Mann, der mich angerufen hat.'],1,'<b>Er</b> hat angerufen → Nominativ: <b>der</b>. Mit „den“ hättest du ihn angerufen.'],
+ ['Ida steht am Bahnhof und schaut auf die Uhr. Gleich kommt Paul an.',['Paul ist der Mann, auf den Ida wartet.','Paul ist der Mann, der auf Ida wartet.'],0,'Ida wartet auf <b>ihn</b> → auf <b>den</b>. Im anderen Satz wartet Paul.'],
+ ['Frau Roth hat Geburtstag. Du bringst ihr einen Blumenstrauß.',['Frau Roth ist die Nachbarin, die mir Blumen schenkt.','Frau Roth ist die Nachbarin, der ich Blumen schenke.'],1,'Ich schenke <b>ihr</b> Blumen → Dativ feminin: <b>der</b>.'],
+ ['Auf der Straße geht eine Frau vorbei. Ihr Bruder war mit dir in der Schule.',['Das ist die Frau, deren Bruder ich kenne.','Das ist die Frau, die meinen Bruder kennt.'],0,'<b>Ihr</b> Bruder → <b>deren</b> Bruder. Danach kommt kein Artikel.']
+]);
+
+wr('partB',[
+ ['Der Film, ___ wir gestern gesehen haben, war viel zu lang.','den|welchen','Wir haben <b>ihn</b> gesehen → Akkusativ maskulin: <b>den</b>.'],
+ ['Wie heißt die Ärztin, ___ dir damals geholfen hat?','die|welche','<b>Sie</b> hat geholfen → Nominativ feminin: <b>die</b>. „Dir“ ist hier der Dativ.'],
+ ['Kennst du ein Café, in ___ man auch abends sitzen kann?','dem|welchem','Wo? In <b>ihm</b> → Dativ neutral: <b>dem</b>.'],
+ ['Die Freunde, ___ ich mein Auto geliehen habe, kommen heute zurück.','denen|welchen','Ich habe <b>ihnen</b> das Auto geliehen → Dativ Plural: <b>denen</b>.'],
+ ['Der Junge, ___ Fahrrad vor der Tür steht, wohnt gar nicht hier.','dessen','<b>Sein</b> Fahrrad → <b>dessen</b> Fahrrad.']
+]);
+
+rf('partC',[
+ ['Der Stuhl, auf dem du sitzt, gehört meiner Oma.',true,'<b>Richtig.</b> Du sitzt auf <b>ihm</b> → auf <b>dem</b>. Vor und nach dem Relativsatz steht ein Komma.'],
+ ['Das ist der Freund, ich gestern getroffen habe.',false,'<b>Falsch.</b> Das Relativpronomen fehlt: der Freund, <b>den</b> ich gestern getroffen habe.'],
+ ['Die Leute, mit den ich arbeite, sind alle sehr nett.',false,'<b>Falsch.</b> Dativ Plural heißt hier <b>denen</b>: die Leute, mit <b>denen</b> ich arbeite.'],
+ ['Die Frau, der das gelbe Auto gehört, ist gerade weggegangen.',true,'<b>Richtig.</b> Das Auto gehört <b>ihr</b> → Dativ feminin: <b>der</b>.'],
+ ['Ist das die Firma, die du für arbeitest?',false,'<b>Falsch.</b> Die Präposition steht vorn: die Firma, <b>für die</b> du arbeitest.']
+]);
+
+wr('partD',[['Du sagst: „Ich suche einen Rucksack, ___ ich gestern im Zug vergessen habe.“','den|welchen','Ich habe <b>ihn</b> vergessen → Akkusativ maskulin: <b>den</b>.']]);
+mc('partD',[
+ ['Der Mitarbeiter fragt: „Ist es vielleicht der hier, ___ Reißverschluss kaputt ist?“',['deren','dessen','dem'],1,'Der Rucksack, <b>sein</b> Reißverschluss → <b>dessen</b>.'],
+ ['„Nein. Meiner hat vorn eine Tasche, ___ mein Name steht.“',['auf der','die auf','auf dem'],0,'Der Name steht auf <b>ihr</b> → auf <b>der</b>. Die Präposition steht vorn.']
+]);
+wr('partD',[['„Es ist auch ein Buch drin, ___ einer Kollegin gehört.“','das|welches','<b>Es</b> gehört einer Kollegin → Nominativ neutral: <b>das</b>.']]);
+mc('partD',[['Er stellt deinen Rucksack auf den Tisch. „Und wo sind die Brötchen, ___ ich dabeihatte?“ – „Welche Brötchen?“, fragt er und wischt sich den Mund ab.',['den','denen','die'],2,'Du hattest <b>sie</b> dabei → Akkusativ Plural: <b>die</b>.']]);
+tally();
+</script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="merken.js?v=2"></script>
+</body>
+</html>

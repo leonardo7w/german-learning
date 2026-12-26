@@ -1,4 +1,4 @@
-/* Practice for lesson 25. Exercise types and rules: see training.js. */
+/* Practice for lesson 24. Exercise types and rules: see training.js. */
 TRAINING('trennbar',{levels:[[
   [1,'s','trennbar oder untrennbar?',{'trennbar':['aufstehen','anrufen','mitkommen','einkaufen'],'untrennbar':['verstehen','bekommen','erklären','gefallen']},'be-, ge-, er-, ver-, zer-, ent-, emp- und miss- trennen sich nie.'],
   [2,'w','anrufen ¦ Ich ___.',['rufe dich morgen an','anrufe dich morgen','rufe an dich morgen'],'Der erste Teil geht ans Ende: Ich rufe … an.'],

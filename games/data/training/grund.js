@@ -1,4 +1,4 @@
-/* Practice for lesson 15. Exercise types and rules: see training.js. */
+/* Practice for lesson 14. Exercise types and rules: see training.js. */
 TRAINING('grund',{levels:[[
   [1,'w','Er zittert. Das kann er nicht steuern. ¦ Er zittert ___ Angst.',['vor','aus','wegen'],'Der Körper reagiert von allein → vor.'],
   [2,'w','Sie hat nachgedacht und bleibt lieber zu Hause. ¦ Sie bleibt ___ Angst zu Hause.',['aus','vor','durch'],'Sie entscheidet sich so → aus.'],

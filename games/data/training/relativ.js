@@ -1,4 +1,4 @@
-/* Practice for lesson 23. Exercise types and rules: see training.js. */
+/* Practice for lesson 22. Exercise types and rules: see training.js. */
 TRAINING('relativ',{levels:[[
   [1,'w','Er singt morgens. ¦ Das ist der Nachbar, ___ morgens immer so laut singt.',['der','den','dem'],'Er singt → Nominativ maskulin: der.'],
   [2,'w','Du trägst ihn heute. ¦ Der Pullover, ___ du heute trägst, steht dir gut.',['den','der','dem'],'Du trägst ihn → Akkusativ maskulin: den.'],

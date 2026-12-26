@@ -1,4 +1,4 @@
-/* Practice for lesson 22. Exercise types and rules: see training.js. */
+/* Practice for lesson 21. Exercise types and rules: see training.js. */
 TRAINING('deshalb',{levels:[[
   [1,'w','Leo hat den Bus verpasst, ___ nimmt er ein Taxi.',['deshalb','weil','obwohl'],'Das Taxi ist die Folge, und danach kommt sofort das Verb → deshalb.'],
   [2,'w','Es sind minus fünf Grad, ___ geht Ole ohne Jacke raus.',['trotzdem','obwohl','deshalb'],'Das erwartet man nicht → trotzdem. „Obwohl“ macht einen Nebensatz: Das Verb steht dann am Ende.'],

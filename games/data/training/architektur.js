@@ -1,4 +1,4 @@
-/* Practice for lesson 58. Exercise types and rules: see training.js. */
+/* Practice for lesson 57. Exercise types and rules: see training.js. */
 TRAINING('architektur',{levels:[[
   [1,'p','Was ist das, einfach gesagt?',[['die Anforderung','Das muss das System können.'],['die Schnittstelle','Hier reden zwei Systeme miteinander.'],['der Ausfall','Plötzlich geht nichts mehr.'],['die Abhängigkeit','A geht nicht ohne B.'],['die Verfügbarkeit','Man kann es benutzen, wenn man es braucht.']],'Diese fünf Wörter hörst du in fast jeder Architekturrunde.'],
   [2,'w','Ein Cache merkt sich die häufigsten Anfragen. ¦ ___ antwortet das System schneller.',['Dadurch','Trotzdem','Sonst'],'Der Cache ist die Ursache, die schnelle Antwort ist die Folge → dadurch.'],

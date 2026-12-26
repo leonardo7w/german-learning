@@ -1,4 +1,4 @@
-/* Practice for lesson 38. Exercise types and rules: see training.js. */
+/* Practice for lesson 37. Exercise types and rules: see training.js. */
 TRAINING('indirekt',{levels:[[
   [1,'s','direkt oder indirekt?',{'direkt':['„Ich bin müde.“','„Er hat recht.“'],'indirekt':['Sie sagt, sie sei müde.','Sie sagt, er habe recht.']},'Indirekt: Man gibt weiter, was jemand gesagt hat.'],
   [2,'w','„Ich habe keine Zeit.“ ¦ Er sagt, er ___ keine Zeit.',['habe','hat gehabt','hätte gehabt'],'Konjunktiv I: er habe.'],

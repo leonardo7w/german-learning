@@ -28,8 +28,8 @@ const where=q=>{ const k=kurs.find(k=>q==='lektion:'+k.slug), t=kurs.find(k=>q==
 
 // ---- numbers ----
 const sum=S.summe(get,keys), mistakes=S.fehler(get,keys), lessons=kurs.map(k=>({k,l:S.lektion(get,k.slug),v:hist('lektion:'+k.slug)})).filter(x=>x.l);
-// result of a lesson: current run, else the last finished one; the drill (lesson 05) as a sum of its rounds
-const result=l=>{ if(l.drill){ return l.alt.reduce((a,x)=>({r:a.r+x.r,n:a.n+x.g,all:a.all+x.g}),{r:0,n:0,all:0}); } const x=l.alt[l.alt.length-1]; return l.fertig||!x?{r:l.richtig,n:l.fertig,all:l.n}:{r:x.r,n:x.g,all:x.n}; };
+// result of a lesson: current run, else the last finished one
+const result=l=>{ const x=l.alt[l.alt.length-1]; return l.fertig||!x?{r:l.richtig,n:l.fertig,all:l.n}:{r:x.r,n:x.g,all:x.n}; };
 const minutes=l=>{ const s=l.s||(l.alt.length&&!l.fertig?l.alt[l.alt.length-1].s:0); return s>=60?Math.round(s/60):0; };
 const hints=S.empfehlung(get,kurs,today), weak=hints.alle;
 const repeated=mistakes.filter(x=>x.n>=2&&x.g<2).sort((a,b)=>b.n-a.n||(a.wann<b.wann?1:-1));
@@ -39,7 +39,7 @@ const pairs=Object.entries(conf).filter(([,c])=>c.n>=3).sort((a,b)=>b[1].n-a[1].
 const ratings=quellen.filter(q=>q.startsWith('uebung:')).flatMap(q=>Object.entries(hist(q).um||{}).filter(([,u])=>Array.isArray(u)).map(([lv,u])=>({q,lv,u:u[0],zu:String(u[1]||''),r:(hist(q).u||{})[lv]||[0,0]})));
 
 P('# Learner report','','Export from '+(p.erstellt||'(unknown date)')+', days counted from '+today+'.');
-P('','- Answers (first tries): **'+sum.antworten+'**, right: '+pct(sum.richtig,sum.antworten)+', on '+sum.tage+(sum.tage===1?' day':' days')+', last one '+since(sum.zuletzt),'- Lessons: '+lessons.filter(x=>x.l.drill?x.l.alt.length:x.l.fertig&&x.l.fertig>=x.l.n||x.l.alt.some(a=>a.g>=a.n)).length+' finished, '+lessons.filter(x=>!x.l.drill&&x.l.fertig&&x.l.fertig<x.l.n).length+' in progress, of '+kurs.length,
+P('','- Answers (first tries): **'+sum.antworten+'**, right: '+pct(sum.richtig,sum.antworten)+', on '+sum.tage+(sum.tage===1?' day':' days')+', last one '+since(sum.zuletzt),'- Lessons: '+lessons.filter(x=>x.l.fertig&&x.l.fertig>=x.l.n||x.l.alt.some(a=>a.g>=a.n)).length+' finished, '+lessons.filter(x=>x.l.fertig&&x.l.fertig<x.l.n).length+' in progress, of '+kurs.length,
   '- Recorded mistakes: '+mistakes.length+' questions, '+repeated.length+' of them missed twice or more and not yet fixed');
 
 // ---- suggestions: each line names its rule ----
@@ -55,7 +55,7 @@ hints.filter(x=>x.art==='offen').forEach(x=>sug.push('Lesson '+x.nr+' '+x.name+'
 P(...(sug.length?sug.map(s=>'- '+s):['Nothing stands out'+(sum.antworten<30?': too little data yet':'')+'.']));
 
 if(lessons.length){ H('Lessons');
-  table(['Lesson','Right','Parts','Earlier','Min.','Difficulty','Clear?','Length','Last'],lessons.map(({k,l,v})=>{ const e=result(l), u=l.um||{}; return [k.nr+' '+k.name,e.n?e.r+'/'+e.n+(e.n<e.all?' ('+(e.all-e.n)+' open)':''):'–',subs(v),l.drill?l.alt.length+' rounds: '+l.alt.slice(-6).map(x=>x.r+'/'+x.g).join(', '):(l.fertig?l.alt:l.alt.slice(0,-1)).map(x=>x.r+'/'+x.g).join(', ')||'–',minutes(l)||'–',en(u.schwer),en(u.klar),en(u.lang),since(l.zu||(l.alt.length?l.alt[l.alt.length-1].zu:''))]; }));
+  table(['Lesson','Right','Parts','Earlier','Min.','Difficulty','Clear?','Length','Last'],lessons.map(({k,l,v})=>{ const e=result(l), u=l.um||{}; return [k.nr+' '+k.name,e.n?e.r+'/'+e.n+(e.n<e.all?' ('+(e.all-e.n)+' open)':''):'–',subs(v),(l.fertig?l.alt:l.alt.slice(0,-1)).map(x=>x.r+'/'+x.g).join(', ')||'–',minutes(l)||'–',en(u.schwer),en(u.klar),en(u.lang),since(l.zu||(l.alt.length?l.alt[l.alt.length-1].zu:''))]; }));
   const notes=lessons.filter(x=>x.l.um&&typeof x.l.um.text==='string'&&x.l.um.text); if(notes.length) P('','What was unclear, in the learner\'s words:','',...notes.map(({k,l})=>'- '+k.nr+' '+k.name+': „'+l.um.text.replace(/\s+/g,' ')+'“')); }
 
 const practice=quellen.filter(q=>q.startsWith('uebung:')); const best=get('deutschgame:training:best')||{};

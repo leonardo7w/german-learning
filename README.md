@@ -22,7 +22,7 @@ thing at a time — and track your progress across sessions.
 | `MISSION.md` | Why you're learning German + what success looks like |
 | `RESOURCES.md` | Curated, high-trust learning sources |
 | `GLOSSARY.md` | Canonical German terms you've mastered |
-| `lessons/` | 59 HTML lessons in ten parts, from the cases to C1 style, reading, listening, writing and speaking (`0001-…html`), with a shared warm-up (`warmup.js`) |
+| `lessons/` | 58 HTML lessons in ten parts, from the cases to C1 style, reading, listening, writing and speaking (`0001-…html`), with a shared warm-up (`warmup.js`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
 | `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus nine spaced-repetition card decks |
 | `fortschritt.js`, `stand.js`, `lessons/merken.js` | Remember answers, mistakes and lesson ratings in the browser; save and load them as a file |

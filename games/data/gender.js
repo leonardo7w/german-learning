@@ -4,7 +4,9 @@ const N=ROWS('id','a','pl','en','hint');
 DECK({
   id:'gender', kind:'gender', tag:'Substantive, Genus & Plural',
   title:'Der · Die · Das',
-  subtitle:'Genus im Quiz, Plural beim Schreiben. Farbcode: der = blau, die = rot, das = grün. Wähle ein Thema oder übe alles gemischt.',
+  steady:3,   // sure articles are left to Artikel-Blitz and the challenge; games/index.html counts the same way
+  subtitle:'Neue Wörter mit Artikel und Plural. Die Farben helfen: der = blau, die = rot, das = grün.',
+  tip:'Sitzt der Artikel, fragt das Spiel nur noch den Plural. Artikel auf Tempo übst du im <a href="blitz.html">Artikel-Blitz</a>.',
   browseNote:'Endungsregeln (lern das Muster, nicht jedes Wort): '+
     '<b>die</b> → -ung, -heit, -keit, -schaft, -tät, -ion, -ik, -ur und die meisten Wörter auf -e. '+
     '<b>das</b> → -chen, -lein, -ment, -um, -ma, meist -nis und -tum, oft Ge-. '+

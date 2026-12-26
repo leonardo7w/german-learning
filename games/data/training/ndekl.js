@@ -1,4 +1,4 @@
-/* Practice for lesson 07. Exercise types and rules: see training.js. */
+/* Practice for lesson 06. Exercise types and rules: see training.js. */
 TRAINING('ndekl',{levels:[[
   [1,'s','Bekommt das Nomen im Akkusativ ein ‑n oder ‑en?',{'ja: den …n':['der Kollege','der Tourist','der Elefant','der Mensch'],'nein: bleibt gleich':['der Chef','der Arzt','der Hund','der Lehrer']},'Personen und Tiere auf ‑e, ‑ist oder ‑ant gehören zur Gruppe, „Mensch“ lernst du extra. Berufe auf ‑er sind normal.'],
   [2,'w','Wen? ¦ Am Sonntag besuche ich ___.',['meinen Neffen','meinen Neffe','mein Neffe'],'Akkusativ, eine Person auf ‑e → meinen Neffen.'],

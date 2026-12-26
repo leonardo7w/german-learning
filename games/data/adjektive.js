@@ -3,8 +3,11 @@
 const A=ROWS('id','a','sub','ex');
 DECK({
   id:'adjektive', kind:'meaning', tag:'Adjektive',
+  // gründlich → oberflächlich. Not for zuverlässig → unzuverlässig: there the question already is the answer.
+  cue:{dir:'opp',label:'Gegenteil',what:{quiz:'Was ist das Gegenteil?',type:'Schreib das Gegenteil'},at:[2,4],
+    of:it=>{ const m=/Gegenteil: ([^·]+)/.exec(it.sub||''); if(!m) return null; const [a,...alt]=m[1].trim().split(', '); return a.endsWith(it.q)?null:{p:it.q,a,alt:alt.concat(it.opp||[])}; }},
   title:'Adjektive &amp; falsche Freunde',
-  subtitle:'Genauer beschreiben als „gut“ und „schlecht“: Menschen, Arbeit, Technik — mit Gegenteil und Beispielsatz.',
+  subtitle:'Genauer beschreiben als „gut“ und „schlecht“: Finde das Gegenteil, und fall nicht auf falsche Freunde herein.',
   browseNote:'Lern Adjektive immer <b>mit ihrem Gegenteil</b> und <b>mit ihrer Präposition</b> (zufrieden mit, zuständig für). '+
     'Die Vorsilbe <b>un-</b> verneint viele Adjektive (un+zuverlässig), aber nicht alle: gründlich ↔ oberflächlich.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+

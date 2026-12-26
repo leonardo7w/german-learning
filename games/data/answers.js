@@ -24,8 +24,22 @@ DG.answers={
     perfekt:words({liegen:'ist gelegen',sitzen:'ist gesessen',stehen:'ist gestanden'}),
     verbs:words({benutzen:'benützen','nützen':'nutzen'}),
     adjektive:words({'selbstständig':'selbständig',aufwendig:'aufwändig'}),
-    schweiz:words({apero:'Apero|der Apero',cheminee:'Cheminee|das Cheminee',dreizehnter:'dreizehnter Monatslohn|der dreizehnte Monatslohn|13 Monatslohn',znueni:'der Znüni'}),
+    schweiz:words({perron:'das Perron',apero:'Apero|der Apero',cheminee:'Cheminee|das Cheminee',dreizehnter:'dreizehnter Monatslohn|der dreizehnte Monatslohn|13 Monatslohn',znueni:'der Znüni'}),
     konnektoren:words({sodass:'so dass','einerseits … andererseits':'anderseits|andrerseits'})
+  },
+  // Other opposites of an adjective, like alt: never offered as a wrong answer, and a free second try when typing.
+  opp:{
+    adjektive:words({brav:'unartig|ungezogen|böse|wild|ungehorsam',selbstbewusst:'schüchtern|ängstlich|scheu',fleißig:'träge|bequem',zurückhaltend:'offen|direkt|offensiv|extrovertiert|zudringlich',
+      aufgeschlossen:'engstirnig|reserviert|zurückhaltend|zugeknöpft',großzügig:'kleinlich|sparsam|knauserig|egoistisch',streng:'locker|mild|milde|tolerant|großzügig|lasch|nachgiebig',
+      gelassen:'aufgeregt|angespannt|unruhig|hektisch|gestresst|ungeduldig',erschöpft:'fit|frisch|erholt|wach|munter|ausgeschlafen',notwendig:'überflüssig|entbehrlich|unwichtig|optional',
+      gründlich:'flüchtig|nachlässig|ungenau|schlampig',sorgfältig:'schlampig|oberflächlich|ungenau|flüchtig|unordentlich|unsorgfältig',erfolgreich:'vergeblich|gescheitert',
+      anspruchsvoll:'einfach|leicht|simpel|bescheiden',vielseitig:'eintönig|monoton',vorläufig:'definitiv|final|dauerhaft|permanent',endgültig:'provisorisch|vorübergehend|temporär',
+      gemeinsam:'allein|alleine|getrennt|individuell|separat',überfordert:'entspannt|gelassen',fehlerhaft:'korrekt|richtig|fehlerlos|einwandfrei',veraltet:'modern|neu|zeitgemäß',
+      benutzerfreundlich:'kompliziert|unpraktisch|benutzerunfreundlich',umständlich:'praktisch|unkompliziert|benutzerfreundlich|direkt|leicht',verteilt:'zentralisiert|gebündelt|konzentriert',
+      vertraulich:'bekannt|offen',eindeutig:'unklar|zweideutig|vage|missverständlich|uneindeutig',überflüssig:'nötig|erforderlich|wichtig|nützlich|sinnvoll|unentbehrlich',
+      aufwendig:'schnell|leicht|simpel|unkompliziert',sinnvoll:'unsinnig|unnötig|überflüssig|nutzlos',häufig:'rar|vereinzelt',selten:'oft|alltäglich|verbreitet',gering:'erheblich|stark|beträchtlich',
+      ausreichend:'ungenügend|mangelhaft|knapp',günstig:'kostspielig|hochpreisig',vergeblich:'wirksam|erfolgreich',unterschiedlich:'ähnlich|einheitlich|identisch|gleichartig',
+      ähnlich:'unterschiedlich|anders|unähnlich|gegensätzlich'})
   },
   // Typing: other words that fit the gap. Right if first letter and length match the hint on screen, otherwise a free second try.
   alt:{
@@ -60,6 +74,7 @@ DG.answers={
       gelingen:'klappen',auftreten:'vorkommen',passieren2:'geschehen|vorkommen',ankommen2:'eintreffen','erklären':'erläutern',leihen:'ausleihen|borgen|verleihen',
       betonen:'hervorheben',ersetzen:'austauschen','überwachen':'kontrollieren',pruefen2:'kontrollieren|überprüfen|checken',entwerfen:'konzipieren|gestalten',
       'übertragen':'übermitteln',laufen:'rennen|joggen',umziehen2:'zügeln','klären':'abklären','hinzufügen':'ergänzen',einreichen:'abgeben','verlängern':'erneuern'}),
+    schweiz:words({natel:'das Handy|Handy|Mobiltelefon'}),
     adjektive:words({eventuell:'vielleicht|möglicherweise|womöglich','zuverlässig':'verlässlich',selbstbewusst:'selbstsicher','schüchtern':'scheu',
       'zurückhaltend':'reserviert',aufgeschlossen:'offen',gelassen:'ruhig','zuständig':'verantwortlich','verfügbar':'erhältlich',geeignet:'passend',
       erforderlich:'nötig|benötigt',notwendig:'nötig',dringend:'eilig','sorgfältig':'gewissenhaft',anspruchsvoll:'herausfordernd','vorläufig':'provisorisch',

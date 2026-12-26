@@ -1,4 +1,4 @@
-/* Practice for lesson 47. Exercise types and rules: see training.js. */
+/* Practice for lesson 46. Exercise types and rules: see training.js. */
 TRAINING('idiom',{levels:[[
   [1,'p','Was bedeutet das?',[['Schwein haben','Glück haben'],['auf dem Schlauch stehen','etwas gerade nicht begreifen'],['den Faden verlieren','nicht mehr wissen, was man sagen wollte'],['die Nase voll haben','genug von etwas haben'],['ein Auge zudrücken','nicht so streng sein']],'Merk dir das Bild und die Bedeutung zusammen.'],
   [2,'p','Welches Wort fehlt?',[['um den heißen … herumreden','Brei'],['zwei Fliegen mit einer … schlagen','Klappe'],['etwas auf die lange … schieben','Bank'],['den Nagel auf den … treffen','Kopf'],['alles unter einen … bringen','Hut']],'Die Form ist fest, kein Wort lässt sich austauschen.'],

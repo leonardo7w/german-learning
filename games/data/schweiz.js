@@ -3,8 +3,12 @@
 const S=ROWS('id','q','a','sub','ex');
 DECK({
   id:'schweiz', kind:'meaning', tag:'Schweizer Hochdeutsch',
+  what:{quiz:'Wie heißt das in der Schweiz?',type:'Schreib das Schweizer Wort'},
+  // Without English where Germany has its own word: das Fahrrad → das Velo.
+  cue:{dir:'ch',label:'Deutschland → Schweiz',at:[0,1,2,3,4,5],
+    of:it=>{ const m=/(?:^|· )D: ([^·]+)/.exec(it.sub||''); return m&&{p:m[1].trim(),a:it.q}; }},
   title:'Schweiz-Wortschatz 🇨🇭',
-  subtitle:'Kein Dialekt, sondern das Hochdeutsch, das in Zürich wirklich auf Formularen, Schildern und in E-Mails steht.',
+  subtitle:'Aus dem Fahrrad wird das Velo: das Hochdeutsch, das in Zürich auf Formularen, Schildern und in E-Mails steht.',
   browseNote:'Diese Wörter sind <b>Schweizer Standarddeutsch</b> (Helvetismen) — in Briefen und Prüfungen in der Schweiz völlig korrekt. '+
     'In Deutschland versteht man die meisten, sagt aber etwas anderes. Geschrieben wird hier mit <b>ss</b> statt ß.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
@@ -35,7 +39,7 @@ DECK({
       ['weggli','das Weggli','bread roll','D: das Brötchen','Zum Frühstück esse ich ein Weggli.'],
       ['gipfeli','das Gipfeli','croissant','D: das Croissant, das Hörnchen','Ich bringe Gipfeli für alle mit.'],
       ['nuesslisalat','der Nüsslisalat','lamb’s lettuce','D: der Feldsalat','Im Winter esse ich gern Nüsslisalat.'],
-      ['peperoni','die Peperoni','bell pepper','D: die Paprika · in D ist Peperoni scharf!','Die roten Peperoni sind süss.'],
+      ['peperoni','die Peperoni','bell pepper','D: die Paprika · in D ist Peperoni scharf!','Die roten Peperoni sind süß.'],
       ['rahm','der Rahm','cream','D: die Sahne','Nehmen Sie Rahm in den Kaffee?'],
       ['baumnuss','die Baumnuss','walnut','D: die Walnuss','Der Kuchen enthält Baumnüsse.'],
       ['znueni','das Znüni','mid-morning snack','Pause gegen neun Uhr','Um halb zehn machen wir Znüni.'],

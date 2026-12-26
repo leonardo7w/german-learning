@@ -1,4 +1,4 @@
-/* Practice for lesson 40. Exercise types and rules: see training.js. */
+/* Practice for lesson 39. Exercise types and rules: see training.js. */
 TRAINING('indem',{levels:[[
   [1,'w','„Sie stellt den Wecker, damit sie pünktlich aufsteht.“ Was steht nach „damit“?',['ihr Ziel','die Folge','das Mittel'],'Wozu stellt sie den Wecker? Pünktlich aufstehen ist das Ziel.'],
   [2,'w','„Der Wecker war kaputt, sodass sie zu spät kam.“ Was steht nach „sodass“?',['die Folge','ihr Ziel','der Grund'],'Zu spät kommen wollte sie nicht. Es ist das Ergebnis, also die Folge.'],

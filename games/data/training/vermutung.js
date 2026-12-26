@@ -1,4 +1,4 @@
-/* Practice for lesson 39. Exercise types and rules: see training.js. */
+/* Practice for lesson 38. Exercise types and rules: see training.js. */
 TRAINING('vermutung',{levels:[[
   [1,'w','Hinter der Tür lachen Kinder, und im Flur stehen acht Paar kleine Schuhe. ¦ Bei den Nachbarn ___ ein Kinderfest sein.',['muss','will','darf'],'Du siehst klare Hinweise und bist fast sicher → muss.'],
   [2,'w','Das ist unmöglich, denn er wohnt seit drei Jahren in Australien. ¦ Du ___ ihn gestern nicht im Tram gesehen haben.',['kannst','musst','darfst'],'Unmöglich → kann nicht.'],

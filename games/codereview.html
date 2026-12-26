@@ -28,6 +28,7 @@
   .st{flex:none;font-size:.8rem;font-weight:700;border-radius:20px;padding:2px 9px;color:var(--on,#fff);background:var(--das);} .st.merged{background:var(--c3,#6b45b8);}
   .cat-row{display:grid;grid-template-columns:7.2em 1fr 4.2em;gap:10px;align-items:center;padding:5px 0;font-size:.9rem;}
   .cat-row .r{text-align:right;color:var(--muted);}
+  .kurz{margin:10px 0 0;padding-left:20px;font-size:.95rem;} .kurz li{margin:.3em 0;}
   details{margin-top:14px;} summary{cursor:pointer;font-weight:700;padding:9px 0;} details p,details li{font-size:.93rem;margin:.4em 0;} details ul{padding-left:20px;margin:0;}
 
   /* Pull Request */
@@ -71,9 +72,9 @@
 <body>
 <div id="app"></div>
 <div id="live" class="sr" role="status"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/codereview.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/codereview.js?v=14"></script>
 <script>
 (()=>{
 'use strict';
@@ -126,7 +127,8 @@ function home(){
     '<div class="barwrap"><div style="width:'+100*n/ALL_STARS+'%"></div></div>'+
     '<button type="button" class="big-btn" id="next">▶ '+(fresh?'Ersten PR öffnen':'Nächster PR')+': '+esc(next.title)+'</button>'+
     '<p class="counter">'+(up?'Noch '+(up[0]-n)+' ★ bis zum Rang „'+up[1]+'“.':'Höchster Rang. Der Duden ruft dich bald an.')+'</p>'+
-    '<details'+(fresh?' open':'')+'><summary>So funktioniert’s</summary><ul>'+
+    (fresh?'<ol class="kurz"><li><b>Tipp auf das Wort, das falsch ist</b>, und wähl den Fix.</li><li>Manchmal steckt gar kein Bug im Text. Nach '+MAX_FALSE+' Fehlalarmen ist Schluss.</li><li>Am Ende entscheidest du: <b>Approve</b> oder <b>Request changes</b>.</li></ol>':'')+
+    '<details><summary>'+(fresh?'Alle Regeln':'So funktioniert’s')+'</summary><ul>'+
       '<li>Lies den Text und <b>tipp auf das Wort, das falsch ist</b>. Dann wählst du den Fix. Er wird sofort übernommen.</li>'+
       '<li>In einem PR stecken bis zu sechs Bugs, <b>manchmal aber auch gar keiner</b>.</li>'+
       '<li>Tippst du auf ein richtiges Wort, ist das ein Fehlalarm. Nach '+MAX_FALSE+' Fehlalarmen schließt der Autor den PR. Direkt neben einem Bug kostet nichts.</li>'+
@@ -151,7 +153,7 @@ function home(){
   $$('.pr').forEach(b=>b.onclick=()=>{ if(!tooSoon()) open(PRS.find(p=>p.id===b.dataset.id)); });
   on('#reset',()=>{
     if(!confirm('Alle Sterne und die Bug-Statistik dieses Spiels löschen?')) return;
-    best={};stats={}; DG.store(KEY+'best',best); DG.store(KEY+'stats',stats); DG.status('codereview','Spielen →'); home();
+    best={};stats={}; DG.store(KEY+'best',best); DG.store(KEY+'stats',stats); DG.status('codereview',''); home();
   });
 }
 

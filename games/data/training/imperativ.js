@@ -1,4 +1,4 @@
-/* Practice for lesson 27. Exercise types and rules: see training.js. */
+/* Practice for lesson 26. Exercise types and rules: see training.js. */
 TRAINING('imperativ',{levels:[[
   [1,'w','Du sprichst mit deiner Freundin. ¦ ___ bitte kurz her!',['Komm','Kommst','Kommen Sie'],'du-Form ohne -st und ohne „du“ → Komm!'],
   [2,'w','Du sprichst mit zwei Freunden. ¦ ___ bitte leise!',['Seid','Sei','Sind'],'ihr-Form von „sein“ → Seid!'],

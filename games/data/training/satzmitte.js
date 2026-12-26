@@ -1,4 +1,4 @@
-/* Practice for lesson 18. Exercise types and rules: see training.js. */
+/* Practice for lesson 17. Exercise types and rules: see training.js. */
 TRAINING('satzmitte',{levels:[[
   [1,'w','Montagmorgen im Büro. ¦ Heute ___ viele Termine.',['habe ich','ich habe','habe'],'„Heute“ steht auf Position 1, danach kommen sofort das Verb und dann das Subjekt → habe ich.'],
   [2,'w','Welcher Satz ist richtig gebaut?',['Nach dem Essen gehen wir spazieren.','Nach dem Essen wir gehen spazieren.','Nach dem Essen wir spazieren gehen.'],'„Nach dem Essen“ ist ein Teil und steht auf Position 1. Das Verb „gehen“ steht auf Position 2.'],

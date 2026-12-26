@@ -4,7 +4,7 @@
               mehr = [title, HTML] for the view of one tense
    uses       '<tense>-<x>': n = name, d = explanation, sig = signal words, tl = timeline (see TL in zeitmaschine.html),
               wo = where you meet it, ex = example with its {verb parts}
-   sentences  id, title, en, tip = what is special here, t = {tense: [use, bare form, real situation, English, note?]}
+   sentences  id, title, en, tip = what is special here, fut? = the same for Futur I/II, t = {tense: [use, bare form, real situation, English, note?]}
               {…} marks the verb parts. The situation must contain the same parts as the bare form.
               A sentence may set skip = tenses that are not practised, because nobody says them.
    cases      id, sit(uation), ok, no = [wrong…], why   → "Was sagst du?"
@@ -19,7 +19,7 @@ const tenses=[
   {id:'pr',n:'Präsens',c:'var(--c1,#1d7a46)',kern:'Jetzt, immer oder bald',bau:'Verb auf Position 2: Sie {schreibt}.',
     mehr:['Anders als im Englischen','Für einen Plan brauchst du kein „will“ und kein „going to“: „Ich fahre morgen nach Bern.“ Und mit „seit“ bleibst du im Präsens: „Ich lerne seit fünf Jahren Deutsch.“']},
   {id:'pf',n:'Perfekt',c:'var(--c2,#1f5fb0)',kern:'Vergangen, im Gespräch',bau:'{haben/sein} im Präsens + {Partizip II}: Sie {hat} … {geschrieben}.',
-    mehr:['Perfekt oder Präteritum?','Beide erzählen dasselbe, nur der Ort ist anders: Perfekt im Gespräch, Präteritum im Text. Das englische „I have written“ und „I wrote“ ist ein anderer Unterschied, den es im Deutschen so nicht gibt. Mehr dazu in <a href="../lessons/0024-perfekt-praeteritum.html">Lektion 24</a>.']},
+    mehr:['Perfekt oder Präteritum?','Beide erzählen dasselbe, nur der Ort ist anders: Perfekt im Gespräch, Präteritum im Text. Das englische „I have written“ und „I wrote“ ist ein anderer Unterschied, den es im Deutschen so nicht gibt. Mehr dazu in <a href="../lessons/0023-perfekt-praeteritum.html">Lektion 23</a>.']},
   {id:'pt',n:'Präteritum',c:'var(--c3,#7a3aa6)',kern:'Vergangen, im Text',bau:'ein Wort, eigene Form: Sie {schrieb}.',
     mehr:['🇨🇭 In Zürich','Der Schweizer Dialekt kennt kein Präteritum. Deshalb sagen viele auch auf Hochdeutsch „Ich bin müde gewesen“. Schreiben solltest du „Ich war müde“. Die Formen übst du im <a href="tresor.html">Verb-Tresor</a>.']},
   {id:'pq',n:'Plusquamperfekt',c:'var(--pq,#44506b)',kern:'Noch früher als früher',bau:'{hatte/war} + {Partizip II}: Sie {hatte} … {geschrieben}.',
@@ -57,7 +57,7 @@ const uses={
 
 const sentences=[
   {id:'schreiben',title:'den Bericht schreiben',en:'to write the report',
-    tip:'Ein starkes Verb mit „haben“: schreiben – schrieb – geschrieben. Bei einer Handlung wie dieser schaut das Futur meistens wirklich nach vorn.',
+    tip:'Ein starkes Verb mit „haben“: schreiben – schrieb – geschrieben.',fut:'Bei einer Handlung wie dieser schaut das Futur meistens wirklich nach vorn.',
     t:{
       pr:['pr-jetzt','Anna {schreibt} den Bericht.','Bitte stör Anna nicht. Sie {schreibt} gerade den Bericht.','Anna is writing the report.'],
       pf:['pf-ges','Anna {hat} den Bericht {geschrieben}.','Um den Bericht musst du dich nicht mehr kümmern. Anna {hat} ihn gestern {geschrieben}.','Anna wrote the report.'],
@@ -67,7 +67,7 @@ const sentences=[
       f2:['f2-bis','Anna {wird} den Bericht {geschrieben haben}.','Bis Freitag {wird} Anna den Bericht {geschrieben haben}.','Anna will have written the report.','Im Alltag: „Bis Freitag hat Anna den Bericht geschrieben.“']}},
 
   {id:'fahren',title:'nach Bern fahren',en:'to go to Bern',
-    tip:'Bewegung von A nach B: Perfekt, Plusquamperfekt und Futur II brauchen „sein“. Und im Präsens steckt hier die Zukunft.',
+    tip:'Bewegung von A nach B: Perfekt, Plusquamperfekt und Futur II brauchen „sein“.',fut:'Und schon im Präsens steckt hier die Zukunft.',
     t:{
       pr:['pr-plan','Wir {fahren} nach Bern.','Morgen {fahren} wir nach Bern. Kommst du mit?','We’re going to Bern tomorrow.','„Morgen“ zeigt schon die Zukunft. Du brauchst kein „werden“.'],
       pf:['pf-ges','Wir {sind} nach Bern {gefahren}.','Am Wochenende {sind} wir nach Bern {gefahren}. Es war super!','We went to Bern.'],
@@ -77,7 +77,7 @@ const sentences=[
       f2:['f2-bis','Wir {werden} nach Bern {gefahren sein}.','Komm nicht erst um zehn. Dann {werden} wir schon nach Bern {gefahren sein}.','We will already have left for Bern.','Im Alltag: „Dann sind wir schon nach Bern gefahren.“']}},
 
   {id:'krank',title:'krank sein',en:'to be ill',
-    tip:'„Sein“ beschreibt einen Zustand. Bei solchen Verben schaut das Futur meistens nicht nach vorn, sondern ist eine Vermutung.',
+    tip:'„Sein“ beschreibt einen Zustand.',fut:'Bei solchen Verben schaut das Futur meistens nicht nach vorn, sondern ist eine Vermutung.',
     t:{
       pr:['pr-jetzt','Tim {ist} krank.','Tim kommt heute nicht. Er {ist} krank.','Tim is ill.'],
       pf:['pf-ges','Tim {ist} krank {gewesen}.','Tim {ist} letzte Woche krank {gewesen}.','Tim was ill.','Richtig und in der Schweiz oft zu hören. Im übrigen Standarddeutsch sagt man meist „Tim war krank“.'],

@@ -1,4 +1,4 @@
-/* Practice for lesson 31. Exercise types and rules: see training.js. */
+/* Practice for lesson 30. Exercise types and rules: see training.js. */
 TRAINING('zu',{levels:[[
   [1,'s','mit „zu“ oder ohne?',{'mit „zu“':['Ich habe vor, …','Es ist wichtig, …','Ich versuche, …'],'ohne „zu“':['Ich möchte …','Ich lasse …','Ich sehe ihn …']},'Modalverben, lassen, sehen, hören, gehen und bleiben brauchen kein „zu“.'],
   [2,'w','Ich habe keine Zeit, ___.',['heute zu kochen','heute kochen','zu heute kochen'],'Nach „Zeit haben“ steht zu + Infinitiv.'],

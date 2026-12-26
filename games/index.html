@@ -9,150 +9,131 @@
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
-  :root{--ink:#1a1a2e;--muted:#5b6172;--line:#e6e9f2;--bg:#fff;--page:#eef0f7;--accent:#1f5fb0;--warm:#b8521a;--good:#1d7a46;}
+  :root{--ink:#1a1a2e;--muted:#5b6172;--line:#e6e9f2;--bg:#fff;--page:#eef0f7;--accent:#1f5fb0;--warm:#a94a16;--good:#1d7a46;}
   *{box-sizing:border-box}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink);background:var(--page);margin:0;line-height:1.6;-webkit-text-size-adjust:100%;}
-  .wrap{max-width:680px;margin:0 auto;padding:24px 18px 70px;}
-  .home{display:inline-block;margin-bottom:6px;font-size:.85rem;color:var(--accent);text-decoration:none;}
-  .eyebrow{color:var(--warm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;}
-  h1{font-size:1.9rem;margin:.1em 0 .12em;}
-  h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);}
-  .lead{color:var(--muted);margin:.2em 0 0;}
-  .today{display:flex;gap:10px;margin:16px 0 0;}
-  .today div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.82rem;color:var(--muted);line-height:1.35;}
-  .today b{display:block;font-size:1.5rem;color:var(--ink);line-height:1.2;}
-  a.tile{display:block;text-decoration:none;color:inherit;background:var(--bg);border:1px solid var(--line);
-    border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(20,24,50,.04);transition:.12s;-webkit-tap-highlight-color:transparent;}
-  a.tile:active{transform:scale(.99);} a.tile:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(31,95,176,.12);}
-  .tile h3{margin:0 0 .15em;font-size:1.12rem;} .tile p{margin:0;color:var(--muted);font-size:.92rem;}
-  .tile.main{border:2px solid var(--accent);background:linear-gradient(180deg,var(--info,#f5f9ff),var(--field,#fff));}
-  .tag{font-size:.8rem;color:var(--warm);font-weight:800;letter-spacing:.04em;margin-left:4px;}
-  .prog{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:.84rem;font-weight:700;color:var(--accent);}
-  .prog .barwrap{flex:1;height:7px;background:var(--off,#e9ecf5);border-radius:6px;overflow:hidden;}
-  .prog .bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--good));}
-  .prog .due{color:var(--warm);}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 70px;}
+  .home{display:inline-flex;align-items:center;min-height:44px;padding-right:12px;font-size:.85rem;color:var(--accent);text-decoration:none;}
+  h1{font-size:1.9rem;line-height:1.2;margin:0;}
+  h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 8px;} h2 small{font-size:.86rem;text-transform:none;letter-spacing:0;font-weight:500;}
+  .lead{color:var(--muted);margin:.3em 0 0;} .lead b{color:var(--ink);}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;} @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  .tile{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--bg);border:1px solid var(--line);
+    border-radius:14px;padding:11px 12px;box-shadow:0 2px 10px rgba(20,24,50,.04);-webkit-tap-highlight-color:transparent;}
+  .tile:hover{border-color:var(--accent);} :focus-visible{outline:3px solid var(--focus,rgba(31,95,176,.45));outline-offset:2px;}
+  .tile h3{margin:0;font-size:1.05rem;line-height:1.3;overflow-wrap:break-word;hyphens:auto;} .tile p{margin:3px 0 8px;color:var(--muted);font-size:.88rem;line-height:1.4;}
+  .tile.wide{grid-column:1/-1;} .tile.main{border:2px solid var(--accent);background:linear-gradient(180deg,var(--info,#f5f9ff),var(--field,#fff));padding:14px 16px;} .tile.main h3{font-size:1.25rem;} .tile.main p{font-size:.95rem;}
+  .tag{font-size:.8rem;color:var(--warm);font-weight:800;letter-spacing:.04em;}
+  .prog{margin-top:auto;font-size:.82rem;font-weight:600;line-height:1.4;color:var(--muted);} .prog b{color:var(--warm);}
+  .track{display:block;height:6px;background:var(--off,#e9ecf5);border-radius:4px;overflow:hidden;margin-bottom:4px;} .track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));}
   .how{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:.92rem;}
-  .how b{color:var(--accent);} .how p{margin:.4em 0;}
-  .how button{font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:1.5px solid var(--accent);background:var(--field,#fff);color:var(--accent);border-radius:9px;padding:7px 14px;margin:4px 6px 4px 0;}
+  .how b{color:var(--accent);} .how a{color:var(--accent);} .how p{margin:.4em 0;}
+  .how button{font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:1.5px solid var(--accent);background:var(--field,#fff);color:var(--accent);border-radius:9px;min-height:44px;padding:7px 14px;margin:4px 6px 4px 0;}
   footer{margin-top:26px;color:var(--muted);font-size:.8rem;text-align:center;} footer a{color:var(--accent);}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Spiele · Wortschatz-Arcade</div>
   <h1>Mini-Spiele 🎮</h1>
-  <p class="lead">Keine Zeit zum Überlegen? Spiel die <b>Tages-Challenge</b>. Sie holt sich aus allen Kartenspielen, was heute dran ist.</p>
+  <p class="lead" id="lead"></p>
 
-  <div class="today">
-    <div><b id="due">0</b>heute fällig</div>
-    <div><b id="done">0</b>heute beantwortet</div>
-    <div><b id="streak">0</b><span id="streaklabel">Tage in Folge</span></div>
+  <h2>Heute <small>· etwa 5 Minuten</small></h2>
+  <div class="grid">
+    <a class="tile wide main" href="challenge.html" data-status="challenge">
+      <h3>📅 Tages-Challenge</h3><p>Gemischt aus allen neun Kartenspielen: zuerst das, was wackelt, am Schluss die Revanche.</p>
+    </a>
+    <a class="tile" href="woertle.html" data-status="woertle">
+      <h3>🔤 Wörtle</h3><p>Jeden Tag ein Wort, sechs Versuche</p>
+    </a>
+    <a class="tile" href="training.html" data-id="training">
+      <h3>🔁 Übungen wiederholen</h3><p>Aufgaben aus den Übungen zu den Lektionen</p>
+    </a>
   </div>
 
-  <h2>Jeden Tag</h2>
-
-  <a class="tile main" href="challenge.html" data-status="challenge">
-    <h3>📅 Tages-Challenge <span class="tag">NEU</span></h3>
-    <p>Fünf gemischte Minuten am Tag aus allen neun Kartenspielen: zuerst das, was bei dir wackelt, am Schluss die Revanche.</p>
-  </a>
-  <a class="tile" href="woertle.html" data-status="woertle">
-    <h3>🔤 Wörtle <span class="tag">NEU</span></h3>
-    <p>Jeden Tag ein neues Wort in sechs Versuchen, mit Tipps, Bonusfrage und Serie – und danach freies Spiel, so lange du willst.</p>
-  </a>
-
   <h2>Zu den Lektionen</h2>
+  <div class="grid">
+    <a class="tile wide" href="training.html">
+      <h3>🎯 Alle Übungen, Schritt für Schritt</h3><p>Zu jeder Lektion drei Stufen und nach jedem Teil ein Zwischenstopp.</p>
+    </a>
+  </div>
 
-  <a class="tile" href="training.html" data-id="training">
-    <h3>🎯 Üben, Schritt für Schritt <span class="tag">NEU</span></h3>
-    <p>Zu jeder Lektion die passende Übung: drei Stufen, drei Sterne und nach jedem Teil ein Zwischenstopp. Viel zu Präpositionen: in oder nach, aus oder von, hin oder her.</p>
-  </a>
+  <h2>Wörter</h2>
+  <div class="grid">
+    <a class="tile" href="gender.html" data-id="gender" data-steady="3">
+      <h3>🟦🟥🟩 Der · Die · Das</h3><p>Artikel und Plural lernen</p>
+    </a>
+    <a class="tile" href="blitz.html" data-status="blitz">
+      <h3>⏱️ Artikel-Blitz</h3><p>Artikel auf Tempo: 60 Sekunden</p>
+    </a>
+    <a class="tile" href="verbs.html" data-id="verbs">
+      <h3>⚡ Verb-Labor</h3><p>Verben für Alltag, Büro und Technik</p>
+    </a>
+    <a class="tile" href="adjektive.html" data-id="adjektive">
+      <h3>🎨 Adjektive &amp; falsche Freunde</h3><p>Gegenteile und Fallen</p>
+    </a>
+    <a class="tile" href="schweiz.html" data-id="schweiz">
+      <h3>🇨🇭 Schweiz-Wortschatz</h3><p>Aus dem Fahrrad wird das Velo</p>
+    </a>
+    <a class="tile" href="redemittel.html" data-id="redemittel">
+      <h3>💬 Redemittel fürs Büro</h3><p>Ganze Sätze für Meeting und E-Mail</p>
+    </a>
+  </div>
 
-  <h2>Eintauchen</h2>
+  <h2>Formen</h2>
+  <div class="grid">
+    <a class="tile" href="tresor.html" data-id="tresor" data-status="tresor">
+      <h3>🔐 Verb-Tresor</h3><p>Unregelmäßige Verben knacken</p>
+    </a>
+    <a class="tile" href="perfekt.html" data-id="perfekt">
+      <h3>⏳ Perfekt &amp; Präteritum</h3><p>haben oder sein? Und das Partizip</p>
+    </a>
+    <a class="tile" href="endungen.html" data-id="endungen">
+      <h3>🎯 Endungs-Trainer</h3><p>Artikel und Adjektiv im Satz</p>
+    </a>
+    <a class="tile" href="verb-prepositions.html" data-id="verbprep">
+      <h3>🔗 Verben + Präpositionen</h3><p>warten auf + Akkusativ</p>
+    </a>
+  </div>
 
-  <a class="tile" href="story.html" data-status="story">
-    <h3>🎭 Entscheide dich! <span class="tag">NEU</span></h3>
-    <p>Drei Geschichten, 16 Enden: Wohnungsbesichtigung, Produktionsausfall, neue Nachbarn. Wie du etwas sagst, entscheidet, wie es ausgeht.</p>
-  </a>
-  <a class="tile" href="codereview.html" data-status="codereview">
-    <h3>🐞 Code-Review auf Deutsch <span class="tag">NEU</span></h3>
-    <p>Deine Kollegen schicken E-Mails, Tickets und Briefe als Pull Request: Finde die Sprach-Bugs, wähl den richtigen Fix und entscheide, ob du approvst.</p>
-  </a>
-  <a class="tile" href="diktat.html" data-status="diktat">
-    <h3>👂 Ganz Ohr <span class="tag">NEU</span></h3>
-    <p>Eine Stimme spricht, du schreibst mit: Preise, Uhrzeiten, ganze Sätze und Durchsagen. Das Hörtraining der Seite.</p>
-  </a>
+  <h2>Sätze</h2>
+  <div class="grid">
+    <a class="tile" href="satzbau.html" data-id="satzbau">
+      <h3>🧱 Satzbau</h3><p>Teile in die richtige Reihenfolge bringen</p>
+    </a>
+    <a class="tile" href="konnektoren.html" data-id="konnektoren">
+      <h3>🧩 Konnektoren</h3><p>weil, denn, trotzdem: Wohin mit dem Verb?</p>
+    </a>
+    <a class="tile" href="codereview.html" data-status="codereview">
+      <h3>🐞 Code-Review auf Deutsch</h3><p>Fehler in E-Mails und Tickets finden</p>
+    </a>
+  </div>
 
-  <h2>Knobeln &amp; Tempo</h2>
+  <h2>Hören &amp; Lesen</h2>
+  <div class="grid">
+    <a class="tile" href="diktat.html" data-id="diktat" data-status="diktat">
+      <h3>👂 Ganz Ohr</h3><p>Hören und mitschreiben</p>
+    </a>
+    <a class="tile" href="story.html" data-status="story">
+      <h3>🎭 Entscheide dich!</h3><p>Drei Geschichten, 16 Enden</p>
+    </a>
+  </div>
 
-  <a class="tile" href="zeitmaschine.html" data-id="zeitmaschine">
-    <h3>🕰️ Zeitmaschine <span class="tag">NEU</span></h3>
-    <p>Ein Satz, sechs Zeitformen: Vergleiche zwölf Sätze vom Präsens bis zum Futur II, sieh auf dem Zeitstrahl, was gemeint ist, und übe, was wann passt. Zu Lektion 28.</p>
-  </a>
-  <a class="tile" href="modalverben.html" data-id="modalverben">
-    <h3>🎛️ Modal-Mischpult <span class="tag">NEU</span></h3>
-    <p>Ein Satz, sechs Modalverben, sechs Formen: Dreh an den Reglern, mit oder ohne „nicht“, und sieh, was der Satz dann bedeutet. Mit Vermutungen, Gerüchten und Übungen. Zu Lektion 29.</p>
-  </a>
-  <a class="tile" href="tresor.html" data-status="tresor">
-    <h3>🔐 Der Verb-Tresor <span class="tag">NEU</span></h3>
-    <p>Knack die Kombinationen von 135 unregelmäßigen Verben: Finde das Vokalmuster, dreh die Räder und öffne alle 15 Tresortüren. Zu Lektion 24, mit Konjunktiv II als Bonus.</p>
-  </a>
-  <a class="tile" href="blitz.html" data-status="blitz">
-    <h3>⏱️ Artikel-Blitz <span class="tag">NEU</span></h3>
-    <p>60 Sekunden, drei Spuren: Schick jedes Wort zu der, die oder das, bevor es unten ankommt, und knack deinen Rekord.</p>
-  </a>
-  <a class="tile" href="satzbau.html" data-id="satzbau">
-    <h3>🏗️ Satzbau <span class="tag">NEU</span></h3>
-    <p>129 Sätze zum Zusammensetzen, von Position 2 bis zu zwei Verben am Ende: Du tippst die Teile in die richtige Reihenfolge und siehst sofort die Satzklammer.</p>
-  </a>
-
-  <h2>Karten: Grammatik</h2>
-
-  <a class="tile" href="endungen.html" data-id="endungen">
-    <h3>🎯 Endungs-Trainer</h3>
-    <p>Artikelwort + Adjektiv in immer neuen Sätzen. Zeigt dir auf einer Landkarte, welche Felder der Tabelle noch wackeln.</p>
-  </a>
-  <a class="tile" href="gender.html" data-id="gender">
-    <h3>🟦🟥🟩 Der · Die · Das</h3>
-    <p>Fast 480 Substantive in 11 Themen. Quiz: Genus. Schreiben: Plural. Mit Endungsregeln und den Ausnahmen dazu.</p>
-  </a>
-  <a class="tile" href="perfekt.html" data-id="perfekt">
-    <h3>⏳ Perfekt &amp; Präteritum</h3>
-    <p>130 Verben: haben oder sein? Und beim Schreiben: Bilde das Partizip II selbst. Zu Lektion 24.</p>
-  </a>
-  <a class="tile" href="verb-prepositions.html" data-id="verbprep">
-    <h3>🔗 Verben + Präpositionen</h3>
-    <p>90 feste Paare (warten auf + Akk, teilnehmen an + Dat …). Du wählst Präposition <i>und</i> Fall. Zu Lektion 30.</p>
-  </a>
-  <a class="tile" href="konnektoren.html" data-id="konnektoren">
-    <h3>🧩 Konnektoren</h3>
-    <p>weil, denn, deshalb, trotzdem, damit … Bedeutung und Verbposition zusammen. Bereitet das Thema Nebensätze vor.</p>
-  </a>
-
-  <h2>Karten: Wortschatz</h2>
-
-  <a class="tile" href="verbs.html" data-id="verbs">
-    <h3>⚡ Verb-Labor</h3>
-    <p>Über 320 Verben mit Perfekt und Beispielsatz — in beide Richtungen. Themen von Dativ-Verben bis Behörden &amp; Geld.</p>
-  </a>
-  <a class="tile" href="redemittel.html" data-id="redemittel">
-    <h3>💬 Redemittel fürs Büro</h3>
-    <p>Ganze Sätze für Meetings, E-Mails, Standup und Telefon — plus Nomen-Verb-Verbindungen wie „eine Entscheidung treffen“.</p>
-  </a>
-  <a class="tile" href="schweiz.html" data-id="schweiz">
-    <h3>🇨🇭 Schweiz-Wortschatz</h3>
-    <p>Velo, Franchise, Betreibungsauszug, Traktandenliste: das Hochdeutsch, das in Zürich auf Formularen und Schildern steht.</p>
-  </a>
-  <a class="tile" href="adjektive.html" data-id="adjektive">
-    <h3>🎨 Adjektive &amp; falsche Freunde</h3>
-    <p>Fast 100 Adjektive mit Gegenteil und Beispiel. Und Fallen wie „eventuell“ (≠ eventually).</p>
-  </a>
+  <h2>Vergleichen &amp; Nachschlagen</h2>
+  <div class="grid">
+    <a class="tile" href="zeitmaschine.html" data-id="zeitmaschine">
+      <h3>🕰️ Zeitmaschine</h3><p>Ein Satz in sechs Zeitformen</p>
+    </a>
+    <a class="tile" href="modalverben.html" data-id="modalverben">
+      <h3>🎛️ Modal-Mischpult</h3><p>Ein Satz mit sechs Modalverben</p>
+    </a>
+  </div>
 
   <div class="how">
-    <p><b>Die Kartenspiele:</b> Was du kannst, kommt nach 1, 3, 7 und 21 Tagen wieder. Was du verfehlst, kommt sofort zurück.
-    <b>Karten</b> zum Kennenlernen, <b>Quiz</b> zum Erkennen, <b>Schreiben</b> zum aktiven Abrufen
-    (am schwersten, am wirksamsten), <b>Liste</b> zum Nachschlagen. Fünf bis zehn Minuten am Tag bringen mehr als eine Stunde am Sonntag.</p>
+    <p><b>Die Kartenspiele:</b> Eine Runde hat zehn Karten. Neue Wörter lernst du als Karte oder im Quiz kennen. Sitzen sie, schreibst du sie selbst.
+    Was du kannst, kommt nach 1, 3, 7 und 21 Tagen wieder. Was du nicht weißt, kommt noch in derselben Runde zurück.
+    Fünf bis zehn Minuten am Tag bringen mehr als eine Stunde am Sonntag.</p>
     <p><b>Am Computer:</b> Tasten 1–4 für Antworten, Leertaste zum Umdrehen, ← „Nochmal“ und → „Gewusst“.</p>
   </div>
 
@@ -170,43 +151,39 @@
     Teil des Deutsch-Lernbereichs.
   </footer>
 </div>
-<script src="../fortschritt.js?v=1"></script>
+<script src="../fortschritt.js?v=2"></script>
 <script>
 // Reads what engine.js stores (format documented there).
 const P='deutschgame:';
 const load=k=>{try{return JSON.parse(localStorage.getItem(P+k))||{};}catch(e){return {};}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const day=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 
+// Tiles: data-id = progress of a game with cards or exercises, data-status = its own line, written with DG.status().
+//   data-steady="3"         boxes from 3 on are left to other games, see "steady" in engine.js
+//   data-neu="YYYY-MM-DD"   shows „NEU“ for 60 days from that date
 function render(){
-  let all=0;
-  document.querySelectorAll('.tile[data-id]').forEach(t=>{
-    const id=t.dataset.id, boxes=load(id), due=load(id+':due'), n=+localStorage.getItem(P+id+':n')||0;
-    const old=t.querySelector('.prog'); if(old) old.remove();
-    // "<id>#pl" / "<id>#pp" are the separate tracks of the typing mode.
-    const ids=Object.keys(boxes).filter(k=>!k.includes('#')), dueNow=ids.filter(k=>(due[k]||'')<=day()).length;
-    all+=dueNow;
+  const today=day();
+  document.querySelectorAll('.tile').forEach(t=>{
+    const {id,status,steady}=t.dataset, old=t.querySelector('.prog'); if(old) old.remove(); if(!id&&!status) return;
+    const boxes=id?load(id):{}, dates=load(id+':due'), n=+localStorage.getItem(P+id+':n')||0, s=status?load(status+':status'):{};
+    // "#fam" (verb-tresor, sorting) and "#blitz" (Ganz Ohr, reading) are extras, not repetitions.
+    const keys=Object.keys(boxes).filter(k=>!/#(fam|blitz)$/.test(k)), due=keys.filter(k=>(dates[k]||'')<=today&&!(steady&&!k.includes('#')&&boxes[k]>=steady)).length;
+    const pct=s.pct!=null?+s.pct||0:n?100*keys.reduce((sum,k)=>sum+Math.min(boxes[k]-1,3),0)/(3*n):null;
+    if(id==='training') t.href='training.html'+(due?'?t=heute':''); else if(!keys.length&&!s.text&&status!=='challenge') return;   // not played yet: no line
+    let text=esc(s.text||'');
+    if(status==='challenge') text=(load('challenge:days')[today]?'✓ Heute geschafft · ':'<b>Heute noch offen</b>'+(text?' · Zuletzt am ':''))+text;
+    if(due) text='<b>'+due+' fällig</b>'+(text?' · '+text:'');
     const p=document.createElement('div'); p.className='prog';
-    if(!ids.length||!n) p.textContent='Spielen →';
-    else{
-      const pct=100*ids.reduce((s,k)=>s+Math.min(boxes[k]-1,3),0)/(3*n);
-      p.innerHTML='<div class="barwrap"><div class="bar" style="width:'+Math.min(100,pct).toFixed(1)+'%"></div></div><span>'+
-        ids.filter(k=>boxes[k]>=4).length+' / '+n+'</span>'+(dueNow?'<span class="due">'+dueNow+' fällig</span>':'');
-    }
-    t.appendChild(p);
-  });
-  // Games without cards write their own line with DG.status().
-  document.querySelectorAll('.tile[data-status]').forEach(t=>{
-    const x=load(t.dataset.status+':status'), old=t.querySelector('.prog'); if(old) old.remove();
-    const p=document.createElement('div'), span=document.createElement('span'); p.className='prog';
-    if(x.pct!=null) p.innerHTML='<div class="barwrap"><div class="bar" style="width:'+Math.max(0,Math.min(100,+x.pct||0))+'%"></div></div>';
-    span.textContent=x.text||'Spielen →'; p.appendChild(span); t.appendChild(p);
+    p.innerHTML=(pct===null?'':'<span class="track"><i style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></i></span>')+(text||'Heute nichts fällig'); t.append(p);
   });
   const days=load('_days'); let s=0;
-  for(let i=days[day()]?0:-1;days[day(i)];i--) s++;
-  due.textContent=all; done.textContent=days[day()]||0; streak.textContent=s; streaklabel.textContent=s===1?'Tag in Folge':'Tage in Folge';
+  for(let i=days[today]?0:-1;days[day(i)];i--) s++;
+  const n=days[today]||0; lead.innerHTML=(s?'🔥 <b>'+s+(s===1?' Tag':' Tage')+'</b> in Folge · ':'')+(n?'heute <b>'+n+(n===1?' Antwort':' Antworten')+'</b>':'Heute hast du noch nicht gespielt.');
 }
-const [due,done,streak,streaklabel,msg,file]=['due','done','streak','streaklabel','msg','file'].map(i=>document.getElementById(i));
+const [lead,msg,file]=['lead','msg','file'].map(i=>document.getElementById(i));
+document.querySelectorAll('[data-neu]').forEach(t=>{ const age=(new Date(day())-new Date(t.dataset.neu))/864e5; if(age>=0&&age<60) t.querySelector('h3').insertAdjacentHTML('beforeend',' <span class="tag">NEU</span>'); });
 render();
 addEventListener('pageshow',e=>{ if(e.persisted) render(); });
 

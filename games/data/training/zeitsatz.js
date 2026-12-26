@@ -1,4 +1,4 @@
-/* Practice for lesson 21. Exercise types and rules: see training.js. */
+/* Practice for lesson 20. Exercise types and rules: see training.js. */
 TRAINING('zeitsatz',{levels:[[
   [1,'w','Einmal, vor vielen Jahren. ¦ ___ ich zum ersten Mal geflogen bin, hatte ich große Angst.',['Als','Wenn','Wann'],'Früher und nur einmal → als.'],
   [2,'w','Jedes Jahr das Gleiche. ¦ ___ der Frühling kommt, muss ich ständig niesen.',['Wenn','Als','Wann'],'Jedes Mal → wenn.'],

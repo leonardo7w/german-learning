@@ -1,4 +1,4 @@
-/* Practice for lesson 44. Exercise types and rules: see training.js. */
+/* Practice for lesson 43. Exercise types and rules: see training.js. */
 TRAINING('adjpraep',{levels:[[
   [1,'w','Fast der ganze Umsatz kommt von einem Kunden. ¦ Die Firma ist ___ diesem Kunden abhängig.',['von','auf','an'],'abhängen von → abhängig von: Die Präposition bleibt gleich.'],
   [2,'w','Meine Eltern haben ihr Haus selbst gebaut. ¦ Sie sind sehr stolz ___ das Haus.',['auf','von','für'],'stolz auf + Akkusativ.'],

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Trennbare und untrennbare Verben</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Trennbare und untrennbare Verben</h1>
+  <p class="sub">Die Betonung entscheidet. GROSS geschrieben heißt hier: laut gesprochen. Referenz 0024 (zu Lektion 24).</p>
+
+  <div class="rule"><b>AUF</b>stehen → trennbar: Ich <b>stehe</b> früh <b>auf</b>. · ver<b>STEH</b>en → untrennbar: Ich <b>verstehe</b> dich.</div>
+
+  <h2>Wo steht die Vorsilbe?</h2>
+  <table>
+    <tr><th>Form</th><th>trennbar: den Router anschließen</th><th>untrennbar: die Miete bezahlen</th><th>Gut zu wissen</th></tr>
+    <tr class="c1"><td class="z">Hauptsatz</td><td>Ich <b>schließe</b> ihn heute <b>an</b>. · <b>Schließt</b> du ihn <b>an</b>?</td><td>Ich <b>bezahle</b> sie heute.</td><td>Vorsilbe am Ende</td></tr>
+    <tr class="c3"><td class="z">Nebensatz</td><td>…, wenn ich ihn heute <b>anschließe</b>.</td><td>…, wenn ich sie heute <b>bezahle</b>.</td><td>ein Wort am Ende</td></tr>
+    <tr class="c4"><td class="z">Modalverb</td><td>Ich muss ihn heute <b>anschließen</b>.</td><td>Ich muss sie heute <b>bezahlen</b>.</td><td>ein Wort, ohne „zu“</td></tr>
+    <tr class="c5"><td class="z">Partizip II</td><td>Ich habe ihn heute an<b>ge</b>schlossen.</td><td>Ich habe sie heute <b>bezahlt</b>.</td><td>an-ge-… / kein „ge“</td></tr>
+    <tr class="c6"><td class="z">mit „zu“</td><td>Ich versuche, ihn an<b>zu</b>schließen.</td><td>Ich versuche, sie <b>zu bezahlen</b>.</td><td>ein Wort / zwei</td></tr>
+  </table>
+  <p class="ex">Hinter der Vorsilbe steht meistens nur noch ein Vergleich oder ein ganzer Satz: „Ich stehe früher <b>auf</b> als du.“</p>
+
+  <h2>Welche Vorsilbe ist trennbar, und was bedeutet sie?</h2>
+  <table>
+    <tr><th>Gruppe</th><th>Vorsilben</th><th>Was sie oft bedeuten (aber nicht immer)</th></tr>
+    <tr class="c1"><td class="z">trennbar</td><td>ab-, an-, auf-, aus-, ein-, los-,<br>mit-, nach-, vor-, weg-, zu-, zurück- …</td><td><b>ein-</b> hinein: einziehen, einpacken<br><b>aus-</b> hinaus: ausziehen, auspacken<br><b>ab-</b> weg: abgeben, abschrauben</td></tr>
+    <tr class="c6"><td class="z">untrennbar</td><td>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</td><td><b>be-</b> mit Akkusativ: eine Frage beantworten<br><b>ver-</b> falsch: sich verlaufen, sich vertippen<br><b>zer-</b> kaputt: zerbrechen, zerreißen<br><b>ent-</b> weg: entladen, entfernen</td></tr>
+    <tr class="c3"><td class="z">beides</td><td>meistens trennbar: um-, durch-, wieder-<br>meistens untrennbar: über-, unter-</td><td><b>um-</b> anders, neu: umziehen, umtauschen</td></tr>
+  </table>
+
+  <h2>Gleich geschrieben, andere Bedeutung</h2>
+  <table>
+    <tr><th>Verb</th><th>trennbar, Vorsilbe laut</th><th>untrennbar, Stamm laut</th></tr>
+    <tr><td><b>umfahren</b></td><td>Er <b>fährt</b> das Schild <b>um</b>. Es liegt am Boden.</td><td>Er <b>umfährt</b> das Schild. Er fährt außen herum.</td></tr>
+    <tr><td><b>übersetzen</b></td><td>Die Fähre <b>setzt</b> uns <b>über</b>. Ans andere Ufer.</td><td>Sie <b>übersetzt</b> den Brief. In eine andere Sprache.</td></tr>
+    <tr><td><b>umgehen</b></td><td>Wir <b>gehen</b> offen mit dem Fehler <b>um</b>. Wir sind ehrlich.</td><td>Wir <b>umgehen</b> den Fehler. Wir vermeiden ihn.</td></tr>
+    <tr><td><b>umschreiben</b></td><td>Ich <b>schreibe</b> den Text <b>um</b>. Er wird neu.</td><td>Ich <b>umschreibe</b> das Wort. Mit anderen Worten.</td></tr>
+  </table>
+
+  <div class="warn"><b>Zwei Ausnahmen:</b> Mit einer zweiten Vorsilbe wie „be-“ gibt es kein „ge“: Ich habe mich <b>vorbereitet</b>.
+    „Missverstehen“ bleibt zusammen, obwohl „miss-“ laut ist: Du <b>missverstehst</b> mich.<br><b>🇨🇭 Schweiz:</b> „Der Kanton <b>anerkennt</b> das Diplom.“ In Deutschland meistens: „Das Amt <b>erkennt</b> das Diplom <b>an</b>.“</div>
+
+  <footer>
+    Üben: <a href="../lessons/0024-trennbare-verben.html">Lektion 24</a> ·
+    <a href="../games/satzbau.html">Spiel: Satzbau</a> ·
+    <a href="0023-perfekt-praeteritum-cheatsheet.html">Spickzettel Perfekt &amp; Präteritum</a><br>
+    Quellen:
+    <a href="https://quillbot.com/de/blog/verben/trennbare-verben/">QuillBot — Trennbare Verben</a> ·
+    <a href="https://deutschegrammatik20.de/spezielle-verben/verben-mit-praefix-trennbare-und-nicht-trennbare-verben/uebersicht-trennbare-praefixe/">Deutsche Grammatik 2.0 — Präfixe</a> ·
+    <a href="https://de.wiktionary.org/wiki/anerkennen">Wiktionary — anerkennen</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>

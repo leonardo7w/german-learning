@@ -1,4 +1,4 @@
-/* Practice for lesson 41. Exercise types and rules: see training.js. */
+/* Practice for lesson 40. Exercise types and rules: see training.js. */
 TRAINING('zweiteilig',{levels:[[
   [1,'w','Er mag kein Obst und auch kein Gemüse. ¦ Er mag ___ Obst noch Gemüse.',['weder','entweder','sowohl'],'Keins von beiden, und danach kommt „noch“ → weder.'],
   [2,'w','Samstag passt, und Sonntag passt auch. ¦ Ich habe ___ am Samstag als auch am Sonntag Zeit.',['sowohl','entweder','weder'],'Beides, und danach kommt „als auch“ → sowohl.'],

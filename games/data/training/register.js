@@ -1,4 +1,4 @@
-/* Practice for lesson 52. Exercise types and rules: see training.js. */
+/* Practice for lesson 51. Exercise types and rules: see training.js. */
 TRAINING('register',{levels:[[
   [1,'p','Welches Wort ist das formelle?',[['kriegen','erhalten'],['schicken','zusenden'],['kaputt','defekt'],['LG','Freundliche Grüße'],['Hallo Paul','Sehr geehrter Herr Haas']],'Links steht die lockere Form, rechts die für Briefe und Geschäftsmails.'],
   [2,'s','An wen geht die Nachricht?',{'Freund im Chat':['Bin gleich da!','Hab’s gekriegt, danke dir!','Kommst du mit?'],'Amt':['Ich habe Ihr Schreiben erhalten.','Könnten Sie mir bitte das Formular zusenden?','Vielen Dank für Ihr Verständnis.']},'Achte auf du oder Sie, auf ganze Sätze und auf Wörter wie „gekriegt“ und „erhalten“.'],

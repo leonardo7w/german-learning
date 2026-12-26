@@ -4,7 +4,7 @@ const V=ROWS('id','q','a','sub','ex');
 DECK({
   id:'verbs', kind:'meaning', tag:'Verben',
   title:'Verb-Labor',
-  subtitle:'Verben von A2 bis B2 mit Perfekt und Beispielsatz. Stell die Richtung auf „Englisch → Deutsch“, wenn es zu leicht wird.',
+  subtitle:'Verben von A2 bis B2 mit Perfekt und Beispielsatz. Zuerst erkennst du sie, dann schreibst du sie selbst.',
   browseNote:'Verben der <b>Bewegung / Zustandsänderung</b> bilden das Perfekt mit <b>sein</b> '+
     '(gehen → ist gegangen); die meisten anderen mit <b>haben</b>. Dativ-Verben sind mit +Dat markiert.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+

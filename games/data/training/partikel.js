@@ -1,4 +1,4 @@
-/* Practice for lesson 46. Exercise types and rules: see training.js. */
+/* Practice for lesson 45. Exercise types and rules: see training.js. */
 TRAINING('partikel',{levels:[[
   [1,'p','Was hört man zwischen den Zeilen?',[['Das klappt schon.','Keine Sorge!'],['Das ist halt so.','Da kann man nichts machen.'],['Er ist wohl krank.','Ich vermute es nur.'],['Fahr bloß langsam!','Vorsicht, es ist gefährlich!'],['Du hast ja ein neues Auto!','Das überrascht mich.']],'Die Partikel zeigt, wie der Sprecher zur Sache steht.'],
   [2,'s','Welche Partikel fehlt?',{'denn':['Wo wohnst du …?','Was ist … passiert?','Wie spät ist es …?'],'mal':['Gib mir … das Salz!','Schau … aus dem Fenster!','Komm … kurz her!']},'denn macht Fragen freundlicher, mal macht Bitten locker.'],

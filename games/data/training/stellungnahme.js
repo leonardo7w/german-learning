@@ -1,4 +1,4 @@
-/* Practice for lesson 56. Exercise types and rules: see training.js. */
+/* Practice for lesson 55. Exercise types and rules: see training.js. */
 TRAINING('stellungnahme',{levels:[[
   [1,'p','Was antwortet der Text auf die Frage?',[['Worum geht es?','Das Dorf überlegt, das Feuerwerk zu verbieten.'],['Was denkst du?','Ich bin der Ansicht, dass das richtig ist.'],['Warum?','Der Lärm macht vielen Tieren Angst.'],['Zum Beispiel?','Unser Hund zittert jedes Jahr die ganze Nacht.'],['Und jetzt?','Deshalb schlage ich vor, dieses Jahr darauf zu verzichten.']],'Thema, Meinung, Grund, Beispiel, Fazit: Jeder Satz beantwortet eine Frage.'],
   [2,'s','Ein Tag pro Woche ohne Fleisch in der Kantine: dafür oder dagegen?',{'dafür':['Gemüse ist oft günstiger als Fleisch.','So probieren viele etwas Neues.','Es ist besser für das Klima.'],'dagegen':['Einige gehen dann lieber woanders essen.','Jeder soll selbst entscheiden, was er isst.','Manche werden ohne Fleisch nicht satt.']},'Sammle immer beide Seiten, bevor du schreibst.'],

@@ -1,4 +1,4 @@
-/* Practice for lesson 51. Exercise types and rules: see training.js. */
+/* Practice for lesson 50. Exercise types and rules: see training.js. */
 TRAINING('betonung',{levels:[[
   [1,'w','„Vor dem Haus steht ein alter Baum.“ Welcher nächste Satz beginnt mit dem, was du schon kennst?',['In dem Baum wohnt ein Specht.','Ein Specht wohnt in dem Baum.','Ein paar Vögel wohnen in dem Baum.'],'Der Baum ist schon bekannt und steht vorn. Das Neue, der Specht, kommt hinten.'],
   [2,'w','„Den Salat mag ich“, sagt Oma und schaut auf ihren Teller. Was hört man mit?',['Etwas anderes auf dem Teller mag sie nicht.','Sie möchte noch mehr Salat.','Sie hat den Salat selbst gemacht.'],'Das Objekt steht vorn → Gegensatz zu den anderen Sachen auf dem Teller.'],

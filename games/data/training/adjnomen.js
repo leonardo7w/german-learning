@@ -1,4 +1,4 @@
-/* Practice for lesson 09. Exercise types and rules: see training.js. */
+/* Practice for lesson 08. Exercise types and rules: see training.js. */
 TRAINING('adjnomen',{levels:[[
   [1,'w','der alte Mann ¦ Das Nomen fällt weg: der ___',['Alte','Alter','Alten'],'Die Endung bleibt: der alte Mann → der Alte.'],
   [2,'w','ein kranker Mann ¦ Das Nomen fällt weg: ein ___',['Kranker','Kranke','Kranken'],'Die Endung bleibt: ein kranker Mann → ein Kranker.'],

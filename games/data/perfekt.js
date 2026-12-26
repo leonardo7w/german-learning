@@ -1,10 +1,14 @@
 (()=>{
 // [id, Infinitiv, Hilfsverb, Partizip II, Präteritum (er/sie/es), English, Hinweis?]
 const F=ROWS('id','q','a','pp','praet','en','note');
+// The verbs that tresor.html does not have: their participle is asked first. The others come when a topic is chosen (extra, see engine.js).
+const REGULAR=new Set(('reisen folgen begegnen weggehen aufwachen passieren scheitern abstuerzen machen sagen kaufen warten besuchen bezahlen erklaeren arbeiten programmieren '+
+  'telefonieren diskutieren organisieren installieren funktionieren loesen testen speichern loeschen entwickeln pruefen absagen vorbereiten erstellen einfuehren aktualisieren').split(' '));
 DECK({
   id:'perfekt', kind:'aux', tag:'Vergangenheit',
   title:'Perfekt &amp; Präteritum',
-  subtitle:'Quiz: haben oder sein? Schreiben: das Partizip II selbst bilden — das ist die Form, die im Gespräch zählt.',
+  subtitle:'Haben oder sein? Und wie heißt das Partizip II? Das ist die Form, die im Gespräch zählt.',
+  tip:'Hier schreibst du die regelmäßigen Partizipien. Die unregelmäßigen knackst du im <a href="tresor.html">Verb-Tresor</a>. Oder wähl ein Thema, dann sind alle Verben dabei.',
   browseNote:'<b>sein</b> = Bewegung von A nach B (gehen, fahren) und Zustandsänderung (aufstehen, einschlafen), '+
     'dazu sein, bleiben, passieren. <b>haben</b> = alles andere, besonders Verben mit Akkusativobjekt '+
     'und alle reflexiven Verben. Denk dran: Verben auf <b>-ieren</b> und untrennbare Vorsilben (be-, ver-, er-, ent-) '+
@@ -12,7 +16,7 @@ DECK({
     'Beides ist Standarddeutsch; im Quiz fragen wir diese drei deshalb nicht ab.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="verbs.html">Verb-Labor →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0024-perfekt-praeteritum.html">Lektion 24</a>. Quelle: '+
+    '<footer>Zu <a href="../lessons/0023-perfekt-praeteritum.html">Lektion 23</a>. Quelle: '+
     '<a href="https://www.lingoda.com/blog/en/past-participle-german/">Lingoda — Partizip II</a>. Formen maschinell gegen ein Konjugationswörterbuch geprüft.</footer>',
   items:[
     ...F('sein · Bewegung',[
@@ -78,7 +82,7 @@ DECK({
       ['vergessen','vergessen','haben','vergessen','vergaß','to forget','Kein ge-!'],
       ['verlieren','verlieren','haben','verloren','verlor','to lose'],
       ['gewinnen','gewinnen','haben','gewonnen','gewann','to win'],
-      ['beginnen','beginnen','haben','begonnen','begann','to begin'],
+      ['beginnen','beginnen','haben','begonnen','begann','to begin','Etwas Neues beginnt, trotzdem haben.'],
       ['verstehen','verstehen','haben','verstanden','verstand','to understand','Kein ge-!'],
       ['besuchen','besuchen','haben','besucht','besuchte','to visit','Kein ge-!'],
       ['bezahlen','bezahlen','haben','bezahlt','bezahlte','to pay'],
@@ -86,7 +90,7 @@ DECK({
       ['erklaeren','erklären','haben','erklärt','erklärte','to explain'],
       ['einladen','einladen','haben','eingeladen','lud ein','to invite'],
       ['anrufen','anrufen','haben','angerufen','rief an','to call (phone)'],
-      ['anfangen','anfangen','haben','angefangen','fing an','to start'],
+      ['anfangen','anfangen','haben','angefangen','fing an','to start','Etwas Neues beginnt, trotzdem haben.'],
       ['bieten','bieten','haben','geboten','bot','to offer'],
       ['bitten','bitten','haben','gebeten','bat','to ask, request'],
       ['schliessen','schließen','haben','geschlossen','schloss','to close'],
@@ -155,6 +159,6 @@ DECK({
       ['duerfen','dürfen','haben','gedurft','durfte','may, to be allowed','Sag: durfte'],
       ['moegen','mögen','haben','gemocht','mochte','to like','Sag: mochte']
     ])
-  ].map(it=>['sitzen','stehen','liegen'].includes(it.id)?{...it,noquiz:true}:it)
+  ].map(it=>({...it,noquiz:['sitzen','stehen','liegen'].includes(it.id),extra:!REGULAR.has(it.id)}))
 });
 })();

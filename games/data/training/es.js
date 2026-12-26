@@ -1,4 +1,4 @@
-/* Practice for lesson 43. Exercise types and rules: see training.js. */
+/* Practice for lesson 42. Exercise types and rules: see training.js. */
 TRAINING('es',{levels:[[
   [1,'w','Du schaust auf die Wetter-App. ¦ Morgen ___.',['regnet es','regnet','es regnet'],'„Es“ gehört fest zu „regnen“ und bleibt, auch wenn „morgen“ vorn steht.'],
   [2,'w','„Wo ist denn das Salz?“ ¦ „___ habe ich nicht gesehen.“',['Das','Es','Ihn'],'Ein Objekt auf Position 1: Dort steht „das“, nicht „es“.'],

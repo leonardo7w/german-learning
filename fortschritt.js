@@ -96,13 +96,13 @@ function werte(q,sub,wert){ const k=VERLAUF+q, v=lies(k)||{v:1}; if(!istObj(v.um
 function lektion(get,slug){
   const v=get(LEKTION+slug); if(!v) return null;
   const a=Object.values(istObj(v.a)?v.a:{}).filter(istObj), alt=(Array.isArray(v.alt)?v.alt:[]).filter(Array.isArray), n=zahl(v.n);
-  return {n,fertig:a.length,richtig:a.filter(x=>x.k).length,drill:!!v.drill,zu:String(v.zu||''),alt:alt.map(([von,zu,r,g,m,s])=>({von:String(von||''),zu:String(zu||''),r:zahl(r),g:zahl(g),n:zahl(m),s:zahl(s)})),um:istObj(v.um)?v.um:null,s:zahl(v.s),lauf:zahl(v.lauf)||1};
+  return {n,fertig:a.length,richtig:a.filter(x=>x.k).length,zu:String(v.zu||''),alt:alt.map(([von,zu,r,g,m,s])=>({von:String(von||''),zu:String(zu||''),r:zahl(r),g:zahl(g),n:zahl(m),s:zahl(s)})),um:istObj(v.um)?v.um:null,s:zahl(v.s),lauf:zahl(v.lauf)||1};
 }
 // The newest result that is big enough to say something: a lesson counts as a whole, everything else with its last 12 answers.
 function ergebnis(get,q){
   if(q.startsWith('lektion:')){
     const l=lektion(get,q.slice(8)); if(!l) return null;
-    if(!l.drill){ if(l.fertig>=GENUG) return {q,r:l.richtig,n:l.fertig,zu:l.zu}; const x=l.alt[l.alt.length-1]; return x&&x.g>=GENUG?{q,r:x.r,n:x.g,zu:x.zu}:null; }
+    if(l.fertig>=GENUG) return {q,r:l.richtig,n:l.fertig,zu:l.zu}; const x=l.alt[l.alt.length-1]; return x&&x.g>=GENUG?{q,r:x.r,n:x.g,zu:x.zu}:null;
   }
   const v=get(VERLAUF+q), z=String(v&&v.z||'').replace(/[^01]/g,'').slice(-FENSTER);
   return z.length>=GENUG?{q,r:z.split('1').length-1,n:z.length,zu:String(v.zu||'')}:null;
@@ -119,20 +119,19 @@ function empfehlung(get,kurs,heute=tag()){
   const dazu=(name,quellen,links)=>{ quellen.forEach(q=>gezeigt.add(q)); const e=quellen.map(q=>ergebnis(get,q)).filter(Boolean).sort(neuer)[0]; if(e&&e.r/e.n<WACKELT) wackelt.push({art:'wackelt',name,r:e.r,n:e.n,q:e.q,zu:e.zu,links}); };
   kurs.forEach(k=>{
     const ueb=k.ueb.filter(([h])=>quelleVon(h)), eigene=['lektion:'+k.slug,...ueb.map(([h])=>quelleVon(h))], lesen=[k.href,'Lektion '+k.nr];
-    // the warm-ups train the same thing as the mixed review
-    if(k.slug==='mixed-review-cases-endings') dazu('Fälle und Endungen',[...eigene,'aufwaermen'],[[k.href,'Wiederholen']]);
-    else dazu(k.name,eigene,ueb.length?[[ueb[0][0],'Üben'],lesen]:[lesen]);
+    dazu(k.name,eigene,ueb.length?[[ueb[0][0],'Üben'],lesen]:[lesen]);
   });
+  dazu('Fälle und Endungen',['aufwaermen'],[['games/training.html?z=1','Üben']]);
   Object.keys(SPIELE).filter(q=>q.startsWith('karten:')&&!gezeigt.has(q)).forEach(q=>dazu(SPIELE[q][0],[q],[['games/'+SPIELE[q][1],'Üben']]));
   wackelt.sort((a,b)=>a.r/a.n-b.r/b.n||neuer(a,b));
   const stand=kurs.map(k=>[k,lektion(get,k.slug)]), rest=[];
-  const offen=stand.filter(([,l])=>l&&!l.drill&&l.fertig&&l.fertig<l.n).sort((a,b)=>neuer(a[1],b[1]))[0];
+  const offen=stand.filter(([,l])=>l&&l.fertig&&l.fertig<l.n).sort((a,b)=>neuer(a[1],b[1]))[0];
   if(offen) rest.push({art:'offen',name:offen[0].name,nr:offen[0].nr,n:offen[1].n-offen[1].fertig,links:[[offen[0].href,'Weitermachen']]});
   const topics=new Set(kurs.flatMap(k=>k.ueb.map(([h])=>(/\?t=([\w-]+)/.exec(h)||[])[1]))), box=get(SPIEL+'training')||{}, due=get(SPIEL+'training:due')||{};
   const n=Object.keys(box).filter(i=>topics.has(i.split('.')[0])&&(due[i]||'')<=heute).length;
   if(n) rest.push({art:'heute',n,links:[['games/training.html?t=heute','Heute wiederholen']]});
   const zeigen=wackelt.filter(x=>!(offen&&x.q==='lektion:'+offen[0].slug)), liste=zeigen.slice(0,3-rest.length).concat(rest);   // one line per lesson
-  const weiter=stand.some(([,l])=>l&&!l.drill&&l.n&&l.fertig>=l.n)&&stand.find(([,l])=>!l);
+  const weiter=stand.some(([,l])=>l&&l.n&&l.fertig>=l.n)&&stand.find(([,l])=>!l);
   if(!liste.length&&weiter) liste.push({art:'weiter',name:weiter[0].name,nr:weiter[0].nr,links:[[weiter[0].href,'Anfangen']]});
   liste.alle=wackelt; return liste;
 }

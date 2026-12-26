@@ -2,16 +2,54 @@
 // [Konnektor, Wortstellung (null/sub/adv/inf/duo → engine ORDER), English, Satz mit ___, [falsche Antworten], Lösung (falls ≠ Konnektor), Hinweis]
 // Every wrong answer must fail on meaning or on verb position — never offer a second correct one.
 const C=ROWS('id','t','en','s','d','a','note');
+/* „Wohin mit dem Verb?“ (format: PLACE in engine.js). Exactly one place may be right. Left out, because they allow two word orders: jedoch, nämlich, übrigens,
+   dagegen, damit and seitdem (both also adverbs: „damit finde ich es“); and the connectors with „zu“ or in two parts. */
+const VERB={
+  weil:'Ich bleibe heute zu Hause, weil|ich|krank|=bin|.',
+  denn:'Wir verschieben das Release, denn|die Tests|=sind|noch rot|.',
+  da:'Da|das Büro|geschlossen|=ist|, arbeiten wir von zu Hause.',
+  deshalb:'Der Test ist rot, deshalb|=können|wir|nicht deployen|.',
+  daher:'Die Frist ist kurz, daher|=brauchen|wir|Hilfe|.',
+  sodass:'Der Server war überlastet, sodass|niemand|arbeiten|=konnte|.',
+  folglich:'Der Vertrag läuft aus, folglich|=brauchen|wir|einen neuen|.',
+  aber:'Ich möchte kommen, aber|ich|=habe|keine Zeit|.',
+  sondern:'Wir fahren nicht mit dem Auto, sondern|wir|=nehmen|den Zug|.',
+  obwohl:'Obwohl|das Wetter|schlecht|=ist|, fahre ich mit dem Velo.',
+  trotzdem:'Das Wetter ist schlecht, trotzdem|=gehen|wir|wandern|.',
+  dennoch:'Es war teuer, dennoch|=sind|wir|zufrieden|.',
+  allerdings:'Die Idee ist gut, allerdings|=fehlt|uns|die Zeit|.',
+  stattdessen:'Er kam nicht zur Sitzung, stattdessen|=schickte|er|eine E-Mail|.',
+  wenn:'Wenn|du|Zeit|=hast|, können wir kurz telefonieren.',
+  als:'Als|ich|neu in Zürich|=war|, kannte ich niemanden.',
+  'während':'Während|das Skript|noch|=läuft|, schreibe ich die Dokumentation.',
+  bevor:'Bitte prüfe den Code, bevor|du|ihn|=teilst|.',
+  nachdem:'Nachdem|wir|den Fehler gefunden|=hatten|, war alles einfach.',
+  bis:'Wir warten, bis|alle|da|=sind|.',
+  sobald:'Ich melde mich, sobald|ich|mehr|=weiß|.',
+  solange:'Solange|die Tests|rot|=sind|, gehen wir nicht live.',
+  danach:'Zuerst testen wir, danach|=gehen|wir|live|.',
+  inzwischen:'Hol du schon mal Kaffee, inzwischen|=starte|ich|den Rechner|.',
+  falls:'Falls|etwas|unklar|=ist|, melden Sie sich bitte.',
+  sonst:'Wir müssen los, sonst|=verpassen|wir|den Zug|.',
+  indem:'Du sparst Geld, indem|du|selbst|=kochst|.',
+  soweit:'Soweit|ich|mich|=erinnere|, ist das Ticket schon erledigt.',
+  dass:'Ich glaube, dass|wir|mehr Zeit|=brauchen|.',
+  ob:'Ich weiß nicht, ob|das Café|heute offen|=ist|.',
+  und:'Ich schreibe den Code, und|mein Kollege|=testet|ihn|.',
+  oder:'Wir beeilen uns jetzt, oder|wir|=verpassen|den Zug|.',
+  'außerdem':'Das Tool ist langsam, außerdem|=ist|es|zu teuer|.'
+};
 DECK({
   id:'konnektoren', kind:'konn', tag:'Sätze verbinden',
   title:'Konnektoren',
-  subtitle:'weil, deshalb, trotzdem, damit … — das Quiz fragt Bedeutung <b>und</b> Wortstellung zusammen ab. Genau das macht flüssige B2-Sätze aus.',
+  subtitle:'weil, deshalb, trotzdem, denn … Wohin kommt danach das Verb? Tippe auf den richtigen Platz.',
   browseNote:'Drei Familien, drei Wortstellungen:<br><b>Position 0</b> (und, aber, denn, oder, sondern): … denn ich <b>bin</b> krank.<br>'+
     '<b>Nebensatz</b> (weil, dass, obwohl, wenn …): … weil ich krank <b>bin</b>.<br>'+
     '<b>Position 1</b> (deshalb, trotzdem, außerdem …): … deshalb <b>bleibe</b> ich zu Hause.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="redemittel.html">Redemittel →</a></nav>'+
-    '<footer>Bereitet die Lektion zu Nebensätzen und Wortstellung vor. Regeln zum Nachlesen: '+
+    '<footer>Zu <a href="../lessons/0019-weil-dass-ob.html">Lektion 19</a>, <a href="../lessons/0020-zeitsaetze.html">Lektion 20</a>, <a href="../lessons/0021-deshalb-und-trotzdem.html">Lektion 21</a>, '+
+      '<a href="../lessons/0039-indem-sodass-damit.html">Lektion 39</a>, <a href="../lessons/0040-zweiteilige-konnektoren.html">Lektion 40</a>, <a href="../lessons/0047-formelle-konnektoren.html">Lektion 47</a>. Regeln zum Nachlesen: '+
     '<a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>',
   items:[
     ...C('Grund & Folge',[
@@ -75,6 +113,6 @@ DECK({
       ['je … desto','duo','the more … the more','Je mehr ich übe, ___ besser werde ich.',['dann','als','so'],'desto','je + Nebensatz (Verb am Ende), desto + Komparativ + Verb'],
       ['einerseits … andererseits','duo','on the one hand … on the other','Einerseits ist die Cloud bequem, ___ macht sie uns abhängig.',['sondern','als auch','oder'],'andererseits']
     ])
-  ].map(it=>({...it,q:it.id}))
+  ].map(it=>({...it,v:VERB[it.id]})).map(it=>({...it,q:it.id}))
 });
 })();

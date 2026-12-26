@@ -13,10 +13,6 @@
   .playing .lead,.playing .eyebrow,.playing .home,.playing footer,.playing .gamenav{display:none;} .playing h1{font-size:1.05rem;color:var(--muted);margin:0 0 6px;}
   .playing #panel{padding:10px;} #app.playing{padding:10px 10px 50px;}
   #panel *{-webkit-tap-highlight-color:transparent;}
-  .gamenav a{display:inline-flex;align-items:center;min-height:42px;}
-  h2.sub{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 8px;}
-  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--on,#fff);font-weight:800;font-size:1.12rem;padding:14px;cursor:pointer;}
-  .go small{display:block;font-weight:600;font-size:.86rem;opacity:.92;}
   .skip{min-height:40px;} .say{min-height:40px;} .btns{flex-wrap:wrap;} .btns button{min-height:46px;flex:1 1 120px;}
   /* ---- vault wall ---- */
   .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;margin:0 -8px;padding:14px 6px;border-radius:14px;background:linear-gradient(#4a5370,var(--steel2));}
@@ -43,9 +39,6 @@
   .lamps .on{background:var(--good);border-color:var(--good);} .lamps .star{background:var(--tip-ink,#8a5a00);border-color:var(--tip-ink,#8a5a00);} .lamps .jam{background:var(--bad);border-color:var(--bad);}
   .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted);margin:4px 0;} .key span{display:inline-flex;gap:5px;align-items:center;} .key .lamps{padding:0;}
   /* ---- a round ---- */
-  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;}
-  .dots{display:flex;gap:4px;margin:0 0 8px;} .dots i{flex:1;max-width:44px;height:18px;border-radius:5px;background:var(--off,#e9ecf5);font-style:normal;font-size:.8rem;font-weight:800;line-height:18px;text-align:center;color:var(--on,#fff);}
-  .dots .ok{background:var(--good)} .dots .no{background:var(--bad)} .dots .now{box-shadow:inset 0 0 0 2px var(--accent);}
   .who{text-align:center;line-height:1.3;margin-bottom:6px;} .who .verb{font-size:1.5rem;font-weight:800;} .who .meta{color:var(--muted);font-size:.9rem;}
   .plate{display:inline-block;border-radius:8px;background:var(--info,#eef4fc);color:var(--accent);font-weight:800;padding:2px 12px;font-size:.95rem;margin:4px 0;}
   .who .skip{padding:4px 8px;}
@@ -74,7 +67,7 @@
   /* ---- sentences ---- */
   .task{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:4px 0 10px;} .task .verb{font-size:1.35rem;font-weight:800;}
   .chip{border-radius:20px;padding:3px 13px;font-weight:800;font-size:.92rem;color:var(--on,#fff);background:var(--accent);} .chip.t{background:var(--c3,#6b3fa0);} .chip.f{background:var(--c4,#8a4a00);} .chip.k{background:var(--tip-ink,#7a5200);}
-  .sent{font-size:1.2rem;font-weight:600;line-height:2.3;text-align:center;margin:.6em 0;} .hole{margin:4px 5px;width:7.2em;max-width:100%;padding:7px 8px;border:1.5px solid var(--edge,#9aa6c4);border-radius:9px;font-weight:700;font-size:1.05rem;text-align:center;background:var(--field,#fff);}
+  .sent{font-size:1.2rem;font-weight:600;line-height:2.3;text-align:center;margin:.6em 0;} .hole{margin:4px 5px;width:7.2em;max-width:100%;padding:7px 8px;border:1.5px solid var(--edge,#9aa6c4);border-radius:9px;font-weight:700;font-size:1.24rem;text-align:center;background:var(--field,#fff);}
   .hole.ok{border-color:var(--good);background:var(--good-bg);color:var(--good-ink,#155e34);} .hole.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad-ink,#922);}
   .from{text-align:center;color:var(--muted);margin:0;} .last{min-height:2.9em;margin:0 0 8px;padding:6px 10px;border-radius:9px;font-size:.92rem;line-height:1.4;background:var(--soft,#f4f6fb);color:var(--muted);} .last.ok{background:var(--good-bg);color:var(--good-ink,#155e34);}
   .clock{display:flex;align-items:center;gap:10px;margin:2px 0 8px;} .clock b{font-size:1.3rem;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums;} .clock div{flex:1;height:12px;background:var(--off,#e9ecf5);border-radius:8px;overflow:hidden;} .clock i{display:block;height:100%;background:var(--accent);} .clock.low b{color:var(--bad);} .clock.low i{background:var(--bad);}
@@ -94,11 +87,10 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/answers.js?v=13"></script>
-<script src="data/perfekt.js?v=13"></script>
-<script src="data/tresor.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/answers.js?v=14"></script>
+<script src="data/tresor.js?v=14"></script>
 <script>
 (()=>{
 'use strict';
@@ -118,7 +110,7 @@ store(KEY+':n',VERBS.length);
 const {root,panel,$}=DG.page({title:'Der Verb-Tresor 🔐',tag:'Unregelmäßige Verben',
   subtitle:'Unregelmäßige Verben sind kein Zufall: Fast alle gehören zu einer <b>Familie</b> mit demselben Vokalmuster. Finde das Muster, knack die Kombination und öffne alle '+DOORS.length+' Türen.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="perfekt.html">Perfekt &amp; Präteritum →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0024-perfekt-praeteritum.html">Lektion 24</a>, die Bonustür Konjunktiv II zu <a href="../lessons/0032-bedingungen.html">Lektion 32</a>. Formen maschinell gegen ein Konjugationswörterbuch geprüft. Zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
+    '<footer>Zu <a href="../lessons/0023-perfekt-praeteritum.html">Lektion 23</a>, die Bonustür Konjunktiv II zu <a href="../lessons/0031-bedingungen.html">Lektion 31</a>. Formen maschinell gegen ein Konjugationswörterbuch geprüft. Zum Nachlesen: <a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>'});
 
 const WHEEL='<svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#20263a" stroke-width="9" stroke-linecap="round"><path d="M0 0V-36M0 0L31 18M0 0L-31 18"/></g>'+
   '<g fill="#20263a"><circle cy="-38" r="9"/><circle cx="33" cy="19" r="9"/><circle cx="-33" cy="19" r="9"/><circle r="15"/></g><circle r="6" fill="#ffd166"/></svg>';
@@ -143,7 +135,7 @@ const lamps=(door,v)=>door.bonus?[v.id]:[v.id,v.id+'#satz'];
 const missing=(door,track='')=>door.verbs.filter(v=>!lit(v.id+track));
 function info(door){
   const ids=door.verbs.flatMap(v=>lamps(door,v)), on=ids.filter(lit).length;
-  return {n:door.verbs.length,done:door.verbs.filter(v=>lamps(door,v).every(lit)).length,pct:100*on/ids.length,open:!!opened[door.id],started:ids.some(P.seen)};
+  return {n:door.verbs.length,done:door.verbs.filter(v=>lamps(door,v).every(lit)).length,on,of:ids.length,pct:100*on/ids.length,open:!!opened[door.id],started:ids.some(P.seen)};
 }
 const openCount=()=>DOORS.filter(d=>opened[d.id]).length;
 function status(){
@@ -171,12 +163,12 @@ function step(door){
   if(door.bonus){ const m=missing(door); return m.length?{kind:'k2',door,items:pick(m,'',10),text:word(m.length,'Form fehlt','Formen fehlen')+' noch'}:null; }
   const d=missing(door), s=missing(door,'#satz');
   return d.length?{kind:'dial',door,items:pick(d,'',0,true),text:word(d.length,'Kombination fehlt','Kombinationen fehlen')+' noch'}
-    :s.length?{kind:'satz',door,items:pick(s,'#satz',0,true),text:word(s.length,'Satz fehlt','Sätze fehlen')+' noch'}:null;
+    :s.length?{kind:'satz',door,items:pick(s,'#satz',0,true),text:'Kombinationen ✓, '+word(s.length,'Satz fehlt','Sätze fehlen')+' noch'}:null;
 }
 function next(){
-  for(const [track,kind,name] of [['','dial','Kombinationen'],['#satz','satz','Sätze'],['','k2','Formen im Konjunktiv II']]){
+  for(const [track,kind,one,many] of [['','dial','Kombination ist','Kombinationen sind'],['#satz','satz','Satz ist','Sätze sind'],['','k2','Form im Konjunktiv II ist','Formen im Konjunktiv II sind']]){
     const list=kind==='k2'?T.k2:VERBS, due=list.filter(v=>P.isDue(v.id+track));
-    if(due.length>=4) return {kind,items:pick(due,track,8),title:'Wiederholen',text:due.length+' '+name+' sind heute fällig'};
+    if(due.length) return {kind,items:pick(due,track,8),title:'Wiederholen',text:due.length+' '+(due.length===1?one:many)+' heute fällig'};
   }
   const door=DOORS.filter(d=>!opened[d.id]).map(d=>[d,info(d).pct]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0], s=door&&step(door);
   return s?{...s,title:door.name}:{kind:'master',title:'Meistertresor',text:openCount()===DOORS.length?'Alle Türen sind offen. Bleib in Form!':'12 Sätze gegen die Uhr'};
@@ -215,10 +207,10 @@ function speaker(text,box){
 function home(){
   const f=unlock(); if(f.length) return celebrate(f,home);
   round=cur=null; const n=next(), started=VERBS.some(v=>lit(v.id)||P.seen(v.id+'#fam')||P.seen(v.id+'#satz'));
-  screen('<button class="go" id="go">▶ '+(n.door?'Weiter: ':'')+esc(n.title)+'<small>'+esc(n.text)+'</small></button>'+
+  screen('<button class="go" id="go">▶ '+(n.door&&info(n.door).started?'Weiter: ':'')+esc(n.title)+'<small>'+esc(n.text)+'</small></button>'+
     '<h2 class="sub">Deine Tresorwand: '+openCount()+' von '+DOORS.length+' offen</h2><div class="wall">'+DOORS.map((d,i)=>{ const x=info(d), jam=x.open?x.n-x.done:0;
       return '<button class="door'+(x.open?' open':'')+(d===n.door?' next':'')+'" data-i="'+i+'"><span class="ring" style="--p:'+x.pct.toFixed(1)+'"><span class="disc">'+WHEEL+'</span></span><b>'+esc(d.name)+'</b>'+
-        (jam?'<small class="jam">'+jam+' klemm'+(jam===1?'t':'en')+'</small>':'<small>'+(x.open?'✓ offen':x.done+' / '+x.n)+'</small>')+'</button>'; }).join('')+'</div>'+
+        (jam?'<small class="jam">'+jam+' klemm'+(jam===1?'t':'en')+'</small>':'<small>'+(x.open?'✓ offen':x.on+' / '+x.of+' Lampen')+'</small>')+'</button>'; }).join('')+'</div>'+
     '<h2 class="sub">Alle Verben gemischt</h2><div class="modes">'+[['fam','👪 Familie finden','Welches Muster passt?'],['dial','🔐 Tresor knacken','Drei Räder, ein Griff'],['master','⏱ Meistertresor','Sätze gegen die Uhr'],['k2','🌟 Konjunktiv II','Höflich und hypothetisch']]
       .map(([k,a,b])=>'<button data-k="'+k+'"><b>'+a+'</b><small>'+b+(best[k]?'<br>Rekord: '+best[k]:'')+'</small></button>').join('')+'</div>'+
     '<div class="note"><b>So öffnest du eine Tür:</b> Jedes Verb einer Familie braucht zwei Lampen. Die erste geht an, wenn du die Kombination beim ersten Versuch knackst, die zweite, wenn du das Verb in einem Satz richtig schreibst. '+
@@ -249,7 +241,7 @@ function family(d){
   const f=unlock(); if(f.length) return celebrate(f,()=>family(d));
   round=cur=null; const x=info(d), s=step(d), jam=x.open?x.n-x.done:0;
   screen('<button class="skip" id="back">← Tresorwand</button><div class="pattern">'+esc(d.name)+'</div><p class="rule">'+esc(d.rule)+'</p>'+
-    '<div class="state"><span>'+(x.open?'★ Diese Tür ist offen.'+(jam?' Aber '+jam+(jam===1?' Verb klemmt.':' Verben klemmen.'):''):'🔒 '+x.done+' von '+x.n+' Verben fertig')+'</span></div>'+
+    '<div class="state"><span>'+(x.open?'★ Diese Tür ist offen.'+(jam?' Aber '+jam+(jam===1?' Verb klemmt.':' Verben klemmen.'):''):'🔒 '+x.on+' von '+x.of+' Lampen an')+'</span></div>'+
     '<div class="btns" id="ends"></div>'+(x.open?'<div class="gold"><q>'+esc(d.gold[0])+'</q><p>'+esc(d.gold[1])+'</p></div>':'')+
     '<h2 class="sub">'+(d.bonus?'Kurze Form':'Alle Verben')+'</h2>'+(d.bonus?'':'<div class="key"><span>1. Lampe: Kombination</span><span>2. Lampe: Satz</span></div>')+
     '<div class="key">'+['on','star','jam'].map(k=>'<span><span class="lamps"><i class="'+k+'" aria-hidden="true">'+LAMP[k][0]+'</i></span>'+LAMP[k][1]+'</span>').join('')+'</div>'+
@@ -516,14 +508,14 @@ function check(){
   wrongTyped(typed,fits);
 }
 function rightTyped(typed){
-  cur.done=true; clearInterval(beat); grade(true,cur.near?10:15); feedPerfekt([true,true]);
+  cur.done=true; clearInterval(beat); grade(true,cur.near?10:15);
   if(round.max) round.clock=Math.min(99,round.clock+BONUSTIME);
   round.streak>1?DG.sound.combo(round.streak):DG.sound.ok();
   // Straight on to the next sentence: the keyboard of a phone stays open, and the solution stays visible on top.
   round.last='✓ <b>+'+cur.gain+'</b>'+(round.max?' · +'+BONUSTIME+' s':'')+' &nbsp;'+solve(cur.text,typed); go();
 }
 function wrongTyped(typed,fits=[]){
-  cur.done=true; clearInterval(beat); grade(false,0,esc(cur.v.name||cur.v.inf)+': '+esc(cur.text.replace(/\{[^}]+\}/g,'___')),typed.map(esc).join(' … '),gaps(cur.text).map(g=>esc(g[0])).join(' … ')); if(typed.length) feedPerfekt(fits); DG.sound.bad(); round.last='';
+  cur.done=true; clearInterval(beat); grade(false,0,esc(cur.v.name||cur.v.inf)+': '+esc(cur.text.replace(/\{[^}]+\}/g,'___')),typed.map(esc).join(' … '),gaps(cur.text).map(g=>esc(g[0])).join(' … ')); DG.sound.bad(); round.last='';
   const {v,inputs,text}=cur, fb=$('fb'); panel.querySelector('.last').remove();
   inputs.forEach((x,i)=>{ x.disabled=true; if(typed[i]) x.classList.add(fits[i]?'ok':'no'); }); $('form').querySelector('.btns').remove(); $('give').parentNode.remove();
   const why=typed.map((t,i)=>t&&!fits[i]?(v.dials?whyTyped(v,cur.s.t,i,t):whyK2(v,t)):'').filter(Boolean);
@@ -546,11 +538,6 @@ function whyTyped(v,t,i,typed){
   if(n===norm(v.inf)||n===norm(v.bare)&&k<2) return q(typed)+' ist der Infinitiv.';
   const o=v.dials[k]&&v.dials[k].find(x=>!x.ok&&x.kind!=='aux'&&bare(x,k).includes(n));
   return o?clue(v,k,o):'';
-}
-// Typing the participle is the same skill as the writing mode of the Perfekt deck, so it counts there too.
-function feedPerfekt(fits){
-  if(!cur.v.dials||cur.s.t!=='f'||cur.card.retry) return;
-  const it=DG.decks.perfekt&&DG.decks.perfekt.items.find(x=>x.q===cur.v.inf); if(it) DG.progress('perfekt').grade(it.id+'#pp',!!fits[1]);
 }
 function runClock(){
   const c=$('clock'), draw=()=>{ c.querySelector('b').textContent=Math.ceil(round.clock)+' s'; c.querySelector('i').style.width=Math.min(100,100*round.clock/round.max)+'%'; c.classList.toggle('low',round.clock<=10); };
@@ -600,7 +587,7 @@ function finish(){
   screen('<div class="end"><div class="score">⭐ '+r.points+'</div><b>'+(master?won?'🔓 Meistertresor offen!':'🚨 Die Zeit ist um.':r.right+' von '+n+' beim ersten Versuch')+'</b><br>'+
       (master?(won?(time?'Alle 12 Schlösser geknackt, '+Math.floor(r.clock)+' Sekunden übrig. Du bist jetzt auf Stufe '+(best.level+1)+'.':r.right+' von '+n+' beim ersten Versuch.'):'Offene Schlösser: '+solved+' von 12. Gleich noch einmal?')+'<br>':'')+
       (r.record?'🏆 Neuer Rekord!':'Rekord: '+(best[r.kind]||0))+'</div>'+
-    (door&&!x.open?'<div class="note"><b>'+esc(door.name)+':</b> '+x.done+' von '+x.n+' Verben fertig'+(s?', '+s.text+'.':'.')+'</div>':'')+
+    (door&&!x.open?'<div class="note"><b>'+esc(door.name)+':</b> '+x.on+' von '+x.of+' Lampen an. '+(s?s.text+'.':'')+'</div>':'')+
     (r.missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+[...new Set(r.missed)].map(v=>'<div class="vrow"><span class="in">'+(v.dials?chain(v)+'<br><small>Muster: '+esc(v.fam.name)+'</small>':esc(v.inf)+' → <b>'+esc(v.form)+'</b>')+'</span></div>').join('')+'</div>':'')+
     '<div class="btns" id="ends"></div>');
   // The family needs something else, or it is complete: go on there. Otherwise the same mode again.

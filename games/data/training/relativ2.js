@@ -1,4 +1,4 @@
-/* Practice for lesson 42. Exercise types and rules: see training.js. */
+/* Practice for lesson 41. Exercise types and rules: see training.js. */
 TRAINING('relativ2',{levels:[[
   [1,'w','Ich habe alles eingekauft, ___ auf der Liste steht.',['was','der','wo'],'„Alles“ ist kein Nomen → was.'],
   [2,'w','Das ist das Haus, ___ meine Großeltern selbst gebaut haben.',['das','dem','den'],'Hier steht ein Nomen: das Haus → das.'],

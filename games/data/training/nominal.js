@@ -1,4 +1,4 @@
-/* Practice for lesson 49. Exercise types and rules: see training.js. */
+/* Practice for lesson 48. Exercise types and rules: see training.js. */
 TRAINING('nominal',{levels:[[
   [1,'p','Welches Nomen gehört zum Verb?',[['steigen','der Anstieg'],['sinken','der Rückgang'],['ankommen','die Ankunft'],['verkaufen','der Verkauf'],['teilnehmen','die Teilnahme']],'Viele Nomen enden auf -ung. Diese hier musst du einzeln lernen.'],
   [2,'p','Satz und Nomengruppe: Was heißt dasselbe?',[['weil er krank ist','wegen seiner Krankheit'],['obwohl er krank ist','trotz seiner Krankheit'],['bevor er abreiste','vor seiner Abreise'],['als er abreiste','bei seiner Abreise'],['nachdem er abgereist war','nach seiner Abreise']],'Aus dem Bindewort wird eine Präposition, aus „er“ wird „sein“.'],

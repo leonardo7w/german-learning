@@ -1,4 +1,4 @@
-/* Practice for lesson 48. Exercise types and rules: see training.js. */
+/* Practice for lesson 47. Exercise types and rules: see training.js. */
 TRAINING('konnektor',{levels:[[
   [1,'w','Der Strom ist weg, deshalb geht das Licht nicht. ¦ Im Bericht: Der Strom ist weg. ___ geht das Licht nicht.',['Folglich','Dennoch','Allerdings'],'deshalb → folglich. Das Verb kommt sofort danach.'],
   [2,'w','Es schneit, und der Bus kommt trotzdem pünktlich. ¦ Im Bericht: Es schneit. ___ kommt der Bus pünktlich.',['Dennoch','Folglich','Somit'],'trotzdem → dennoch.'],

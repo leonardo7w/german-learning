@@ -1,4 +1,4 @@
-/* Practice for lesson 45. Exercise types and rules: see training.js. */
+/* Practice for lesson 44. Exercise types and rules: see training.js. */
 TRAINING('wortbildung',{levels:[[
   [1,'w','Du willst einen Blechkuchen backen. Was ist das?',['ein Kuchen','ein Blech','ein Ofen'],'Hinten steht „Kuchen“. Das Blech sagt nur, worauf man ihn backt.'],
   [2,'w','der Kaffee + die Tasse ¦ Wo ist ___ Kaffeetasse?',['die','der','das'],'Der letzte Teil bestimmt den Artikel: die Tasse → die Kaffeetasse.'],

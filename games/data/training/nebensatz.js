@@ -1,4 +1,4 @@
-/* Practice for lesson 20. Exercise types and rules: see training.js. */
+/* Practice for lesson 19. Exercise types and rules: see training.js. */
 TRAINING('nebensatz',{levels:[[
   [1,'w','Warum lernst du Deutsch? ¦ Ich lerne Deutsch, ___ meine Kinder hier zur Schule gehen.',['weil','ob','dass'],'Das ist der Grund → weil.'],
   [2,'w','Ja oder nein? Du weißt es nicht. ¦ Ich weiß nicht, ___ das Café montags offen hat.',['ob','dass','weil'],'Die Antwort ist offen: ja oder nein → ob.'],

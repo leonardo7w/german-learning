@@ -22,15 +22,14 @@ const kurs=kacheln.map(t=>{ const href=t.getAttribute('href'), m=href.match(/(\d
 function zeigeKacheln(){
   kurs.forEach(k=>{ const alt=k.t.querySelector('.fs-tile'), l=S.lektion(S.lies,k.slug); if(alt) alt.remove(); if(!l) return;
     const x=l.alt[l.alt.length-1]; let s='';
-    if(l.drill){ if(x) s='letzte Runde: '+x.r+' von '+x.g; }
-    else if(l.fertig) s=l.fertig>=l.n?'✓ '+l.richtig+' von '+l.n+' richtig':l.fertig+' von '+l.n+' beantwortet';
+    if(l.fertig) s=l.fertig>=l.n?'✓ '+l.richtig+' von '+l.n+' richtig':l.fertig+' von '+l.n+' beantwortet';
     else if(x) s=(x.g>=x.n?'✓ ':'')+x.r+' von '+x.g+' richtig';
     if(s) k.t.querySelector('.num').after(el('span','fs-tile',s)); });
 }
 // The ten parts of the course are closed; the one with the last lesson used is open (all done: the next one, none used yet: the first), or the one in the address (#teil3).
 function zeigeTeile(auf){
   const teile=[...document.querySelectorAll('details.teil')]; let hier=teile[0], zuletzt='', voll=new Set();
-  teile.forEach(d=>{ const k=kurs.filter(k=>d.contains(k.t)), l=k.map(k=>S.lektion(S.lies,k.slug)), fertig=l.filter(l=>l&&(l.drill||l.alt.length||l.n&&l.fertig>=l.n)).length;
+  teile.forEach(d=>{ const k=kurs.filter(k=>d.contains(k.t)), l=k.map(k=>S.lektion(S.lies,k.slug)), fertig=l.filter(l=>l&&(l.alt.length||l.n&&l.fertig>=l.n)).length;
     l.forEach(l=>{ if(l&&l.zu>zuletzt){ zuletzt=l.zu; hier=d; } }); const b=d.querySelector('summary b'); if(b) b.textContent=fertig?' · '+fertig+' von '+k.length+' geschafft':''; if(k.length&&fertig===k.length) voll.add(d); });
   while(voll.has(hier)&&teile[teile.indexOf(hier)+1]) hier=teile[teile.indexOf(hier)+1];
   if(auf&&hier) hier.open=true;

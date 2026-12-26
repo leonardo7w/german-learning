@@ -1,4 +1,4 @@
-/* Practice for lesson 26. Exercise types and rules: see training.js. */
+/* Practice for lesson 25. Exercise types and rules: see training.js. */
 TRAINING('reflexiv',{levels:[[
   [1,'w','Ich freue ___ auf das Wochenende.',['mich','mir','sich'],'ich → mich. Es gibt kein zweites Objekt → Akkusativ.'],
   [2,'w','Ich wasche ___ die Hände.',['mir','mich','sich'],'Es gibt schon ein Akkusativ-Objekt (die Hände) → Dativ: mir.'],

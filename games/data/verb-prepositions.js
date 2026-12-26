@@ -4,13 +4,13 @@ const P=ROWS('id','v','p','en','ex','no');
 DECK({
   id:'verbprep', kind:'prep', tag:'Verben + Präpositionen',
   title:'Verben + Präpositionen',
-  subtitle:'Lern Verb, Präposition und Fall als Einheit. Im Quiz wählst du <b>Präposition und Fall</b>, beim Schreiben ergänzt du die Präposition.',
+  subtitle:'Lern Verb, Präposition und Fall als Einheit. Zuerst wählst du <b>Präposition und Fall</b>, später schreibst du die Präposition selbst.',
   browseNote:'Diese Verben folgen NICHT der Wohin/Wo-Logik — der Fall ist durch das Paar fest, also lern es als Ganzes. '+
     'Faustregel für die festen Wechselpräpositionen: <b>auf</b> und <b>über</b> stehen fast immer mit Akkusativ. '+
     'Wichtige Ausnahmen mit Dativ: <b>basieren auf</b> und <b>bestehen auf</b>.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="konnektoren.html">Konnektoren →</a></nav>'+
-    '<footer>Zu <a href="../lessons/0030-verben-mit-praeposition.html">Lektion 30</a>. Quelle: '+
+    '<footer>Zu <a href="../lessons/0029-verben-mit-praeposition.html">Lektion 29</a>. Quelle: '+
     '<a href="https://www.lingoda.com/blog/en/german-verbs-with-prepositions-list/">Lingoda — verbs with prepositions</a>.</footer>',
   items:[
     ...P('+ Akkusativ',[

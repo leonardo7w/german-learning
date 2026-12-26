@@ -1,4 +1,4 @@
-/* Practice for lesson 33. Exercise types and rules: see training.js. */
+/* Practice for lesson 32. Exercise types and rules: see training.js. */
 TRAINING('wunsch',{levels:[[
   [1,'w','Ich habe kein Velo, aber ich möchte eins. ¦ ___ ich doch ein Velo!',['Hätte','Habe','Hatte'],'Ein Wunsch → Konjunktiv II auf Position 1.'],
   [2,'w','Es ist erst Dienstag. ¦ ___ doch schon Freitag!',['Wäre es','Ist es','War es'],'Ein Wunsch → Wäre … doch.'],

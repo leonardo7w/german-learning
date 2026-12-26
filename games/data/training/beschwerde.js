@@ -1,4 +1,4 @@
-/* Practice for lesson 55. Exercise types and rules: see training.js. */
+/* Practice for lesson 54. Exercise types and rules: see training.js. */
 TRAINING('beschwerde',{levels:[[
   [1,'s','Fakt oder Gefühl?',{'Fakt':['Der Kurs fiel viermal aus.','Die Rechnung kam am 2. Juni.','Zwei von sechs Stühlen fehlen.'],'Gefühl':['Das ist wirklich das Letzte!','Ich bin total enttäuscht.','So etwas ist eine Frechheit!']},'Fakten kann man prüfen. Sie sind in einer Beschwerde stärker als Gefühle.'],
   [2,'p','Wie geht der Satz weiter?',[['Leider musste ich','feststellen, dass zwei Stühle fehlen.'],['Hiermit möchte ich mich','über die Rechnung beschweren.'],['Im Anhang','finden Sie zwei Fotos.'],['Ich bitte Sie,','mir das Geld zu überweisen.'],['Sollte das nicht möglich sein,','gebe ich die Stühle zurück.']],'Fünf feste Bausteine für jede Beschwerde.'],

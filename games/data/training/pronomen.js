@@ -1,4 +1,4 @@
-/* Practice for lesson 06. Exercise types and rules: see training.js. */
+/* Practice for lesson 05. Exercise types and rules: see training.js. */
 TRAINING('pronomen',{levels:[[
   [1,'w','Wo ist mein Koffer? ¦ ___ steht im Flur.',['Er','Es','Ihn'],'der Koffer → er. „Es“ passt nur zu das-Wörtern.'],
   [2,'w','Die Suppe ist sehr heiß. ¦ Iss ___ noch nicht!',['sie','es','ihr'],'die Suppe, Akkusativ → sie.'],

@@ -1,4 +1,4 @@
-/* Practice for lesson 10. Exercise types and rules: see training.js. */
+/* Practice for lesson 09. Exercise types and rules: see training.js. */
 TRAINING('wohin',{explore:['Orte-Atlas: 30 Orte mit wohin, wo und woher',el=>DG.orte(el)],levels:[[
   [1,'w','Wohin gehst du? ¦ Ich gehe ___.',['ins Büro','im Büro','aus dem Büro'],'Wohin? Ein Raum → in + Akkusativ: ins Büro.'],
   [2,'w','Wo bist du gerade? ¦ Ich bin ___.',['beim Arzt','zum Arzt','vom Arzt'],'Wo? Eine Person → bei + Dativ. „Zum Arzt“ ist nur der Weg.'],

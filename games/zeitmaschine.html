@@ -28,10 +28,10 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="vergleich.js?v=13"></script>
-<script src="data/zeitmaschine.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="vergleich.js?v=14"></script>
+<script src="data/zeitmaschine.js?v=14"></script>
 <script>
 (()=>{
 'use strict';
@@ -65,7 +65,7 @@ const timeline=u=>{ const [draw,alt]=TL[uses[u].tl];
 
 // ---- exercises ----
 const forms=s=>tenses.filter(t=>t.id!=='pr'&&!(s.skip||[]).includes(t.id)).map(({id,n,c,bau})=>({id:'f:'+s.id+':'+id,t:id,c,to:'ins <b>'+n+'</b>',from:s.t.pr[1],full:s.t[id][1],
-  more:'<p>Zum Beispiel so: '+marks(s.t[id][2])+'</p>',help:'<p>'+n+' = '+marks(bau)+'</p><p>'+esc(s.tip)+'</p>',
+  more:'<p>Zum Beispiel so: '+marks(s.t[id][2])+'</p>',help:'<p>'+n+' = '+marks(bau)+'</p><p>'+esc(s.tip+(id[0]==='f'&&s.fut?' '+s.fut:''))+'</p>',
   other:v=>{ const y=tenses.find(y=>norm(DG.compare.parts(s.t[y.id][1]).join(' '))===v); return y?'Das war das '+y.n+'.':''; }}));
 const FORMS=Object.fromEntries(sentences.map(s=>[s.id,forms(s)]));
 const C=DG.compare({
@@ -73,7 +73,7 @@ const C=DG.compare({
   page:{title:'Zeitmaschine 🕰️',tag:'Zeitformen',
     subtitle:'Ein Satz, sechs Zeitformen: Sieh dir an, was sich verändert und <b>wann man was sagt</b>.',
     footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a><a href="../index.html">⌂ Hub</a><a href="modalverben.html">Modal-Mischpult →</a></nav>'+
-      '<footer>Zu <a href="../lessons/0028-zeitformen-im-vergleich.html">Lektion 28</a> · zum Ausdrucken: <a href="../reference/0028-zeitformen-cheatsheet.html">Spickzettel Zeitformen</a></footer>'},
+      '<footer>Zu <a href="../lessons/0027-zeitformen-im-vergleich.html">Lektion 27</a> · zum Ausdrucken: <a href="../reference/0027-zeitformen-cheatsheet.html">Spickzettel Zeitformen</a></footer>'},
   views:[['satz','🔀','Ein Satz',viewSentence],['zeit','🔎','Eine Zeitform',viewTense]],
   valid(o){ if(!S[o.s]) o.s='schreiben'; if(!T[o.t]) o.t='pr'; },
   // #krank opens a sentence, #f1 a tense
@@ -98,7 +98,7 @@ function viewSentence(){
   const s=S[o.s];
   panel.innerHTML='<div class="choose"><button type="button" id="prev" aria-label="Voriger Satz">‹</button><label>Welcher Satz?<select id="which">'+
       sentences.map(x=>'<option value="'+x.id+'"'+(x===s?' selected':'')+'>'+esc(x.title)+'</option>').join('')+'</select></label><button type="button" id="next" aria-label="Nächster Satz">›</button></div>'+
-    '<div class="tipbox"><b>Achte darauf:</b> '+esc(s.tip)+'</div>'+
+    '<div class="tipbox"><b>Achte darauf:</b> '+esc(s.tip+(s.fut?' '+s.fut:''))+'</div>'+
     '<div class="tools"><button type="button" class="say" id="all"></button><button type="button" class="say" id="en" aria-pressed="'+o.en+'">🇬🇧 Englisch</button></div>'+
     '<p class="hint">Vergleiche zuerst die Verben. Dann tippe auf eine Zeitform: Wann sagt man das wirklich?</p><div id="cells">'+tenses.map(t=>'<div class="cell" '+css(t.id)+'><button type="button" data-t="'+t.id+'" aria-expanded="false" aria-controls="m-'+t.id+'">'+
       '<span class="name"><b>'+t.n+'</b>'+esc(uses[s.t[t.id][0]].n)+'</span><span class="form">'+marks(s.t[t.id][1])+'</span></button><div class="more" id="m-'+t.id+'" hidden></div></div>').join('')+'</div>'+

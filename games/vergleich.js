@@ -29,16 +29,14 @@ const CSS=`
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px;}
   .grid button{border:1.5px solid var(--line);border-top:5px solid var(--c);background:var(--field,#fff);border-radius:10px;padding:8px 3px;font-weight:700;font-size:.84rem;cursor:pointer;min-height:46px;overflow-wrap:anywhere;hyphens:auto;}
   .grid button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on,#fff);}
-  h3.sub{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 8px;}
   .job{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:9px;} .job p{margin:.35em 0;} .job .t{font-weight:800;} .job .form{font-size:1.06rem;}
   .plain{padding:7px 0;border-bottom:1px solid var(--line);} .plain small{display:block;color:var(--muted);}
-  .go{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--on,#fff);font-weight:800;font-size:1.08rem;padding:13px;cursor:pointer;margin-top:14px;} .go small{display:block;font-weight:600;font-size:.86rem;}
+  .go{margin-top:14px;}
   .kinds{display:grid;gap:8px;} .kinds button{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--field,#fff);padding:10px 13px;cursor:pointer;}
   .kinds button:hover{border-color:var(--accent);} .kinds .ic{font-size:1.5rem;} .kinds .in{flex:1;min-width:0;} .kinds b{display:block;} .kinds small{color:var(--muted);}
-  .bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:700;} .bar2 .skip{min-height:40px;} .bar2 .re{color:var(--warm);}
   .task{color:var(--muted);font-size:.86rem;font-weight:700;text-align:center;margin:0 0 6px;} .task b{color:var(--c);}
   .build{font-size:1.2rem;font-weight:600;line-height:2.5;text-align:center;margin:10px 0;overflow-wrap:anywhere;}
-  .build input{width:var(--w);max-width:100%;padding:7px 8px;margin:4px 0;line-height:1.4;vertical-align:middle;border:1.5px solid var(--edge,#cfd5e6);border-radius:9px;font-weight:700;text-align:center;font-size:1.08rem;}
+  .build input{width:9em;max-width:100%;padding:7px 8px;margin:4px 5px;line-height:1.4;vertical-align:middle;border:1.5px solid var(--edge,#cfd5e6);border-radius:9px;font-weight:700;text-align:center;font-size:1.24rem;}
   .build input.ok{border-color:var(--good);background:var(--good-bg);} .build input.no{border-color:var(--bad);background:var(--bad-bg);}
   .fb{text-align:left;} .fb p{margin:.4em 0;} .fb .form{color:var(--ink);}
   .missed .plain{font-size:.98rem;}
@@ -126,7 +124,7 @@ DG.compare=cfg=>{
   function askForm(card){
     const x=card.it, full=x.full.replace(/\} \{/g,' '), sol=parts(full);
     let n=0; const line=esc(full).replace(/\{[^}]+\}/g,()=>{ const i=n++;
-      return '<input style="--w:'+Math.max(5,sol[i].length+3)+'ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="'+(i<sol.length-1?'next':'done')+'" aria-label="Verb, Teil '+(i+1)+'">'; });
+      return '<input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="'+(i<sol.length-1?'next':'done')+'" aria-label="Verb, Teil '+(i+1)+'">'; });
     $('q').innerHTML='<p class="task" '+color(x.c)+'>Setz den Satz '+x.to+'</p><div class="q-prompt long" '+color('var(--ink)')+'>'+marks(x.from)+'</div>'+
       '<form id="f" class="build" '+color(x.c)+'>'+line+'<div class="btns"><button type="button" id="dunno">Weiß ich nicht</button><button class="main" id="check">Prüfen</button></div></form>';
     const ins=[...$('f').querySelectorAll('input')]; ins[0].focus({preventScroll:true});

@@ -17,7 +17,7 @@
   .levels button[aria-pressed=true] b::before{content:'✓ ';color:var(--accent);}
   .label{font-size:.8rem;font-weight:700;color:var(--muted);}
   .how{margin:16px 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem;} .how li{margin:.35em 0;} .how span{white-space:nowrap;}
-  kbd{font:inherit;font-size:.82em;font-weight:700;border:1px solid var(--edge,#cfd5e6);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--field,#fff);color:var(--ink);}
+  kbd{font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--edge,#cfd5e6);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--field,#fff);color:var(--ink);}
   .btns{flex-wrap:wrap;} .btns button{flex:1 1 150px;min-height:46px;}
   .end{position:relative;} .record{font-weight:700;margin-top:2px;} .record.new{color:var(--warm);font-size:1.1rem;}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
@@ -80,15 +80,15 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="../fortschritt.js?v=1"></script>
-<script src="engine.js?v=13"></script>
-<script src="data/answers.js?v=13"></script>
-<script src="data/gender.js?v=13"></script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="engine.js?v=14"></script>
+<script src="data/answers.js?v=14"></script>
+<script src="data/gender.js?v=14"></script>
 <script>
 (()=>{
 'use strict';
 // Nouns that also exist with another article are left out: here the word appears without its meaning,
-// so the "wrong" article could be right. Checked for all nouns of the deck.
+// so the "wrong" article could be right. Look up new nouns in Wiktionary before you add them to the deck.
 const SKIP=new Set([
   // two words with different meanings
   'Mensch',   // das Mensch (abwertend, regional)

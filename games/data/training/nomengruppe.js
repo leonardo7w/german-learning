@@ -1,4 +1,4 @@
-/* Practice for lesson 50. Exercise types and rules: see training.js. */
+/* Practice for lesson 49. Exercise types and rules: see training.js. */
 TRAINING('nomengruppe',{levels:[[
   [1,'w','„Das von meiner Oma gebackene Brot schmeckt am besten.“ ¦ Was schmeckt am besten?',['das Brot','meine Oma','das Backen'],'Die Klammer: Das … Brot. In der Mitte steht, von wem es ist.'],
   [2,'w','„Der seit Stunden bellende Hund gehört Herrn Bucher.“ ¦ Was ist richtig?',['Der Hund bellt.','Herr Bucher bellt.','Der Hund hat früher einmal gebellt.'],'bellend = Partizip I: Er macht es gerade.'],

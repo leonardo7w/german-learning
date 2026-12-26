@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 41 — Relativsätze mit was, wo und wer</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f;
+    --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page); margin:0; line-height:1.6; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+  .home{display:inline-block; margin-bottom:6px; font-size:.85rem; color:var(--accent); text-decoration:none;}
+  .eyebrow{color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;}
+  h1{font-size:1.9rem; margin:.12em 0 .1em; line-height:1.15;}
+  .lead{color:var(--muted); font-size:1.05rem; margin:.2em 0 0;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
+  h2{font-size:1.22rem; margin:.1em 0 .5em;}
+  h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+  h3{font-size:1.02rem; margin:1.05em 0 .3em;}
+  p{margin:.55em 0;}
+  .de{font-weight:600;} .en{color:var(--muted);}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:6px 9px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
+  .big-rule b{color:var(--accent);}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
+  .q-prompt{font-size:1.05rem; margin-bottom:9px;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .ctx{color:var(--muted); font-size:.85em;}
+  .opts{display:flex; flex-wrap:wrap; gap:7px;}
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
+    padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
+  button.opt:hover{border-color:var(--accent);}
+  button.opt:disabled{cursor:default;}
+  button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+  .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
+    padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
+  .score b{color:var(--ink);}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask h3{margin-top:0; color:var(--accent);}
+  .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
+  .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
+  .lessonnav .none{color:var(--faint,#6d748a);}
+  .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
+  .related a{color:var(--accent);}
+  footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
+  a{color:var(--accent);}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  .pill{background:var(--c);}
+  mark{background:none; color:var(--c); font-weight:800; box-shadow:inset 0 -2.5px 0 var(--c);}
+  .trip{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0;}
+  .trip button{font:inherit; font-size:.86rem; font-weight:700; min-height:44px; padding:7px 3px; cursor:pointer; color:inherit; background:var(--field,#fff);
+    border:1.5px solid var(--line); border-top:5px solid var(--c); border-radius:10px; overflow-wrap:anywhere; hyphens:auto;}
+  .trip button[aria-pressed=true]{background:var(--c); border-color:var(--c); color:var(--on,#fff);}
+  .stage{border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; padding:14px 16px; background:var(--soft,#fafbff); min-height:178px;}
+  .stage .when{display:block; color:var(--muted); font-size:.86rem; font-weight:700;}
+  .stage .s{font-size:1.25rem; font-weight:700; margin:0 0 6px;} .stage p{margin:.4em 0;} .stage .job{font-weight:700; color:var(--c);}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .duo>div{border:1px solid var(--line); border-top:5px solid var(--c); border-radius:10px; padding:10px 13px; background:var(--soft,#fafbff);}
+  .duo b{font-weight:800;} .duo .s{font-weight:700; margin:.3em 0;} .duo .en{font-size:.92rem; margin:0;}
+  .opts.long{flex-direction:column;} .opts.long button.opt{text-align:left;}
+  .gap{display:flex; flex-wrap:wrap; gap:7px; align-items:center;}
+  .gap input{font:inherit; font-weight:700; flex:1 1 170px; min-width:0; max-width:340px; padding:7px 11px; min-height:42px; border:1.5px solid var(--edge,#cfd5e6); border-radius:9px; background:var(--field,#fff); color:inherit;}
+  .gap input.ok{border-color:var(--good); background:var(--good-bg);} .gap input.no{border-color:var(--bad); background:var(--bad-bg);}
+  .gap .dunno{color:var(--muted); font-weight:600; font-size:.88rem;}
+  @media (max-width:560px){ .duo{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
+<div class="wrap">
+  <a class="home" href="../index.html">← Hub</a>
+  <div class="eyebrow">Lektion 41 · Satzbau: wenn vorn kein Nomen steht</div>
+  <h1>Alles, was ich weiß</h1>
+  <p class="lead">„Das Buch, das ich lese“ kennst du schon. Aber was machst du, wenn vorn gar kein Nomen steht? Dann helfen dir drei kleine Wörter:
+  <span class="de">was</span>, <span class="de">wo</span> und <span class="de">wer</span>.</p>
+
+  <div class="card">
+    <p><b>Dein Ziel.</b> Im Keller liegt ein alter Brief: „Grabt dort, wo früher der Apfelbaum stand!“ Du verstehst jeden Satz darin, und danach erzählst du selbst:
+    von allem, was ihr gefunden habt, und davon, was euch überrascht hat. Etwa 20 Minuten.</p>
+  </div>
+
+  <div id="aufwaermen"></div>
+
+  <div class="card">
+    <h2><span class="n">i</span>Die Idee: Worauf zeigt der Satz?</h2>
+    <p>Ein Relativsatz zeigt meistens zurück. Tippe die Knöpfe an und achte auf das linke Kästchen: Steht dort ein Nomen, ein ganzer Satz oder ein Ort?</p>
+    <div class="trip" id="trip" role="group" aria-label="Ziel wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Er zeigt auf <b>ein Nomen</b> → der, die, das<br>auf <b>alles, nichts, das, das Beste</b> oder <b>einen ganzen Satz</b> → was<br>auf <b>dort, überall</b> → wo</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die alles entscheiden</h2>
+
+    <h3>1. Mit Nomen oder ohne?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">EIN NOMEN</span><p class="s">Das ist <b>das Buch</b>, <mark>das</mark> ich suche.</p><p class="en">„Das Buch“ ist neutral → das.</p></div>
+      <div class="c4"><span class="pill">KEIN NOMEN</span><p class="s">Das ist <b>alles</b>, <mark>was</mark> ich habe.</p><p class="en">Genauso: nichts, was … · vieles, was … · das, was …</p></div>
+    </div>
+
+    <h3>2. Das Lied oder die ganze Sache?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">DAS LIED</span><p class="s">Er hat <b>ein Lied</b> gesungen, <mark>das</mark> ich nicht kannte.</p><p class="en">Ich kannte das Lied nicht.</p></div>
+      <div class="c4"><span class="pill">DER GANZE SATZ</span><p class="s"><b>Er hat ein Lied gesungen</b>, <mark>was</mark> mich überrascht hat.</p><p class="en">Er singt sonst nie. Das hat mich überrascht.</p></div>
+    </div>
+
+    <h3>3. Mit oder ohne Präposition?</h3>
+    <div class="duo">
+      <div class="c4"><span class="pill">WAS</span><p class="s">Sie zieht weg, <mark>was</mark> ich schade finde.</p><p class="en">Ich finde <b>das</b> schade.</p></div>
+      <div class="c6"><span class="pill">WO(R) + PRÄPOSITION</span><p class="s">Sie zieht weg, <mark>worüber</mark> wir oft sprechen.</p><p class="en">Wir sprechen <b>darüber</b>.</p></div>
+    </div>
+    <p class="en">So geht es auch nach „alles“ und „das“: alles, <b>worüber</b> wir reden · das, <b>worauf</b> ich warte.</p>
+
+    <h3>4. Ein Ort: mit oder ohne Nomen?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">NOMEN: IN DER, WO</span><p class="s">die Stadt, <mark>in der</mark> ich wohne</p><p class="en">Auch richtig: die Stadt, <b>wo</b> ich wohne. In Texten steht meistens „in der“.</p></div>
+      <div class="c2"><span class="pill">DORT, ÜBERALL: WO</span><p class="s">überall, <mark>wo</mark> es WLAN gibt</p><p class="en">Kein Nomen, also steht hier „wo“.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Alles auf einen Blick</h2>
+    <table>
+      <tr><th>Er zeigt auf …</th><th>Wort</th><th>Beispiel</th></tr>
+      <tr class="c1"><td>ein Nomen</td><td><mark>der, die, das</mark></td><td>der Brief, den ich gefunden habe</td></tr>
+      <tr class="c3"><td>ein Nomen + seine Sache</td><td><mark>dessen, deren</mark></td><td>ein Dorf, dessen Namen ich nicht kenne</td></tr>
+      <tr class="c4"><td>alles, nichts, vieles, das</td><td><mark>was</mark></td><td>Das, was du sagst, stimmt.</td></tr>
+      <tr class="c4"><td>das Beste, das Schönste …</td><td><mark>was</mark></td><td>Das war das Beste, was mir passieren konnte.</td></tr>
+      <tr class="c4"><td>den ganzen Satz</td><td><mark>was</mark></td><td>Er kocht heute, was mich wundert.</td></tr>
+      <tr class="c6"><td>dasselbe mit Präposition</td><td><mark>worüber, worauf …</mark></td><td>Er kocht heute, worüber ich mich freue.</td></tr>
+      <tr class="c2"><td>dort, da, überall</td><td><mark>wo</mark></td><td>Bleib dort, wo du bist.</td></tr>
+      <tr class="c5"><td>irgendeine Person</td><td><mark>wer …, (der) …</mark></td><td>Wer Hunger hat, (der) kann schon essen.</td></tr>
+    </table>
+    <div class="tip"><b>„Wer“ heißt hier: jede Person, die …</b> Vorn steht kein Nomen, und das Verb steht am Ende: Wer Hunger <b>hat</b>, … Das „der“ danach kann oft fehlen.</div>
+    <div class="tip" style="margin-top:10px"><b>Nach „etwas“ hörst du beides:</b> etwas, was … und etwas, das …</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Vorsicht:</b> Im Schweizerdeutschen hörst du „wo“ auch für Menschen und Dinge: „de Maa, wo ich gseh ha“. Auf Hochdeutsch heißt es: der Mann, <b>den</b> ich gesehen habe.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">A</span>Welcher Satz passt?</h2>
+    <p>Beide Sätze sind richtiges Deutsch. Aber nur einer passt zur Situation.</p>
+    <div id="partA"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">B</span>Schreib das fehlende Wort</h2>
+    <p>Es fehlt jedes Mal genau ein Wort. Frag dich zuerst: Worauf zeigt der Satz?</p>
+    <div id="partB"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">C</span>Finde den Fehler</h2>
+    <p>Richtig oder falsch?</p>
+    <div id="partC"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">D</span>Szene: Der Brief im Keller</h2>
+    <p>Du räumst mit deinem Neffen Anton den Keller auf. In einem alten Koffer liegt ein Brief von deinem Urgroßvater. Anton liest ihn laut vor.</p>
+    <div id="partD"></div>
+  </div>
+
+  <div class="ask">
+    <h3>Ich bin dein Lehrer — frag einfach</h3>
+    <ul>
+      <li>„Ich erzähle dir, was diese Woche passiert ist, und sage dazu, <i>was</i> mich gefreut und <i>worüber</i> ich mich geärgert habe.“</li>
+      <li>„Gib mir fünf Hausregeln. Ich schreibe sie mit <i>Wer …</i>“</li>
+      <li>„Frag mich nach dem Besten, <i>was</i> ich je gegessen, gesehen oder gelesen habe.“</li>
+      <li>„Mein Ergebnis war ___ / ___“ — damit ich die nächste Lektion abstimme.</li>
+    </ul>
+  </div>
+
+  <!-- practice -->
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+    <b style="font-size:1.05rem;">Jetzt vertiefen</b>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=relativ2" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 alles, was · dort, wo →</a>
+  </div>
+  <!-- /practice -->
+  <nav class="lessonnav">
+    <a href="0040-zweiteilige-konnektoren.html">← zwar … aber</a>
+    <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
+    <a href="0042-das-wort-es.html">Das Wort „es“ →</a>
+  </nav>
+  <p class="related">📎 <a href="../reference/0041-relativsaetze-mit-was-und-wo-cheatsheet.html">Spickzettel: Relativsätze: was, wo</a> ·
+    <a href="0022-relativsaetze.html">Lektion 22: der, den, dem, dessen</a> ·
+    <a href="0029-verben-mit-praeposition.html">Lektion 29: worüber, worauf</a></p>
+
+  <footer>
+    Quellen:
+    <a href="https://www.wirtschaftsdeutsch.de/lehrmaterialien/grammatik-relativsatz-A2.pdf">Forum Wirtschaftsdeutsch — Relativsatz mit was und wo(r) (PDF)</a> ·
+    <a href="https://edit.hueber.de/media/36/Akademie_Deutsch_Relativsaetze.pdf">Hueber — Relativsätze (PDF)</a> ·
+    <a href="https://quillbot.com/de/blog/satzbau/relativsatz/">QuillBot — Relativsatz</a> ·
+    <a href="https://sites.lsa.umich.edu/german-resources/grammatik/relative/">University of Michigan — wer, wo und was</a> ·
+    <a href="https://www.srf.ch/radio-srf-1/mundart/schweizerdeutsche-grammatik-de-maa-dae-ich-gseh-ha-ist-das-noch-schweizerdeutsch">SRF — „wo“ im Schweizerdeutschen</a>.
+    <br>Lektion 0041 · Deutsch für Leben &amp; Arbeit in Zürich.
+  </footer>
+</div>
+
+<script src="warmup.js?v=5"></script>
+<script>
+let score=0,total=0;
+const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
+function rank(){if(total===0)return '—';const p=score/total;
+  return p>=.9?'🏆 stark':p>=.75?'💪 sicher':p>=.5?'📈 auf gutem Weg':'🌱 weiter üben';}
+function tally(){scEl.textContent=score;rankEl.textContent=rank();}
+function block(container,q){
+  total++;totEl.textContent=total;
+  const el=document.createElement('div');el.className='q-block';
+  const prompt=document.createElement('div');prompt.className='q-prompt';prompt.innerHTML=q.prompt;
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');
+  el.append(prompt);container.appendChild(el);
+  return {el,fb,done(ok,html){if(ok)score++;tally();fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ ':'✗ ')+html;}};
+}
+// Auswahl: options = [{label,correct}]
+function makeMC(container,q){
+  const {el,fb,done}=block(container,q), opts=document.createElement('div');opts.className='opts';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=opt.label;
+    if(opt.correct)b.dataset.c='1';
+    b.onclick=()=>{
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.dataset.c)c.classList.add('correct');});
+      if(!opt.correct)b.classList.add('wrong');
+      done(!!opt.correct,q.explain);
+    };
+    opts.appendChild(b);
+  });
+  if([...opts.children].some(b=>b.textContent.length>24))opts.classList.add('long');
+  el.append(opts,fb);
+}
+// Schreiben: answers = alle richtigen Antworten, die erste ist die Musterlösung. ae/oe/ue/ss zählen auch.
+const norm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:„“"'’]/g,' ').replace(/\s+/g,' ').trim();
+function makeGap(container,q){
+  const {el,fb,done}=block(container,q), f=document.createElement('form');f.className='gap';
+  f.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><button class="opt">Prüfen</button><button type="button" class="opt dunno">Weiß ich nicht</button>';
+  const [inp,go,no]=f.children;
+  const solve=give=>{
+    if(inp.disabled)return;
+    const ok=!give&&q.answers.some(a=>norm(a)===norm(inp.value));
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');go.remove();no.remove();
+    done(ok,(ok?'':'Richtig ist: <b>'+q.answers[0]+'</b>. ')+q.explain);
+  };
+  f.onsubmit=e=>{e.preventDefault();inp.value.trim()?solve(false):inp.focus();};
+  no.onclick=()=>solve(true);
+  el.append(f,fb);
+}
+const pick=(choices,c)=>choices.map(x=>({label:x,correct:x===c}));
+const tf=ok=>[{label:'✅ Richtig',correct:ok},{label:'❌ Falsch',correct:!ok}];
+const mark=s=>s.replace(/\{([^}]+)\}/g,'<mark>$1</mark>'), $=id=>document.getElementById(id);
+// Schritt für Schritt vergleichen: items = [Farbe c1–c6, Name auf dem Knopf, HTML der Bühne (Verbteile in {…})]
+function steps(tabs,stage,items){
+  tabs=$(tabs);stage=$(stage);tabs.innerHTML='';
+  items.forEach(([c,name,html])=>{
+    const b=document.createElement('button');b.type='button';b.className=c;b.textContent=name;
+    b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.className='stage '+c;stage.innerHTML=mark(html);};
+    tabs.appendChild(b);
+  });
+  tabs.firstChild.onclick();
+}
+
+Aufwaermen('detektiv','kette');
+
+const mc=(id,list)=>list.forEach(([p,ch,c,e])=>makeMC($(id),{prompt:p,options:pick(ch,ch[c]),explain:e}));
+const wr=(id,list)=>list.forEach(([p,a,e])=>makeGap($(id),{prompt:p,answers:a.split('|'),explain:e}));
+const rf=(id,list)=>list.forEach(([p,ok,e])=>makeMC($(id),{prompt:'„'+p+'“',options:tf(ok),explain:e}));
+
+// links das Ziel, rechts das Relativwort, der Pfeil zeigt zurück
+const zeig=(art,ziel,wort)=>`<div style="display:flex;align-items:stretch;gap:7px;margin-bottom:10px"><span style="flex:3 1 0;text-align:center;border:2px dashed var(--c);border-radius:10px;padding:5px 6px;line-height:1.35;background:var(--bg);color:var(--ink)"><small style="display:block;font-size:.8rem;opacity:.85">${art}</small><b>${ziel}</b></span><b aria-hidden="true" style="align-self:center;color:var(--c);font-size:1.4rem">↩</b><span style="flex:2 1 0;display:flex;align-items:center;justify-content:center;border:2px solid var(--c);border-radius:10px;padding:5px 6px;background:var(--c);color:var(--bg)"><b>${wort}</b></span></div>`;
+steps('trip','stage',[
+ ['c1','ein Nomen',zeig('ein Nomen, neutral','das Buch','das')+'<p class="s">Das ist das Buch, {das} ich suche.</p><p class="job">Das Nomen gibt das Geschlecht.</p><p>So wie immer: der, die, das.</p>'],
+ ['c4','alles, nichts',zeig('kein Nomen','alles','was')+'<p class="s">Das ist alles, {was} ich weiß.</p><p class="job">Kein Nomen, kein Geschlecht → was</p><p>Genauso: nichts, vieles, einiges, wenig, das.</p>'],
+ ['c3','das Beste',zeig('Superlativ ohne Nomen','das Beste','was')+'<p class="s">Das ist das Beste, {was} ich je gegessen habe.</p><p class="job">Auch hier fehlt das Nomen → was</p><p>Mit Nomen: der beste Kuchen, <b>den</b> ich je gegessen habe.</p>'],
+ ['c6','ein ganzer Satz',zeig('der ganze Satz','Er hat angerufen','was')+'<p class="s">Er hat angerufen, {was} mich freut.</p><p class="job">Was freut mich? Dass er angerufen hat.</p><p>Der Satz mit „was“ steht dann meistens hinten.</p>'],
+ ['c5','Satz + Präposition',zeig('der ganze Satz','Er hat angerufen','worüber')+'<p class="s">Er hat angerufen, {worüber} ich mich freue.</p><p class="job">sich freuen über → worüber</p><p>Genauso: worauf, womit, wofür, wovon.</p>'],
+ ['c2','ein Ort',zeig('ein Ort','dort','wo')+'<p class="s">Ich warte dort, {wo} wir uns immer treffen.</p><p class="job">Ein Ort ohne Nomen → wo</p><p>Genauso: da, wo … · überall, wo … · nirgends, wo …</p>']
+]);
+
+mc('partA',[
+ ['Leo singt sonst nie. Gestern stand er plötzlich auf und fing an. Du bist fast vom Stuhl gefallen.',['Er hat ein Lied gesungen, was mich überrascht hat.','Er hat ein Lied gesungen, das mich an früher erinnert.'],0,'Nicht das Lied überrascht dich, sondern dass er singt: der ganze Satz → <b>was</b>.'],
+ ['In deinem Regal stehen zwölf Krimis. Du kennst jeden einzelnen.',['Ich habe das Buch gelesen, das hier steht.','Ich habe alles gelesen, was hier steht.'],1,'Alle zwölf → <b>alles, was</b>. „Das Buch, das …“ wäre nur eins.'],
+ ['Deine Lieblingskollegin hat gekündigt. Du bist traurig.',['Sie hat gekündigt, worüber ich mich freue.','Sie hat gekündigt, was ich schade finde.'],1,'Ich finde <b>das</b> schade, ohne Präposition → <b>was</b>.'],
+ ['Im Kino gibt es keine festen Plätze. Die Regel gilt für alle Gäste.',['Wer zuerst kommt, sitzt am besten.','Die Frau, die zuerst kommt, sitzt am besten.'],0,'Es geht um irgendeine Person → <b>wer</b>. Der andere Satz meint eine bestimmte Frau.']
+]);
+
+wr('partB',[
+ ['Mehr kann ich dir nicht sagen. Das ist leider alles, ___ ich weiß.','was','„Alles“ ist kein Nomen → <b>was</b>.'],
+ ['Hier ist das Formular, ___ Sie noch ausfüllen müssen.','das|welches','Hier steht ein Nomen, das Formular → <b>das</b>.'],
+ ['Überall, ___ wir Pause machten, waren die Leute freundlich.','wo','Ein Ort ohne Nomen → <b>wo</b>.'],
+ ['Er hat meinen Geburtstag vergessen, ___ ich mich geärgert habe. <span class="ctx">(sich ärgern über)</span>','worüber','Der ganze Satz ist das Ziel, und „über“ gehört zum Verb → <b>worüber</b>.'],
+ ['___ noch Fragen hat, kann mich jederzeit anrufen. <span class="ctx">(= jede Person, die)</span>','Wer','Irgendeine Person, vorn steht kein Nomen → <b>wer</b>.']
+]);
+
+rf('partC',[
+ ['Meine Schwester hat gewonnen, das mich sehr freut.',false,'<b>Falsch.</b> Der Satz zeigt nicht auf ein Nomen, sondern auf den ganzen Satz: <b>was</b> mich sehr freut.'],
+ ['Alles, was du hier siehst, hat meine Tante selbst gebaut.',true,'<b>Richtig.</b> Nach „alles“ steht <b>was</b>.'],
+ ['Wer hat Hunger, kann schon anfangen.',false,'<b>Falsch.</b> Auch nach „wer“ steht das Verb am Ende: Wer Hunger <b>hat</b>, kann schon anfangen.'],
+ ['Das, worauf ich mich am meisten freue, ist der Nachtisch.',true,'<b>Richtig.</b> Sich freuen <b>auf</b> → das, <b>worauf</b> ich mich freue.'],
+ ['Mein Bruder ist wieder gesund, worüber mich freut.',false,'<b>Falsch.</b> „Das freut mich“ hat keine Präposition: <b>was</b> mich freut. Oder: worüber <b>ich mich freue</b>.']
+]);
+
+mc('partD',[['Anton liest: „Liebe Kinder! Grabt dort, ___ früher der große Apfelbaum stand.“',['was','der','wo'],2,'„Dort“ ist ein Ort ohne Nomen → <b>wo</b>.']]);
+wr('partD',[
+ ['„Ihr findet eine Kiste. Darin liegt das, ___ mir im Leben am wichtigsten war.“','was','„Das“ steht hier ohne Nomen → <b>was</b>.'],
+ ['„Und denkt daran: ___ die Kiste findet, muss teilen!“ <span class="ctx">(= die Person, die)</span>','Wer','Irgendeine Person, vorn steht kein Nomen → <b>wer</b>.']
+]);
+mc('partD',[['Ihr grabt zwei Stunden. Dann findet Anton eine Kiste, ___ Schloss ganz rostig ist.',['deren','was','dessen'],0,'Die Kiste, <b>ihr</b> Schloss → <b>deren</b> Schloss. Es zählt die Kiste, nicht das Schloss.']]);
+wr('partD',[['Darin liegt nur ein Rezept für Apfelkuchen. Ihr backt ihn noch am selben Abend, und Anton sagt: „Das ist das Beste, ___ ich je gegessen habe!“','was|das','Superlativ ohne Nomen → <b>was</b>. Manchmal hörst du hier auch „das“.']]);
+tally();
+</script>
+<script src="../fortschritt.js?v=2"></script>
+<script src="merken.js?v=2"></script>
+</body>
+</html>

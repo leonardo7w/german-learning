@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel — Verb und Satzmitte</title>
+<link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
+    --c1:#1d7a46; --c2:#1f5fb0; --c3:#7a3aa6; --c4:#a8480f; --c5:#0b6b74; --c6:#a3264f; --accent:#1f5fb0;
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.45;}
+  .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:38px 42px;
+    border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
+  h1{font-size:1.6rem; margin:0 0 2px;}
+  .sub{color:var(--muted); margin:0 0 18px; font-size:.95rem;}
+  h2{font-size:1.02rem; margin:20px 0 8px; padding-bottom:5px; border-bottom:2px solid var(--line);}
+  .rule{font-size:1.02rem; text-align:center; padding:12px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:10px; border:1px solid var(--info-line,#dbe6fb); margin:8px 0;}
+  .rule b{color:var(--accent);}
+  table{border-collapse:collapse; width:100%; margin:6px 0; font-size:.88rem;}
+  th,td{border:1px solid var(--line); padding:6px 8px; text-align:left;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ex{color:var(--muted); font-size:.86rem;}
+  .warn{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:9px 13px; border-radius:6px; font-size:.9rem; margin:8px 0;}
+  .c1{--c:var(--c1)} .c2{--c:var(--c2)} .c3{--c:var(--c3)} .c4{--c:var(--c4)} .c5{--c:var(--c5)} .c6{--c:var(--c6)}
+  td.z{border-left:5px solid var(--c); color:var(--c); font-weight:800; white-space:nowrap;}
+  td b{color:var(--c,inherit);}
+  footer{margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem;}
+  a{color:var(--accent);}
+  @media print{ html{font-size:13.5px} body{background:#fff} .sheet{box-shadow:none;margin:0;border-radius:0;max-width:100%;padding:0 6px} table,.grp{break-inside:avoid} h2{break-after:avoid} }
+  @media (max-width:680px){ .cols{grid-template-columns:1fr} }
+  /* phones: tighter tables, and scroll inside the table rather than the page */
+  @media screen and (max-width:480px){table{font-size:.84rem;display:block;overflow-x:auto} th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Spickzettel — Verb und Satzmitte</h1>
+  <p class="sub">Position 2, Satzklammer und die Reihenfolge in der Mitte. Referenz 0017 (zu Lektion 17).</p>
+
+  <div class="rule">Das Verb steht auf <b>Position 2</b>. Ein zweites Verb steht <b>ganz am Ende</b>.<br>In der Mitte, neutral: <b>Zeit – Grund – Art – Ort</b></div>
+
+  <h2>Der Hauptsatz</h2>
+  <table>
+    <tr><th>Position 1</th><th>Verb 1</th><th>Mitte</th><th>Verb 2</th></tr>
+    <tr class="c2"><td>Ich</td><td class="z">fahre</td><td>morgen mit dem Auto nach Bern.</td><td></td></tr>
+    <tr class="c1"><td>Morgen</td><td class="z">fahre</td><td>ich mit dem Auto nach Bern.</td><td></td></tr>
+    <tr class="c6"><td>Um elf</td><td class="z">muss</td><td>ich in Luzern</td><td><b>sein.</b></td></tr>
+    <tr class="c4"><td>Zum Glück</td><td class="z">haben</td><td>wir den Fehler</td><td><b>gefunden.</b></td></tr>
+    <tr class="c5"><td>Mein Zug</td><td class="z">fällt</td><td>heute</td><td><b>aus.</b></td></tr>
+    <tr class="c3"><td>Den Schlüssel</td><td class="z">hat</td><td>mir der Nachbar</td><td><b>gegeben.</b></td></tr>
+  </table>
+  <p class="ex">Position 1 ist genau ein Teil, kurz oder lang: Danach … · Nach dem langen Gespräch mit dem Chef …</p>
+
+  <h2>Die Mitte: neutrale Reihenfolge</h2>
+  <table>
+    <tr><th>1. Pronomen</th><th>2. Zeit</th><th>3. Grund</th><th>4. Art</th><th>5. Ort</th></tr>
+    <tr><td>mich, ihn, es, sich</td><td>wann? wie oft?</td><td>warum?</td><td>wie? womit? mit wem?</td><td>wo? wohin?</td></tr>
+    <tr><td></td><td>morgen, um acht</td><td>wegen des Streiks</td><td>mit dem Auto</td><td>nach Bern</td></tr>
+  </table>
+  <p class="ex">Das ist eine Tendenz. Du darfst umstellen, und was weiter hinten steht, klingt meistens wichtiger. Fest sind nur die Plätze der Verben.</p>
+  <p class="ex">Nomen: Ich habe gestern <b>den Schlüssel</b> verloren. · Pronomen: Ich habe <b>ihn</b> gestern verloren. · Zwei Pronomen: Ich gebe <b>ihn dir</b> morgen.</p>
+
+  <h2>Fragen</h2>
+  <table>
+    <tr class="c2"><td class="z">mit Fragewort</td><td>Verb auf Position 2</td><td>Wann <b>kommst</b> du nach Hause?</td></tr>
+    <tr class="c4"><td class="z">Ja oder nein?</td><td>Verb auf Position 1</td><td><b>Kommst</b> du morgen nach Hause?</td></tr>
+  </table>
+
+  <div class="warn"><b>Drei typische Fehler:</b> „Heute ich habe Zeit“ → Heute <b>habe ich</b> Zeit · „Ich habe gekauft ein Sofa“ → Ich habe ein Sofa <b>gekauft</b> · „Ich fahre nach Bern morgen“ → neutral: Ich fahre <b>morgen nach Bern</b></div>
+
+  <footer>
+    Üben: <a href="../lessons/0017-satzmitte.html">Lektion 17</a> ·
+    <a href="0024-trennbare-verben-cheatsheet.html">Spickzettel Trennbare Verben</a><br>
+    Quellen:
+    <a href="https://deutschegrammatik20.de/wortposition/grundposition-und-satzklammer/">Deutsche Grammatik 2.0 — Die Position des Verbs</a> ·
+    <a href="https://studyflix.de/deutsch/tekamolo-8148">Studyflix — TeKaMoLo</a>.
+    Für „Deutsch für Leben &amp; Arbeit in Zürich“.
+  </footer>
+</div>
+</body>
+</html>
