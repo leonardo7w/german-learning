@@ -71,8 +71,9 @@
 <body>
 <div id="app"></div>
 <div id="live" class="sr" role="status"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/codereview.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/codereview.js?v=12"></script>
 <script>
 (()=>{
 'use strict';
@@ -221,11 +222,14 @@ function tap(t){
   }
   settle(); draw(); reveal();
 }
+// One bug for the learning record: the line with the mistake, the chosen fix, the right fix
+const info=(b,ok,a)=>{ const seg=S.lines.flat().find(x=>x.bug===b), w=seg.items.filter(x=>x.w).map(x=>x.w).join(' ');
+  return {q:'spiel:codereview',id:S.pr.id+'.'+b,ok,sub:S.pr.bugs[b].cat,t:'Fehler „'+esc(w)+'“ in: '+flat(S.lines.findIndex(l=>l.includes(seg)),()=>''),a:esc(a),r:esc(S.pr.bugs[b].fix)}; };
 function choose(opt){
   if(!S||!S.asking||tooSoon()) return;
   const b=S.asking, bug=S.pr.bugs[b], ok=opt===bug.fix;
   S.res[b]={ok,pick:opt}; S.asking=null; S.last='res'+b;
-  DG.logAnswer(); sound[ok?'ok':'bad']();
+  DG.logAnswer(info(b,ok,opt)); sound[ok?'ok':'bad']();
   say((ok?'Richtig. ':'Nicht ganz. Richtig ist: '+bug.fix+'. ')+bug.why);
   const after=S.toks.findIndex(t=>t.i>S.cur&&!t.fine&&t.seg.bug!==b); S.cur=after<0?0:after;
   settle(); draw(); reveal();
@@ -319,6 +323,10 @@ function finish(how){
   const {pr,bugs}=S, n=bugs.length, found=bugs.filter(b=>S.res[b]), right=found.filter(b=>S.res[b].ok), missed=bugs.filter(b=>!S.res[b]);
   const closed=how==='closed', wrongCall=how==='changes'||(how==='approve'&&missed.length>0), fa=S.fa.length+(how==='changes'?1:0);
   if(!closed) DG.logAnswer();                            // the verdict is an answer, too
+  if(window.STAND){
+    if(!closed) missed.forEach(b=>STAND.log(info(b,false,'nicht gefunden')));
+    S.fa.forEach(t=>STAND.log({q:'spiel:codereview',id:pr.id+'.ok.'+t.w,ok:false,neu:false,t:'Kein Fehler: '+flat(t.l,()=>''),a:'„'+esc(t.w)+'“ für falsch gehalten',r:esc(t.w)+' ist richtig'}));
+  }
   let s=0;
   if(!closed){
     if(!n) s=Math.max(0,3-fa);

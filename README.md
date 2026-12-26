@@ -25,13 +25,15 @@ thing at a time — and track your progress across sessions.
 | `lessons/` | 28 HTML lessons in five parts, from the cases and prepositions to C1 verb topics (`0001-…html`), with a shared warm-up (`warmup.js`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
 | `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus nine spaced-repetition card decks |
+| `fortschritt.js`, `stand.js`, `lessons/merken.js` | Remember answers, mistakes and lesson ratings in the browser; save and load them as a file |
+| `tools/progress-report.js` | Turns that file into a report for the teacher: `node tools/progress-report.js <file>` |
 | `schrift.css` | The text size of all pages, in one place |
 | `farben.css` | The dark theme of all pages; it follows the system setting |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 
-> No build step: open `index.html` in a browser. Game progress is stored in that browser's
-> `localStorage`; the games page can save it to a file and load it again on another device.
+> No build step: open `index.html` in a browser. Progress is stored only in that browser's
+> `localStorage`. The hub saves it to a file, to load on another device or to give to the teacher in the chat (it is personal: do not commit it).
 
 ## Updating the skill
 

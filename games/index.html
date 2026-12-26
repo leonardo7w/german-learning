@@ -158,9 +158,9 @@
 
   <div class="how">
     <p><b>Fortschritt sichern:</b> Dein Stand liegt nur in diesem Browser. Manche Browser löschen solche Daten nach einiger Zeit.
-    Mit einer Sicherung kannst du ihn behalten oder auf ein anderes Gerät übertragen.</p>
-    <button id="save">Sicherung herunterladen</button><button id="restore">Sicherung laden</button>
-    <input type="file" id="file" accept="application/json,.json" hidden>
+    In der Datei ist alles, auch deine Lektionen. Behalte sie als Sicherung, hol deinen Stand damit auf ein anderes Gerät oder <a href="../index.html#stand">gib sie deinem Lehrer</a>.</p>
+    <button id="save">Datei herunterladen</button><button id="restore">Datei laden</button>
+    <input type="file" id="file" hidden>
     <p id="msg" role="status"></p>
   </div>
 
@@ -170,6 +170,7 @@
     Teil des Deutsch-Lernbereichs.
   </footer>
 </div>
+<script src="../fortschritt.js?v=1"></script>
 <script>
 // Reads what engine.js stores (format documented there).
 const P='deutschgame:';
@@ -209,24 +210,10 @@ const [due,done,streak,streaklabel,msg,file]=['due','done','streak','streaklabel
 render();
 addEventListener('pageshow',e=>{ if(e.persisted) render(); });
 
-document.getElementById('save').onclick=()=>{
-  const data={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith(P)) data[k]=localStorage.getItem(k); }
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
-  a.download='deutsch-fortschritt-'+day()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
+// Export and import of everything, see ../fortschritt.js.
+document.getElementById('save').onclick=()=>STAND.speichern();
 document.getElementById('restore').onclick=()=>file.click();
-file.onchange=async()=>{
-  const f=file.files[0]; file.value=''; if(!f) return;
-  try{
-    const data=JSON.parse(await f.text()), keys=Object.keys(data);
-    if(!keys.length||keys.some(k=>!k.startsWith(P)||typeof data[k]!=='string')) throw 0;
-    keys.forEach(k=>JSON.parse(data[k]));
-    if(!confirm('Die Sicherung ersetzt deinen Fortschritt in diesem Browser. Fortfahren?')) return;
-    Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>localStorage.removeItem(k));
-    keys.forEach(k=>localStorage.setItem(k,data[k])); render(); msg.textContent='✓ Fortschritt geladen.';
-  }catch(e){ msg.textContent='Diese Datei ist keine gültige Sicherung. Dein Fortschritt ist unverändert.'; }
-};
+file.onchange=()=>{ const f=file.files[0]; file.value=''; if(f) STAND.laden(f,msg,render); };
 </script>
 </body>
 </html>

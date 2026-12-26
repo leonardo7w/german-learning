@@ -222,7 +222,7 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=3"></script>
+<script src="warmup.js?v=4"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
@@ -333,5 +333,7 @@ makeGap(D,{prompt:'<span class="ctx">Amir kommt zu spät zum Mittagessen:</span>
 makeMC(D,{prompt:'<span class="ctx">Am Nachmittag:</span> „Steht der Projektplan schon fest?“ – „Nein, der ___ fast jede Woche.“',options:pick(['ändert','ändert sich','wird ändern'],'ändert sich'),explain:'Der Plan wird anders → <b>sich ändern</b>. Ohne „sich“ braucht „ändern“ ein Objekt: Die Chefin ändert <b>den Plan</b>.'});
 tally();
 </script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="merken.js?v=1"></script>
 </body>
 </html>

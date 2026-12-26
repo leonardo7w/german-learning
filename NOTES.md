@@ -40,7 +40,7 @@
   - Two small rounds, about 3 minutes. Eight formats: `detektiv` (who does what to whom), `fehler` (mistakes in a short text), `kette` (one noun through
     five steps), `ausreisser` (odd one out), `tempo` (45 seconds, or without a clock), `rueckwaerts` (find the question), `kiste` (gap story with
     a box of words), `bild` (picture: Wohin or Wo).
-  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=3"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
+  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=4"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
     **different pair**, not the one of its neighbours; the pairs are listed in the table of the teaching sequence.
   - Unseen tasks come first (`localStorage` key `deutsch:aufwaermen`), so a second visit shows other content. "Noch eine Runde" plays a new format.
   - It has its own result and does **not** count for the points of the lesson. A weak result links to Lektion 05.
@@ -48,6 +48,52 @@
   - Lektion 01–03 (they teach exactly this; the user wanted none in 02) and 05 (is itself the review) have no warm-up.
 - **Tool:** `lessons/0005-mixed-review-cases-endings.html` is a short, **randomized, repeatable**
   drill (cases-heavy + some endings) — point the user back to it between lessons.
+
+## Learner data (progress file and report)
+The user asked (December 2026) that the site remembers the progress, so that it can be downloaded and given to the teacher.
+
+**At the start of a teaching session** (and before changing a lesson or a level because of its difficulty): ask for the file. On the hub, open
+„Lernstand für deinen Lehrer speichern“ and tap „Datei herunterladen“ or „Teilen“; it is called `deutsch-lernstand-YYYY-MM-DD.json` (some phones share it as
+`.txt`, same content). „Kurzen Bericht kopieren“ gives a text without the file; it is enough for a quick look. Nothing is sent automatically, and the data
+exists only in the browser the user learns with. Then run:
+
+    node tools/progress-report.js <file>        # --all lists every mistake, --today YYYY-MM-DD sets the day
+
+- **Privacy: this repository and the site are public.** Keep the export and the report outside the repository (`.gitignore` blocks the usual file name).
+  Never commit an export, a report or anything the user typed as free text without asking first. Scores in the log below are fine, as before.
+- **From the report to the workspace:**
+  - *Score log*: copy the prepared lines, one per finished lesson, with slug and date. Only new results, no daily activity.
+  - *Learning records*: only for evidence that changes what to teach next (see the format file of the skill). "Understood" needs the lesson **and** the practice
+    (the report names candidates); a mistake that was repeated and then explained by the user is a "misconception corrected". Never one record per lesson.
+  - *Recycle*: areas under 70 % and repeated confusions go into the next warm-up, the next lesson's examples or an extra exercise in the practice pack.
+  - *Change*: „zu schwer“ or „nein“ at the explanations: ask what was unclear, then explain differently or split the lesson. „zu leicht“ with a good result: move on faster
+    or raise the level. „zu leicht“ with a weak result: show the user the mistakes first. „zu lang“ or more than 35 active minutes: shorten.
+  - One bad result is one data point. Look at the actual wrong answers before changing content; the question or its accepted answers may be the problem.
+- **What is recorded:** lessons (every answer), warm-ups, practice stops, card games (all modes) and the other games: per source the results of each day, the last 30
+  outcomes, and per missed question the text (marked words in `[ ]`), the answers given, the right one and when. Not recorded: flashcards and step displays inside lessons,
+  time per question, right answers of the games.
+- **Rating:** three taps and a free text at the end of each lesson (difficulty, explanations clear, length), changeable at any time; one tap per level after a practice round.
+- **Hints on the hub** („Dein Stand“, at most three lines; rules at `empfehlung()` in `fortschritt.js`): *Das wackelt* = under 70 % right in the newest result with at least
+  8 answers (a whole lesson, or the last 12 answers of a practice stop or game; the newer of lesson and practice counts); *noch offen* = a lesson that was begun;
+  *heute fällig* = due practice exercises; *als Nächstes* = the next lesson, only when nothing else applies. Too little data = no line.
+
+Files: `fortschritt.js` (storage, rules, export and import; also used by the script), `lessons/merken.js` (lessons), `stand.js` (hub), hooks in `lessons/warmup.js` and in
+`DG.logAnswer(info)` of the games. The comments at the top of these files describe the format in full. In short:
+
+| Key | Content |
+| --- | --- |
+| `deutsch:lektion:<slug>` | `a` answers of the current run by question, `alt` earlier runs `[from, to, right, answered, questions, seconds]`, `s` active seconds, `um` rating |
+| `deutsch:verlauf:<source>` | `d` right/wrong per day, `z` last 30 outcomes, `u` per part/level/mode, `m` missed questions; source = `lektion:<slug>`, `uebung:<topic>`, `karten:<deck>`, `spiel:<name>`, `aufwaermen` |
+| `deutschgame:*`, `deutsch:aufwaermen` | card boxes, due dates, stars; warm-up tasks already seen |
+
+The file is `{format:"deutsch-lernstand", version:1, erstellt, daten:{key: value}}`. Loading it replaces everything, after a question, and can be undone.
+The user reset the progress when this was introduced (December 2026), so there is no code for older data.
+
+- **Keep the ids:** the slug (file name without the number) is the key of a lesson, so numbers may change, slugs may not. A question is found by its words: correcting a few
+  words keeps the answer, a rewritten question counts as new. If the format changes, raise `VERSION` and keep reading the older files.
+- New lesson: add `../fortschritt.js` and `merken.js` before `</body>` like in the others; the usual `.q-block` helpers are recorded without further work. New game: pass
+  `{q,id,ok,neu,sub,t,a,r}` to `DG.logAnswer` and add its name to `SPIELE` in `fortschritt.js`. After a change of one of the three files, raise its `?v=` in all pages.
+- Limits: 80 missed questions per source, 6 answers each, 400 days; older ones are dropped, the totals stay. With blocked storage the site still works, without memory.
 
 ## Score log (numbers of the time before December 2026, see "Teaching sequence")
 - Lesson 0001 (cases): not reported.
@@ -67,7 +113,7 @@
   "war" is only the more usual form in Standard German.
 
 ## Vocabulary games (`games/`) — growing collection
-- Shared Leitner engine (`games/engine.js`, currently `v=10`); boxes 1–5 come back after 0/1/3/7/21 days.
+- Shared Leitner engine (`games/engine.js`, currently `v=12`); boxes 1–5 come back after 0/1/3/7/21 days.
 - Content lives in `games/data/*.js`, the pages hold only the game. Card games (arcade landing: `games/index.html`):
 
   | File | Kind | Content |
@@ -117,7 +163,7 @@ comparison game needs a data file, its own views and `DG.compare({…})`.
 - Modes of the card games: Karten, Quiz, Schreiben (typing, tolerates ae/oe/ue/ss), Liste. Missed cards return in the same round.
 - `localStorage` keys: `deutschgame:<id>` = `{cardId: box}`, plus `:due`, `:n`, `:opts`, and
   `deutschgame:_days` for the streak. The other games use `deutschgame:<name>:…`; `:status` is
-  the line shown on their arcade tile. **Never rename a card id**: it loses that card's progress.
+  the line shown on their arcade tile. The history of mistakes is kept separately, see "Learner data". **Never rename a card id**: it loses that card's progress.
 - **Bump `?v=N` in every game file whenever engine.js or a file in `data/` changes**
   (browsers cache it aggressively — this already caused a stale-"undefined" bug once).
 - Every quiz question must have exactly one right answer. Check new distractors for near-synonyms;

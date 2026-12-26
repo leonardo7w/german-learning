@@ -53,18 +53,19 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/answers.js?v=11"></script>
-<script src="data/gender.js?v=11"></script>
-<script src="data/verbs.js?v=11"></script>
-<script src="data/verb-prepositions.js?v=11"></script>
-<script src="data/perfekt.js?v=11"></script>
-<script src="data/adjektive.js?v=11"></script>
-<script src="data/konnektoren.js?v=11"></script>
-<script src="data/redemittel.js?v=11"></script>
-<script src="data/schweiz.js?v=11"></script>
-<script src="data/endungen.js?v=11"></script>
-<script src="data/challenge.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/answers.js?v=12"></script>
+<script src="data/gender.js?v=12"></script>
+<script src="data/verbs.js?v=12"></script>
+<script src="data/verb-prepositions.js?v=12"></script>
+<script src="data/perfekt.js?v=12"></script>
+<script src="data/adjektive.js?v=12"></script>
+<script src="data/konnektoren.js?v=12"></script>
+<script src="data/redemittel.js?v=12"></script>
+<script src="data/schweiz.js?v=12"></script>
+<script src="data/endungen.js?v=12"></script>
+<script src="data/challenge.js?v=12"></script>
 <script>
 /* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
    Storage (deutschgame:challenge:…):
@@ -301,7 +302,7 @@ function upcoming(){
   return more?{e:run.q[run.i]}:null;
 }
 // Books one answer: series, card progress (shared with the card games), daily total.
-function book(cur,res){
+function book(cur,res,x,given){
   const [f,d,id,flag]=cur.e, deck=DG.decks[d], P=DG.progress(d);
   const grade=(i,ok)=>{ if(!cur.rev||!ok) P.grade(DG.cid(deck,item(d,i),f==='t'),ok); };
   run.h.push([f,d,id,res,cur.rev?1:0]);
@@ -312,7 +313,11 @@ function book(cur,res){
     if(res!==2) grade(id,ok);                        // right with help: no progress, but no mistake either
     if(!ok&&!cur.rev) run.rev.push(f==='r'?['q',d,id,0]:[f,d,id,flag]);
   }
-  DG.logAnswer(); saveRun();
+  // Learning record: four pairs are four answers
+  const info=(i,ok,t,a,r)=>({q:'spiel:challenge',id:d+':'+i,ok,neu:!cur.rev,sub:d,t,a,r});
+  if(f==='m'){ DG.logAnswer(); if(window.STAND) id.forEach(i=>STAND.log(info(i,!res.includes(i),'Paare finden: '+item(d,i).q,given[i]||'',en(item(d,i).a)))); }
+  else DG.logAnswer(info(id,res===1||res===2,x.task+(/\?$/.test(x.task)?' ':': ')+x.prompt+(x.sub?' ('+x.sub+')':''),given,x.type&&f==='t'?x.type.accept[0]:x.opts.find(o=>o.ok).t));
+  saveRun();
 }
 // Damaged entries would make DG.progress/logAnswer throw. Drops only what the engine can't use anyway.
 function mend(){
@@ -416,7 +421,7 @@ function choice(cur,x){
     const o=x.opts[i]; if(!o||calm()||box.children[i].disabled) return;
     [...box.children].forEach((b,j)=>{ b.disabled=true; if(x.opts[j].ok) b.classList.add('correct'); });
     if(!o.ok) box.children[i].classList.add('wrong');
-    done(cur,x,o.ok?1:0,o.ok?'':x.why(o));
+    done(cur,x,o.ok?1:0,o.ok?'':x.why(o),o.t);
   };
   x.opts.forEach((o,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<kbd>'+(i+1)+'</kbd>'+o.t;
@@ -431,7 +436,7 @@ function typing(cur,x){
     '<button>Prüfen</button></form><div class="links"><button class="skip" id="help" type="button">Hilfe</button><button class="skip" id="skip" type="button">Weiß ich nicht</button></div>';
   const input=$('in'); let helped=false; input.focus({preventScroll:true});
   const say=t=>{ const fb=$('fb'); fb.className='fb show hint'; fb.innerHTML=t; };
-  const end=(res,html)=>{ if(input.disabled||calm()) return; input.disabled=true; $('form').lastChild.disabled=true; $('play').lastChild.remove(); done(cur,x,res,html); };
+  const end=(res,html)=>{ if(input.disabled||calm()) return; input.disabled=true; $('form').lastChild.disabled=true; $('play').lastChild.remove(); done(cur,x,res,html,html?DG.esc(input.value):''); };
   $('form').onsubmit=e=>{
     e.preventDefault(); if(!DG.norm(input.value)||input.disabled) return;
     const r=x.judge(input.value);
@@ -444,7 +449,7 @@ function typing(cur,x){
 }
 
 function pairs(cur,x){
-  const box=$('play'), missed=[], left=x.pairs, right=DG.shuffle(x.pairs); let open=4, sel=null; box.className='pairs';
+  const box=$('play'), missed=[], wrong={}, left=x.pairs, right=DG.shuffle(x.pairs); let open=4, sel=null; box.className='pairs';
   const cell=(it,side,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('aria-pressed','false');
     b.innerHTML='<kbd>'+(i+1+(side?4:0))+'</kbd>'+(side?en(it.a):it.q); b.onclick=()=>tap(b,it,side); return b;
@@ -458,20 +463,20 @@ function pairs(cur,x){
     const other=sel; sel=null; press(other.b,false);
     if(other.it===it){
       [b,other.b].forEach(y=>{ y.disabled=true; y.classList.add('correct','pop'); y.append(' ✓'); }); fb.className='fb'; open--;
-      if(open) DG.sound.ok(); else done(cur,x,missed,'');
+      if(open) DG.sound.ok(); else done(cur,x,missed,'',wrong);
       return;
     }
-    const de=side?other.it:it, eng=side?it:other.it; if(!missed.includes(de.id)) missed.push(de.id);
+    const de=side?other.it:it, eng=side?it:other.it; if(!missed.includes(de.id)){ missed.push(de.id); wrong[de.id]=en(eng.a); }
     DG.sound.bad(); fb.className='fb show no'; fb.innerHTML='✗ „'+de.q+'“ heißt nicht '+en('“'+eng.a+'”')+'. Such weiter.';
   }
   keys=e=>{ if(/^[1-8]$/.test(e.key)){ const i=+e.key-1; (i<4?L[i]:R[i-4]).click(); return true; } };
 }
 
 // Feedback. A right answer moves on by itself, a wrong one waits for you. The clock stands still meanwhile.
-function done(cur,x,res,extra){
+function done(cur,x,res,extra,given){
   const [f,d,id]=cur.e, before=summary(run), G=goals(run.d); enter('feedback');
   if(f==='m') x.explain=res.map(i=>DG.ask(DG.decks[d],item(d,i)).explain).join('<br>'); else taught[d+'/'+id]=x.rule;
-  book(cur,res);
+  book(cur,res,x,given);
   const s=summary(run), ok=s.log[s.log.length-1].ok, hit=G.filter(g=>g.ok(s)&&!g.ok(before)), over=!upcoming(), fb=$('fb');
   const head=cur.rev?(ok?'Revanche gewonnen!':'Diesmal noch nicht. Die Karte kommt bald wieder.'):ok?(res===2?'Richtig, mit Hilfe.':f==='m'?'Alle vier Paare gefunden!':'Richtig!'):
     f==='m'?'Alle gefunden, aber nicht auf Anhieb.':f==='t'&&!extra?'Kein Problem. So heißt es:':'Leider nicht.';

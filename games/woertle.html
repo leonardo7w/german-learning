@@ -63,12 +63,13 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/gender.js?v=11"></script>
-<script src="data/verbs.js?v=11"></script>
-<script src="data/perfekt.js?v=11"></script>
-<script src="data/adjektive.js?v=11"></script>
-<script src="data/woertle.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/gender.js?v=12"></script>
+<script src="data/verbs.js?v=12"></script>
+<script src="data/perfekt.js?v=12"></script>
+<script src="data/adjektive.js?v=12"></script>
+<script src="data/woertle.js?v=12"></script>
 <script>
 const {esc,day,load,store}=DG, KEY='deutschgame:woertle:', TRIES=6;
 
@@ -261,7 +262,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---- end of a game ---- */
 function finish(wait){
-  const ok=won(); G.done=true; save(); DG.logAnswer(); clearTimeout(timer);
+  const ok=won(); G.done=true; save(); DG.logAnswer({q:'spiel:woertle',id:X.w,ok,sub:'wort',t:'Wort erraten: '+esc(X.en),a:esc(G.g[G.g.length-1]),r:esc(X.w)}); clearTimeout(timer);
   if(G.mode==='day'){ log=load(KEY+'log',log); if(!log[G.date]) log[G.date]=[ok?G.g.length:0,tipsUsed()]; store(KEY+'log',log); }
   else{ free=load(KEY+'count',free); free=[free[0]+1,free[1]+(ok?1:0)]; store(KEY+'count',free); }
   const mine=load(KEY+'words',{}); delete mine[G.w]; mine[G.w]=ok?1:0; store(KEY+'words',mine);   // last played = last key
@@ -296,7 +297,7 @@ function card(){
       '<div class="opts row">'+b.opts.map((o,i)=>'<button class="opt" style="border-color:var(--'+o+');color:var(--'+o+')"><kbd>'+(i+1)+'</kbd>'+o+'</button>').join('')+'</div></div>';
     $('card').querySelectorAll('.opt').forEach((x,i)=>x.onclick=()=>{
       if(G.bonus||!x.isConnected) return;
-      G.bonus=b.opts[i]; save(); DG.logAnswer(); const ok=G.bonus===b.right, c=X.cards.find(c=>c[0]===b.deck);
+      G.bonus=b.opts[i]; save(); const ok=G.bonus===b.right; DG.logAnswer({q:'spiel:woertle',id:X.w+'#'+b.deck,ok,sub:'bonus',t:b.q+' '+b.text,a:G.bonus,r:b.right}); const c=X.cards.find(c=>c[0]===b.deck);
       if(c) DG.progress(c[0]).grade(c[1],ok);
       (ok?DG.sound.ok:DG.sound.bad)(); card(); $('next').focus({preventScroll:true}); show('card');
     });

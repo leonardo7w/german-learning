@@ -118,7 +118,7 @@ DG.compare=cfg=>{
     const btns=[...$('q').querySelectorAll('.opt')], answer=i=>{
       if(btns[0].disabled) return;
       btns.forEach((b,j)=>{ b.disabled=true; if(opts[j]===x.ok){ b.classList.add('correct'); b.append(' ✓'); } else if(j===i){ b.classList.add('wrong'); b.append(' ✗'); } });
-      result(card,opts[i]===x.ok,'<p>'+esc(x.why)+'</p>',x.say);
+      result(card,opts[i]===x.ok,'<p>'+esc(x.why)+'</p>',x.say,esc(opts[i]),esc(x.ok));
     };
     btns.forEach((b,i)=>b.onclick=()=>answer(i));
     keys=e=>{ if(/^[1-3]$/.test(e.key)){ answer(e.key-1); return true; } };
@@ -134,13 +134,13 @@ DG.compare=cfg=>{
       if(ins[0].disabled) return;
       const hits=ins.map((b,i)=>!giveUp&&norm(b.value)===norm(sol[i])), ok=hits.every(Boolean), other=!ok&&!giveUp&&x.other&&x.other(norm(ins.map(b=>b.value).join(' ')));
       ins.forEach((b,i)=>{ b.disabled=true; b.classList.add(hits[i]?'ok':'no'); }); $('f').querySelector('.btns').remove();
-      result(card,ok,'<div '+color(x.c)+'>'+(ok?x.more:'<p><span class="form">'+marks(full)+'</span></p>'+(other?'<p>'+other+'</p>':hits.some(Boolean)?'<p>Ein Teil stimmt schon!</p>':'')+x.help)+'</div>',clean(x.full));
+      result(card,ok,'<div '+color(x.c)+'>'+(ok?x.more:'<p><span class="form">'+marks(full)+'</span></p>'+(other?'<p>'+other+'</p>':hits.some(Boolean)?'<p>Ein Teil stimmt schon!</p>':'')+x.help)+'</div>',clean(x.full),giveUp?'':ins.map(b=>esc(b.value)).join(' … '),sol.map(esc).join(' … '));
     };
     $('dunno').onclick=()=>solve(true);
     $('f').onsubmit=e=>{ e.preventDefault(); const empty=ins.find(b=>!b.value.trim()); empty?empty.focus():solve(false); };
   }
-  function result(card,ok,html,say){
-    const {it}=card; DG.logAnswer(); ok?DG.sound.ok():DG.sound.bad();
+  function result(card,ok,html,say,a,r){   // a given answer, r right answer
+    const {it}=card; DG.logAnswer({q:'spiel:'+cfg.id,id:it.id,ok,neu:!card.retry,sub:it.full?'schreiben':'waehlen',t:it.full?'Setz den Satz '+it.to+': '+marks(it.from):it.task+' '+esc(it.prompt)+(it.ctx?' ('+esc(it.ctx)+')':''),a,r}); ok?DG.sound.ok():DG.sound.bad();
     if(!ok){
       P.grade(it.id,false); if(!card.retry) round.missed.push(it);
       round.queue.splice(Math.min(round.i+4,round.queue.length),0,{it,retry:true});

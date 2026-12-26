@@ -223,7 +223,7 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=3"></script>
+<script src="warmup.js?v=4"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
@@ -334,5 +334,7 @@ makeGap(D,{prompt:'<span class="ctx">Selma schreibt an die Hausverwaltung:</span
 makeMC(D,{prompt:'<span class="ctx">Auf dem Rückweg sehen die beiden ein Schild:</span> „Bitte umfahren Sie die Baustelle.“ <span class="ctx">Welcher Teil des Verbs ist laut?</span>',options:pick(['UMfahren','umFAHren'],'umFAHren'),explain:'Das Verb bleibt hier zusammen, also ist es untrennbar: um<b>FAH</b>ren, außen herum. Mit lautem „UM“ hieße der Satz: Fahren Sie die Baustelle <b>um</b>!'});
 tally();
 </script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="merken.js?v=1"></script>
 </body>
 </html>

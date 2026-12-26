@@ -53,8 +53,9 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/satzbau.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/satzbau.js?v=12"></script>
 <script>
 (()=>{
 'use strict';
@@ -209,7 +210,7 @@ function hint(){
 
 function check(){
   const {it,card,slots,hints}=cur, j=judge(it,slots), good=j.v==='ok'||j.v==='alt';
-  cur.done=true; keys=null; DG.logAnswer();
+  cur.done=true; keys=null; DG.logAnswer({q:'spiel:satzbau',id:it.id,ok:j.v!=='no',neu:!card.retry,sub:it.id.split('-')[0],t:'Satz bauen: '+esc(it.given.map(p=>p.t+p.c).join(' '))+' …',a:esc(text(it,slots)),r:j.best?esc(text(it,j.best)):''});
   if(j.v==='no'){
     P.grade(it.id,false); round.streak=0;
     if(!card.retry) round.missed.push(it);

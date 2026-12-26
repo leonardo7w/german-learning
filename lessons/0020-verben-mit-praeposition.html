@@ -223,7 +223,7 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=3"></script>
+<script src="warmup.js?v=4"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');
@@ -336,5 +336,7 @@ makeGap(D,{prompt:'„Und ___ waren Sie nicht zufrieden?“ – „Mit den viele
 ].forEach(([p,ch,c,e])=>makeMC(D,{prompt:p,options:pick(ch,c),explain:e}));
 tally();
 </script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="merken.js?v=1"></script>
 </body>
 </html>

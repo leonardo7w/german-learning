@@ -54,11 +54,12 @@ const CSS=`
   .pairs button[aria-pressed=true]{border-color:var(--accent);background:var(--info,#eaf2ff);} .pairs button.ok{background:var(--good-bg);border-color:var(--good);color:var(--good-ink,#155e34);opacity:1;} .pairs button.no{background:var(--bad-bg);border-color:var(--bad);}
   .stars{font-size:2.2rem;line-height:1.2;letter-spacing:4px;color:var(--star,#d5d9e6);} .stars i{font-style:normal;color:#e0a72e;}
   .missed .plain{padding:7px 0;border-bottom:1px solid var(--line);font-size:.97rem;} .missed small{display:block;color:var(--muted);}
+  .wie{text-align:center;margin:16px 0 0;} .wie .say{margin:4px 2px;min-height:40px;} .wie .say[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
   @media (max-width:400px){.panel{padding:14px 12px;} .bask button{font-size:.92rem;}}
 `;
 const V=(document.currentScript.src.split('?')[1]||''), {shuffle,load,store,norm}=DG, {teile,stops}=DG.kurs;
 const SIZE=8, MIX=12, STAR=75, BEST='deutschgame:training:best', q=new URLSearchParams(location.search), P=DG.progress('training');
-const LEVEL=[['Erkennen','Auswählen und zuordnen'],['Anwenden','Selbst schreiben und bauen'],['Profi','Ganze Texte und feine Unterschiede']];
+const WIE=['zu leicht','genau richtig','zu schwer'], LEVEL=[['Erkennen','Auswählen und zuordnen'],['Anwenden','Selbst schreiben und bauen'],['Profi','Ganze Texte und feine Unterschiede']];
 const best=()=>{const b=load(BEST,{});return b&&typeof b==='object'?b:{};};
 const star=k=>(+best()[k]||0)>=STAR, stars=t=>[0,1,2].map(i=>star(t+':'+i)?'<i>★</i>':'★').join('');
 const say3=t=>'<span class="st" aria-label="'+[0,1,2].filter(i=>star(t+':'+i)).length+' von 3 Sternen">'+stars(t)+'</span>';
@@ -147,7 +148,7 @@ const TYPES={
     el.innerHTML=pic(x,5)+(ctx?'<p class="ctx">'+ctx+'</p>':'')+'<div class="q-prompt long">'+quiz(main)+'</div><div class="opts" style="margin-top:12px">'+opts.map((t,i)=>'<button type="button" class="opt"><kbd>'+(i+1)+'</kbd>'+t+'</button>').join('')+'</div>';
     const b=[...el.querySelectorAll('.opt')], answer=i=>{ if(!b[i]||b[0].disabled) return; const ok=opts[i]===x[3][0];
       b.forEach((y,j)=>{ y.disabled=true; if(opts[j]===x[3][0]){ y.classList.add('correct'); y.append(' ✓'); } else if(j===i){ y.classList.add('wrong'); y.append(' ✗'); } });
-      result(card,ok,(g?'<p class="full">'+gapped(main,[x[3][0]])+'</p>':'')+'<p>'+x[4]+'</p>',g?gapped(main,[x[3][0]]):x[3][0]); };
+      result(card,ok,(g?'<p class="full">'+gapped(main,[x[3][0]])+'</p>':'')+'<p>'+x[4]+'</p>',g?gapped(main,[x[3][0]]):x[3][0],opts[i],x[3][0]); };
     b.forEach((y,i)=>y.onclick=()=>answer(i)); keys=e=>{ if(/^[1-5]$/.test(e.key)){ answer(e.key-1); return true; } };
   },
   l(x,el,card){
@@ -157,17 +158,17 @@ const TYPES={
     const ins=[...el.querySelectorAll('input')]; ins[0].focus({preventScroll:true});
     const solve=give=>{ if(ins[0].disabled) return; const hit=ins.map((b,i)=>!give&&sol[i].some(a=>norm(a)===norm(b.value))), ok=hit.every(Boolean), seen=sol.map((a,i)=>hit[i]?a.find(y=>norm(y)===norm(ins[i].value)):a[0]);
       ins.forEach((b,i)=>{ b.disabled=true; b.classList.add(hit[i]?'ok':'no'); }); el.querySelector('.btns').remove();
-      result(card,ok,'<p class="full">'+gapped(main.replace(/<small>.*?<\/small>/g,''),seen)+'</p><p>'+x[4]+'</p>',gapped(main.replace(/<small>.*?<\/small>/g,''),seen)); };
+      result(card,ok,'<p class="full">'+gapped(main.replace(/<small>.*?<\/small>/g,''),seen)+'</p><p>'+x[4]+'</p>',gapped(main.replace(/<small>.*?<\/small>/g,''),seen),give?'':ins.map(b=>DG.esc(b.value)).join(' · '),sol.map(a=>a[0]).join(' · ')); };
     $('dunno').onclick=()=>solve(true);
     $('f').onsubmit=e=>{ e.preventDefault(); const empty=ins.find(b=>!b.value.trim()); empty?empty.focus():solve(false); };
   },
   s(x,el,card){
-    const K=Object.keys(x[3]), list=shuffle(K.flatMap(k=>x[3][k].map(t=>[t,k]))); let i=0,right=0;
+    const K=Object.keys(x[3]), list=shuffle(K.flatMap(k=>x[3][k].map(t=>[t,k]))), bad=[]; let i=0,right=0;
     el.innerHTML='<p class="ctx">'+x[2]+'</p><div class="card1" id="c" aria-live="polite"></div><div class="bask" style="--k:'+K.length+'">'+K.map((k,j)=>'<div><button type="button">'+k+'</button></div>').join('')+'</div>';
     const cols=[...el.querySelectorAll('.bask>div')], show=()=>{ $('c').textContent=list[i][0]; };
-    const put=j=>{ if(i>=list.length||!cols[j]) return; const [t,k]=list[i], ok=K[j]===k, y=document.createElement('span'); y.textContent=t; if(ok) right++; else y.className='no'; cols[K.indexOf(k)].append(y); i++;
+    const put=j=>{ if(i>=list.length||!cols[j]) return; const [t,k]=list[i], ok=K[j]===k, y=document.createElement('span'); y.textContent=t; if(ok) right++; else{ y.className='no'; bad.push([t+' → '+K[j],t+' → '+k]); } cols[K.indexOf(k)].append(y); i++;
       ok?i<list.length&&DG.sound.ok():DG.sound.bad(); if(i<list.length) return show();
-      $('c').remove(); cols.forEach(c=>c.firstChild.disabled=true); result(card,right/list.length>=.8,'<p><b>'+right+' von '+list.length+'</b> richtig.'+(right<list.length?' Die roten gehören dorthin, wo sie jetzt stehen.':'')+'</p>'+(x[4]?'<p>'+x[4]+'</p>':'')); };
+      $('c').remove(); cols.forEach(c=>c.firstChild.disabled=true); result(card,right/list.length>=.8,'<p><b>'+right+' von '+list.length+'</b> richtig.'+(right<list.length?' Die roten gehören dorthin, wo sie jetzt stehen.':'')+'</p>'+(x[4]?'<p>'+x[4]+'</p>':''),'',...both(bad)); };
     cols.forEach((c,j)=>c.firstChild.onclick=()=>put(j)); keys=e=>{ if(/^[1-4]$/.test(e.key)){ put(e.key-1); return true; } }; show();
   },
   b(x,el,card){
@@ -180,43 +181,46 @@ const TYPES={
       rest.forEach((t,r)=>{ if(put.includes(r)) return; const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t; b.onclick=()=>{ put.push(r); redraw(); }; $('po').append(b); });
       $('ck').disabled=put.length<rest.length; };
     const solve=give=>{ const mine=[sol[0]].concat(put.map(r=>rest[r])), ok=!give&&orders.includes(mine.join(' ')); el.querySelectorAll('.chip').forEach(b=>b.disabled=true); el.querySelector('.btns').remove();
-      result(card,ok,'<p class="full">'+(ok?join(mine):join(sol))+'</p>'+(!ok&&x[5]?'<p>Auch richtig: '+x[5].map(o=>join(cut(o))).join(' ')+'</p>':'')+'<p>'+x[4]+'</p>',ok?join(mine):join(sol)); };
+      result(card,ok,'<p class="full">'+(ok?join(mine):join(sol))+'</p>'+(!ok&&x[5]?'<p>Auch richtig: '+x[5].map(o=>join(cut(o))).join(' ')+'</p>':'')+'<p>'+x[4]+'</p>',ok?join(mine):join(sol),give?'':join(mine),join(sol)); };
     $('dunno').onclick=()=>solve(true); $('ck').onclick=()=>solve(false); redraw();
     keys=e=>{ if(e.key==='Enter'&&!$('ck').disabled){ solve(false); return true; } if(e.key==='Backspace'&&put.length){ put.pop(); redraw(); return true; } const b=/^[1-9]$/.test(e.key)&&$('po').children[e.key-1]; if(b){ b.click(); return true; } };
   },
   f(x,el,card){
-    const bits=x[3].split(/(\[[^\]]+\])/).flatMap(s=>s[0]==='['?[s.slice(1,-1).split('>')]:s.split(/(\s+)/)), bad=bits.filter(Array.isArray); let found=0,miss=0,done=false;
+    const bits=x[3].split(/(\[[^\]]+\])/).flatMap(s=>s[0]==='['?[s.slice(1,-1).split('>')]:s.split(/(\s+)/)), bad=bits.filter(Array.isArray), extra=[]; let found=0,miss=0,done=false;
     el.innerHTML='<p class="task">Finde '+(bad.length===1?'den Fehler':'die '+bad.length+' Fehler')+' und tippe sie an</p><p class="ctx">'+x[2]+'</p><div class="txt" id="tx"></div><div class="btns"><button type="button" id="dunno">Auflösen</button></div>';
-    const tx=$('tx'), fix=[], end=()=>{ done=true; fix.forEach(f=>f()); tx.querySelectorAll('button').forEach(b=>b.disabled=true); el.querySelector('.btns').remove();
-      result(card,found===bad.length&&miss<=1,'<p><b>'+found+' von '+bad.length+'</b> gefunden'+(miss?', '+miss+(miss===1?' Wort war':' Wörter waren')+' schon richtig':'')+'.</p><ul>'+bad.map(b=>'<li><s>'+b[0]+'</s> → <b>'+b[1]+'</b>: '+b[2]+'</li>').join('')+'</ul>'); };
+    const tx=$('tx'), fix=[], end=()=>{ done=true; const at=[...tx.querySelectorAll('[data-bad]')], lost=bad.filter((b,i)=>!at[i].dataset.ok); fix.forEach(f=>f()); tx.querySelectorAll('button').forEach(b=>b.disabled=true); el.querySelector('.btns').remove();
+      result(card,found===bad.length&&miss<=1,'<p><b>'+found+' von '+bad.length+'</b> gefunden'+(miss?', '+miss+(miss===1?' Wort war':' Wörter waren')+' schon richtig':'')+'.</p><ul>'+bad.map(b=>'<li><s>'+b[0]+'</s> → <b>'+b[1]+'</b>: '+b[2]+'</li>').join('')+'</ul>','',...both(lost.map(b=>['„'+b[0]+'“ nicht gefunden',b[0]+' → '+b[1]]).concat(extra.map(w=>['„'+w+'“ für falsch gehalten',w+' ist richtig'])))); };
     bits.forEach(w=>{ if(typeof w==='string'&&!w.trim()){ tx.append(w); return; } const b=document.createElement('button'); b.type='button';
       if(Array.isArray(w)){ b.textContent=w[0]; b.dataset.bad=1; const open=()=>{ if(b.dataset.ok) return; b.dataset.ok=1; b.innerHTML='<s>'+w[0]+'</s> <b>'+w[1]+'</b>'; b.disabled=true; }; fix.push(open); b.onclick=()=>{ if(done||b.dataset.ok) return; open(); found++; if(found===bad.length) end(); else DG.sound.ok(); }; }
-      else{ b.textContent=w; b.onclick=()=>{ if(done||b.className) return; b.className='fine'; miss++; DG.sound.bad(); }; }
+      else{ b.textContent=w; b.onclick=()=>{ if(done||b.className) return; b.className='fine'; miss++; extra.push(w); DG.sound.bad(); }; }
       tx.append(b); });
     $('dunno').onclick=end;
   },
   p(x,el,card){
-    const L=shuffle(x[3].map((a,i)=>i)), R=shuffle(x[3].map((a,i)=>i)); let sel=null,done=0,miss=0;
+    const L=shuffle(x[3].map((a,i)=>i)), R=shuffle(x[3].map((a,i)=>i)), bad=[]; let sel=null,done=0,miss=0;
     el.innerHTML='<p class="ctx">'+x[2]+'</p><div class="pairs"><div>'+L.map(i=>'<button type="button" data-a="'+i+'">'+x[3][i][0]+'</button>').join('')+'</div><div>'+R.map(i=>'<button type="button" data-b="'+i+'">'+x[3][i][1]+'</button>').join('')+'</div></div>';
     const mark=()=>el.querySelectorAll('.pairs button').forEach(b=>b.setAttribute('aria-pressed',b===sel));
     el.querySelectorAll('.pairs button').forEach(b=>b.onclick=()=>{ const side=y=>'a' in y.dataset, val=y=>y.dataset.a||y.dataset.b;
       if(!sel||side(sel)===side(b)){ sel=sel===b?null:b; return mark(); }
-      if(val(sel)===val(b)){ [sel,b].forEach(y=>{ y.disabled=true; y.className='ok'; }); sel=null; mark(); if(++done===x[3].length) result(card,miss<=1,'<p>'+(miss?(miss===1?'Ein Paar war':miss+' Versuche waren')+' zuerst falsch.':'Alle Paare auf Anhieb!')+'</p>'+(x[4]?'<p>'+x[4]+'</p>':'')); else DG.sound.ok(); }
-      else{ miss++; DG.sound.bad(); const two=[sel,b]; sel=null; mark(); two.forEach(y=>y.classList.add('no')); setTimeout(()=>two.forEach(y=>y.classList.remove('no')),600); } });
+      if(val(sel)===val(b)){ [sel,b].forEach(y=>{ y.disabled=true; y.className='ok'; }); sel=null; mark(); if(++done===x[3].length) result(card,miss<=1,'<p>'+(miss?(miss===1?'Ein Paar war':miss+' Versuche waren')+' zuerst falsch.':'Alle Paare auf Anhieb!')+'</p>'+(x[4]?'<p>'+x[4]+'</p>':''),'',...both(bad)); else DG.sound.ok(); }
+      else{ miss++; DG.sound.bad(); const two=[sel,b], [l,m]=side(sel)?[sel,b]:[b,sel], k=l.dataset.a; bad.push([l.textContent+' + '+m.textContent,x[3][k][0]+' + '+x[3][k][1]]); sel=null; mark(); two.forEach(y=>y.classList.add('no')); setTimeout(()=>two.forEach(y=>y.classList.remove('no')),600); } });
   },
   t(x,el,card){
-    const holes=[], html=x[3].replace(/\{([^}]+)\}/g,(m,s)=>{ const [o,why]=s.split('|'); holes.push([o.split('/'),why]); return '<span class="hole">&nbsp;</span>'; }); let i=0,right=0; const notes=[];
+    const holes=[], html=x[3].replace(/\{([^}]+)\}/g,(m,s)=>{ const [o,why]=s.split('|'); holes.push([o.split('/'),why]); return '<span class="hole">&nbsp;</span>'; }), bad=[]; let i=0,right=0; const notes=[];
     el.innerHTML='<p class="task">Was passt in die gelbe Lücke?</p><p class="ctx">'+x[2]+'</p><div class="txt">'+html+'</div><div class="opts" id="op"></div>';
     const hs=[...el.querySelectorAll('.hole')]; let opts=[];
     const show=()=>{ hs[i].classList.add('now'); opts=shuffle(holes[i][0]); $('op').innerHTML=opts.map((t,j)=>'<button type="button" class="opt"><kbd>'+(j+1)+'</kbd>'+t+'</button>').join(''); [...$('op').children].forEach((b,j)=>b.onclick=()=>put(j)); };
-    const put=j=>{ if(i>=holes.length||opts[j]===undefined) return; const [o,why]=holes[i], ok=opts[j]===o[0], h=hs[i]; h.className=ok?'good':'bad'; h.textContent=o[0]; if(ok) right++; else notes.push('<li><s>'+opts[j]+'</s> → <b>'+o[0]+'</b>'+(why?': '+why:'')+'</li>'); i++;
+    const put=j=>{ if(i>=holes.length||opts[j]===undefined) return; const [o,why]=holes[i], ok=opts[j]===o[0], h=hs[i]; h.className=ok?'good':'bad'; h.textContent=o[0]; if(ok) right++; else bad.push([opts[j]+' (Lücke '+(i+1)+')',o[0]]), notes.push('<li><s>'+opts[j]+'</s> → <b>'+o[0]+'</b>'+(why?': '+why:'')+'</li>'); i++;
       if(i<holes.length){ ok?DG.sound.ok():DG.sound.bad(); return show(); } $('op').remove(); el.querySelector('.task').remove();
-      result(card,right/holes.length>=.8,'<p><b>'+right+' von '+holes.length+'</b> richtig.</p>'+(notes.length?'<ul>'+notes.join('')+'</ul>':''),DG.plain(el.querySelector('.txt').innerHTML)); };
+      result(card,right/holes.length>=.8,'<p><b>'+right+' von '+holes.length+'</b> richtig.</p>'+(notes.length?'<ul>'+notes.join('')+'</ul>':''),DG.plain(el.querySelector('.txt').innerHTML),...both(bad)); };
     keys=e=>{ if(/^[1-4]$/.test(e.key)){ put(e.key-1); return true; } }; show();
   }
 };
-function result(card,ok,html,say){
-  const x=card.x; DG.logAnswer(); ok?DG.sound.ok():DG.sound.bad();
+// Several mistakes in one exercise: [[given, right],…] → given and right answer for the learning record
+const both=l=>[l.map(x=>x[0]).join(' · '),l.map(x=>x[1]).join(' · ')];
+function result(card,ok,html,say,a,r){   // a given answer, r right answer
+  const x=card.x, info={q:'uebung:'+x.id.split('.')[0],id:x[0],ok,neu:!card.retry,sub:x.lv+1,t:quiz(x[2]||'Bau den Satz'),a,r}; DG.logAnswer(info); ok?DG.sound.ok():DG.sound.bad();
+  if(ok&&a&&MULTI.includes(x[1])&&window.STAND) STAND.log({...info,ok:false,neu:false});   // passed, but not without a mistake
   if(!ok){ P.grade(x.id,false); if(!card.retry) round.missed.push(x); // comes back up to twice in the same round, so that every round ends
     const again=(card.retry||0)+1; if(again<3&&!MULTI.includes(x[1])) round.queue.splice(Math.min(round.i+4,round.queue.length),0,{x,retry:again}); }
   else if(!card.retry){ round.right++; P.grade(x.id,true); }
@@ -244,7 +248,9 @@ function finish(){
     (won?(meta.key&&!had?'⭐ Stern geholt! ':'')+(pct===100?'Alles richtig, das sitzt.':'Stark, das meiste sitzt.'):pct>=50?'Fast! Ab '+Math.ceil(n*STAR/100)+' richtigen gibt es den Stern.':'Das war schwer.'+(meta.s?' Lies noch einmal in <a href="'+lesson(meta.s)+'">Lektion '+nr(meta.s.n)+'</a> nach'+(meta.i?' oder nimm eine Stufe leichter.':'.'):' Was du verfehlt hast, kommt bald wieder.'))+'</div>'+
     (missed.length?'<div class="missed"><h3>Schau dir diese nochmal an</h3>'+missed.map(x=>'<div class="plain">'+short(x)+'</div>').join('')+'</div>':'')+
     '<div class="btns">'+btn.map(([t,,m],i)=>'<button type="button" data-i="'+i+'"'+(m?' class="main"':'')+'>'+t+'</button>').join('')+'</div>'+
-    (won&&meta.s&&meta.i===2?'<p style="text-align:center;margin:14px 0 0;font-weight:700">'+follow(meta.s).replace('<a ','<a style="color:var(--accent)" ')+'</p>':''));
+    (won&&meta.s&&meta.i===2?'<p style="text-align:center;margin:14px 0 0;font-weight:700">'+follow(meta.s).replace('<a ','<a style="color:var(--accent)" ')+'</p>':'')+(meta.s&&window.STAND&&STAND.geht()?'<p class="hint wie" role="group" aria-label="Wie war diese Runde?">Diese Runde war: '+WIE.map(w=>'<button type="button" class="say" aria-pressed="false">'+w+'</button>').join(' ')+'</p>':''));
+  // One tap, optional: rating of this level for the teacher
+  panel.querySelectorAll('.wie button').forEach(b=>b.onclick=()=>{ const on=b.getAttribute('aria-pressed')!=='true'; STAND.werte('uebung:'+meta.s.t,meta.i+1,on?b.textContent:null); panel.querySelectorAll('.wie button').forEach(y=>y.setAttribute('aria-pressed',on&&y===b)); });
   panel.querySelectorAll('.btns [data-i]').forEach(b=>b.onclick=btn[b.dataset.i][1]); panel.querySelector('.btns .main').focus({preventScroll:true}); round=null; top();
 }
 document.addEventListener('keydown',e=>{

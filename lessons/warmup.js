@@ -1,5 +1,5 @@
 /* The warm-up at the start of a lesson: two short rounds on cases and endings, in eight different formats.
-   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=3"></script>, then Aufwaermen('kette','detektiv');
+   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=4"></script>, then Aufwaermen('kette','detektiv');
    New content goes into POOL. Items that were not shown yet come first (localStorage 'deutsch:aufwaermen').
    The rounds do not count for the points of the lesson. */
 (()=>{
@@ -252,10 +252,12 @@ function fresh(name,n){
 const say=(box,ok,html)=>{const f=add(box,'p','wu-fb '+(ok?'ok':'no'));f.setAttribute('role','status');f.innerHTML=(ok?'✓ ':'✗ ')+html;return f;};
 const go=(box,label,fn)=>{const b=add(box,'button','wu-go',label);b.onclick=fn;b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});return b;};
 // buttons with one right answer; the first option is the right one
+// → ledger of mistakes (../fortschritt.js, loaded at the end of the page): format, permanent-ish id, question, given and right answer
+const merk=(sub,id,ok,t,a,r,neu)=>{if(window.STAND)STAND.log({q:'aufwaermen',id:sub+'.'+id,sub,ok,t,a,r,neu});};
 function choose(box,opts,cls,cb){
   const o=add(box,'div','wu-opts '+cls);
   shuffle(opts.map((h,i)=>[h,i])).forEach(([h,i])=>{const b=add(o,'button','',h);if(!i)b.dataset.c=1;
-    b.onclick=()=>{[...o.children].forEach(x=>{x.disabled=true;if(x.dataset.c)x.classList.add('ok');});if(i)b.classList.add('no');cb(!i);};});
+    b.onclick=()=>{[...o.children].forEach(x=>{x.disabled=true;if(x.dataset.c)x.classList.add('ok');});if(i)b.classList.add('no');cb(!i,h);};});
 }
 // several small tasks one after the other
 function series(stage,items,show,end){
@@ -272,21 +274,21 @@ function series(stage,items,show,end){
 const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const PLAY={
   detektiv:(st,it,end)=>series(st,it,(box,[s,q,a,b,why],done)=>{
-    add(box,'p','wu-s',s);add(box,'p','wu-how',q);const w=x=>`<span class="wu-w">${dark?x.replace(/^\S+/,'<span class="emo">$&</span>'):x}</span>`;choose(box,[w(a)+' ➜ '+w(b),w(b)+' ➜ '+w(a)],'col',ok=>done(ok,why));},end),
+    add(box,'p','wu-s',s);add(box,'p','wu-how',q);const w=x=>`<span class="wu-w">${dark?x.replace(/^\S+/,'<span class="emo">$&</span>'):x}</span>`;choose(box,[w(a)+' ➜ '+w(b),w(b)+' ➜ '+w(a)],'col',(ok,h)=>{merk('detektiv',s,ok,s+' '+q,h,w(a)+' ➜ '+w(b));done(ok,why);});},end),
 
   ausreisser:(st,it,end)=>series(st,it,(box,[odd,c1,x,y,z,c2,tip],done)=>
-    choose(box,[odd,x,y,z],'col',ok=>done(ok,`<b>${odd.replace(/<\/?b>/g,'')}</b> → ${c1}. Die anderen drei stehen im ${c2}. ${tip}`)),end),
+    choose(box,[odd,x,y,z],'col',(ok,h)=>{merk('ausreisser',odd,ok,`Drei stehen im ${c2}, was passt nicht? `+[odd,x,y,z].join(' · '),h,odd+` (${c1})`);done(ok,`<b>${odd.replace(/<\/?b>/g,'')}</b> → ${c1}. Die anderen drei stehen im ${c2}. ${tip}`);}),end),
 
   bild:(st,it,end)=>series(st,it,(box,[who,pw,pp,verb,prep,acc,dat,cap],done)=>{
     const moving=Math.random()<.5,s=c=>`${who} ${verb} ${prep} <b>${c}</b>.`;
     const p=add(box,'div','wu-pic '+(moving?'to':'in'),moving?`<span class="who emo">${pw}</span><span class="a">➜</span><span class="p emo">${pp}</span>`:`<span class="p emo">${pp}</span><span class="who emo">${pw}</span>`);
     [...p.children].forEach(x=>x.setAttribute('aria-hidden','true'));add(box,'p','wu-cap',who+' ist '+cap[moving?0:1]+'.');
-    choose(box,moving?[s(acc),s(dat)]:[s(dat),s(acc)],'col',ok=>done(ok,moving?`Es gibt ein Ziel. Wohin? → Akkusativ: <b>${prep} ${acc}</b>.`:`Es passiert schon dort. Wo? → Dativ: <b>${prep} ${dat}</b>.`));},end),
+    choose(box,moving?[s(acc),s(dat)]:[s(dat),s(acc)],'col',(ok,h)=>{merk('bild',who+(moving?' wohin':' wo'),ok,'Bild: '+who+' ist '+cap[moving?0:1]+'.',h,s(moving?acc:dat));done(ok,moving?`Es gibt ein Ziel. Wohin? → Akkusativ: <b>${prep} ${acc}</b>.`:`Es passiert schon dort. Wo? → Dativ: <b>${prep} ${dat}</b>.`);});},end),
 
   kette:(st,[[start,...steps]],end)=>{let now=start;
     series(st,steps,(box,[change,s,...o],done)=>{const why=o.pop();
       add(box,'p','wu-how',now);add(box,'span','wu-change',change);const line=add(box,'p','wu-s',s);
-      choose(box,o,'',ok=>{now=s.replace('___','<b>'+o[0]+'</b>');line.innerHTML=now;done(ok,why+'.');});},end);},
+      choose(box,o,'',(ok,h)=>{merk('kette',change+' '+s,ok,line.previousSibling.previousSibling.innerHTML+' ('+change+') → '+s,h,o[0]);now=s.replace('___','<b>'+o[0]+'</b>');line.innerHTML=now;done(ok,why+'.');});},end);},
 
   rueckwaerts:(st,it,end)=>series(st,it,(box,[phrase,yes,no,why],done)=>{
     add(box,'p','wu-s','… <b>'+phrase+'</b>');const o=add(box,'div','wu-opts col'),all=shuffle([...yes.map(t=>[t,1]),...no.map(t=>[t,0])]);
@@ -294,16 +296,17 @@ const PLAY={
       b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');check.disabled=!o.querySelector('[aria-pressed=true]');};});
     const check=add(box,'button','wu-go','Prüfen');check.disabled=true;
     check.onclick=()=>{let ok=true;[...o.children].forEach(b=>{const r=b.dataset.r==='1',on=b.getAttribute('aria-pressed')==='true';if(r!==on)ok=false;b.disabled=true;if(r)b.classList.add('ok');else if(on)b.classList.add('no');});
-      check.remove();done(ok,why);};},end),
+      const an=[...o.children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+      check.remove();merk('rueckwaerts',phrase,ok,'Was passt vor „'+phrase+'“? '+all.map(x=>x[0]).join(' · '),an.join(' · '),yes.join(' · '));done(ok,why);};},end),
 
   fehler:(st,[[kind,text]],end)=>{
     add(st,'p','wu-how','<b>'+kind+'</b>');const p=add(st,'p','wu-text'),info=add(st,'div'); let found=0,alarm=0,n=0;const wrong=[];
     text.split(/(\[[^\]]+\])/).forEach(part=>{
       if(part[0]!=='['){p.append(part);return;}
       const [w,r,why]=part.slice(1,-1).split('>'),b=add(p,'span','wu-seg',w);b.setAttribute('role','button');b.tabIndex=0;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}};
-      b.fix=by=>{b.className='wu-seg ok';b.disabled=true;b.innerHTML=`<s>${w}</s> <b>${r}</b>`;b.why=`<b>${r}</b>: ${why}.`;if(by)found++;};
+      b.fix=by=>{b.className='wu-seg ok';b.disabled=true;b.innerHTML=`<s>${w}</s> <b>${r}</b>`;b.why=`<b>${r}</b>: ${why}.`;if(by)found++;if(b.r)merk('fehler',w+'>'+r,!!by,'Fehler im Text „'+kind+'“: '+w,'nicht gefunden',r);b.r=0;};b.r=r;
       if(r){n++;wrong.push(b);}
-      b.onclick=()=>{if(b.disabled)return;info.innerHTML='';if(r){b.fix(true);say(info,true,b.why);if(found===n)finish();}else{alarm++;b.className='wu-seg fine';b.disabled=true;say(info,false,`„${w}“ stimmt so.`);}};
+      b.onclick=()=>{if(b.disabled)return;info.innerHTML='';if(r){b.fix(true);say(info,true,b.why);if(found===n)finish();}else{alarm++;merk('fehler',w,false,'Fehler im Text „'+kind+'“: '+w,'für falsch gehalten',w+' ist richtig');b.className='wu-seg fine';b.disabled=true;say(info,false,`„${w}“ stimmt so.`);}};
     });
     const give=add(st,'button','wu-go soft','Auflösen');
     const finish=()=>{give.remove();const right=Math.max(0,found-alarm);p.querySelectorAll('.wu-seg').forEach(b=>b.disabled=true);
@@ -317,8 +320,8 @@ const PLAY={
     const show=()=>{first=true;gaps[i].g.classList.add('now');};
     shuffle([...gaps.map(x=>x.w),...extra]).forEach(w=>{const b=add(box,'button','',w);b.onclick=()=>{
       const x=gaps[i];info.innerHTML='';
-      if(w!==x.w){first=false;say(info,false,`„${w}“ passt hier nicht.`);x.g.classList.remove('wu-shake');void x.g.offsetWidth;x.g.classList.add('wu-shake');return;}
-      if(first)right++;x.g.className='wu-gap done'+(first?'':' no');x.g.textContent=w;b.remove();say(info,true,`<b>${w}</b>: ${x.why}.`);
+      if(w!==x.w){merk('kiste',title+' '+x.w+' '+i,false,`Wortkiste „${title}“: ${x.why}`,w,x.w,first);first=false;say(info,false,`„${w}“ passt hier nicht.`);x.g.classList.remove('wu-shake');void x.g.offsetWidth;x.g.classList.add('wu-shake');return;}
+      if(first){right++;merk('kiste',title+' '+x.w+' '+i,true);}x.g.className='wu-gap done'+(first?'':' no');x.g.textContent=w;b.remove();say(info,true,`<b>${w}</b>: ${x.why}.`);
       if(++i<gaps.length)return show();
       box.remove();go(st,'Fertig',()=>end(right,gaps.length));};});
     show();
@@ -334,7 +337,7 @@ const PLAY={
         const rec=mem.rekord||0;let m=`${right} richtig${timed?' in '+SEC+' Sekunden':' von '+n}.`;if(timed){if(right>rec){mem.rekord=right;save();m+=' Neuer Rekord! 🎉';}else m+=` Dein Rekord: ${rec}.`;}
         add(st,'p','wu-s',m);if(miss.length){add(st,'p','wu-how','Diese Artikel schaust du dir noch einmal an:');add(st,'ul','wu-sum',[...new Set(miss)].slice(0,6).map(x=>'<li>'+x+'</li>').join(''));}
         go(st,'Fertig',()=>end(right,n));};
-      ['der','die','das','den','dem'].forEach(a=>{const b=add(keys,'button','',a);b.onclick=()=>{if(hold)return;n++;const ok=a===q[2],full=q[0].replace('___','<b>'+(q[0].startsWith('___')?q[2][0].toUpperCase()+q[2].slice(1):q[2])+'</b>');hold=true;
+      ['der','die','das','den','dem'].forEach(a=>{const b=add(keys,'button','',a);b.onclick=()=>{if(hold)return;n++;const ok=a===q[2],full=q[0].replace('___','<b>'+(q[0].startsWith('___')?q[2][0].toUpperCase()+q[2].slice(1):q[2])+'</b>');hold=true;merk('tempo',q[0],ok,q[0]+' ('+q[1]+')',a,q[2]);
         if(ok)right++;else miss.push(full);line.innerHTML=full;b.className=ok?'ok':'no';[...keys.children].forEach(x=>{x.disabled=true;if(x.textContent===q[2])x.className='ok';});
         setTimeout(()=>{if(!timed&&n===10)stop();else if(left>0)next();},ok?220:1500);};});
       next();

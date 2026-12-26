@@ -318,8 +318,9 @@
     };
     return P;
   }
-  // Counts one answer for today's total and the streak on games/index.html.
-  function logAnswer(){
+  // Counts one answer for today's total and the streak on games/index.html. info = the same answer for the learning record, see STAND.log in ../fortschritt.js.
+  function logAnswer(info){
+    if(info&&window.STAND) STAND.log(info);
     const log=loadMap('deutschgame:_days',{}); log[day()]=(log[day()]||0)+1;
     Object.keys(log).sort().slice(0,-90).forEach(k=>delete log[k]); store('deutschgame:_days',log);
   }
@@ -345,7 +346,7 @@
      DG.ask(deck,item,{dir})  exercise object of a card (front/back/quiz/type/explain/say, see KINDS)
      DG.canType(deck,item)    can this card be asked in writing?   DG.cid(deck,item,typing) progress id of a card
      DG.progress(deckId)      seen/box/isDue/weak/grade/set/reset — shares its data with the card games
-     DG.logAnswer()           call once per answer (daily total + streak)
+     DG.logAnswer(info)       call once per answer (daily total + streak); info {q:'spiel:<name>',id,ok,neu,sub,t,a,r} goes to the learning record (../fortschritt.js)
      DG.status(id,text,pct?)  what the tile on games/index.html shows, e.g. ('blitz','Rekord: 1240')
      DG.sound.ok/bad/combo/win(), DG.muted(), DG.muteButton()
      DG.speak(text,rate?), DG.canSpeak
@@ -405,8 +406,9 @@
     let mode='flash';
     const cid=it=>it.id+(mode==='type'&&K.typeTrack?'#'+K.typeTrack:'');
     const seen=it=>P.seen(cid(it)), box=it=>P.box(cid(it)), isDue=it=>P.isDue(cid(it));
-    function grade(card,ok){
-      logAnswer();
+    function grade(card,ok,x,a){   // x exercise, a given answer (HTML)
+      const z=x.quiz||{}, w=mode==='type'&&x.type, r=(z.opts||[]).find(o=>o.ok);
+      logAnswer({q:'karten:'+cfg.id,id:cid(card.it),ok,neu:!card.retry,sub:mode,t:w?K.typeTask+': '+w.prompt:mode==='flash'?'Karte: '+x.front:z.prompt+(z.sub?' ('+z.sub+')':''),a,r:w?w.accept[0]:r?r.t:x.explain});
       if(!ok){
         if(!card.retry) round.missed.push(card.it);
         P.grade(cid(card.it),false);
@@ -504,7 +506,7 @@
         $('card').replaceWith(back);
         const b=document.createElement('div'); b.className='btns';
         b.innerHTML='<button class="again">❌ Nochmal</button><button class="got">✅ Gewusst</button>'; back.after(b);
-        const answer=ok=>{ grade(card,ok); next(); };
+        const answer=ok=>{ grade(card,ok,x,'nicht gewusst'); next(); };
         b.children[0].onclick=()=>answer(false); b.children[1].onclick=()=>answer(true);
         keys=e=>{ if(e.key==='1'||e.key==='ArrowLeft'){answer(false);return true;} if(e.key==='2'||e.key==='ArrowRight'){answer(true);return true;} };
       };
@@ -521,7 +523,7 @@
         const o=z.opts[i]; if(!o||box.children[i].disabled) return;
         [...box.children].forEach((b,j)=>{ b.disabled=true; if(z.opts[j].ok) b.classList.add('correct'); });
         if(!o.ok) box.children[i].classList.add('wrong');
-        grade(card,o.ok); feedback(o.ok,x.explain,x.say);
+        grade(card,o.ok,x,o.t); feedback(o.ok,x.explain,x.say);
       };
       z.opts.forEach((o,i)=>{
         const b=document.createElement('button'); b.className='opt'; b.innerHTML='<kbd>'+(i+1)+'</kbd>'+o.t;
@@ -538,7 +540,7 @@
         '<button>Prüfen</button></form><button class="skip" id="skip">Weiß ich nicht</button>'+
         '<div class="fb" id="fb" role="status" aria-live="polite"></div>';
       const input=$('in'); input.focus({preventScroll:true});
-      const done=(ok,html)=>{ input.disabled=true; $('form').lastChild.disabled=true; $('skip').remove(); grade(card,ok); feedback(ok,html,x.say); };
+      const done=(ok,html,given=true)=>{ input.disabled=true; $('form').lastChild.disabled=true; $('skip').remove(); grade(card,ok,x,given?esc(input.value):''); feedback(ok,html,x.say); };
       $('form').onsubmit=e=>{
         e.preventDefault(); const v=norm(input.value); if(!v||input.disabled) return;
         const is=a=>norm(a)===v, alt=(card.it.alt||[]).find(is), key=w=>bare(w)[0].toLowerCase()+bare(w).length;
@@ -546,7 +548,7 @@
         if(alt||(t.other&&t.other(v))){ const fb=$('fb'); fb.className='fb show hint'; fb.textContent='Passt auch — gesucht ist hier aber ein anderes Wort. Schau auf den Tipp.'; input.select(); return; }
         done(false,'Deine Antwort: <s>'+esc(input.value)+'</s><br>'+x.explain);
       };
-      $('skip').onclick=()=>done(false,x.explain);
+      $('skip').onclick=()=>done(false,x.explain,false);
     }
 
     function buttons(list){

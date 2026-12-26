@@ -21,6 +21,10 @@ root as the workspace and reads/writes the following state:
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 
+- **Learner data** — the site records answers, mistakes and lesson ratings in the user's browser only. At the start of a teaching session, ask for the
+  file from the hub („Lernstand für deinen Lehrer speichern“) and run `node tools/progress-report.js <file>`; what to do with it is in `NOTES.md`,
+  "Learner data". The repo is public: never commit the file, the report or free-text answers without asking.
+
 - `games/*.html` — vocabulary and grammar games on one shared engine (`games/engine.js`); see the
   games section in `NOTES.md` before changing them.
 

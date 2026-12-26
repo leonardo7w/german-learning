@@ -80,9 +80,10 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/answers.js?v=11"></script>
-<script src="data/gender.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/answers.js?v=12"></script>
+<script src="data/gender.js?v=12"></script>
 <script>
 (()=>{
 'use strict';
@@ -145,8 +146,8 @@ let G=null, P=null, raf=0, last=0, keys=null, recent=new Set();
 // Progress is shared with the gender game, which may have written to it in another tab: always start from the stored state.
 const reload=()=>{ P=DG.progress('gender'); };
 // Every answer counts for the streak, but only the first one per word and round (including the practice after it) moves the word.
-function grade(it,ok){
-  DG.logAnswer();
+function grade(it,ok,i){   // i = chosen article
+  DG.logAnswer({q:'spiel:blitz',id:it.id,ok,neu:!G.graded.has(it.id),t:'der, die oder das? '+it.q,a:ARTS[i],r:it.a});
   if(!G.graded.has(it.id)){ G.graded.add(it.id); reload(); P.grade(it.id,ok); }
 }
 const pool=()=>NOUNS.filter(it=>!opts.topic||it.group===opts.topic);
@@ -305,7 +306,7 @@ function decide(i){ if(G&&G.phase==='run'&&G.cur.falling&&G.lock<=0) settle(i); 
 function settle(i){
   const c=G.cur, it=c.it, ok=ARTS[i]===it.a, p=Math.min(1,c.t/c.ms);
   G.total++; G.lock=LOCK;
-  if(i>=0) grade(it,ok);
+  if(i>=0) grade(it,ok,i);
   c.falling=false; c.ok=ok; c.t=0; c.lane=ARTS.indexOf(it.a);
   word.classList.add(it.a); word.firstChild.textContent=it.a+' '+it.q; fit();
   const lanes=field.querySelectorAll('.lane'); lanes[c.lane].classList.add('yes');
@@ -422,7 +423,7 @@ function drill(items){
     const opt=[...panel.querySelectorAll('.opt')];
     const choose=i=>{
       if(!open) return; open=false;
-      const ok=ARTS[i]===it.a; grade(it,ok); DG.sound[ok?'ok':'bad']();
+      const ok=ARTS[i]===it.a; grade(it,ok,i); DG.sound[ok?'ok':'bad']();
       if(ok&&!card.retry) first++;
       if(!ok) queue.splice(Math.min(3,queue.length),0,{it,retry:true});
       opt.forEach((b,j)=>{ b.disabled=true; if(ARTS[j]===it.a){ b.classList.add('correct'); b.append(' ✓'); } else if(j===i){ b.classList.add('wrong'); b.append(' ✗'); } });

@@ -45,8 +45,9 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/diktat.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/diktat.js?v=12"></script>
 <script>
 (()=>{
 const D=DG.diktat, P=DG.progress('diktat'), KEY='deutschgame:diktat:', {esc,load,store,shuffle}=DG;
@@ -205,7 +206,7 @@ function zahlen(kat){
 function stand(){ $('leben').innerHTML=herzen(run.lives); $('serie').textContent='Serie '+run.serie+' · Rekord '+Math.max(run.old,run.max); }
 function frage(){
   const names=Object.keys(D.kategorien); let t;
-  do t=D.aufgabe(run.kat==='mix'?names[Math.random()*names.length|0]:run.kat,run.serie); while(run.t&&t.show===run.t.show);
+  do{ run.k=run.kat==='mix'?names[Math.random()*names.length|0]:run.kat; t=D.aufgabe(run.k,run.serie); }while(run.t&&t.show===run.t.show);
   run.t=t; const i=$('in'); i.value=''; i.inputMode=t.mode; i.placeholder=t.ph; $('frage').textContent=blitz()?t.ask.replace('hörst','liest'):t.ask;
   $('go').textContent='Prüfen'; $('skip').hidden=false; $('fb').className='fb'; $('fb').innerHTML=''; stand();
   hoeren([t.say],t.text,(.92+Math.min(run.serie,10)*.015)*opts.tempo);   // a little faster with every right answer
@@ -219,7 +220,7 @@ function pruefe(){
   werten(r,v);
 }
 function werten(r,v){
-  const t=run.t, erst=cur.plays===1&&!cur.slow; cur.done=true; cur.lock=Date.now()+400; Voice.stop(); hide(); DG.logAnswer();
+  const t=run.t, erst=cur.plays===1&&!cur.slow; cur.done=true; cur.lock=Date.now()+400; Voice.stop(); hide(); DG.logAnswer({q:'spiel:diktat',id:'zahlen.'+run.k,ok:r.ok,sub:'zahlen',t:'Gehört: '+esc(t.words),a:esc(v),r:esc(t.show)});
   const satz=t.text.slice(1)===t.words.slice(1)+'.'?'':'<div class="small">„'+esc(t.text)+'“</div>';
   $('skip').hidden=true;
   if(r.ok){
@@ -275,7 +276,11 @@ function satz(){
   if(blitz()) $('play').focus({preventScroll:true}); else i.focus({preventScroll:true});
 
   function fertig(v){
-    const r=D.vergleich(it.text,v), erst=einmal(); cur.done=true; Voice.stop(); hide(); DG.logAnswer();
+    const r=D.vergleich(it.text,v), erst=einmal(); cur.done=true; Voice.stop(); hide();
+    // only the words that differ, so that the mistake is visible at once
+    const falsch=r.teile.filter(p=>p.t!=='ok'), info={q:'spiel:diktat',id:it.id,ok:r.ok,sub:'saetze',t:'Diktat: '+esc(it.text),
+      a:!v?'':r.pct<30?esc(v):falsch.map(p=>p.t==='miss'?'(fehlt)':esc(p.got)).join(' · '),r:v&&r.pct>=30?falsch.map(p=>p.t==='extra'?'(zu viel)':esc(p.satz)).join(' · '):esc(it.text)};
+    DG.logAnswer(info); if(r.ok&&falsch.length&&window.STAND) STAND.log({...info,ok:false,neu:false});
     P.grade(cid(it),r.ok); punkte(Math.round(r.pct/5)+(r.ok&&erst?5:0)); run.res.push({it,pct:r.pct,erst:r.ok&&erst}); status();
     DG.sound[r.ok?'ok':'bad'](); $('form').remove(); $('skip').remove(); $('frage').remove();
     const w={ok:p=>p.gross?'<u>'+esc(p.satz)+'</u>':esc(p.satz),miss:p=>'<ins class="miss">'+esc(p.satz)+'</ins>',extra:p=>'<del>'+esc(p.got)+'</del>'};
@@ -314,7 +319,7 @@ function nachricht(){
     const box=$('q').children[1];
     const choose=i=>{
       if(done||!o[i]) return; if(!cur.plays) return ear('Hör dir die Nachricht zuerst an.');
-      done=true; if(cur.on&&blitz()) hide(); const ok=o[i].ok; if(ok) right++; DG.logAnswer(); if(ok) punkte(10); DG.sound[ok?'ok':'bad']();
+      done=true; if(cur.on&&blitz()) hide(); const ok=o[i].ok; if(ok) right++; DG.logAnswer({q:'spiel:diktat',id:m.id+'.'+q,ok,sub:'nachrichten',t:m.titel+': '+text,a:o[i].t,r:rest[0]}); if(ok) punkte(10); DG.sound[ok?'ok':'bad']();
       [...box.children].forEach((b,j)=>{ b.disabled=true; if(o[j].ok) b.classList.add('correct'); else if(j===i) b.classList.add('wrong'); if(o[j].ok||j===i) b.append(o[j].ok?' ✓':' ✗'); });
       const last=q===n-1; let extra='';
       if(last){

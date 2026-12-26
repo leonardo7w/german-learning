@@ -94,10 +94,11 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/answers.js?v=11"></script>
-<script src="data/perfekt.js?v=11"></script>
-<script src="data/tresor.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/answers.js?v=12"></script>
+<script src="data/perfekt.js?v=12"></script>
+<script src="data/tresor.js?v=12"></script>
 <script>
 (()=>{
 'use strict';
@@ -295,8 +296,8 @@ function score(){
 }
 const factor=()=>round.streak>=6?2:round.streak>=3?1.5:1;
 // Books the first answer to a card. A retry in the same round gives half the points and no lamp.
-function grade(ok,points){
-  const {card,v}=cur, cid=v.id+TRACK[round.kind]; DG.logAnswer();
+function grade(ok,points,t,a,r){   // t question, a given, r right answer for the learning record
+  const {card,v}=cur, cid=v.id+TRACK[round.kind]; DG.logAnswer({q:'spiel:tresor',id:v.id+'#'+round.kind,ok,neu:!card.retry,sub:round.kind,t,a,r});
   if(ok){
     round.streak++; if(!card.retry){ P.grade(cid,true); round.right++; }
     const gain=Math.max(5,Math.round(points*(card.retry?.5:factor()))-5*cur.help); round.points+=gain; cur.gain=gain;
@@ -327,7 +328,7 @@ function showFam(){
   screen(bar()+'<div class="who"><div class="meta">Zu welcher Familie gehört dieses Verb?</div><div class="verb" style="font-size:2rem">'+esc(v.name)+'</div><div class="meta">'+en(v.en)+'</div></div>'+
     '<div class="opts two" id="opts">'+o.map((f,i)=>'<button class="opt" data-i="'+i+'"><span class="pt"><kbd>'+(i+1)+'</kbd>'+esc(f.name)+'</span><small>wie '+esc(like(f,v).join(', '))+'</small></button>').join('')+'</div><div class="fb" id="fb" role="status"></div>',true);
   const choose=i=>{
-    if(cur.done||!o[i]) return; const ok=o[i]===v.fam; cur.done=true; shown=Date.now(); grade(ok,10);
+    if(cur.done||!o[i]) return; const ok=o[i]===v.fam; cur.done=true; shown=Date.now(); grade(ok,10,'Vokalmuster von '+esc(v.name),esc(o[i].name),esc(v.fam.name));
     ok?round.streak>1?DG.sound.combo(round.streak):DG.sound.ok():DG.sound.bad();
     [...$('opts').children].forEach((b,k)=>{ b.disabled=true; if(o[k]===v.fam) b.classList.add('correct'); else if(k===i) b.classList.add('wrong'); });
     const f=v.fam, fb=$('fb'), pair=like(f,v)[0], h=f.verbs.find(x=>x.inf===pair);
@@ -405,7 +406,7 @@ function pull(){
     $('safe').classList.add('turned'); cur.dials.forEach((d,k)=>{ d.lock=true; draw(k); }); clunk(); if(round.streak>1) DG.sound.combo(round.streak);
     fb.className='fb'; return openSafe(v,true);
   }
-  cur.left--; if(first) grade(false); lights(); DG.sound.bad();
+  cur.left--; if(first) grade(false,0,'Formen von '+esc(v.name)+': '+wrong.map(k=>CAP[k][0]).join(', '),wrong.map(k=>esc(cur.dials[k].o[cur.dials[k].i].t)).join(' · '),wrong.map(k=>esc(v.dials[k].find(o=>o.ok).t)).join(' · ')); lights(); DG.sound.bad();
   cur.dials.forEach((d,k)=>{ if(wrong.includes(k)) d.bad=true; else d.lock=true; draw(k); });
   if(!cur.left){ cur.done=true; keys=null; fb.className='fb'; return openSafe(v,false); }
   const f=$('front'); f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad');
@@ -522,7 +523,7 @@ function rightTyped(typed){
   round.last='✓ <b>+'+cur.gain+'</b>'+(round.max?' · +'+BONUSTIME+' s':'')+' &nbsp;'+solve(cur.text,typed); go();
 }
 function wrongTyped(typed,fits=[]){
-  cur.done=true; clearInterval(beat); grade(false); if(typed.length) feedPerfekt(fits); DG.sound.bad(); round.last='';
+  cur.done=true; clearInterval(beat); grade(false,0,esc(cur.v.name||cur.v.inf)+': '+esc(cur.text.replace(/\{[^}]+\}/g,'___')),typed.map(esc).join(' … '),gaps(cur.text).map(g=>esc(g[0])).join(' … ')); if(typed.length) feedPerfekt(fits); DG.sound.bad(); round.last='';
   const {v,inputs,text}=cur, fb=$('fb'); panel.querySelector('.last').remove();
   inputs.forEach((x,i)=>{ x.disabled=true; if(typed[i]) x.classList.add(fits[i]?'ok':'no'); }); $('form').querySelector('.btns').remove(); $('give').parentNode.remove();
   const why=typed.map((t,i)=>t&&!fits[i]?(v.dials?whyTyped(v,cur.s.t,i,t):whyK2(v,t)):'').filter(Boolean);
@@ -576,7 +577,7 @@ function showK2(){
     '<div class="opts" id="opts">'+o.map((j,i)=>'<button class="opt" data-i="'+i+'"><kbd>'+(i+1)+'</kbd>'+esc(s.pick[j])+'</button>').join('')+'</div><div class="fb" id="fb" role="status"></div>',true);
   round.last='';
   const choose=i=>{
-    if(cur.done||i>1) return; const ok=o[i]===0; cur.done=true; shown=Date.now(); grade(ok,10); ok?DG.sound.ok():DG.sound.bad();
+    if(cur.done||i>1) return; const ok=o[i]===0; cur.done=true; shown=Date.now(); grade(ok,10,'Was sagt man heute normalerweise? ('+esc(v.inf)+')',esc(s.pick[o[i]]),esc(s.pick[0])); ok?DG.sound.ok():DG.sound.bad();
     [...$('opts').children].forEach((b,k)=>{ b.disabled=true; b.classList.add(o[k]===0?'correct':k===i?'wrong':'x'); });
     const fb=$('fb'); fb.className='fb show '+(ok?'ok':'hint');
     fb.innerHTML=(ok?'✓ <b>Genau!</b> +'+cur.gain:'≈ <b>Den Satz versteht man, aber er klingt heute ungewöhnlich.</b>')+'<p>'+(v.short?'Bei '+q(v.inf)+' nimmt man die kurze Form: <b>'+esc(v.form)+'</b>. „würde“ + Infinitiv klingt hier umständlich.'

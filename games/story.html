@@ -76,8 +76,9 @@
 <body>
 <div id="app"></div>
 <div id="pop" role="status"></div>
-<script src="engine.js?v=11"></script>
-<script src="data/story.js?v=11"></script>
+<script src="../fortschritt.js?v=1"></script>
+<script src="engine.js?v=12"></script>
+<script src="data/story.js?v=12"></script>
 <script>
 (()=>{
 const KEY='deutschgame:story:', {stories,words}=DG.story, esc=DG.esc;
@@ -202,8 +203,9 @@ function scene(st,s,nr){
   wireTop(); onSay(aloud(st,sc.say,s));
   const choose=guard(i=>{
     const n=step(st,s,i); if(!n||P.open) return;
-    P.p.push(i); P.open=true; save(); DG.logAnswer();
-    const q=sc.ask[i].q; if(q===2) DG.sound.ok(); else if(q===0) DG.sound.bad();
+    P.p.push(i); P.open=true; save();
+    const c=sc.ask[i], q=c.q, best=sc.ask.find(x=>x.q===2&&ok(x.if,s));   // „hat einen Haken“ is recorded like a mistake
+    DG.logAnswer(q==null?null:{q:'spiel:story',id:st.id+'.'+s.at+'.'+i,ok:q===2,sub:c.g?'sprache':'ton',t:st.title+', '+sc.at+(c.n?' ('+c.n+')':''),a:esc(c.t),r:best?esc(best.t):''}); if(q===2) DG.sound.ok(); else if(q===0) DG.sound.bad();
     react(st,s,n,i);
   });
   const btns=[...panel.querySelectorAll('.choice')];
