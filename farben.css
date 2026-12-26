@@ -1,0 +1,48 @@
+/* Dark theme of the whole site. It follows the phone or browser setting and is only for screens: printing stays light.
+   The light colours live in the pages themselves. A page writes background:var(--field,#fff): in light --field does not exist, so #fff counts;
+   in dark this file sets --field. ":root:root" is there so that these values win over the :root of a page and of games/engine.js.
+   To change a dark colour, change it here. Names: --on = text on a coloured button, --field = buttons and inputs, --soft = box inside a card,
+   --edge = border that must be seen, --off = empty part of a bar, --mark = marked word, --gap = yellow gap, --prac = box "Jetzt vertiefen", --pic… = drawings. */
+@media screen and (prefers-color-scheme:dark){
+:root:root{
+  color-scheme:dark;
+  /* the seven accents; everything below refers to them */
+  --blau:#86b1ee; --gruen:#74c795; --rot:#f0928a; --orange:#eda06f; --lila:#c3a1ea; --petrol:#62c1cb; --rosa:#ee94b5;
+  /* the same as soft backgrounds */
+  --blau-bg:#213350; --gruen-bg:#1c3a2b; --rot-bg:#46272b; --orange-bg:#432f20; --lila-bg:#362b4a;
+
+  /* page, cards, text */
+  --page:#141922; --bg:#1c232f; --soft:#222a38; --field:#2a3444; --head:#2b3547; --line:#374254; --line2:#374254; --edge:#7584a0; --edge2:#93a1bb;
+  --ink:#dfe4ed; --muted:#a6b0c1; --muted2:#b9c2d1; --faint:#929db1; --star:#8290aa; --off:#3a4558; --dim:#5d7aa6; --hover:#34435c;
+  --on:#121824; --veil:rgba(20,25,34,.93); --focus:rgba(134,177,238,.7); --dis:.75; --grau:#a9b7d0;
+  /* boxes */
+  --tip:#322c1d; --tip-ink:#e4c883; --tip-line:#5c5130; --mark:#735e08; --mark-ink:#ffe69a; --gap:#cda52f; --info:#212e45; --info2:#2c2943; --info3:#1f3831; --info-line:#36486a;
+  --back:#2f4c79; --back2:#4f3f73; --prac:#2c2622; --prac2:#3d2f25; --prac-line:#5a4435; --cta:var(--orange); --cta-ink:var(--orange);
+  --good-ink:#a5dfba; --bad-ink:#f6b3ac; --good-line:#3f7355; --bad-line:#8a4a49; --out:#3a4354; --ins:#2c6045; --del:#77393b;
+
+  /* meanings */
+  --accent:var(--blau); --accent2:var(--lila); --warm:var(--orange);
+  --good:var(--gruen); --good-bg:var(--gruen-bg); --bad:var(--rot); --bad-bg:var(--rot-bg);
+  --der:var(--blau); --die:var(--rot); --das:var(--gruen); --haben:var(--gruen); --sein:var(--orange);
+  --nom:var(--gruen); --akk:var(--blau); --dat:var(--orange); --gen:var(--lila); --two:var(--lila);
+  --nom-bg:var(--gruen-bg); --akk-bg:var(--blau-bg); --dat-bg:var(--orange-bg); --gen-bg:var(--lila-bg); --two-bg:var(--lila-bg);
+  --weak:var(--gruen); --mix:var(--blau); --strong:var(--lila);
+  --dw:var(--gruen); --ein:var(--blau); --dw-bg:var(--gruen-bg); --ein-bg:var(--blau-bg);
+  --perf:var(--blau); --prat:var(--lila); --perf-bg:var(--blau-bg); --prat-bg:var(--lila-bg);
+  --c1:var(--gruen); --c2:var(--blau); --c3:var(--lila); --c4:var(--orange); --c5:var(--petrol); --c6:var(--rosa);
+  --pr:var(--gruen); --pf:var(--blau); --pt:var(--lila); --pq:var(--grau); --f1:var(--orange); --f2:var(--rosa); --k2:var(--petrol); --kv:var(--rosa);
+  --ko:var(--gruen); --mo:var(--blau); --wo:var(--lila); --so:var(--orange); --mu:var(--rosa); --du:var(--petrol);
+
+  /* drawings */
+  --pic-ink:var(--ink); --pic-gap:var(--bg); --pic:#2f3a4d; --pic-line:#a3afc6; --pic-axis:#76849f; --pic-park:#24503a; --pic-road:#414c60; --pic-dash:#c9d1df; --pic-box:#6f5a3c; --pic-in:#40372a;
+  --pic-wood:#cdb488; --pic-land:#262d36; --pic-water:#3f6890; --pic-path:#565d66; --halo:drop-shadow(0 0 .7px #dbe4f5) drop-shadow(0 0 .7px #dbe4f5); --sky1:#25344a; --sky2:#26352f;
+  /* single games: progress map of the endings, story scenes, safe, word in Artikel-Blitz */
+  --stufe0:#2a3343; --stufe1:#4d2a2e; --stufe2:#483b22; --stufe3:#37421f; --stufe4:#245037; --stufe5:#2f7049;
+  --tag1:#24425c; --tag2:#4a4227; --innen1:#4a3a26; --innen2:#57402c; --chat:#1f2c28; --pop:#3a465b;
+  --front:#4b5571; --gold:#e9bf62; --rad1:#171d29; --rad2:#273143; --rad3:#36435b; --gold1:#4c3a1a; --gold2:#33281a; --kin:rgba(0,0,0,.25); --wort:#e7ebf3; --pause:#2d2e52;
+}
+/* emoji in pictures: many are dark themselves (phone, coat, hat, trousers), a thin light outline keeps them visible */
+.emo{filter:var(--halo);}
+/* fields, links and unused answers without colours of their own */
+input,select,textarea{background:var(--field);} ::placeholder{color:var(--faint);} :where(a){color:var(--accent);} :where(:disabled){color:var(--muted);}
+}

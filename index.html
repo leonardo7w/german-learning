@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deutsch-Lernzentrum</title>
 <link rel="stylesheet" href="schrift.css">
+<link rel="stylesheet" href="farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   :root{
     --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
@@ -28,7 +31,7 @@
   a.tile:active{transform:scale(.99);}
   a.tile:hover{border-color:var(--accent); box-shadow:0 4px 16px rgba(31,95,176,.12);}
   .tile .num{display:inline-block; font-size:.8rem; font-weight:800; letter-spacing:.05em;
-    color:#fff; background:var(--accent); border-radius:20px; padding:2px 9px; margin-bottom:7px;}
+    color:var(--on,#fff); background:var(--accent); border-radius:20px; padding:2px 9px; margin-bottom:7px;}
   .tile.ref .num{background:var(--accent2);}
   .tile h3{margin:.1em 0 .2em; font-size:1.12rem;}
   .tile p{margin:0; color:var(--muted); font-size:.92rem;}
@@ -40,12 +43,12 @@
   .sheets a{display:block; text-decoration:none; color:inherit; background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--accent2); border-radius:10px;
     padding:9px 11px; font-size:.9rem; font-weight:600; line-height:1.35; overflow-wrap:anywhere; hyphens:auto;}
   .sheets a:hover{border-color:var(--accent2);} .sheets b{color:var(--accent2);}
-  .ueb{display:flex; align-items:center; gap:10px; text-decoration:none; color:#a4470f; font-weight:700; font-size:.94rem; background:#fdf6f0; border:1px solid #f0dccb; border-radius:0 0 12px 12px;
+  .ueb{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--cta-ink,#a4470f); font-weight:700; font-size:.94rem; background:var(--prac,#fdf6f0); border:1px solid var(--prac-line,#f0dccb); border-radius:0 0 12px 12px;
     padding:10px 18px; margin:-18px 10px 18px; min-height:44px;}
-  .ueb+.ueb{border-radius:12px; margin-top:-10px;} .ueb:hover{border-color:#a4470f;} .ueb span{flex:1; min-width:0; overflow-wrap:anywhere; hyphens:auto;} .ueb i,.ueb em{font-style:normal; color:#d9cbbf; letter-spacing:1px; white-space:nowrap;} .ueb em{color:inherit;} .ueb i b{color:#e0a72e;}
+  .ueb+.ueb{border-radius:12px; margin-top:-10px;} .ueb:hover{border-color:var(--cta-ink,#a4470f);} .ueb span{flex:1; min-width:0; overflow-wrap:anywhere; hyphens:auto;} .ueb i,.ueb em{font-style:normal; color:var(--star,#d9cbbf); letter-spacing:1px; white-space:nowrap;} .ueb em{color:inherit;} .ueb i b{color:#e0a72e;}
   .ueb.zw{border-radius:12px; border-style:dashed; margin:6px 0 18px;}
-  .note{background:#fffaf0; border-left:4px solid #e0a72e; padding:11px 14px; border-radius:6px;
-    font-size:.9rem; color:#6b5a2a; margin-top:18px;}
+  .note{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:11px 14px; border-radius:6px;
+    font-size:.9rem; color:var(--tip-ink,#6b5a2a); margin-top:18px;}
   footer{margin-top:30px; color:var(--muted); font-size:.8rem; text-align:center;}
   footer a{color:var(--accent);}
 </style>
@@ -288,7 +291,7 @@
   <h2 id="spiele">Spiele 🎮</h2>
 
   <a class="tile" href="games/index.html">
-    <span class="num" style="background:#b8521a;">ARCADE</span>
+    <span class="num" style="background:var(--warm,#b8521a);">ARCADE</span>
     <h3>Mini-Spiele</h3>
     <p>Fünf Minuten? Dann die <b>Tages-Challenge</b> oder das Wort des Tages bei <b>Wörtle</b>. Mehr Zeit? <b>Geschichten mit 16 Enden</b>, <b>Code-Review auf Deutsch</b>, <b>Hörtraining</b>, <b>Zeitmaschine</b>, <b>Modal-Mischpult</b>, <b>Verb-Tresor</b>, <b>Artikel-Blitz</b> und <b>Satzbau</b>. Dazu neun Kartenspiele von Der/Die/Das bis Schweizer Alltag. Dein Fortschritt wird automatisch gespeichert.</p>
     <span class="go">Arcade öffnen →</span>
@@ -329,21 +332,21 @@
   <h2>Arbeitsbereich</h2>
 
   <a class="tile" href="mission.html" style="border-style:dashed;">
-    <span class="num" style="background:#5b6172;">MISSION</span>
+    <span class="num" style="background:var(--muted,#5b6172);">MISSION</span>
     <h3>Warum ich Deutsch lerne</h3>
     <p>Das Ziel hinter jeder Lektion: B2→C1 für Leben &amp; Arbeit in Zürich.</p>
     <span class="go">Öffnen →</span>
   </a>
 
   <a class="tile" href="glossary.html" style="border-style:dashed;">
-    <span class="num" style="background:#5b6172;">GLOSSAR</span>
+    <span class="num" style="background:var(--muted,#5b6172);">GLOSSAR</span>
     <h3>Grammatik-Begriffe</h3>
     <p>Verbindliche Definitionen — Fälle, Deklinationen, der-/ein-Wörter, die „Signal-genau-einmal“-Regel.</p>
     <span class="go">Öffnen →</span>
   </a>
 
   <a class="tile" href="resources.html" style="border-style:dashed;">
-    <span class="num" style="background:#5b6172;">QUELLEN</span>
+    <span class="num" style="background:var(--muted,#5b6172);">QUELLEN</span>
     <h3>Vertrauenswürdige Quellen &amp; Communitys</h3>
     <p>DW, Lingolia, Goethe-Institut sowie Communitys zum Sprechen üben (r/German, Tandem).</p>
     <span class="go">Öffnen →</span>

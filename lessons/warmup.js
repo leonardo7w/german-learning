@@ -1,5 +1,5 @@
 /* The warm-up at the start of a lesson: two short rounds on cases and endings, in eight different formats.
-   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=2"></script>, then Aufwaermen('kette','detektiv');
+   In a lesson: <div id="aufwaermen"></div>, <script src="warmup.js?v=3"></script>, then Aufwaermen('kette','detektiv');
    New content goes into POOL. Items that were not shown yet come first (localStorage 'deutsch:aufwaermen').
    The rounds do not count for the points of the lesson. */
 (()=>{
@@ -210,30 +210,30 @@ const NAMES={
 };
 
 const CSS=`
-.wu-card{border:1px dashed var(--warm,#b8521a);background:#fdf6f0}
+.wu-card{border:1px dashed var(--warm,#b8521a);background:var(--prac,#fdf6f0)}
 .wu-card h2 .n{background:var(--warm,#b8521a)}
-.wu-round{background:#fff;border:1px solid #f0ddcf;border-radius:12px;padding:14px 15px;margin-top:12px}
+.wu-round{background:var(--bg,#fff);border:1px solid var(--prac-line,#f0ddcf);border-radius:12px;padding:14px 15px;margin-top:12px}
 .wu-round h3{margin:0;font-size:1.08rem} .wu-how{margin:.25em 0 .7em;color:var(--muted);font-size:.93rem}
-.wu-dots{display:flex;gap:6px;margin:0 0 10px} .wu-dots i{width:22px;height:7px;border-radius:5px;background:#e8e2dc}
+.wu-dots{display:flex;gap:6px;margin:0 0 10px} .wu-dots i{width:22px;height:7px;border-radius:5px;background:var(--off,#e8e2dc)}
 .wu-dots i.now{background:var(--warm,#b8521a)} .wu-dots i.ok{background:var(--good)} .wu-dots i.no{background:var(--bad)}
-.wu-s{font-size:1.22rem;font-weight:700;line-height:1.45;margin:.2em 0 .5em} .wu-s b{background:#fff3c4;padding:0 4px;border-radius:4px}
+.wu-s{font-size:1.22rem;font-weight:700;line-height:1.45;margin:.2em 0 .5em} .wu-s b{background:var(--mark,#fff3c4);padding:0 4px;border-radius:4px}
 .wu-opts{display:flex;flex-wrap:wrap;gap:8px} .wu-opts.col{flex-direction:column}
-.wu-opts button,.wu-go{font:inherit;font-weight:700;color:inherit;background:#fff;border:1.5px solid #dcd5cd;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-align:left}
+.wu-opts button,.wu-go{font:inherit;font-weight:700;color:inherit;background:var(--field,#fff);border:1.5px solid var(--edge,#dcd5cd);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-align:left}
 .wu-opts button b{color:var(--warm,#b8521a)} .wu-opts button small{display:block;font-weight:600;color:var(--muted)}
-.wu-opts button[aria-pressed=true]{border-color:var(--warm,#b8521a);background:#fdf0e6}
-.wu-opts button.ok{border-color:var(--good);background:var(--good-bg);color:#155e34} .wu-opts button.no{border-color:var(--bad);background:var(--bad-bg);color:#922}
+.wu-opts button[aria-pressed=true]{border-color:var(--warm,#b8521a);background:var(--prac2,#fdf0e6)}
+.wu-opts button.ok{border-color:var(--good);background:var(--good-bg);color:var(--good-ink,#155e34)} .wu-opts button.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad-ink,#922)}
 .wu-opts button:disabled{cursor:default} .wu-w{white-space:nowrap}
-.wu-go{background:var(--warm,#b8521a);border-color:var(--warm,#b8521a);color:#fff;margin-top:12px;margin-right:8px;text-align:center} .wu-go.soft{background:#fff;color:var(--warm,#b8521a)} .wu-go:disabled{opacity:.45;cursor:default}
-.wu-fb{margin:11px 0 0;padding:9px 12px;border-radius:8px;font-size:.94rem} .wu-fb.ok{background:var(--good-bg);color:#155e34} .wu-fb.no{background:var(--bad-bg);color:#922}
+.wu-go{background:var(--warm,#b8521a);border-color:var(--warm,#b8521a);color:var(--on,#fff);margin-top:12px;margin-right:8px;text-align:center} .wu-go.soft{background:var(--field,#fff);color:var(--warm,#b8521a)} .wu-go:disabled{opacity:var(--dis,.45);cursor:default}
+.wu-fb{margin:11px 0 0;padding:9px 12px;border-radius:8px;font-size:.94rem} .wu-fb.ok{background:var(--good-bg);color:var(--good-ink,#155e34)} .wu-fb.no{background:var(--bad-bg);color:var(--bad-ink,#922)}
 .wu-text{font-size:1.06rem;line-height:2.15;margin:.3em 0}
-.wu-seg{background:#f8ede2;border-bottom:2px dotted #c9a88f;border-radius:5px;padding:4px 3px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.wu-seg.ok{background:var(--good-bg);border-bottom:2px solid var(--good);cursor:default} .wu-seg.ok s{color:#922;font-weight:400} .wu-seg.fine{background:none;border-bottom-color:transparent;color:var(--muted);cursor:default}
-.wu-gap{display:inline;padding:3px 4px;white-space:nowrap;border-bottom:2px solid #c9a88f;font-weight:700;border-radius:4px} .wu-gap.now{background:#ffe9a8} .wu-gap.done{border-color:transparent;color:var(--good);padding:0} .wu-gap.done.no{color:var(--bad)}
-.wu-change{display:inline-block;background:#fdf0e6;color:#8a3a0c;border-radius:20px;padding:3px 13px;font-weight:700;font-size:.93rem}
-.wu-pic{position:relative;height:118px;border-radius:12px;background:linear-gradient(#eaf4ff,#f7fbf2);display:flex;align-items:center;justify-content:center;gap:14px;font-size:2.7rem;line-height:1}
-.wu-pic .p{font-size:4.4rem} .wu-pic .a{font-size:2rem;color:var(--warm,#b8521a);font-weight:800} .wu-pic.in .who{position:absolute;left:50%;top:50%;transform:translate(-30%,-28%);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)}
+.wu-seg{background:var(--prac2,#f8ede2);border-bottom:2px dotted var(--edge,#c9a88f);border-radius:5px;padding:4px 3px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wu-seg.ok{background:var(--good-bg);border-bottom:2px solid var(--good);cursor:default} .wu-seg.ok s{color:var(--bad-ink,#922);font-weight:400} .wu-seg.fine{background:none;border-bottom-color:transparent;color:var(--muted);cursor:default}
+.wu-gap{display:inline;padding:3px 4px;white-space:nowrap;border-bottom:2px solid var(--edge,#c9a88f);font-weight:700;border-radius:4px} .wu-gap.now{background:var(--gap,#ffe9a8)} .wu-gap.done{border-color:transparent;color:var(--good);padding:0} .wu-gap.done.no{color:var(--bad)}
+.wu-change{display:inline-block;background:var(--prac2,#fdf0e6);color:var(--cta-ink,#8a3a0c);border-radius:20px;padding:3px 13px;font-weight:700;font-size:.93rem}
+.wu-pic{position:relative;height:118px;border-radius:12px;background:linear-gradient(var(--sky1,#eaf4ff),var(--sky2,#f7fbf2));display:flex;align-items:center;justify-content:center;gap:14px;font-size:2.7rem;line-height:1}
+.wu-pic .p{font-size:4.4rem} .wu-pic .a{font-size:2rem;color:var(--warm,#b8521a);font-weight:800} .wu-pic.in .who{position:absolute;left:50%;top:50%;transform:translate(-30%,-28%);filter:var(--halo,drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff))}
 .wu-cap{margin:4px 0 9px;font-size:.88rem;font-weight:700;color:var(--muted);text-align:center}
-.wu-bar{height:8px;border-radius:6px;background:#efe5dc;overflow:hidden;margin-bottom:12px} .wu-bar i{display:block;height:100%;width:100%;background:var(--warm,#b8521a)}
+.wu-bar{height:8px;border-radius:6px;background:var(--off,#efe5dc);overflow:hidden;margin-bottom:12px} .wu-bar i{display:block;height:100%;width:100%;background:var(--warm,#b8521a)}
 .wu-fast{display:grid;grid-template-columns:repeat(5,1fr);gap:7px} .wu-fast button{text-align:center;padding:8px 2px} .wu-sum{margin:.5em 0;padding-left:1.2em}
 @media (prefers-reduced-motion:no-preference){.wu-shake{animation:wus .3s} @keyframes wus{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}}`;
 
@@ -268,16 +268,18 @@ function series(stage,items,show,end){
   })();
 }
 
+// The outline for dark emoji (farben.css) needs its own element, and only there: it would move the letters in light by a fraction.
+const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const PLAY={
   detektiv:(st,it,end)=>series(st,it,(box,[s,q,a,b,why],done)=>{
-    add(box,'p','wu-s',s);add(box,'p','wu-how',q);const w=x=>`<span class="wu-w">${x}</span>`;choose(box,[w(a)+' ➜ '+w(b),w(b)+' ➜ '+w(a)],'col',ok=>done(ok,why));},end),
+    add(box,'p','wu-s',s);add(box,'p','wu-how',q);const w=x=>`<span class="wu-w">${dark?x.replace(/^\S+/,'<span class="emo">$&</span>'):x}</span>`;choose(box,[w(a)+' ➜ '+w(b),w(b)+' ➜ '+w(a)],'col',ok=>done(ok,why));},end),
 
   ausreisser:(st,it,end)=>series(st,it,(box,[odd,c1,x,y,z,c2,tip],done)=>
     choose(box,[odd,x,y,z],'col',ok=>done(ok,`<b>${odd.replace(/<\/?b>/g,'')}</b> → ${c1}. Die anderen drei stehen im ${c2}. ${tip}`)),end),
 
   bild:(st,it,end)=>series(st,it,(box,[who,pw,pp,verb,prep,acc,dat,cap],done)=>{
     const moving=Math.random()<.5,s=c=>`${who} ${verb} ${prep} <b>${c}</b>.`;
-    const p=add(box,'div','wu-pic '+(moving?'to':'in'),moving?`<span class="who">${pw}</span><span class="a">➜</span><span class="p">${pp}</span>`:`<span class="p">${pp}</span><span class="who">${pw}</span>`);
+    const p=add(box,'div','wu-pic '+(moving?'to':'in'),moving?`<span class="who emo">${pw}</span><span class="a">➜</span><span class="p emo">${pp}</span>`:`<span class="p emo">${pp}</span><span class="who emo">${pw}</span>`);
     [...p.children].forEach(x=>x.setAttribute('aria-hidden','true'));add(box,'p','wu-cap',who+' ist '+cap[moving?0:1]+'.');
     choose(box,moving?[s(acc),s(dat)]:[s(dat),s(acc)],'col',ok=>done(ok,moving?`Es gibt ein Ziel. Wohin? → Akkusativ: <b>${prep} ${acc}</b>.`:`Es passiert schon dort. Wo? → Dativ: <b>${prep} ${dat}</b>.`));},end),
 

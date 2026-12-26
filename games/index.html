@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiele — Deutsch Mini-Spiele</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   :root{--ink:#1a1a2e;--muted:#5b6172;--line:#e6e9f2;--bg:#fff;--page:#eef0f7;--accent:#1f5fb0;--warm:#b8521a;--good:#1d7a46;}
   *{box-sizing:border-box}
@@ -23,15 +26,15 @@
     border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(20,24,50,.04);transition:.12s;-webkit-tap-highlight-color:transparent;}
   a.tile:active{transform:scale(.99);} a.tile:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(31,95,176,.12);}
   .tile h3{margin:0 0 .15em;font-size:1.12rem;} .tile p{margin:0;color:var(--muted);font-size:.92rem;}
-  .tile.main{border:2px solid var(--accent);background:linear-gradient(180deg,#f5f9ff,#fff);}
+  .tile.main{border:2px solid var(--accent);background:linear-gradient(180deg,var(--info,#f5f9ff),var(--field,#fff));}
   .tag{font-size:.8rem;color:var(--warm);font-weight:800;letter-spacing:.04em;margin-left:4px;}
   .prog{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:.84rem;font-weight:700;color:var(--accent);}
-  .prog .barwrap{flex:1;height:7px;background:#e9ecf5;border-radius:6px;overflow:hidden;}
+  .prog .barwrap{flex:1;height:7px;background:var(--off,#e9ecf5);border-radius:6px;overflow:hidden;}
   .prog .bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--good));}
   .prog .due{color:var(--warm);}
   .how{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:.92rem;}
   .how b{color:var(--accent);} .how p{margin:.4em 0;}
-  .how button{font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:9px;padding:7px 14px;margin:4px 6px 4px 0;}
+  .how button{font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:1.5px solid var(--accent);background:var(--field,#fff);color:var(--accent);border-radius:9px;padding:7px 14px;margin:4px 6px 4px 0;}
   footer{margin-top:26px;color:var(--muted);font-size:.8rem;text-align:center;} footer a{color:var(--accent);}
 </style>
 </head>

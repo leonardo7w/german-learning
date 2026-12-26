@@ -16,17 +16,17 @@
 const DG=window.DG;
 
 const tenses=[
-  {id:'pr',n:'Präsens',c:'#1d7a46',kern:'Jetzt, immer oder bald',bau:'Verb auf Position 2: Sie {schreibt}.',
+  {id:'pr',n:'Präsens',c:'var(--c1,#1d7a46)',kern:'Jetzt, immer oder bald',bau:'Verb auf Position 2: Sie {schreibt}.',
     mehr:['Anders als im Englischen','Für einen Plan brauchst du kein „will“ und kein „going to“: „Ich fahre morgen nach Bern.“ Und mit „seit“ bleibst du im Präsens: „Ich lerne seit fünf Jahren Deutsch.“']},
-  {id:'pf',n:'Perfekt',c:'#1f5fb0',kern:'Vergangen, im Gespräch',bau:'{haben/sein} im Präsens + {Partizip II}: Sie {hat} … {geschrieben}.',
+  {id:'pf',n:'Perfekt',c:'var(--c2,#1f5fb0)',kern:'Vergangen, im Gespräch',bau:'{haben/sein} im Präsens + {Partizip II}: Sie {hat} … {geschrieben}.',
     mehr:['Perfekt oder Präteritum?','Beide erzählen dasselbe, nur der Ort ist anders: Perfekt im Gespräch, Präteritum im Text. Das englische „I have written“ und „I wrote“ ist ein anderer Unterschied, den es im Deutschen so nicht gibt. Mehr dazu in <a href="../lessons/0014-perfekt-praeteritum.html">Lektion 14</a>.']},
-  {id:'pt',n:'Präteritum',c:'#7a3aa6',kern:'Vergangen, im Text',bau:'ein Wort, eigene Form: Sie {schrieb}.',
+  {id:'pt',n:'Präteritum',c:'var(--c3,#7a3aa6)',kern:'Vergangen, im Text',bau:'ein Wort, eigene Form: Sie {schrieb}.',
     mehr:['🇨🇭 In Zürich','Der Schweizer Dialekt kennt kein Präteritum. Deshalb sagen viele auch auf Hochdeutsch „Ich bin müde gewesen“. Schreiben solltest du „Ich war müde“. Die Formen übst du im <a href="tresor.html">Verb-Tresor</a>.']},
-  {id:'pq',n:'Plusquamperfekt',c:'#44506b',kern:'Noch früher als früher',bau:'{hatte/war} + {Partizip II}: Sie {hatte} … {geschrieben}.',
+  {id:'pq',n:'Plusquamperfekt',c:'var(--pq,#44506b)',kern:'Noch früher als früher',bau:'{hatte/war} + {Partizip II}: Sie {hatte} … {geschrieben}.',
     mehr:['nachdem','Nach „nachdem“ ist das Verb immer einen Schritt früher: „Nachdem ich gegessen <b>hatte</b>, ging ich.“ (beides vorbei) und „Nachdem ich gegessen <b>habe</b>, gehe ich.“ (jetzt oder immer).<br>🇨🇭 Im Süden und in der Schweiz hörst du statt „Ich hatte es schon gemacht“ oft „Ich habe es schon gemacht gehabt“. Verstehen: ja. Schreiben: lieber nicht.']},
-  {id:'f1',n:'Futur I',c:'#a8480f',kern:'Vorhersage oder Vermutung',bau:'{werden} im Präsens + {Infinitiv}: Sie {wird} … {schreiben}.',
+  {id:'f1',n:'Futur I',c:'var(--c4,#a8480f)',kern:'Vorhersage oder Vermutung',bau:'{werden} im Präsens + {Infinitiv}: Sie {wird} … {schreiben}.',
     mehr:['Drei Rollen von „werden“','„Er <b>wird</b> Arzt.“ → Vollverb, Präsens: Er ist auf dem Weg dorthin.<br>„Er <b>wird</b> Arzt <b>sein</b>.“ → + Infinitiv = Futur I: Ich vermute es.<br>„Er <b>wird</b> <b>gefragt</b>.“ → + Partizip II = Passiv: Jemand fragt ihn.']},
-  {id:'f2',n:'Futur II',c:'#a3264f',kern:'„Das ist wohl schon passiert“',bau:'{werden} im Präsens + {Partizip II + haben/sein}: Sie {wird} … {geschrieben haben}.',
+  {id:'f2',n:'Futur II',c:'var(--c6,#a3264f)',kern:'„Das ist wohl schon passiert“',bau:'{werden} im Präsens + {Partizip II + haben/sein}: Sie {wird} … {geschrieben haben}.',
     mehr:['Muss ich das können?','Verstehen: ja, denn in Zeitungen und Mails kommt es vor. Selbst kommst du im Alltag gut mit dem Perfekt aus: „Sie hat <b>wohl</b> den Zug verpasst.“ und „<b>Bis Freitag</b> habe ich das erledigt.“']}
 ];
 

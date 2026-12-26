@@ -102,12 +102,12 @@ DECK({
   batch:12, make, items,
   row:it=>'<div class="row-item"><span class="a">'+PATTERN[it.pat]+'</span><span class="r">'+CASES[it.c]+' · '+G[it.g]+' · Adjektiv auf <b>-'+ADJ[it.pat][it.c][gi(it.g)]+'</b></span></div>',
   browse:level=>{
-    const color=['#f4f5fa','#fbeaea','#fdf3e3','#eef6e6','#d9f0e1','#bfe6cd'];
-    return '<p class="legend">Deine Endungs-Landkarte. Je grüner ein Feld, desto sicherer sitzt es. <span style="color:#c0392b">Rot</span> = zuletzt falsch, grau = noch nicht geübt.</p>'+
+    const color=['#f4f5fa','#fbeaea','#fdf3e3','#eef6e6','#d9f0e1','#bfe6cd'].map((c,i)=>'var(--stufe'+i+','+c+')');
+    return '<p class="legend">Deine Endungs-Landkarte. Je grüner ein Feld, desto sicherer sitzt es. <span style="color:var(--bad)">Rot</span> = zuletzt falsch, grau = noch nicht geübt.</p>'+
       ['schwach','gemischt','stark'].map(p=>'<div class="browse"><h3>'+PATTERN[p]+'</h3><table style="width:100%;border-collapse:collapse;font-size:.95rem;text-align:center">'+
         '<tr><th></th><th>mask</th><th>fem</th><th>neutr</th><th>Plural</th></tr>'+CASES.map((n,c)=>'<tr><th style="text-align:left">'+n.slice(0,3)+'</th>'+
         [...'mfnp'].map(g=>{ const b=level(items.find(i=>i.pat===p&&i.c===c&&i.g===g));
-          return '<td title="Stufe '+b+' von 5" style="border:1px solid #dfe3ef;padding:7px;font-weight:800;background:'+color[b]+'">-'+ADJ[p][c][gi(g)]+'</td>'; }).join('')+'</tr>').join('')+'</table></div>').join('');
+          return '<td title="Stufe '+b+' von 5" style="border:1px solid var(--line2,#dfe3ef);padding:7px;font-weight:800;background:'+color[b]+'">-'+ADJ[p][c][gi(g)]+'</td>'; }).join('')+'</tr>').join('')+'</table></div>').join('');
   },
   browseNote:'<b>Die Regel dahinter:</b> Das Kasus-Signal steht genau einmal — am Artikelwort oder am Adjektiv. Nachlesen: '+
     '<a href="../lessons/0003-adjective-endings.html">Lektion 03</a> · <a href="../lessons/0004-determiners-der-ein-words.html">Lektion 04</a> · '+

@@ -17,7 +17,7 @@ root as the workspace and reads/writes the following state:
 - `NOTES.md` — my teaching preferences and working notes.
 - `lessons/*.html` — beautiful HTML lessons (`0001-<slug>.html`; the number is the position in the course, see
   "Teaching sequence" in `NOTES.md`). They share only the warm-up, `lessons/warmup.js`, and the
-  text size, `schrift.css` (used by all pages).
+  text size, `schrift.css`, and the dark theme, `farben.css` (both used by all pages).
 - `reference/*.html` — compressed cheat-sheets / reference material to revisit.
 - `learning-records/*.md` — what I've actually learned (`0001-<slug>.md`), used to gauge my zone of proximal development.
 

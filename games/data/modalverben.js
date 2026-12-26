@@ -16,12 +16,12 @@
 const DG=window.DG;
 
 const forms=[
-  {id:'pr',n:'Präsens',c:'#1d7a46',day:'heute',kern:'Jetzt oder bald.',bau:'{Modalverb} + {Infinitiv} am Ende: Ich {muss} … {gehen}.'},
-  {id:'pt',n:'Präteritum',c:'#7a3aa6',day:'gestern',kern:'Die normale Vergangenheit, auch im Gespräch.',bau:'ohne Umlaut + {Infinitiv}: Ich {musste} … {gehen}.'},
-  {id:'pf',n:'Perfekt',c:'#1f5fb0',day:'gestern',kern:'Richtig, aber lang. Im Alltag nimmst du das Präteritum.',bau:'immer {haben} + {zwei Infinitive}: Ich {habe} … {gehen müssen}.'},
-  {id:'f1',n:'Futur I',c:'#a8480f',day:'morgen',kern:'Was kommt. Oft reicht das Präsens.',bau:'{werden} + {zwei Infinitive}: Ich {werde} … {gehen müssen}.'},
-  {id:'k2',n:'Konjunktiv II',c:'#0b6b74',day:'heute',kern:'Nicht wirklich, sondern möglich, höflich oder ein Rat.',bau:'Präteritum mit Umlaut + {Infinitiv}: Ich {müsste} … {gehen}. Aber: {sollte} und {wollte} bleiben ohne Umlaut.'},
-  {id:'kv',n:'Konjunktiv II Vergangenheit',short:'K II Vergangenheit',c:'#a3264f',day:'gestern',kern:'In Wirklichkeit ist es anders gekommen.',bau:'{hätte} + {zwei Infinitive}: Ich {hätte} … {gehen müssen}.'}
+  {id:'pr',n:'Präsens',c:'var(--c1,#1d7a46)',day:'heute',kern:'Jetzt oder bald.',bau:'{Modalverb} + {Infinitiv} am Ende: Ich {muss} … {gehen}.'},
+  {id:'pt',n:'Präteritum',c:'var(--c3,#7a3aa6)',day:'gestern',kern:'Die normale Vergangenheit, auch im Gespräch.',bau:'ohne Umlaut + {Infinitiv}: Ich {musste} … {gehen}.'},
+  {id:'pf',n:'Perfekt',c:'var(--c2,#1f5fb0)',day:'gestern',kern:'Richtig, aber lang. Im Alltag nimmst du das Präteritum.',bau:'immer {haben} + {zwei Infinitive}: Ich {habe} … {gehen müssen}.'},
+  {id:'f1',n:'Futur I',c:'var(--c4,#a8480f)',day:'morgen',kern:'Was kommt. Oft reicht das Präsens.',bau:'{werden} + {zwei Infinitive}: Ich {werde} … {gehen müssen}.'},
+  {id:'k2',n:'Konjunktiv II',c:'var(--c5,#0b6b74)',day:'heute',kern:'Nicht wirklich, sondern möglich, höflich oder ein Rat.',bau:'Präteritum mit Umlaut + {Infinitiv}: Ich {müsste} … {gehen}. Aber: {sollte} und {wollte} bleiben ohne Umlaut.'},
+  {id:'kv',n:'Konjunktiv II Vergangenheit',short:'K II Vergangenheit',c:'var(--c6,#a3264f)',day:'gestern',kern:'In Wirklichkeit ist es anders gekommen.',bau:'{hätte} + {zwei Infinitive}: Ich {hätte} … {gehen müssen}.'}
 ];
 
 const verbs=[

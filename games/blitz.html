@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiel — Artikel-Blitz (der, die, das gegen die Zeit)</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   /* ---- menu, result, practice ---- */
   .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px;}
-  .levels button{cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;line-height:1.35;text-align:center;}
+  .levels button{cursor:pointer;border:1.5px solid var(--line);background:var(--field,#fff);border-radius:12px;padding:10px 4px;line-height:1.35;text-align:center;}
   .levels b,.levels small{display:block;} .levels small{color:var(--muted);font-size:.8rem;} .levels .rec{font-weight:700;color:var(--warm);}
-  .levels button[aria-pressed=true]{border-color:var(--accent);background:#eef4fc;box-shadow:inset 0 0 0 1.5px var(--accent);}
+  .levels button[aria-pressed=true]{border-color:var(--accent);background:var(--info,#eef4fc);box-shadow:inset 0 0 0 1.5px var(--accent);}
   .levels button[aria-pressed=true] b::before{content:'✓ ';color:var(--accent);}
   .label{font-size:.8rem;font-weight:700;color:var(--muted);}
   .how{margin:16px 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem;} .how li{margin:.35em 0;} .how span{white-space:nowrap;}
-  kbd{font:inherit;font-size:.82em;font-weight:700;border:1px solid #cfd5e6;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff;color:var(--ink);}
+  kbd{font:inherit;font-size:.82em;font-weight:700;border:1px solid var(--edge,#cfd5e6);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--field,#fff);color:var(--ink);}
   .btns{flex-wrap:wrap;} .btns button{flex:1 1 150px;min-height:46px;}
   .end{position:relative;} .record{font-weight:700;margin-top:2px;} .record.new{color:var(--warm);font-size:1.1rem;}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
@@ -22,11 +25,13 @@
   .facts b{display:block;white-space:nowrap;font-size:1.15rem;color:var(--ink);}
   .miss{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
   .miss>div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.45;} .miss .w{font-weight:700;} .miss small{display:block;color:var(--muted);font-size:.86rem;}
-  .miss .rule{color:#6b5a2a;} .miss .you{color:var(--bad);}
-  .miss button{flex:none;width:42px;height:42px;border:1.5px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;}
+  .miss .rule{color:var(--tip-ink,#6b5a2a);} .miss .you{color:var(--bad);}
+  .miss button{flex:none;width:42px;height:42px;border:1.5px solid var(--line);border-radius:50%;background:var(--field,#fff);cursor:pointer;}
   .say{min-height:40px;}
 
-  /* ---- the arcade screen covers the page while a round is running ---- */
+  /* ---- the arcade screen covers the page while a round is running ----
+     It is dark in both themes and keeps the strong colours of the light one. */
+  .stage{--der:#1f5fb0;--die:#c0392b;--das:#1d7a46;--accent:#1f5fb0;--warm:#b8521a;--bad:#c0392b;--ink:#1a1a2e;--muted:#5b6172;--line:#e6e9f2;--on:#fff;--field:var(--pause,#fff);}
   html:has(body.playing),body.playing{overflow:hidden;overscroll-behavior:none;}
   body.playing #app>*:not(#panel){visibility:hidden;}
   .stage{position:fixed;inset:0 0 auto;height:100vh;height:100dvh;z-index:9;display:flex;flex-direction:column;
@@ -55,12 +60,12 @@
   .plate small{font-size:.8rem;font-weight:600;opacity:.85;} @media (hover:none){.plate small{display:none;}}
   .lane.yes .plate{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55);}
   .lane.no .plate{background:#4a4c63;text-decoration:line-through;} .lane.no .plate::after{content:'✗';position:absolute;top:0;right:8px;text-decoration:none;}
-  .word{position:absolute;left:50%;top:0;padding:9px 16px;border-radius:12px;background:#fff;color:var(--ink);font-size:1.75rem;font-weight:800;line-height:1.25;
+  .word{position:absolute;left:50%;top:0;padding:9px 16px;border-radius:12px;background:var(--wort,#fff);color:var(--ink);font-size:1.75rem;font-weight:800;line-height:1.25;
     white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;will-change:transform;transform-origin:50% 50%;}
   .word.der{background:var(--der);color:#fff} .word.die{background:var(--die);color:#fff} .word.das{background:var(--das);color:#fff}
   .fuse{display:none;height:7px;margin-top:6px;border-radius:4px;background:#e6e9f2;overflow:hidden;} .fuse i{display:block;height:100%;background:var(--warm);transform-origin:0 50%;}
   .calm .fuse{display:block;}
-  .ribbon{position:absolute;left:8px;right:8px;bottom:92px;padding:7px 10px;border-radius:12px;background:#fff;color:var(--ink);text-align:center;font-size:1.15rem;font-weight:700;
+  .ribbon{position:absolute;left:8px;right:8px;bottom:92px;padding:7px 10px;border-radius:12px;background:var(--wort,#fff);color:var(--ink);text-align:center;font-size:1.15rem;font-weight:700;
     line-height:1.4;pointer-events:none;overflow-wrap:anywhere;z-index:2;} .ribbon:empty{display:none;}
   .ribbon .x{color:var(--bad);} .ribbon small{display:block;color:var(--muted);font-weight:600;font-size:.84rem;}
   .spark{position:absolute;left:0;top:0;pointer-events:none;font-weight:800;white-space:nowrap;} .float{font-size:1.3rem;color:#ffd166;text-shadow:0 2px 6px rgba(0,0,0,.6);}
@@ -68,16 +73,16 @@
   .flash{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 60px 8px #ff6b5a;}
   .cover{position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:10px;text-align:center;padding:16px;background:rgba(15,15,34,.8);} .cover[hidden]{display:none;}
   .cover.solid{background:#15152b;} .cover .n{font-size:4.6rem;font-weight:800;line-height:1.1;color:#ffd166;} .cover p{margin:0;color:#dfe1f2;}
-  .cover .btns{width:min(260px,80vw);flex-direction:column;margin:0;} .cover .btns button{flex:none;color:var(--ink);} .cover .btns .main{color:#fff;} .cover .say{color:var(--ink);justify-self:center;}
+  .cover .btns{width:min(260px,80vw);flex-direction:column;margin:0;} .cover .btns button{flex:none;color:var(--wort,var(--ink));} .cover .btns .main{color:#fff;} .cover .say{color:var(--wort,var(--ink));justify-self:center;}
   @media (hover:none){.cover .keys{display:none;}} @media (hover:hover){.cover .taps{display:none;}}
   @media (max-height:440px){.plate{height:52px;} .ribbon{bottom:66px;} .cover .n{font-size:3rem;} .cover .btns{flex-direction:row;width:min(480px,90vw);} .cover .btns button{flex:1 1 120px;}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=10"></script>
-<script src="data/answers.js?v=10"></script>
-<script src="data/gender.js?v=10"></script>
+<script src="engine.js?v=11"></script>
+<script src="data/answers.js?v=11"></script>
+<script src="data/gender.js?v=11"></script>
 <script>
 (()=>{
 'use strict';

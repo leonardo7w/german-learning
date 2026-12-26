@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>German Case System — Cheat Sheet</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   :root{
     --ink:#1a1a2e; --muted:#5b6172; --line:#e3e6ef; --bg:#ffffff;
@@ -15,7 +18,7 @@
   *{box-sizing:border-box}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink); background:#f5f6fa; margin:0; line-height:1.5;
+    color:var(--ink); background:var(--page,#f5f6fa); margin:0; line-height:1.5;
   }
   .sheet{max-width:900px; margin:24px auto; background:var(--bg); padding:40px 44px;
     border-radius:14px; box-shadow:0 6px 28px rgba(20,24,50,.08);}
@@ -24,7 +27,7 @@
   h2{font-size:1.05rem; margin:30px 0 10px; padding-bottom:5px; border-bottom:2px solid var(--line);}
   table{border-collapse:collapse; width:100%; margin:6px 0 4px; font-size:.93rem;}
   th,td{border:1px solid var(--line); padding:8px 10px; text-align:center;}
-  th{background:#f0f2f8; font-weight:600;}
+  th{background:var(--head,#f0f2f8); font-weight:600;}
   td.case,th.case{text-align:left; font-weight:700; white-space:nowrap;}
   .nom td.case{color:var(--nom)} .akk td.case{color:var(--akk)}
   .dat td.case{color:var(--dat)} .gen td.case{color:var(--gen)}
@@ -37,11 +40,11 @@
   .q{font-weight:700;}
   .ex{color:var(--muted); font-size:.9rem;}
   .pill{display:inline-block; padding:1px 8px; border-radius:20px; font-size:.8rem;
-    font-weight:700; color:#fff;}
+    font-weight:700; color:var(--on,#fff);}
   .pill.nom{background:var(--nom)} .pill.akk{background:var(--akk)}
   .pill.dat{background:var(--dat)} .pill.gen{background:var(--gen)}
   ul{margin:6px 0; padding-left:20px;} li{margin:3px 0;}
-  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.92rem;}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; margin:10px 0; font-size:.92rem;}
   footer{margin-top:26px; padding-top:12px; border-top:1px solid var(--line);
     color:var(--muted); font-size:.82rem;}
   a{color:var(--accent);}

@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiel — Tages-Challenge</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   .playing .lead,.playing .eyebrow,.playing footer{display:none}
   .playing h1{font-size:1.15rem;margin:0 0 8px;}
   #prompt:focus{outline:none}
   .goals{list-style:none;margin:10px 0 14px;padding:0;}
   .goals li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.4;}
-  .goals li::before{content:'○';color:var(--muted);font-weight:800;} .goals li.ok::before{content:'★';color:#b07c00;}
+  .goals li::before{content:'○';color:var(--muted);font-weight:800;} .goals li.ok::before{content:'★';color:var(--tip-ink,#b07c00);}
   .goals li.ok{font-weight:700;} .goals small{color:var(--muted);font-weight:400;}
   .hub{text-align:center;} .hub .date{font-size:1.35rem;font-weight:800;line-height:1.3;}
-  .go{display:block;width:100%;font-weight:800;font-size:1.15rem;cursor:pointer;border:0;border-radius:12px;padding:15px;background:var(--accent);color:#fff;}
+  .go{display:block;width:100%;font-weight:800;font-size:1.15rem;cursor:pointer;border:0;border-radius:12px;padding:15px;background:var(--accent);color:var(--on,#fff);}
   .tiles{display:flex;gap:8px;margin:12px 0;}
   .tiles div{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.3;}
   .tiles b{display:block;font-size:1.4rem;color:var(--ink);line-height:1.25;}
@@ -22,25 +25,25 @@
   .box h2,.sec{font-size:.86rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px;} .sec{margin:20px 0 6px;}
   .cal{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;text-align:center;}
   .cal th{font-size:.8rem;color:var(--muted);font-weight:700;}
-  .cal td{height:42px;border-radius:8px;background:#f4f5fa;font-size:.8rem;color:var(--muted);line-height:1.25;padding:0;border:2px solid transparent;}
+  .cal td{height:42px;border-radius:8px;background:var(--soft,#f4f5fa);font-size:.8rem;color:var(--muted);line-height:1.25;padding:0;border:2px solid transparent;}
   .cal td b{display:block;font-size:.8rem;letter-spacing:-1.5px;min-height:1.25em;}
-  .cal td.done{background:var(--good-bg);color:#155e34;} .cal td.joker{background:#fffaf0;} .cal td.today{border-color:var(--accent);} .cal td.later{background:none;opacity:.55;}
+  .cal td.done{background:var(--good-bg);color:var(--good-ink,#155e34);} .cal td.joker{background:var(--tip,#fffaf0);} .cal td.today{border-color:var(--accent);} .cal td.later{background:none;opacity:var(--dis,.55);}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-  .miles{display:flex;gap:6px;margin:4px 0 8px;} .miles span{flex:1;text-align:center;border:1.5px dashed #cfd5e6;border-radius:10px;padding:6px 0;font-weight:800;color:var(--muted);line-height:1.3;font-size:.9rem;}
-  .miles span.ok{border:1.5px solid #e0a72e;background:#fffaf0;color:#7a5600;}
+  .miles{display:flex;gap:6px;margin:4px 0 8px;} .miles span{flex:1;text-align:center;border:1.5px dashed var(--edge,#cfd5e6);border-radius:10px;padding:6px 0;font-weight:800;color:var(--muted);line-height:1.3;font-size:.9rem;}
+  .miles span.ok{border:1.5px solid #e0a72e;background:var(--tip,#fffaf0);color:var(--tip-ink,#7a5600);}
   .hud{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.92rem;} .hud .re{color:var(--warm);}
-  .clock{display:flex;align-items:center;gap:10px;margin:6px 0 14px;font-size:.8rem;color:var(--muted);} .clock .track{flex:1;height:6px;border-radius:4px;background:#e9ecf5;overflow:hidden;}
-  .clock i{display:block;height:100%;background:#9db4d6;}
+  .clock{display:flex;align-items:center;gap:10px;margin:6px 0 14px;font-size:.8rem;color:var(--muted);} .clock .track{flex:1;height:6px;border-radius:4px;background:var(--off,#e9ecf5);overflow:hidden;}
+  .clock i{display:block;height:100%;background:var(--dim,#9db4d6);}
   .task{text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 8px;} .task b{display:block;color:var(--ink);font-size:1rem;}
   .rev{border-color:var(--warm);box-shadow:0 0 0 2px rgba(184,82,26,.18);}
-  .note2{display:block;margin-top:6px;font-size:.9rem;} .fb .toast{display:block;margin-top:8px;font-weight:700;color:#7a5600;}
+  .note2{display:block;margin-top:6px;font-size:.9rem;} .fb .toast{display:block;margin-top:8px;font-weight:700;color:var(--tip-ink,#7a5600);}
   .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;} .tools .say,.fb .say{min-height:40px;}
   .links{display:flex;gap:16px;} .links .skip{min-height:40px;}
   .pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;} .pairs button.opt{min-height:52px;padding:8px 10px;overflow-wrap:anywhere;hyphens:auto;line-height:1.3;}
-  .pairs .opt[aria-pressed=true]{border-color:var(--accent);background:#eaf1fb;}
+  .pairs .opt[aria-pressed=true]{border-color:var(--accent);background:var(--info,#eaf1fb);}
   .bars{display:grid;grid-template-columns:minmax(0,1fr) 34% auto;gap:7px 10px;align-items:center;font-size:.92rem;}
-  .bars .track{height:9px;border-radius:5px;background:#e9ecf5;overflow:hidden;} .bars i{display:block;height:100%;background:var(--accent);}
-  .weak{background:#fffaf0;border-left:4px solid #e0a72e;border-radius:6px;padding:6px 13px;margin-top:14px;}
+  .bars .track{height:9px;border-radius:5px;background:var(--off,#e9ecf5);overflow:hidden;} .bars i{display:block;height:100%;background:var(--accent);}
+  .weak{background:var(--tip,#fffaf0);border-left:4px solid #e0a72e;border-radius:6px;padding:6px 13px;margin-top:14px;}
   .weak a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;color:var(--ink);text-decoration:none;font-weight:700;} .weak a span{color:var(--accent);white-space:nowrap;}
   .miss{padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem;overflow-wrap:anywhere;} .miss small{display:block;color:var(--warm);font-weight:700;} .miss small.ok{color:var(--good);}
   .btns.wrap{flex-wrap:wrap;} .btns.wrap button{min-width:45%;}
@@ -50,18 +53,18 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=10"></script>
-<script src="data/answers.js?v=10"></script>
-<script src="data/gender.js?v=10"></script>
-<script src="data/verbs.js?v=10"></script>
-<script src="data/verb-prepositions.js?v=10"></script>
-<script src="data/perfekt.js?v=10"></script>
-<script src="data/adjektive.js?v=10"></script>
-<script src="data/konnektoren.js?v=10"></script>
-<script src="data/redemittel.js?v=10"></script>
-<script src="data/schweiz.js?v=10"></script>
-<script src="data/endungen.js?v=10"></script>
-<script src="data/challenge.js?v=10"></script>
+<script src="engine.js?v=11"></script>
+<script src="data/answers.js?v=11"></script>
+<script src="data/gender.js?v=11"></script>
+<script src="data/verbs.js?v=11"></script>
+<script src="data/verb-prepositions.js?v=11"></script>
+<script src="data/perfekt.js?v=11"></script>
+<script src="data/adjektive.js?v=11"></script>
+<script src="data/konnektoren.js?v=11"></script>
+<script src="data/redemittel.js?v=11"></script>
+<script src="data/schweiz.js?v=11"></script>
+<script src="data/endungen.js?v=11"></script>
+<script src="data/challenge.js?v=11"></script>
 <script>
 /* Tages-Challenge: 20 mixed exercises from all card decks, weak cards first.
    Storage (deutschgame:challenge:…):

@@ -5,33 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiel — Wörtle (Wort des Tages)</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   [hidden]{display:none!important;}
   .tabs.two{grid-template-columns:1fr 1fr;} .tabs.two button{min-height:44px;} .tabs.two small{font-weight:600;opacity:.85;}
   .board{--t:clamp(38px,min(13vw,5.6vh),54px);display:grid;gap:5px;justify-content:center;outline:none;}
   .line{display:grid;grid-auto-flow:column;grid-auto-columns:var(--t);gap:5px;}
-  .t{position:relative;display:grid;place-items:center;width:var(--t);height:var(--t);border:2px solid #d4d9e6;border-radius:9px;
-    background:#fff;color:var(--ink);font-size:calc(var(--t)*.5);font-weight:800;line-height:1;}
-  .t.on{border-color:#8d98b5;}
+  .t{position:relative;display:grid;place-items:center;width:var(--t);height:var(--t);border:2px solid var(--edge,#d4d9e6);border-radius:9px;
+    background:var(--field,#fff);color:var(--ink);font-size:calc(var(--t)*.5);font-weight:800;line-height:1;}
+  .t.on{border-color:var(--edge2,#8d98b5);}
   /* Three states, each with its own colour, border and corner mark. */
-  .t.ok,.key.ok span{background:var(--accent);border-color:var(--accent);color:#fff;}
-  .t.near,.key.near span{background:#fdeee2;border:2px dashed var(--warm);color:#8a3c10;}
-  .t.out,.key.out span{background:#e3e6ee;border-color:#e3e6ee;color:#596074;}
+  .t.ok,.key.ok span{background:var(--accent);border-color:var(--accent);color:var(--on,#fff);}
+  .t.near,.key.near span{background:var(--prac2,#fdeee2);border:2px dashed var(--warm);color:var(--cta-ink,#8a3c10);}
+  .t.out,.key.out span{background:var(--out,#e3e6ee);border-color:var(--out,#e3e6ee);color:var(--muted2,#596074);}
   .t::after{position:absolute;top:2px;right:4px;font-size:max(9px,calc(var(--t)*.23));font-weight:800;line-height:1;}
   .t.ok::after{content:'✓';} .t.near::after{content:'↔';} .t.out::after{content:'×';}
   .t.flip{animation:flip .36s calc(var(--i)*.16s) backwards;} .t.flip::after{animation:mark .36s calc(var(--i)*.16s) backwards;}
-  @keyframes flip{0%{transform:none;background:#fff;color:var(--ink);border:2px solid #8d98b5}
-    49%{transform:rotateX(90deg);background:#fff;color:var(--ink);border:2px solid #8d98b5}50%{transform:rotateX(90deg)}}
+  @keyframes flip{0%{transform:none;background:var(--field,#fff);color:var(--ink);border:2px solid var(--edge2,#8d98b5)}
+    49%{transform:rotateX(90deg);background:var(--field,#fff);color:var(--ink);border:2px solid var(--edge2,#8d98b5)}50%{transform:rotateX(90deg)}}
   @keyframes mark{0%,49%{opacity:0}50%{opacity:1}}
   .line.shake{animation:shake .3s;} @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .msg{min-height:1.5em;margin:8px 6px 4px;text-align:center;font-size:.92rem;font-weight:600;line-height:1.5;}
   .tips{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;min-height:42px;margin:0 6px 6px;font-size:.88rem;color:var(--muted);}
-  .tips button{min-height:40px;cursor:pointer;border:1.5px solid #e0a72e;background:#fffaf0;border-radius:20px;padding:4px 14px;font-weight:700;color:#6b5a2a;}
-  .tips span{background:#fffaf0;color:#6b5a2a;border-radius:8px;padding:5px 9px;} .tips .skip{border:0;background:none;color:var(--muted);font-weight:400;}
+  .tips button{min-height:40px;cursor:pointer;border:1.5px solid #e0a72e;background:var(--tip,#fffaf0);border-radius:20px;padding:4px 14px;font-weight:700;color:var(--tip-ink,#6b5a2a);}
+  .tips span{background:var(--tip,#fffaf0);color:var(--tip-ink,#6b5a2a);border-radius:8px;padding:5px 9px;} .tips .skip{border:0;background:none;color:var(--muted);font-weight:400;}
   .kb>div{display:flex;}
   .key{flex:1 1 0;min-width:0;height:56px;padding:2.5px 1.5px;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
   .key.wide{flex-grow:2;}
-  .key span{display:grid;place-items:center;height:100%;border:2px solid #cfd5e6;border-radius:7px;background:#f4f6fb;font-weight:700;font-size:1.02rem;line-height:1;}
+  .key span{display:grid;place-items:center;height:100%;border:2px solid var(--edge,#cfd5e6);border-radius:7px;background:var(--soft,#f4f6fb);font-weight:700;font-size:1.02rem;line-height:1;}
   .key.wide span{font-size:.86rem;} .key:active span{filter:brightness(.92);} .key.out span{text-decoration:line-through;}
   .endbox{text-align:center;padding:4px 8px 0;} .endbox h2{font-size:1.25rem;margin:2px 0 4px;line-height:1.35;outline:none;}
   .endbox .fb{margin:10px 0;} .word{border:1.5px solid var(--line);border-radius:12px;padding:14px 12px;margin-top:10px;overflow-wrap:anywhere;}
@@ -45,7 +48,7 @@
   .dist{margin:14px 0 8px;} .dist h3{font-size:.86rem;color:var(--muted);margin:0 0 6px;}
   .dist div{display:grid;grid-template-columns:1.2em 1fr;gap:8px;align-items:center;font-size:.86rem;height:24px;font-variant-numeric:tabular-nums;}
   .dist p{margin:0;display:flex;align-items:center;gap:7px;} .dist i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--accent);}
-  .dist.today i{background:#a9bfdf;} .dist.today .now i{background:var(--accent);} .dist .now{font-weight:800;}
+  .dist.today i{background:var(--dim,#a9bfdf);} .dist.today .now i{background:var(--accent);} .dist .now{font-weight:800;}
   .rule{display:flex;gap:10px;align-items:center;margin:6px 0;} .rule .t{--t:38px;flex:none;}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
   @media (max-width:480px){
@@ -60,12 +63,12 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=10"></script>
-<script src="data/gender.js?v=10"></script>
-<script src="data/verbs.js?v=10"></script>
-<script src="data/perfekt.js?v=10"></script>
-<script src="data/adjektive.js?v=10"></script>
-<script src="data/woertle.js?v=10"></script>
+<script src="engine.js?v=11"></script>
+<script src="data/gender.js?v=11"></script>
+<script src="data/verbs.js?v=11"></script>
+<script src="data/perfekt.js?v=11"></script>
+<script src="data/adjektive.js?v=11"></script>
+<script src="data/woertle.js?v=11"></script>
 <script>
 const {esc,day,load,store}=DG, KEY='deutschgame:woertle:', TRIES=6;
 

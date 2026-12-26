@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lektion 4 — Artikelwörter: dieser, jeder, kein, mein…</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   :root{
     --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
-    --der:#1d7a46; --ein:#1f5fb0; --der-bg:#e7f5ec; --ein-bg:#e7f0fb;
+    --dw:#1d7a46; --ein:#1f5fb0; --dw-bg:#e7f5ec; --ein-bg:#e7f0fb;
     --accent:#1f5fb0; --warm:#b8521a; --good:#1d7a46; --good-bg:#e7f5ec; --bad:#c0392b; --bad-bg:#fbeaea;
   }
   *{box-sizing:border-box}
@@ -23,44 +26,44 @@
     padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
   h2{font-size:1.22rem; margin:.1em 0 .5em;}
   h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
-    color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
   h3{font-size:1.02rem; margin:1.05em 0 .3em;}
   p{margin:.55em 0;}
   .de{font-weight:600;} .en{color:var(--muted);}
-  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:#fff; vertical-align:middle;}
-  .pill.der{background:var(--der)} .pill.ein{background:var(--ein)} .pill.warm{background:var(--warm)}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
+  .pill.der{background:var(--dw)} .pill.ein{background:var(--ein)} .pill.warm{background:var(--warm)}
   .grp{border-radius:10px; padding:12px 14px; margin:8px 0; border:1px solid var(--line);}
-  .grp.der{background:var(--der-bg)} .grp.ein{background:var(--ein-bg)}
+  .grp.der{background:var(--dw-bg)} .grp.ein{background:var(--ein-bg)}
   .grp .words{font-weight:700; font-size:1.04rem; margin-top:3px;}
   table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.9rem;}
   th,td{border:1px solid var(--line); padding:6px 8px; text-align:center;}
-  th{background:#f0f2f8; font-weight:700;} td.c{text-align:left; font-weight:700; white-space:nowrap;}
-  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,#eef4ff,#eafaf0);
-    border-radius:12px; border:1px solid #cdeedd; margin:6px 0;}
-  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
-  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#fafbff;}
+  th{background:var(--head,#f0f2f8); font-weight:700;} td.c{text-align:left; font-weight:700; white-space:nowrap;}
+  .big-rule{font-size:1.04rem; text-align:center; padding:13px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info3,#eafaf0));
+    border-radius:12px; border:1px solid var(--info-line,#cdeedd); margin:6px 0;}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
   .q-prompt{font-size:1.05rem; margin-bottom:9px;}
-  .q-prompt b{background:#fff3c4; padding:0 4px; border-radius:4px;}
-  .q-prompt .blank{display:inline-block; min-width:2.2em; border-bottom:2px dashed #aab; text-align:center;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .blank{display:inline-block; min-width:2.2em; border-bottom:2px dashed var(--edge,#aab); text-align:center;}
   .q-prompt .ctx{color:var(--muted); font-size:.85em;}
   .opts{display:flex; flex-wrap:wrap; gap:7px;}
-  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:#fff;
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
     padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
   button.opt:hover{border-color:var(--accent);}
   button.opt:disabled{cursor:default;}
   button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
   button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
   .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
-  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:#155e34;} .fb.no{background:var(--bad-bg); color:#922;}
-  .score{position:sticky; top:0; z-index:5; background:rgba(238,240,247,.93); backdrop-filter:blur(6px);
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
     padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
   .score b{color:var(--ink);}
-  .ask{background:#eef4ff; border:1px solid #cfe0ff; border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
   .ask h3{margin-top:0; color:var(--accent);}
   .lessonnav{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
     margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--line); font-size:.92rem; font-weight:600;}
   .lessonnav a{color:var(--accent); text-decoration:none;} .lessonnav .hub{color:var(--muted);}
-  .lessonnav .none{color:#b8bccc;}
+  .lessonnav .none{color:var(--faint,#b8bccc);}
   .related{text-align:center; font-size:.85rem; color:var(--muted); margin:8px 0 0;}
   .related a{color:var(--accent);}
   footer{margin-top:18px; color:var(--muted); font-size:.82rem; text-align:center;}
@@ -169,10 +172,10 @@
   </div>
 
   <!-- practice -->
-  <div style="background:#fdf6f0;border:1px solid #f0dccb;border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
     <b style="font-size:1.05rem;">Jetzt vertiefen</b>
-    <p style="margin:2px 0 0;font-size:.92rem;color:#5b6172;">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
-    <a href="../games/training.html?t=artikel" style="display:block;background:#b8501a;color:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Artikelwörter →</a>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=artikel" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Artikelwörter →</a>
   </div>
   <!-- /practice -->
   <nav class="lessonnav">
@@ -193,7 +196,7 @@
   </footer>
 </div>
 
-<script src="warmup.js?v=2"></script>
+<script src="warmup.js?v=3"></script>
 <script>
 let score=0,total=0;
 const scEl=document.getElementById('sc'),totEl=document.getElementById('tot'),rankEl=document.getElementById('rank');

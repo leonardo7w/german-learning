@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>German Grammar Glossary</title>
 <link rel="stylesheet" href="schrift.css">
+<link rel="stylesheet" href="farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   :root{ --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7; --accent:#1f5fb0; }
   *{box-sizing:border-box}
@@ -23,11 +26,11 @@
   .term .name{font-weight:800; font-size:1.04rem;}
   .term .def{margin:.25em 0 .15em;}
   .term .avoid{font-size:.85rem; color:var(--muted);}
-  .term .avoid b{color:#b8521a; font-weight:700;}
+  .term .avoid b{color:var(--warm,#b8521a); font-weight:700;}
   .src{font-size:.85rem; color:var(--muted); margin-top:6px;}
   footer{margin-top:24px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
-  code{background:#eef0f7; padding:1px 5px; border-radius:4px; font-size:.9em;}
+  code{background:var(--head,#eef0f7); padding:1px 5px; border-radius:4px; font-size:.9em;}
 </style>
 </head>
 <body>

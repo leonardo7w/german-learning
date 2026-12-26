@@ -5,29 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeitmaschine — ein Satz, sechs Zeitformen</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   .choose{display:flex;gap:8px;align-items:flex-end;} .choose label{flex:1;min-width:0;font-size:.8rem;font-weight:700;color:var(--muted);}
-  .choose select{display:block;width:100%;margin-top:2px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:1rem;font-weight:700;}
-  .choose button{flex:none;width:44px;height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:800;cursor:pointer;}
+  .choose select{display:block;width:100%;margin-top:2px;padding:10px;border:1.5px solid var(--edge,var(--line));border-radius:10px;background:var(--field,#fff);color:var(--ink);font-size:1rem;font-weight:700;}
+  .choose button{flex:none;width:44px;height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);font-weight:800;cursor:pointer;}
   .choose button:hover{border-color:var(--accent);}
-  .cell{border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;margin-bottom:9px;background:#fff;overflow:hidden;}
+  .cell{border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;margin-bottom:9px;background:var(--field,#fff);overflow:hidden;}
   .cell>button{display:block;width:100%;border:0;background:none;text-align:left;padding:10px 36px 11px 12px;cursor:pointer;position:relative;}
   .cell>button::after{content:"▸";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);} .cell>button[aria-expanded=true]::after{content:"▾";}
-  .cell>button:hover{background:#fafbff;}
+  .cell>button:hover{background:var(--soft,#fafbff);}
   .name{display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline;font-size:.8rem;color:var(--muted);} .name b{color:var(--c);font-size:.84rem;letter-spacing:.02em;}
   .more{padding:2px 14px 12px;border-top:1px dashed var(--line);} .more p{margin:.5em 0;} .more .real{font-size:1.05rem;}
   .more .real::before{content:"💬 ";} .more .meta{font-size:.88rem;color:var(--muted);} .more .meta b{color:var(--ink);}
   .more .say{margin-top:4px;min-height:40px;}
   .tl{display:block;width:100%;max-width:420px;height:auto;margin:8px auto 2px;color:var(--c);}
-  .tl text{font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#5b6172;text-anchor:middle;} .tl .in{fill:var(--c);font-weight:800;}
+  .tl text{font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--muted,#5b6172);text-anchor:middle;} .tl .in{fill:var(--c);font-weight:800;}
   .tense h2{margin:0;color:var(--c);font-size:1.4rem;line-height:1.25;} .tense .kern{font-weight:700;margin:0 0 4px;}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="engine.js?v=10"></script>
-<script src="vergleich.js?v=10"></script>
-<script src="data/zeitmaschine.js?v=10"></script>
+<script src="engine.js?v=11"></script>
+<script src="vergleich.js?v=11"></script>
+<script src="data/zeitmaschine.js?v=11"></script>
 <script>
 (()=>{
 'use strict';
@@ -37,9 +40,9 @@ const css=t=>color(T[t].c), en=s=>'<span lang="en">'+esc(s)+'</span>';
 
 /* ---- timelines ----
    Axis from 8 to 312, "jetzt" at 160. Each entry: drawing, and the same in words for screen readers. */
-const dot=(x,r=8)=>'<circle cx="'+x+'" cy="36" r="'+r+'" fill="currentColor"/>', ring=x=>'<circle cx="'+x+'" cy="36" r="7" fill="#fff" stroke="#5b6172" stroke-width="2"/>';
+const dot=(x,r=8)=>'<circle cx="'+x+'" cy="36" r="'+r+'" fill="currentColor"/>', ring=x=>'<circle cx="'+x+'" cy="36" r="7" fill="var(--pic,#fff)" stroke="var(--muted,#5b6172)" stroke-width="2"/>';
 const label=(x,t,c)=>'<text x="'+x+'" y="17"'+(c?' class="in"':'')+'>'+t+'</text>';
-const guess=x=>'<circle cx="'+x+'" cy="36" r="11" fill="#fff" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><text x="'+x+'" y="40.5" class="in">?</text>';
+const guess=x=>'<circle cx="'+x+'" cy="36" r="11" fill="var(--pic,#fff)" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><text x="'+x+'" y="40.5" class="in">?</text>';
 const TL={
   now:[dot(160)+label(160,'passiert gerade',1),'Es passiert jetzt.'],
   always:[[25,55,85,115,145,175,205,235,265,295].map(x=>dot(x,5)).join('')+label(160,'immer wieder',1),'Es passiert immer wieder: früher, jetzt und später.'],
@@ -56,8 +59,8 @@ const TL={
   polite:[dot(160)+'<path d="M149 32Q115 12 86 29" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>'+ring(75)+label(75,'klingt so')+label(178,'meint jetzt',1),'Die Form klingt nach früher, gemeint ist jetzt.']
 };
 const timeline=u=>{ const [draw,alt]=TL[uses[u].tl];
-  return '<svg class="tl" viewBox="0 0 320 62" role="img" aria-label="Zeitstrahl: '+alt+'"><path d="M8 36H306" stroke="#c3cbe0" stroke-width="2.5"/><path d="M304 30l10 6-10 6z" fill="#c3cbe0"/>'+
-    '<path d="M160 26v20" stroke="#1a1a2e" stroke-width="2"/><text x="160" y="58">jetzt</text><text x="30" y="58">früher</text><text x="290" y="58">später</text>'+draw+'</svg>'; };
+  return '<svg class="tl" viewBox="0 0 320 62" role="img" aria-label="Zeitstrahl: '+alt+'"><path d="M8 36H306" stroke="var(--pic-axis,#c3cbe0)" stroke-width="2.5"/><path d="M304 30l10 6-10 6z" fill="var(--pic-axis,#c3cbe0)"/>'+
+    '<path d="M160 26v20" stroke="var(--ink,#1a1a2e)" stroke-width="2"/><text x="160" y="58">jetzt</text><text x="30" y="58">früher</text><text x="290" y="58">später</text>'+draw+'</svg>'; };
 
 // ---- exercises ----
 const forms=s=>tenses.filter(t=>t.id!=='pr'&&!(s.skip||[]).includes(t.id)).map(({id,n,c,bau})=>({id:'f:'+s.id+':'+id,t:id,c,to:'ins <b>'+n+'</b>',from:s.t.pr[1],full:s.t[id][1],

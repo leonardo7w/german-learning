@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lektion 2 — Präpositionen & ihre Fälle</title>
 <link rel="stylesheet" href="../schrift.css">
+<link rel="stylesheet" href="../farben.css">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 <style>
   :root{
     --ink:#1a1a2e; --muted:#5b6172; --line:#e6e9f2; --bg:#ffffff; --page:#eef0f7;
@@ -24,42 +27,42 @@
     padding:20px 22px; margin:16px 0; box-shadow:0 2px 14px rgba(20,24,50,.04);}
   h2{font-size:1.22rem; margin:.1em 0 .5em;}
   h2 .n{display:inline-grid; place-items:center; min-width:1.7em; height:1.7em; background:var(--accent);
-    color:#fff; border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
+    color:var(--on,#fff); border-radius:50%; font-size:.8rem; margin-right:.5em; vertical-align:middle; padding:0 .2em;}
   h3{font-size:1.02rem; margin:1.05em 0 .3em;}
   p{margin:.55em 0;}
   .de{font-weight:600;} .en{color:var(--muted);}
-  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:#fff; vertical-align:middle;}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; font-size:.8rem; font-weight:800; color:var(--on,#fff); vertical-align:middle;}
   .pill.akk{background:var(--akk)} .pill.dat{background:var(--dat)} .pill.two{background:var(--two)}
   .grp{border-radius:10px; padding:12px 14px; margin:8px 0; border:1px solid var(--line);}
   .grp.akk{background:var(--akk-bg)} .grp.dat{background:var(--dat-bg)} .grp.two{background:var(--two-bg)}
   .grp .words{font-weight:700; font-size:1.05rem; margin-top:3px;}
   table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.92rem;}
   th,td{border:1px solid var(--line); padding:7px 9px; text-align:left;}
-  th{background:#f0f2f8; font-weight:700; text-align:center;}
-  .big-rule{font-size:1.06rem; text-align:center; padding:14px; background:linear-gradient(135deg,#eef4ff,#f6eefb);
-    border-radius:12px; border:1px solid #dbe6fb; margin:6px 0;}
+  th{background:var(--head,#f0f2f8); font-weight:700; text-align:center;}
+  .big-rule{font-size:1.06rem; text-align:center; padding:14px; background:linear-gradient(135deg,var(--info,#eef4ff),var(--info2,#f6eefb));
+    border-radius:12px; border:1px solid var(--info-line,#dbe6fb); margin:6px 0;}
   .big-rule b{color:var(--two);}
-  .tip{background:#fffaf0; border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
-  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#fafbff;}
+  .tip{background:var(--tip,#fffaf0); border-left:4px solid #e0a72e; padding:10px 14px; border-radius:6px; font-size:.93rem;}
+  .q-block{margin:13px 0; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:var(--soft,#fafbff);}
   .q-prompt{font-size:1.05rem; margin-bottom:9px;}
-  .q-prompt b{background:#fff3c4; padding:0 4px; border-radius:4px;}
-  .q-prompt .blank{display:inline-block; min-width:2.2em; border-bottom:2px dashed #aab; text-align:center;}
+  .q-prompt b{background:var(--mark,#fff3c4); padding:0 4px; border-radius:4px;}
+  .q-prompt .blank{display:inline-block; min-width:2.2em; border-bottom:2px dashed var(--edge,#aab); text-align:center;}
   .q-prompt .ctx{color:var(--muted); font-size:.85em;}
   .opts{display:flex; flex-wrap:wrap; gap:7px;}
-  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:#fff;
+  button.opt{font:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--field,#fff);
     padding:7px 14px; border-radius:9px; transition:.12s; font-weight:700;}
   button.opt:hover{border-color:var(--accent);}
   button.opt:disabled{cursor:default;}
   button.opt.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
   button.opt.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
   .fb{margin-top:8px; font-size:.92rem; padding:8px 11px; border-radius:7px; display:none;}
-  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:#155e34;} .fb.no{background:var(--bad-bg); color:#922;}
-  .score{position:sticky; top:0; z-index:5; background:rgba(238,240,247,.93); backdrop-filter:blur(6px);
+  .fb.show{display:block;} .fb.ok{background:var(--good-bg); color:var(--good-ink,#155e34);} .fb.no{background:var(--bad-bg); color:var(--bad-ink,#922);}
+  .score{position:sticky; top:0; z-index:5; background:var(--veil,rgba(238,240,247,.93)); backdrop-filter:blur(6px);
     padding:8px 12px; border-radius:0 0 12px 12px; font-weight:700; color:var(--muted); text-align:center; font-size:.9rem;}
   .score b{color:var(--ink);}
-  .ask{background:#eef4ff; border:1px solid #cfe0ff; border-radius:12px; padding:16px 18px; margin-top:22px;}
+  .ask{background:var(--info,#eef4ff); border:1px solid var(--info-line,#cfe0ff); border-radius:12px; padding:16px 18px; margin-top:22px;}
   .ask h3{margin-top:0; color:var(--accent);}
-  code{background:#eef0f7; padding:1px 5px; border-radius:4px; font-size:.9em;}
+  code{background:var(--head,#eef0f7); padding:1px 5px; border-radius:4px; font-size:.9em;}
   footer{margin-top:24px; color:var(--muted); font-size:.82rem; text-align:center;}
   a{color:var(--accent);}
   /* phones: tighter tables, and scroll inside the table rather than the page */
@@ -177,18 +180,18 @@
   </div>
 
   <!-- practice -->
-  <div style="background:#fdf6f0;border:1px solid #f0dccb;border-radius:14px;padding:16px 18px;margin:26px 0 0;">
+  <div style="background:var(--prac,#fdf6f0);border:1px solid var(--prac-line,#f0dccb);border-radius:14px;padding:16px 18px;margin:26px 0 0;">
     <b style="font-size:1.05rem;">Jetzt vertiefen</b>
-    <p style="margin:2px 0 0;font-size:.92rem;color:#5b6172;">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
-    <a href="../games/training.html?t=wechsel" style="display:block;background:#b8501a;color:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Wohin oder wo? →</a>
+    <p style="margin:2px 0 0;font-size:.92rem;color:var(--muted,#5b6172);">Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
+    <a href="../games/training.html?t=wechsel" style="display:block;background:var(--cta,#b8501a);color:var(--on,#fff);border-radius:10px;padding:12px 14px;margin:8px 0;text-align:center;font-weight:700;text-decoration:none;">🎯 Wohin oder wo? →</a>
   </div>
   <!-- /practice -->
-  <nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 4px;padding-top:16px;border-top:1px solid #e6e9f2;font-size:.92rem;font-weight:600;">
-    <a href="0001-the-four-cases.html" style="color:#1f5fb0;text-decoration:none;">← Die vier Fälle</a>
-    <a href="../index.html" style="color:#5b6172;text-decoration:none;">⌂ Alle Lektionen</a>
-    <a href="0003-adjective-endings.html" style="color:#1f5fb0;text-decoration:none;">Adjektivendungen →</a>
+  <nav style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 4px;padding-top:16px;border-top:1px solid var(--line,#e6e9f2);font-size:.92rem;font-weight:600;">
+    <a href="0001-the-four-cases.html" style="color:var(--accent,#1f5fb0);text-decoration:none;">← Die vier Fälle</a>
+    <a href="../index.html" style="color:var(--muted,#5b6172);text-decoration:none;">⌂ Alle Lektionen</a>
+    <a href="0003-adjective-endings.html" style="color:var(--accent,#1f5fb0);text-decoration:none;">Adjektivendungen →</a>
   </nav>
-  <p style="text-align:center;font-size:.85rem;color:#5b6172;margin:8px 0 0;">📎
+  <p style="text-align:center;font-size:.85rem;color:var(--muted,#5b6172);margin:8px 0 0;">📎
     <a href="../reference/0002-prepositions-cheatsheet.html">Spickzettel</a> ·
     <a href="../games/verb-prepositions.html">Spiel: Verben + Präpositionen</a> ·
     <a href="../glossary.html">Glossar</a> · <a href="../mission.html">Mission</a></p>

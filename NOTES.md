@@ -40,7 +40,7 @@
   - Two small rounds, about 3 minutes. Eight formats: `detektiv` (who does what to whom), `fehler` (mistakes in a short text), `kette` (one noun through
     five steps), `ausreisser` (odd one out), `tempo` (45 seconds, or without a clock), `rueckwaerts` (find the question), `kiste` (gap story with
     a box of words), `bild` (picture: Wohin or Wo).
-  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=2"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
+  - In a lesson: `<div id="aufwaermen"></div>`, `<script src="warmup.js?v=3"></script>`, then `Aufwaermen('kette','fehler');`. Give each lesson a
     **different pair**, not the one of its neighbours; the pairs are listed in the table of the teaching sequence.
   - Unseen tasks come first (`localStorage` key `deutsch:aufwaermen`), so a second visit shows other content. "Noch eine Runde" plays a new format.
   - It has its own result and does **not** count for the points of the lesson. A weak result links to Lektion 05.
@@ -190,6 +190,14 @@ The learning records and the score log above use the **first** numbers. How they
   label, the cheat sheet number, the hub, links in `games/`, `games/data/training/index.js`, and `404.html`.
 - **Next part, not started: Teil 6, Satzbau.** a) Nebensätze & Wortstellung (weil/dass/obwohl, TeKaMoLo), b) Relativsätze (recycles the cases), c) Konnektoren
   (deshalb, trotzdem, allerdings), d) Fachwortschatz: Architektur, Meetings, Schweizer Behörden. Games that prepare it: `satzbau`, `konnektoren`, `redemittel`, `schweiz`.
+- **Still missing for B1, B2, C1** (the user asked for an overview in December 2026; levels follow the grammar overviews of common textbooks, they are not official):
+  - B1: Nebensätze and verb position (weil, dass, ob), order in the sentence and place of „nicht“, temporal clauses (als/wenn, bevor, nachdem, während, seit, bis),
+    Relativsätze, deshalb/trotzdem/denn, Komparativ & Superlativ, pronouns and object order (ich gebe es ihm), n-Deklination.
+  - B2: two-part connectors (zwar … aber, je … desto), sodass/indem/damit/obwohl, relative clauses with was, wo, wer, dessen, adjectives as nouns (der Angestellte,
+    etwas Gutes), adjectives and nouns with prepositions (stolz auf, Interesse an), uses of „es“, modal particles, word formation.
+  - C1: Nominalstil ↔ Verbalstil, subjective modal verbs as a lesson (so far only in the game), formal connectors (infolgedessen, hingegen, sofern), long extended
+    attributes, emphasis through word order, zu … als dass, idioms and register.
+  - Skills: longer reading and listening, writing (complaint, statement, report), speaking (presenting, discussing), IT and office vocabulary, Swiss German listening.
 - Points that rest on general knowledge rather than a found source: Futur II of modal verbs; "state verbs + Futur = usually an assumption"; infinitives on
   signs (Lektion 17). Prepositions: „am Computer“ next to „auf dem Computer“, „auf der Website“ (common usage, no rule found), „nach Mallorca“ but
   „auf Mallorca“ (therefore not asked in the exercises), and the modal sense of durch and ohne. The percentages in the game „Vermuten“ come from one university handout and are marked as rough there.
@@ -199,6 +207,10 @@ The learning records and the score log above use the **first** numbers. How they
 - **Text size:** the user found 16px too big on the phone and asked for a size "a bit larger than the one on WhatsApp messages" (about 11px there,
   measured from the screenshots). `schrift.css` sets it for the whole site: 13px on phones, 14.5px on larger screens, print unchanged. Every new page
   links it in the head **before** its own styles, uses only `rem` for text, and nothing below `.8rem`.
+- **Dark theme** (user's request, December 2026): it follows the phone or browser setting, there is no switch. All dark colours are in `farben.css`; the light
+  colours stay in the pages as fallbacks, e.g. `background:var(--field,#fff)`. So a new page links `farben.css` right after `schrift.css`, has the two `theme-color`
+  lines, and never uses a bare hex colour for text, backgrounds, borders or drawings (names: top of `farben.css`; the seven accents are `--c1` … `--c6`, `--accent`).
+  Emoji in drawings get the class `emo` (light outline in dark). `404.html` has its own small copy. Printing always stays light. Checked in desktop Chromium only.
 - Every lesson has **prev/next navigation** + "All lessons" (hub) link at the bottom, and a top Hub link.
 - File mentions are **real hyperlinks**, including to the **.md files** (Glossary.md, Mission.md) and
   the HTML cheat sheets — no more plain-text/`<code>` references.

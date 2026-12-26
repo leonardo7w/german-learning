@@ -26,6 +26,7 @@ thing at a time — and track your progress across sessions.
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
 | `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus nine spaced-repetition card decks |
 | `schrift.css` | The text size of all pages, in one place |
+| `farben.css` | The dark theme of all pages; it follows the system setting |
 | `learning-records/` | Decision-grade records of what you've learned |
 | `.claude/skills/teach/` | The installed teaching skill |
 
