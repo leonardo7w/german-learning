@@ -61,7 +61,12 @@ DECK({
       ['dazwischenkommen','dazwischenkommen','to come up (unexpectedly)','ist dazwischengekommen · Prät. kam dazwischen','Mir ist leider etwas dazwischengekommen.'],
       ['aufwachsen','aufwachsen','to grow up','ist aufgewachsen · Prät. wuchs auf','Ich bin in Porto aufgewachsen.'],
       ['umkehren','umkehren','to turn back','ist umgekehrt','Es wurde so dunkel, dass wir umkehrten.'],
-      ['mitkommen','mitkommen','to keep up, come along','ist mitgekommen','Du sprichst zu schnell, ich komme nicht mit.']
+      ['mitkommen','mitkommen','to keep up, come along','ist mitgekommen','Du sprichst zu schnell, ich komme nicht mit.'],
+      ['abfahren','abfahren','to depart, leave (by vehicle)','ist abgefahren · Prät. fuhr ab','Der Bus fährt in zwei Minuten ab.'],
+      ['vorbeikommen','vorbeikommen','to drop by','ist vorbeigekommen · Prät. kam vorbei','Kannst du nach der Arbeit kurz vorbeikommen?'],
+      ['eintreffen','eintreffen','to arrive (formal)','ist eingetroffen · Prät. traf ein','Der Brief muss bis zum 30. November eintreffen.'],
+      ['untergehen','untergehen','to sink, get lost (in the crowd)','ist untergegangen · Prät. ging unter','Vermutlich ist meine Mail untergegangen.'],
+      ['umknicken','umknicken','to twist one’s ankle','ist umgeknickt','Beim Wandern bin ich mit dem Fuß umgeknickt.']
     ]),
     ...V('Dativ-Verben',[
       ['helfen','helfen','to help','hat geholfen · +Dat'],
@@ -83,7 +88,11 @@ DECK({
       ['schaden','schaden','to harm, damage','hat geschadet · +Dat','Zu viel Stress schadet der Gesundheit.'],
       ['nützen','nützen','to be of use','hat genützt · +Dat','Das nützt mir im Moment nichts.'],
       ['gelingen','gelingen','to succeed, work out','ist gelungen · Prät. gelang · +Dat','Die Umstellung ist uns gut gelungen.'],
-      ['wehtun','wehtun','to hurt','hat wehgetan · Prät. tat weh · +Dat','Mir tut der Rücken weh.']
+      ['wehtun','wehtun','to hurt','hat wehgetan · Prät. tat weh · +Dat','Mir tut der Rücken weh.'],
+      ['leichtfallen','leichtfallen','to be easy (for someone)','ist leichtgefallen · Prät. fiel leicht · +Dat','Das Lesen fällt ihr leicht, das Sprechen noch nicht.'],
+      ['guttun','guttun','to do (someone) good','hat gutgetan · Prät. tat gut · +Dat','Der Spaziergang hat mir gutgetan.'],
+      ['gönnen','gönnen','to be happy for, not begrudge','hat gegönnt · jemandem etwas gönnen','Ich gönne dir die freien Tage.'],
+      ['entgegenkommen','entgegenkommen','to meet (someone) halfway, accommodate','ist entgegengekommen · Prät. kam entgegen · +Dat','Wir kommen Ihnen beim Preis gern entgegen.']
     ]),
     ...V('Kommunikation',[
       ['sprechen','sprechen','to speak','hat gesprochen'],
@@ -106,7 +115,16 @@ DECK({
       ['hinterlassen','hinterlassen','to leave (a message)','hat hinterlassen · Prät. hinterließ','Er hat eine Nachricht auf der Combox hinterlassen.'],
       ['auflegen','auflegen','to hang up (the phone)','hat aufgelegt','Legen Sie bitte nicht auf, ich verbinde Sie.'],
       ['buchstabieren','buchstabieren','to spell','hat buchstabiert (kein ge-!)','Können Sie Ihren Namen bitte buchstabieren?'],
-      ['lügen','lügen','to lie, tell a lie','hat gelogen · Prät. log','Ich glaube, er lügt.']
+      ['lügen','lügen','to lie, tell a lie','hat gelogen · Prät. log','Ich glaube, er lügt.'],
+      ['ankündigen','ankündigen','to announce (in advance)','hat angekündigt','Die Verwaltung hat eine Reparatur angekündigt.'],
+      ['einräumen','einräumen','to concede, admit','hat eingeräumt','Er räumt ein, dass er einen Fehler gemacht hat.'],
+      ['bestreiten','bestreiten','to deny, dispute','hat bestritten · Prät. bestritt','Sie bestreitet, dass sie zu schnell gefahren ist.'],
+      ['anregen','anregen','to suggest, stimulate','hat angeregt','Mira regt an, die Sitzung zu kürzen.'],
+      ['nachhaken','nachhaken','to follow up, probe further','hat nachgehakt','Nach zwei Wochen hake ich freundlich nach.'],
+      ['missverstehen','missverstehen','to misunderstand','hat missverstanden · Prät. missverstand','Entschuldige, da habe ich dich missverstanden.'],
+      ['zusagen','zusagen','to accept (an invitation)','hat zugesagt · Gegenteil: absagen','Wir haben für Samstag schon zugesagt.'],
+      ['diktieren','diktieren','to dictate','hat diktiert (kein ge-!)','Sie diktiert ihrem Handy eine Nachricht.'],
+      ['kapieren','kapieren','to get, understand (colloquial)','hat kapiert (kein ge-!)','Das habe ich nicht kapiert.']
     ]),
     ...V('Meinung & Diskussion',[
       ['meinen','meinen','to mean, be of the opinion','hat gemeint','Was meinst du dazu?'],
@@ -225,7 +243,21 @@ DECK({
       ['reklamieren','reklamieren','to make a complaint (about goods)','hat reklamiert (kein ge-!)','Wenn etwas kaputt ankommt, sollte man sofort reklamieren.'],
       ['anprobieren','anprobieren','to try on','hat anprobiert (kein ge-!)','Kann ich die Hose anprobieren?'],
       ['entsorgen','entsorgen','to dispose of','hat entsorgt','Wo kann ich alte Batterien entsorgen?'],
-      ['trennen','trennen','to separate, split','hat getrennt','In der Schweiz trennt man den Abfall sehr genau.']
+      ['trennen','trennen','to separate, split','hat getrennt','In der Schweiz trennt man den Abfall sehr genau.'],
+      ['wechseln','wechseln','to switch (one for another), change','hat gewechselt','Ich möchte den Anbieter wechseln.'],
+      ['vertauschen','vertauschen','to mix up, swap by mistake','hat vertauscht','Wir haben unsere Laptops vertauscht.'],
+      ['sich-aussperren','sich aussperren','to lock oneself out','hat sich ausgesperrt','Ich habe mich am Samstag ausgesperrt.'],
+      ['liegen-lassen','liegen lassen','to leave behind, forget (an object)','hat liegen lassen','Ich habe meinen Schirm im Zug liegen lassen.'],
+      ['stehen-bleiben','stehen bleiben','to stop (moving)','ist stehen geblieben · Prät. blieb stehen','Meine Uhr ist heute Nacht stehen geblieben.'],
+      ['übrig-bleiben','übrig bleiben','to be left over','ist übrig geblieben · Prät. blieb übrig','Vom Kuchen ist nichts übrig geblieben.'],
+      ['schiefgehen','schiefgehen','to go wrong','ist schiefgegangen · Prät. ging schief','Am Samstag ist zum Glück nichts schiefgegangen.'],
+      ['losgehen','losgehen','to start, set off','ist losgegangen · Prät. ging los','Um acht geht das Konzert los.'],
+      ['weitermachen','weitermachen','to carry on, continue','hat weitergemacht','Morgen machen wir an dieser Stelle weiter.'],
+      ['scheinen','scheinen','to seem; to shine','hat geschienen · Prät. schien','Er scheint recht zu haben.'],
+      ['gießen','gießen','to water (plants), pour','hat gegossen · Prät. goss','Kannst du in den Ferien meine Pflanzen gießen?'],
+      ['anbraten','anbraten','to sear, fry briefly','hat angebraten · Prät. briet an','Zuerst die Zwiebeln kurz anbraten.'],
+      ['aufheben','aufheben','to pick up; keep; revoke','hat aufgehoben · Prät. hob auf','Heb die Quittung gut auf!'],
+      ['sich-gedulden','sich gedulden','to be patient, wait','hat sich geduldet','Bitte gedulden Sie sich noch einen Moment.']
     ]),
     ...V('Haushalt & Alltag',[
       ['aufräumen','aufräumen','to tidy up','hat aufgeräumt','Am Samstag räume ich die Wohnung auf.'],
@@ -276,14 +308,20 @@ DECK({
       ['sich-beruhigen','sich beruhigen','to calm down','hat sich beruhigt','Beruhige dich, es ist nichts passiert.'],
       ['sich-aufregen','sich aufregen','to get upset, get worked up','hat sich aufgeregt · über + Akk','Reg dich nicht über jede Kleinigkeit auf!'],
       ['betreuen','betreuen','to look after, support (people, clients)','hat betreut','Zwei Frauen betreuen die Kinder am Nachmittag.'],
-      ['erziehen','erziehen','to bring up, raise (children)','hat erzogen · Prät. erzog','Sie erziehen ihre Kinder zweisprachig.']
+      ['erziehen','erziehen','to bring up, raise (children)','hat erzogen · Prät. erzog','Sie erziehen ihre Kinder zweisprachig.'],
+      ['auslachen','auslachen','to laugh at, make fun of','hat ausgelacht','Die anderen haben ihn ausgelacht.'],
+      ['beunruhigen','beunruhigen','to worry (someone)','hat beunruhigt','Es beunruhigt mich, dass er sich nicht meldet.'],
+      ['reizen','reizen','to appeal to, tempt; to irritate','hat gereizt','Was reizt Sie an dieser Stelle?'],
+      ['sich-verteidigen','sich verteidigen','to defend oneself','hat sich verteidigt','Hör zuerst zu, statt dich zu verteidigen.'],
+      ['sich-versöhnen','sich versöhnen','to make up, be reconciled','hat sich versöhnt','Nach dem Streit haben sie sich schnell wieder versöhnt.']
     ]),
     ...V('Gesundheit',[
       ['impfen','impfen','to vaccinate','hat geimpft','Die Kinder werden gegen Masern geimpft.'],
       ['behandeln','behandeln','to treat','hat behandelt','Die Entzündung wird mit Antibiotika behandelt.'],
       ['verschreiben','verschreiben','to prescribe','hat verschrieben · Prät. verschrieb','Der Arzt hat mir Tropfen verschrieben.'],
       ['sich-erkälten','sich erkälten','to catch a cold','hat sich erkältet','Zieh eine Jacke an, sonst erkältest du dich.'],
-      ['sich-verletzen','sich verletzen','to injure oneself','hat sich verletzt','Beim Fußball hat er sich am Knie verletzt.']
+      ['sich-verletzen','sich verletzen','to injure oneself','hat sich verletzt','Beim Fußball hat er sich am Knie verletzt.'],
+      ['pflegen','pflegen','to care for, nurse; to usually do','hat gepflegt','Sie pflegt ihre kranke Mutter.']
     ]),
     ...V('Veränderung',[
       ['zunehmen','zunehmen','to increase, gain weight','hat zugenommen · Prät. nahm zu','Der Verkehr nimmt zu.'],
@@ -294,7 +332,13 @@ DECK({
       ['verhindern','verhindern','to prevent','hat verhindert','Tests verhindern viele Fehler.'],
       ['fördern','fördern','to promote, foster','hat gefördert','Die Firma fördert Weiterbildungen.'],
       ['beeinflussen','beeinflussen','to influence','hat beeinflusst','Das Wetter beeinflusst meine Laune.'],
-      ['schrumpfen','schrumpfen','to shrink','ist geschrumpft','Das Dorf schrumpft seit Jahren.']
+      ['schrumpfen','schrumpfen','to shrink','ist geschrumpft','Das Dorf schrumpft seit Jahren.'],
+      ['erhöhen','erhöhen','to raise (something)','hat erhöht · von allein: sich erhöhen, steigen','Die Krankenkasse hat die Prämie erhöht.'],
+      ['steigern','steigern','to increase, improve (something)','hat gesteigert · von allein: steigen','Das Team hat den Umsatz deutlich gesteigert.'],
+      ['verringern','verringern','to reduce, cut (something)','hat verringert','Wir wollen die Wartezeit verringern.'],
+      ['vergrößern','vergrößern','to enlarge, expand','hat vergrößert','Die Firma vergrößert ihr Büro.'],
+      ['sich-verdoppeln','sich verdoppeln','to double','hat sich verdoppelt','Die Zahl der Anfragen hat sich verdoppelt.'],
+      ['sich-halbieren','sich halbieren','to halve, fall by half','hat sich halbiert','Die Zahl der Fehler hat sich halbiert.']
     ]),
     ...V('Arbeit & IT',[
       ['arbeiten','arbeiten','to work','hat gearbeitet'],
@@ -377,7 +421,14 @@ DECK({
       ['zusammenarbeiten','zusammenarbeiten','to work together, collaborate','hat zusammengearbeitet · mit + Dat','Wir arbeiten eng mit dem Kunden zusammen.'],
       ['auffordern','auffordern','to call on, request (someone to do sth.)','hat aufgefordert · zu + Dat','Die Polizei forderte uns auf, stehen zu bleiben.'],
       ['anfordern','anfordern','to request, ask for (documents)','hat angefordert','Ich habe die Unterlagen schon angefordert.'],
-      ['nachholen','nachholen','to catch up on, do later','hat nachgeholt','Wir holen das Mittagessen nächste Woche nach.']
+      ['nachholen','nachholen','to catch up on, do later','hat nachgeholt','Wir holen das Mittagessen nächste Woche nach.'],
+      ['vertagen','vertagen','to adjourn, postpone (a decision)','hat vertagt','Die Entscheidung wurde auf Montag vertagt.'],
+      ['vorverlegen','vorverlegen','to bring forward (an appointment)','hat vorverlegt','Können wir den Termin auf Montag vorverlegen?'],
+      ['vorliegen','vorliegen','to be available (documents)','hat vorgelegen · Prät. lag vor','Es liegen zwei Angebote vor.'],
+      ['befördern','befördern','to promote (someone); to transport','hat befördert','Meine Kollegin ist im Mai befördert worden.'],
+      ['verwerfen','verwerfen','to discard (an idea), dismiss','hat verworfen · Prät. verwarf','Variante B haben wir verworfen, weil sie zu teuer ist.'],
+      ['einholen','einholen','to obtain (advice, consent); to catch up with','hat eingeholt','Vor dem Umbau müssen Sie eine Bewilligung einholen.'],
+      ['sich-enthalten','sich enthalten','to abstain','hat sich enthalten · Prät. enthielt sich','Zwei waren dafür, einer hat sich enthalten.']
     ]),
     ...V('IT & Technik',[
       ['bereitstellen','bereitstellen','to provide, deploy','hat bereitgestellt','Wir stellen die neue Version heute bereit.'],
@@ -408,7 +459,13 @@ DECK({
       ['abschalten','abschalten','to switch off, shut down','hat abgeschaltet','Der alte Server wird am Freitag abgeschaltet.'],
       ['austauschen','austauschen','to replace, exchange','hat ausgetauscht','Die alten Laptops müssen ausgetauscht werden.'],
       ['abhaengen','abhängen','to depend','hat abgehangen · von + Dat','Das hängt vom Wetter ab.'],
-      ['aufloesen','auflösen','to resolve, dissolve, remove','hat aufgelöst','Wir müssen diese Abhängigkeit auflösen.']
+      ['aufloesen','auflösen','to resolve, dissolve, remove','hat aufgelöst','Wir müssen diese Abhängigkeit auflösen.'],
+      ['umstellen','umstellen','to switch over, migrate','hat umgestellt · auf + Akk','Wir stellen bis September auf Version 4 um.'],
+      ['umbenennen','umbenennen','to rename','hat umbenannt · Prät. benannte um','Zum Schluss musst du die Datei umbenennen.'],
+      ['reproduzieren','reproduzieren','to reproduce (an error)','hat reproduziert (kein ge-!)','Der Fehler lässt sich nicht reproduzieren.'],
+      ['fehlschlagen','fehlschlagen','to fail, be unsuccessful','ist fehlgeschlagen · Prät. schlug fehl','Das Backup vom Sonntag ist fehlgeschlagen.'],
+      ['erscheinen','erscheinen','to appear, come out','ist erschienen · Prät. erschien','Nach drei Sekunden erscheint eine Fehlermeldung.'],
+      ['verknüpfen','verknüpfen','to link, tie together','hat verknüpft','Das Tool verknüpft Tickets mit Commits.']
     ]),
     ...V('Behörden & Geld',[
       ['beantragen','beantragen','to apply for (officially)','hat beantragt','Ich möchte eine Bewilligung beantragen.'],
@@ -426,7 +483,11 @@ DECK({
       ['sparen','sparen','to save (money, time)','hat gespart','So sparen wir viel Zeit.'],
       ['mieten','mieten','to rent (as a tenant)','hat gemietet','Wir haben ein Auto gemietet.'],
       ['vermieten','vermieten','to rent out, let','hat vermietet','Sie vermietet ein Zimmer.'],
-      ['erstatten','erstatten','to refund','hat erstattet','Der Shop hat mir den Kaufpreis erstattet.']
+      ['erstatten','erstatten','to refund','hat erstattet','Der Shop hat mir den Kaufpreis erstattet.'],
+      ['zustellen','zustellen','to deliver (post)','hat zugestellt','Die Post hat das Paket schon zugestellt.'],
+      ['sich-ausweisen','sich ausweisen','to show one’s ID','hat sich ausgewiesen · Prät. wies sich aus','Am Postschalter musste ich mich ausweisen.'],
+      ['auslaufen','auslaufen','to run out, end (a contract)','ist ausgelaufen · Prät. lief aus','Der Vertrag läuft im April aus.'],
+      ['bedürfen','bedürfen','to require (formal)','hat bedurft · Prät. bedurfte · + Genitiv','Die Kündigung bedarf der Schriftform.']
     ])
   ]
 });

@@ -7,11 +7,11 @@ TRAINING('partizipgruppe',{levels:[[
   [5,'w','Welcher Satz ist richtig gebaut?',['So gesehen hast du recht.','So gesehen du hast recht.','So gesehen du recht hast.'],'Die Gruppe steht auf Platz 1, danach kommt sofort das Verb.'],
   [6,'w','„Aus dem Urlaub zurückgekehrt, fand Herr Bär 40 Briefe im Briefkasten.“ ¦ Wer war im Urlaub?',['Herr Bär','der Briefträger','die Briefe'],'Die Gruppe gehört zum Subjekt des Hauptsatzes: Herr Bär.'],
   [7,'s','Kurz oder lang?',{'Partizipgruppe':['streng genommen','zu Hause angekommen','vom Regen überrascht'],'Nebensatz':['wenn man es streng nimmt','als ich zu Hause ankam','weil der Regen uns überraschte']},'Ein Nebensatz hat ein Wort wie „wenn“, eine Person und ein konjugiertes Verb. Die kurze Gruppe hat das alles nicht.'],
-  [8,'w','Sie hat ihm lange von ihrer Woche erzählt. Er versteht nichts. ¦ „___: Ich brauche Ferien!“',['Kurz gesagt','Grob geschätzt','Wie versprochen'],'Alles in einem Satz → kurz gesagt.']
+  [8,'w','Du erzählst lange von deiner Woche. Dein Bruder fragt: „Und was heißt das jetzt?“ ¦ „___: Ich brauche Ferien!“',['Kurz gesagt','Grob geschätzt','Wie versprochen'],'Alles in einem Satz → kurz gesagt.']
 ],[
   [101,'l','vergleichen ¦ ___ mit gestern ist es heute richtig warm.','Verglichen','vergleichen, verglich, hat verglichen.'],
   [102,'l','versprechen ¦ Wie ___ bringe ich morgen einen Kuchen mit.','versprochen','versprechen, versprach, hat versprochen: ohne ge-.'],
-  [103,'l','der Regen ¦ Abgesehen ___ Regen am ersten Tag war das Wetter schön.','vom','abgesehen von + Dativ: von dem Regen → vom Regen.'],
+  [103,'l','der Regen ¦ Abgesehen ___ Regen am ersten Tag war das Wetter schön.','vom|von dem','abgesehen von + Dativ: von dem Regen → vom Regen.'],
   [104,'l','Mach es kürzer. ¦ Wenn man es so sieht, war es ein guter Tag. → So ___ war es ein guter Tag.','gesehen','sehen, sah, hat gesehen.'],
   [105,'b','Deine echte Meinung','Ehrlich gesagt / habe / ich / den Film / nicht verstanden.','Nach der Wendung kommt sofort das Verb.'],
   [106,'b','Ein Vergleich','Verglichen / mit dem Auto / ist / der Zug / viel bequemer.','verglichen mit + Dativ, dann das Verb.'],
@@ -20,7 +20,7 @@ TRAINING('partizipgruppe',{levels:[[
 ],[
   [201,'t','Ein Umzug im Büro','Wie {besprochen/besprechen/bespricht|Partizip II von „besprechen“} ziehen wir am Montag in den dritten Stock. {Verglichen/Abgesehen/Genommen|Zwei Büros nebeneinander → verglichen mit} mit dem alten Büro ist das neue sehr hell. {Abgesehen/Verglichen/Geschätzt|Nur diese Sache stört → abgesehen von} von der kleinen Küche gefällt es allen. Und ehrlich {gesagt/gesehen/genommen|Fest: ehrlich gesagt} kochen wir im Büro sowieso nie.'],
   [202,'w','„Von der Polizei gestoppt, zeigte der Fahrer seinen Ausweis.“ ¦ Was ist passiert?',['Die Polizei hat den Fahrer gestoppt.','Der Fahrer hat die Polizei gestoppt.','Der Fahrer hat seinen Ausweis verloren.'],'Partizip II = Passiv: Der Fahrer wurde gestoppt, und zwar von der Polizei.'],
-  [203,'w','Welchen Satz kann man so nicht sagen?',['Am Bahnhof angekommen, fuhr mein Zug gerade ab.','Am Bahnhof angekommen, kaufte ich eine Zeitung.','Am Bahnhof angekommen, suchte ich mein Gleis.'],'Hier wäre der Zug am Bahnhof angekommen, gemeint bin aber ich. Richtig: Als ich am Bahnhof ankam, fuhr mein Zug gerade ab.'],
+  [203,'w','Welchen Satz solltest du anders schreiben?',['Am Bahnhof angekommen, fuhr mein Zug gerade ab.','Am Bahnhof angekommen, kaufte ich eine Zeitung.','Am Bahnhof angekommen, suchte ich mein Gleis.'],'Hier wäre der Zug am Bahnhof angekommen, gemeint bin aber ich. Besser: Als ich am Bahnhof ankam, fuhr mein Zug gerade ab.'],
   [204,'f','Drei Fehler in einer E-Mail','Liebe Frau Senn, [wie bespricht>wie besprochen>Partizip II: besprochen.] schicke ich Ihnen den Plan. Verglichen mit dem ersten Plan [es gibt>gibt es>Nach der Gruppe kommt sofort das Verb.] nur zwei Änderungen. Abgesehen [mit dem Titel>vom Titel>abgesehen von + Dativ.] ist der Text gleich geblieben.'],
   [205,'w','„Streng genommen darf man hier nicht parken.“ ¦ Was meint die Person?',['Es ist verboten, aber viele tun es.','Hier parken nur strenge Leute.','Seit heute ist das Parken erlaubt.'],'streng genommen = genau genommen, nach der Regel. Oft heißt es: In Wirklichkeit macht man es anders.'],
   [206,'l','Kürze den Satz. ¦ Nachdem sie in Genf gelandet war, schaltete sie ihr Handy ein. → In Genf ___, schaltete sie ihr Handy ein.','gelandet','„Nachdem sie“ und „war“ fallen weg, das Partizip bleibt.'],

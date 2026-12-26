@@ -22,10 +22,11 @@ thing at a time — and track your progress across sessions.
 | `MISSION.md` | Why you're learning German + what success looks like |
 | `RESOURCES.md` | Curated, high-trust learning sources |
 | `GLOSSARY.md` | Canonical German terms you've mastered |
-| `lessons/` | 58 HTML lessons in ten parts, from the cases to C1 style, reading, listening, writing and speaking (`0001-…html`) |
+| `lessons/` | 111 HTML lessons in 14 parts, from the cases to C1 style, with pronunciation, speaking, reading and writing (`0001-…html`) |
 | `reference/` | Cheat-sheets to revisit (grammar tables, etc.) |
 | `games/` | Practice for every lesson in three levels (`training.html`), and games: a daily challenge, a daily word, branching stories, speaking against the clock, listening, word order, irregular verbs, side-by-side comparisons of all six tenses and of the modal verbs, plus ten spaced-repetition card decks |
-| `assets/` | What the pages share: `lektion.css` and `lektion.js` (look and question types of the lessons), `warmup.js`, `schrift.css` (text size), `farben.css` (dark theme, follows the system), and `fortschritt.js`, `stand.js`, `merken.js` (remember answers, mistakes and lesson ratings in the browser; save and load them as a file) |
+| `assets/` | What the pages share: `lektion.css` and `lektion.js` (look and question types of the lessons), `sprechen.js` and `gespraech.js` (speaking tasks and conversations), `blatt.css` (cheat sheets), `warmup.js`, `schrift.css` (text size), `farben.css` (dark theme, follows the system), and `fortschritt.js`, `stand.js`, `merken.js` (remember answers, mistakes and lesson ratings in the browser; save and load them as a file) |
+| `tools/kurs.js` | Keeps the course in order: file numbers, links and the hub follow `games/data/training/index.js` |
 | `tools/progress-report.js` | Turns that file into a report for the teacher: `node tools/progress-report.js <file>` |
 | `tools/test/` | Checks for the whole site: `node tools/test/run.js`; they also run on every push |
 | `docs/` | How lessons, games and learner data work, a checklist for reviewers, topics still missing |

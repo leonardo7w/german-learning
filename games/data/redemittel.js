@@ -9,7 +9,7 @@ DECK({
     '„to make a decision“ = eine Entscheidung <b>treffen</b>, nicht „machen“. Lern sie als ganzen Ausdruck.',
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="schweiz.html">Schweiz-Wortschatz →</a></nav>'+
-    '<footer>Die Gruppe „Nomen-Verb-Verbindungen“ gehört zu <a href="../lessons/0049-nomen-verb-verbindungen.html">Lektion „Nomen-Verb-Verbindungen“</a>. Tipp: Such dir vor dem nächsten Meeting zwei Sätze aus — und benutz sie wirklich.</footer>',
+    '<footer>Die Gruppe „Nomen-Verb-Verbindungen“ gehört zu <a href="../lessons/0049-nomen-verb-verbindungen.html">Lektion „Nomen-Verb-Verbindungen“</a>, „Telefon &amp; Small Talk“ zu <a href="../lessons/0089-telefonieren.html">„Telefonieren“</a> und <a href="../lessons/0088-small-talk.html">„Small Talk“</a>, „Formelle Briefe“ zu <a href="../lessons/0106-formelle-mails.html">„Formelle Mails“</a>. Tipp: Such dir vor dem nächsten Meeting zwei Sätze aus — und benutz sie wirklich.</footer>',
   items:[
     ...R('Nomen-Verb-Verbindungen',[
       ['entscheidung','Wir müssen heute eine Entscheidung ___.','treffen',['nehmen','machen','geben'],'We have to make a decision today.'],
@@ -41,7 +41,20 @@ DECK({
       ['in-gang','Wie bringen wir das Projekt wieder in ___?','Gang',['Weg','Lauf','Schritt'],'How do we get the project going again?'],
       ['beitrag-leisten','Jeder kann dazu einen Beitrag ___.','leisten',['nehmen','stellen','tun'],'Everyone can make a contribution to this.'],
       ['gefallen-tun','Könntest du mir einen ___ tun?','Gefallen',['Hilfe','Dank','Gefühl'],'Could you do me a favour?'],
-      ['eindruck','Ich habe den ___, dass hier etwas nicht stimmt.','Eindruck',['Ausdruck','Einblick','Abdruck'],'I have the impression that something is wrong here.']
+      ['eindruck','Ich habe den ___, dass hier etwas nicht stimmt.','Eindruck',['Ausdruck','Einblick','Abdruck'],'I have the impression that something is wrong here.'],
+      ['in-verzug','Wir sind mit den Tests in ___ geraten.','Verzug',['Abstand','Umzug','Pause'],'We have fallen behind with the tests.'],
+      ['unter-druck','Der Kunde setzt das Team unter ___.','Druck',['Gewicht','Kraft','Stoß'],'The customer is putting the team under pressure.'],
+      ['in-angriff','Am Montag nehmen wir das Dach in ___.','Angriff',['Anfang','Beginn','Versuch'],'We’ll start on the roof on Monday.'],
+      ['in-verbindung','Bitte setzen Sie sich mit der Verwaltung in ___.','Verbindung',['Beziehung','Leitung','Gespräch'],'Please get in touch with the management.'],
+      ['ablehnung','Der Plan stößt bei den Nachbarn auf ___.','Ablehnung',['Abstimmung','Abschied','Abnahme'],'The plan is meeting with rejection from the neighbours.'],
+      ['zur-diskussion','Ich möchte noch eine andere Lösung zur ___ stellen.','Diskussion',['Meinung','Sprache','Antwort'],'I’d like to put another solution up for discussion.'],
+      ['vergessenheit','Dieses alte Lied ist in ___ geraten.','Vergessenheit',['Vergangenheit','Erinnerung','Verspätung'],'This old song has fallen into oblivion.'],
+      ['frist-verlaengern','Können Sie die Frist bis Ende Juni ___?','verlängern',['verbreitern','vergrößern','erhöhen'],'Can you extend the deadline until the end of June?'],
+      ['vorwurf','Ich will dir keinen ___ machen, aber das Fenster war offen.','Vorwurf',['Vorwand','Vorteil','Entwurf'],'I don’t want to reproach you, but the window was open.'],
+      ['stelle-antreten','Im März trete ich meine neue Stelle ___.','an',['ein','auf','zu'],'I’m starting my new job in March.'],
+      ['zu-wort','Lea hat noch nichts gesagt. Alle sollen heute zu ___ kommen.','Wort',['Satz','Rede','Gespräch'],'Lea hasn’t said anything yet. Everyone should get a chance to speak today.'],
+      ['schlange','Vor dem Museum mussten wir eine Stunde ___ stehen.','Schlange',['Reihe','Linie','Kette'],'We had to queue for an hour outside the museum.'],
+      ['in-der-lage','Leider sind wir nicht in der ___, den Termin zu verschieben.','Lage',['Zeit','Stelle','Stellung'],'Unfortunately we are not able to move the appointment.']
     ]),
     ...R('Im Meeting',[
       ['zurueckstellen','Können wir diesen Punkt kurz ___?','zurückstellen',['zurückrufen','aufstehen','abstellen'],'Can we park this point for a moment?'],
@@ -66,7 +79,13 @@ DECK({
       ['anknuepfen','Ich möchte an das ___, was Lea gesagt hat.','anknüpfen',['anfangen','ankommen','anrufen'],'I’d like to build on what Lea said.'],
       ['auf-den-grund','Der Fehler kommt immer wieder. Wir müssen der Sache auf den ___ gehen.','Grund',['Boden','Punkt','Weg'],'The bug keeps coming back. We have to get to the bottom of it.'],
       ['zeit-davon','Beeilen wir uns, uns läuft die Zeit ___.','davon',['heraus','hinunter','vorbei'],'Let’s hurry, we are running out of time.'],
-      ['damit-leben','Die Lösung ist nicht perfekt, aber damit kann ich gut ___.','leben',['wohnen','gehen','stehen'],'The solution isn’t perfect, but I can live with it.']
+      ['damit-leben','Die Lösung ist nicht perfekt, aber damit kann ich gut ___.','leben',['wohnen','gehen','stehen'],'The solution isn’t perfect, but I can live with it.'],
+      ['dran','Lass Elif ausreden, danach bist du ___.','dran',['drin','drauf','drüber'],'Let Elif finish, then it’s your turn.'],
+      ['stumm','Wir hören dich nicht, du bist noch ___.','stumm',['taub','blind','dumpf'],'We can’t hear you, you’re still on mute.'],
+      ['im-grossen-und-ganzen','Im Großen und ___ bin ich mit dem Ergebnis zufrieden.','Ganzen',['Kleinen','Guten','Vollen'],'On the whole I’m happy with the result.'],
+      ['an-deiner-stelle','Ich an deiner ___ würde zuerst mit Mirjam reden.','Stelle',['Seite','Reihe','Rolle'],'If I were you, I’d talk to Mirjam first.'],
+      ['bewusst','Der Vertrag läuft noch drei Monate? Das war mir nicht ___.','bewusst',['gewusst','erkannt','verstanden'],'The contract runs for another three months? I wasn’t aware of that.'],
+      ['kommt-darauf-an','„Wie lange dauert das?“ – „Das kommt darauf ___.“','an',['auf','ab','ein'],'“How long will that take?” – “It depends.”']
     ]),
     ...R('Projekt & Vertrag',[
       ['dach-und-fach','Der Vertrag ist unter Dach und ___.','Fach',['Haus','Wand','Boden'],'The contract is signed and sealed.'],
@@ -74,6 +93,17 @@ DECK({
       ['in-rechnung','Diese Stunde stellen wir Ihnen nicht in ___.','Rechnung',['Kosten','Zahlung','Quittung'],'We won’t charge you for this hour.'],
       ['spesen','Das Hotel auf der Geschäftsreise kann ich als ___ abrechnen.','Spesen',['Rabatt','Gehalt','Steuern'],'I can claim the hotel on the business trip as expenses.'],
       ['vorbehalten','Auf der Offerte steht ganz unten: „Änderungen ___.“','vorbehalten',['vorgehalten','enthalten','verhalten'],'At the bottom of the quote it says: “Subject to change.”']
+    ]),
+    ...R('Nachfragen & erklären',[
+      ['auf-der-zunge','Wie heißt er noch? Es liegt mir auf der ___!','Zunge',['Lippe','Stimme','Nase'],'What’s his name again? It’s on the tip of my tongue!'],
+      ['faellt-nicht-ein','Moment, mir fällt das Wort gerade nicht ___.','ein',['auf','an','zu'],'One moment, I can’t think of the word right now.'],
+      ['entfallen','Der Titel des Films ist mir leider ___.','entfallen',['gefallen','vergessen','ausgefallen'],'I’m afraid the title of the film has slipped my mind.'],
+      ['verstehen-unter','Was verstehen Sie ___ „kurzfristig“?','unter',['über','mit','an'],'What do you mean by “kurzfristig”?'],
+      ['genau-genommen','Genau ___ gehört der Keller nicht zur Wohnung.','genommen',['gemacht','gegeben','gestellt'],'Strictly speaking, the cellar isn’t part of the flat.'],
+      ['grob-geschaetzt','Grob ___ kommen achtzig Leute.','geschätzt',['gemeint','geglaubt','gehofft'],'At a rough guess, eighty people are coming.'],
+      ['verglichen-mit','___ mit dem Zug ist der Bus langsam.','Verglichen',['Vergleichen','Vergleich','Vergleichbar'],'Compared with the train, the bus is slow.'],
+      ['abgesehen-von','___ vom Lärm ist die Wohnung ideal.','Abgesehen',['Angesehen','Abgeholt','Ausgesehen'],'Apart from the noise, the flat is ideal.'],
+      ['meines-wissens','___ Wissens fährt der letzte Zug um Mitternacht.','Meines',['Mein','Meinem','Meiner'],'To my knowledge, the last train leaves at midnight.']
     ]),
     ...R('E-Mails',[
       ['sehr-geehrte','Sehr ___ Damen und Herren','geehrte',['liebe','gute','hohe'],'Dear Sir or Madam'],
@@ -89,6 +119,18 @@ DECK({
       ['in-kopie','Ich setze Herrn Keller in ___.','Kopie',['Anhang','Papier','Betreff'],'I am copying in Mr Keller.'],
       ['im-voraus','Vielen Dank im ___.','Voraus',['Vorteil','Vorfeld','Vorrat'],'Thank you in advance.'],
       ['wie-besprochen','Wie ___ schicke ich Ihnen die Offerte.','besprochen',['versprechen','gesprächig','gesagten'],'As discussed, I am sending you the quote.','die Offerte (CH) = das Angebot']
+    ]),
+    ...R('Formelle Briefe',[
+      ['hiermit','___ kündige ich den Vertrag auf den 31. Dezember.','Hiermit',['Womit','Hierher','Dahin'],'I hereby terminate the contract as of 31 December.'],
+      ['eingang','Bitte bestätigen Sie mir den ___ dieser Kündigung.','Eingang',['Ausgang','Einstieg','Eintritt'],'Please confirm receipt of this cancellation.'],
+      ['spaetestens','Bitte schicken Sie uns die Kopie bis ___ 31. Mai.','spätestens',['höchstens','mindestens','letztens'],'Please send us the copy by 31 May at the latest.'],
+      ['dankbar-wenn','Ich wäre Ihnen ___, wenn Sie mir bis Freitag antworten könnten.','dankbar',['danke','gedankt','bedankt'],'I would be grateful if you could reply by Friday.'],
+      ['umstaende','Leider muss ich absagen. Entschuldigen Sie bitte die ___.','Umstände',['Zustände','Zufälle','Umwege'],'Unfortunately I have to cancel. I apologise for the inconvenience.'],
+      ['zurueckkommen','Ich komme auf meine Mail vom 3. Mai ___.','zurück',['zurecht','hinzu','vorbei'],'I am getting back to my email of 3 May.'],
+      ['zuzueglich','Die Miete beträgt 2100 Franken ___ Nebenkosten.','zuzüglich',['zugunsten','anlässlich','entgegen'],'The rent is 2100 francs plus service charges.','kurz: zzgl.'],
+      ['zugunsten','Wir verkaufen Kuchen ___ des Tierheims.','zugunsten',['zuzüglich','bezüglich','hinsichtlich'],'We are selling cakes in aid of the animal shelter.','+ Genitiv'],
+      ['anlaesslich','___ des Jubiläums gibt es ein Essen für alle.','Anlässlich',['Zulasten','Mangels','Binnen'],'To mark the anniversary, there will be a meal for everyone.','+ Genitiv'],
+      ['entgegen','___ dem Plan sind wir erst im Juli fertig.','Entgegen',['Gegenüber','Zuliebe','Samt'],'Contrary to the plan, we won’t be finished until July.','+ Dativ']
     ]),
     ...R('Standup & Technik',[
       ['behoben','Gestern habe ich den Fehler ___.','behoben',['gehoben','erhoben','angehoben'],'Yesterday I fixed the bug.'],
@@ -106,6 +148,14 @@ DECK({
       ['zustaendig','Wer ist für diese Schnittstelle ___?','zuständig',['selbstständig','vollständig','umständlich'],'Who is responsible for this interface?'],
       ['auf-dem-laufenden','Halt mich bitte auf dem ___.','Laufenden',['Neuesten','Aktuellen','Letzten'],'Please keep me up to date.'],
       ['im-griff','Keine Sorge, wir haben das im ___.','Griff',['Finger','Arm','Fuß'],'Don’t worry, we have it under control.']
+    ]),
+    ...R('Locker gesagt',[
+      ['abgemacht','„Du kochst, ich spüle.“ – „___!“','Abgemacht',['Aufgemacht','Angemacht','Zugemacht'],'“You cook, I’ll wash up.” – “Deal!”'],
+      ['schwamm-drueber','Du hast dich entschuldigt, also ___ drüber!','Schwamm',['Seife','Wasser','Tuch'],'You’ve apologised, so let’s forget about it!'],
+      ['stell-dir-vor','___ dir vor, wir haben jetzt eine Katze!','Stell',['Denk','Leg','Setz'],'Just imagine, we have a cat now!'],
+      ['passt-schon','„Sorry, ich bin zu spät!“ – „___ schon.“','Passt',['Sitzt','Steht','Gilt'],'“Sorry I’m late!” – “No worries.”'],
+      ['so-ein-mist','So ein ___, der Zug ist weg!','Mist',['Müll','Sand','Staub'],'Damn, the train has gone!'],
+      ['bock-auf','Hast du ___ auf Kino?','Bock',['Schaf','Ziege','Huhn'],'Do you feel like going to the cinema?','sehr locker, nur unter Freunden · neutral: Hast du Lust auf Kino?']
     ]),
     ...R('Telefon & Small Talk',[
       ['wiederholen','Könnten Sie das bitte ___?','wiederholen',['wiedersehen','wiederfinden','zurückholen'],'Could you repeat that, please?'],
@@ -134,7 +184,18 @@ DECK({
       ['getrennt','Zahlen Sie zusammen oder ___?','getrennt',['einzig','verschieden','einsam'],'Are you paying together or separately?'],
       ['stimmt-so','„Das macht achtzehn fünfzig.“ – „Zwanzig, ___ so.“','stimmt',['geht','macht','gilt'],'“That’s eighteen fifty.” – “Twenty, keep the change.”'],
       ['besserung','Du bist krank? Dann gute ___!','Besserung',['Gesundheit','Verbesserung','Behandlung'],'You’re ill? Then get well soon!'],
-      ['beileid','Mein herzliches ___ zum Tod Ihres Vaters.','Beileid',['Mitleid','Leid','Unglück'],'My sincere condolences on the death of your father.']
+      ['beileid','Mein herzliches ___ zum Tod Ihres Vaters.','Beileid',['Mitleid','Leid','Unglück'],'My sincere condolences on the death of your father.'],
+      ['was-fehlt','In der Praxis: „Was ___ Ihnen denn?“ – „Ich habe seit gestern Fieber.“','fehlt',['braucht','tut','macht'],'At the doctor’s: “What seems to be the problem?” – “I’ve had a temperature since yesterday.”'],
+      ['mir-ist-schlecht','Mir ist ___, ich möchte lieber nichts essen.','schlecht',['schlimm','krank','schwer'],'I feel sick, I’d rather not eat anything.'],
+      ['beides-recht','„Um zehn oder um elf?“ – „Mir ist beides ___.“','recht',['richtig','gern','besser'],'“Ten or eleven?” – “Either is fine with me.”'],
+      ['sonst-noch-etwas','An der Kasse: „Darf es sonst noch etwas ___?“','sein',['haben','geben','nehmen'],'At the till: “Anything else?”'],
+      ['es-geht-um','Guten Tag, hier ist Elif Kaya. Es geht ___ meine Heizung.','um',['über','für','an'],'Hello, this is Elif Kaya. It’s about my heating.'],
+      ['wiederhoeren','Am Telefon: „Vielen Dank für Ihren Anruf. Auf ___!“','Wiederhören',['Wiedersagen','Wiederrufen','Wiederkommen'],'On the phone: “Thank you for your call. Goodbye!”'],
+      ['ein-andermal','Am Freitag habe ich schon etwas vor. Klappt es ein ___?','andermal',['mehrmals','manchmal','niemals'],'I already have plans on Friday. Could we do it another time?'],
+      ['nachtraeglich','Dein Geburtstag war gestern? Alles Gute ___!','nachträglich',['rückwärts','vorläufig','nächstens'],'Your birthday was yesterday? Happy belated birthday!'],
+      ['zum-wohl','Alle heben das Glas: „Zum ___!“','Wohl',['Gut','Glück','Gesund'],'Everyone raises their glass: “Cheers!”'],
+      ['das-du','Meine Chefin hat mir gestern das Du ___.','angeboten',['gegeben','geschenkt','gefragt'],'My boss suggested yesterday that we use “du”.'],
+      ['nicht-gemeint','Entschuldige, so war das nicht ___.','gemeint',['geglaubt','gewusst','vermutet'],'Sorry, I didn’t mean it like that.']
     ])
   ]
 });

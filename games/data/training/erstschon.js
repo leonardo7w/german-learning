@@ -9,13 +9,13 @@ TRAINING('erstschon',{levels:[[
   [7,'w','Du hattest ein Stück Kuchen und möchtest ein zweites. ¦ Kann ich bitte ___ ein Stück haben?',['noch','schon','erst'],'Eins dazu → noch ein Stück.'],
   [8,'w','Alle sind nach Hause gegangen, außer Tom. ¦ Im Büro ist ___ Tom.',['nur noch','erst noch','schon noch'],'Ein kleiner Rest → nur noch Tom.']
 ],[
-  [101,'l','Ich bin gar nicht müde, es ist ja ___ neun. <small>(so früh am Abend)</small>','erst','Weniger spät als gedacht → erst neun.'],
+  [101,'l','Ich bin gar nicht müde, es ist ja ___ neun. <small>(so früh am Abend)</small>','erst|gerade erst|gerade mal|gerade einmal','Weniger spät als gedacht → erst neun.'],
   [102,'l','Komm schnell rein, die Suppe steht ___ auf dem Tisch! <small>(früher, als du denkst)</small>','schon|bereits','Früher als gedacht → schon.'],
   [103,'l','„Habt ihr noch Hunger?“ – „Nein danke, wir haben ___ Hunger ___.“ <small>(vorher ja, jetzt nein)</small>',['keinen','mehr'],'der Hunger, Akkusativ → keinen Hunger mehr.'],
-  [104,'l','„Ist das Paket schon da?“ – „Nein, ___. Es kommt am Freitag.“ <small>(zwei Wörter)</small>','noch nicht','schon? → Nein, noch nicht.'],
+  [104,'l','„Hat die Werkstatt schon angerufen?“ – „Nein, ___. Sie meldet sich am Freitag.“ <small>(zwei Wörter)</small>','noch nicht','schon? → Nein, noch nicht.'],
   [105,'b','Zu früh am Bahnhof','Unser Zug / fährt / erst / in einer Stunde / ab.','„Erst“ steht direkt vor der Zeit: erst in einer Stunde.'],
   [106,'b','Die neue Wohnung, Tag eins','Wir / haben / leider / noch / kein / Internet.','Es kommt später → noch kein Internet.'],
-  [107,'f','Drei Fehler im Chat','Hallo Vera, ich wohne [nur>erst>Die Zeit ist kurz, läuft aber weiter → erst seit März] seit März in Winterthur und kenne noch wenige Leute. Die Wohnung ist schön, aber ich habe noch [nicht>keinen>vor dem Nomen: der Tisch → noch keinen] Tisch. Kommst du am Samstag? Am Sonntag kann ich [noch nicht>nicht mehr>Am Samstag geht es, danach ist es vorbei → nicht mehr], da fahre ich weg.'],
+  [107,'f','Drei Fehler im Chat','Hallo Vera, ich wohne [nur>erst>Die Zeit ist kurz, läuft aber weiter → erst seit März] seit März in Winterthur und kenne noch nicht viele Leute. Die Wohnung ist schön, aber ich habe noch [nicht>keinen>vor dem Nomen: der Tisch → noch keinen] Tisch. Kommst du am Samstag? Am Sonntag kann ich [noch nicht>nicht mehr>Am Samstag geht es, danach ist es vorbei → nicht mehr], da fahre ich weg.'],
   [108,'l','Gestern waren ___ acht Eier da, und heute sind es ___ zwei. <small>(so viele waren übrig · ein kleiner Rest, zwei Wörter)</small>',['noch','nur noch'],'Rest → noch acht. Kleiner Rest → nur noch zwei.']
 ],[
   [201,'t','Der erste Monat im Job','Ich arbeite {erst/nur/noch|Kurze Zeit, sie läuft weiter → erst} seit vier Wochen hier, aber ich kenne {schon/erst/nur|Mehr als gedacht → schon} fast alle Namen. Mein Deutsch reicht für die Sitzungen, nur am Telefon bin ich {noch/nicht/mehr|Bis jetzt unsicher, später nicht → noch} unsicher. Am Anfang bin ich um sieben gekommen. Jetzt weiß ich: Die meisten kommen {erst/schon/noch|Später als gedacht → erst} um neun. Und mittags esse ich nicht {mehr/noch/schon|Vorher ja, jetzt nein → nicht mehr} allein.'],

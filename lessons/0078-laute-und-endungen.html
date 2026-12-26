@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 78 — Laute: ü, ö, ch, r</title>
+<title>Lektion 78 — Laute und Endungen: Hüte oder Hütte?</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.gr{font-size:1.45rem; font-weight:800; margin:0 0 4px; line-height:1.9;} .gr small{font-size:.9rem; font-weight:600; color:var(--muted);}
+.gr .l,.gr .k{position:relative; color:var(--c);} .gr .l::after{content:""; position:absolute; left:4%; right:4%; bottom:-6px; height:4px; border-radius:2px; background:var(--c);}
+.gr .k::after{content:""; position:absolute; left:calc(50% - 3px); bottom:-8px; width:6px; height:6px; border-radius:50%; background:var(--c);}
+.mund{display:flex; align-items:center; gap:12px; margin:2px 0 8px; font-weight:700;} .mund figure{margin:0; text-align:center;} .mund svg{display:block; width:76px; height:46px;}
+.mund ellipse{fill:var(--field,#fff); stroke:var(--c); stroke-width:7;}
+.nach{list-style:none; margin:10px 0 0; padding:0;} .nach li{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:9px 0; border-top:1px solid var(--line);}
+.nach p{margin:0;} .ohne{display:none;} .stumm .ohne{display:block;} .stumm .mit{display:none;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +23,80 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 78 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 78 · Aussprache</div>
+  <h1>Hüte oder Hütte?</h1>
+  <p class="lead">Du sagst „drucken“, und jemand versteht „drücken“. Oft ist es nur ein kleiner Laut, aber er macht ein anderes Wort. <span class="de">Das Gute: Im Deutschen zeigt dir die Schrift, wie du sprechen musst.</span></p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du sprichst lange und kurze Vokale, ü, ö und ch so, dass man dich am Telefon beim ersten Mal versteht. Und du weißt, warum „Tag“ am Ende ein k hat. Lies alles laut. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Sechs Laute, die dein Wort ändern</h2>
+    <p>Tippe die Knöpfe an und sprich laut mit. Ein Strich unter dem Vokal heißt lang, ein Punkt heißt kurz.</p>
+    <div class="trip" id="trip" role="group" aria-label="Laut wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Ein kleiner Laut macht ein anderes Wort, und die Schrift zeigt ihn dir.</b><br>Ein Konsonant danach: Vokal meistens lang.<br>Zwei Konsonanten: Vokal meistens kurz.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Lang oder kurz? Schau, was danach kommt</h2>
+    <table>
+      <tr><th>Nach dem Vokal steht …</th><th>Beispiele</th></tr>
+      <tr class="c6"><td><mark>ein Konsonant</mark> → lang</td><td>H<b>ü</b>te, l<b>e</b>sen, <b>O</b>fen</td></tr>
+      <tr class="c6"><td><mark>ein h</mark> → lang</td><td><b>U</b>hr, f<b>ü</b>hlen, L<b>e</b>hrer</td></tr>
+      <tr class="c6"><td><mark>ie, aa, ee, oo</mark> → lang</td><td>M<b>ie</b>te, St<b>aa</b>t, B<b>ee</b>t, B<b>oo</b>t</td></tr>
+      <tr class="c5"><td><mark>zwei gleiche oder ck</mark> → kurz</td><td>H<b>ü</b>tte, <b>o</b>ffen, dr<b>ü</b>cken</td></tr>
+      <tr class="c5"><td><mark>mehrere verschiedene</mark> → meistens kurz</td><td>St<b>a</b>dt, K<b>i</b>ste, H<b>u</b>nd</td></tr>
+    </table>
+    <div class="tip"><b>🇨🇭 Achtung bei Schweizer Texten:</b> Dort steht ss statt ß. Der Vokal bleibt trotzdem lang: Strasse, Grüsse, Füsse. Warum das so ist, steht in <a href="0074-gross-oder-klein.html">„Groß oder klein“</a>.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Am Ende klingt es anders</h2>
+    <p>b, d und g sind am Wortende hart. Kommt eine Endung dazu, sind sie wieder weich.</p>
+    <table>
+      <tr><th>Du liest</th><th>Du sagst</th><th>Mit Endung</th></tr>
+      <tr class="c2"><td>der Ta<mark>g</mark></td><td>„Tak“</td><td>die Ta<b>g</b>e</td></tr>
+      <tr class="c2"><td>der Hun<mark>d</mark></td><td>„Hunt“</td><td>die Hun<b>d</b>e</td></tr>
+      <tr class="c2"><td>gel<mark>b</mark></td><td>„gelp“</td><td>eine gel<b>b</b>e Tasse</td></tr>
+      <tr class="c5"><td>wicht<mark>ig</mark></td><td>„wichtich“</td><td>eine wichti<b>g</b>e Frage</td></tr>
+      <tr class="c3"><td>der Lehr<mark>er</mark></td><td>„Lehra“</td><td>die Lehre<b>r</b>in</td></tr>
+    </table>
+    <div class="tip"><b>🇨🇭 In der Schweiz hörst du oft etwas anderes:</b> „wichtik“ mit k, und in „Uhr“ ein richtiges r. Das ist kein Fehler. Auch in Süddeutschland sprechen viele so. Alle verstehen beides.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Sechs Paare zum Nachsprechen</h2>
+    <p class="mit">Hör zu und sprich nach, zuerst langsam. Hörst du den Unterschied auch bei dir?</p>
+    <p class="ohne">Dein Gerät hat keine deutsche Stimme. Nimm die Kamera als Spiegel und lies die Paare laut. Bei ü und ö müssen deine Lippen klein und rund sein.</p>
+    <ul class="nach" id="nach"></ul>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welches Wort, welcher Laut?</h2>
+    <p>Lies jede Antwort laut, bevor du tippst.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib das Wort</h2>
+    <p>Zwei Punkte oder ein Buchstabe mehr machen hier den Unterschied.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Stimmt das?</h2>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Kaffeepause mit Luca</h2>
+    <p>Dein Kollege Luca lernt seit einem Jahr Deutsch. Seine Grammatik ist gut, aber manchmal versteht man ein anderes Wort.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +108,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir zehn Wortpaare wie <i>fühlen</i> und <i>füllen</i> mit kurzen Sätzen zum Vorlesen.“</li>
+      <li>„Welche deutschen Laute sind für mich besonders schwer, und wie kann ich sie üben?“</li>
+      <li>„Schreib mir einen lustigen Satz mit vielen ü und ö, den ich jeden Tag einmal sprechen kann.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -80,11 +128,20 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0079-formelle-konnektoren.html">Formelle Konnektoren →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0078-laute-und-endungen-cheatsheet.html">Spickzettel: Laute: ü, ö, ch, r</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0078-laute-und-endungen-cheatsheet.html">Spickzettel: Laute: ü, ö, ch, r</a> ·
+    <a href="0077-wortakzent-und-melodie.html">Wortakzent und Melodie</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.duden.de/sprachwissen/sprachratgeber/Zweifelsfalle-bei-der-Aussprache">Duden: Zweifelsfälle bei der Aussprache</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://deutsch.lingolia.com/de/rechtschreibung/konsonanten/konsonantenverdopplung">Lingolia — lange und kurze Vokale</a> ·
+    <a href="https://grammis.ids-mannheim.de/wortphonologie/6422">grammis — runde Vokale</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Ich_Laut">Duden — Ich-Laut</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Ach_Laut">Duden — Ach-Laut</a> ·
+    <a href="https://www.dwds.de/wb/K%C3%B6chin">DWDS — Köchin (Lautschrift)</a> ·
+    <a href="https://grammis.ids-mannheim.de/rechtschreibung/6179">Amtliches Regelwerk, § 23 und 24</a> ·
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Zweifelsfalle-bei-der-Aussprache">Duden — ‑ig</a> ·
+    <a href="https://www.duden.de/sprachwissen/sprachratgeber/Die-Aussprache-von-%E2%80%9Er%E2%80%9C">Duden — Aussprache von „r“</a>.
     <br>Lektion 0078 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -95,19 +152,60 @@
 <script>
 Aufwaermen('kette','kiste');
 
+// .l = langer Vokal (Strich), .k = kurzer Vokal (Punkt)
+const hoer=(w,t)=>'<button type="button" data-sag="'+w+'" data-tempo="'+(t||.7)+'">Anhören</button>';
+const mund=(a,b)=>'<div class="mund"><figure><svg viewBox="0 0 76 46" aria-hidden="true"><ellipse cx="38" cy="23" rx="32" ry="9"/></svg>'+a+'</figure><span aria-hidden="true">→</span><figure><svg viewBox="0 0 76 46" aria-hidden="true"><ellipse cx="38" cy="23" rx="12" ry="12"/></svg>'+b+'</figure></div>';
+steps('trip','stage',[
+ ['c6','lang, kurz','<p class="gr">H<span class="l">ü</span>te <small>auf dem Kopf</small><br>H<span class="k">ü</span>tte <small>in den Bergen</small></p><p class="job">Die Länge macht das Wort</p><p>Halte das lange ü wirklich fest. Das kurze ist sofort vorbei.</p>'+hoer('die Hüte. die Hütte.')],
+ ['c4','ü',mund('Tier','Tür')+'<p class="job">ü ist ein i mit runden Lippen</p><p>Sag ein langes „iiii“. Beweg die Zunge nicht. Jetzt mach die Lippen rund wie beim Pfeifen: „üüüü“.</p>'+hoer('das Tier. die Tür.')],
+ ['c4','ö',mund('lesen','lösen')+'<p class="job">ö ist ein e mit runden Lippen</p><p>Sag ein langes „eeee“ und mach die Lippen rund: „öööö“. Genauso kurz: kennen, können.</p>'+hoer('lesen. lösen. kennen. können.')],
+ ['c5','ch','<p class="gr">i{ch} · Mil{ch} · Kü{ch}e<br>a{ch} · Bu{ch} · Wo{ch}e</p><p class="job">zwei Laute, eine Schreibung</p><p>Nach <b>a, o, u, au</b> kommt ch hinten aus dem Hals. Sonst kommt es vorn, wie ein geflüstertes „j“. Darum ändert es sich: Buch, aber Bücher. (chs klingt wie ks: sechs.)</p>'+hoer('ich. ach. das Buch. die Bücher.')],
+ ['c2','b, d, g','<p class="gr">Ta{g} <small>klingt wie „Tak“</small><br>Ta{g}e <small>klingt weich</small></p><p class="job">am Ende hart</p><p>Rad und Rat klingen gleich. Welcher Buchstabe ist es? Mach das Wort länger: Räder, also d.</p>'+hoer('der Tag. die Tage. das Rad. die Räder.')],
+ ['c3','r, -er','<p class="gr">Uh{r} · Tü{r}<br>Zimm{er} · bess{er}</p><p class="job">fast ein a</p><p>Nach einem langen Vokal und in der Endung ‑er ist das r kein starkes r mehr. Es klingt wie ein kurzes, schwaches a: „Uha“, „Zimma“.</p>'+hoer('die Uhr. die Tür. das Zimmer. besser.')]
+]);
+$('nach').innerHTML=[['schon – schön','Ist er schon da? Schön!'],['drucken – drücken','Zum Drucken hier drücken.'],['Kissen – küssen','das Kissen, sich küssen'],['Miete – Mitte','Die Miete kommt Mitte Mai.'],['Ofen – offen','Der Ofen ist offen.'],['Kuchen – Küche','Der Kuchen steht in der Küche.']]
+  .map(([p,s])=>'<li><p><b>'+p+'</b><br><span class="en">'+s+'</span></p>'+hoer(p.replace(' – ','. ')+'. '+s,.75)+'</li>').join('');
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['Im Winter tragen viele Leute ___ aus Wolle.',['Hütten','Hüte','Hitze'],1,'Ein t → langes ü: <b>Hüte</b>. In einer Hütte kann man schlafen.'],
+ ['Zum Öffnen bitte den grünen Knopf ___.',['drücken','drucken','trocken'],0,'Mit ü: <b>drücken</b>. Drucken macht der Drucker, mit Papier.'],
+ ['Welches Wort hat einen langen Vokal?',['Mitte','bitte','Miete'],2,'„ie“ ist fast immer lang: <b>Miete</b>. Vor tt ist das i kurz.'],
+ ['Bei welchem Wort klingt das „ch“ wie in „ich“?',['Nacht','Milch','Woche'],1,'Nach a und o kommt es hinten aus dem Hals. Nach dem l klingt es vorn: <b>Milch</b>.'],
+ ['Wie klingt das letzte g in „Er hat keinen Tag frei“?',['wie ein k','wie in „gut“','man hört es nicht'],0,'Am Wortende ist g hart: „Tak“, also <b>wie ein k</b>. In „Tage“ ist es wieder weich.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Beeil dich, der Film hat ___ angefangen! <span class="ctx">(schon oder schön?)</span>','schon','Es geht um die Zeit: <b>schon</b>, ohne Punkte. Schön ist der Film vielleicht auch.'],
+ ['Kannst du die leeren Flaschen mit Wasser ___? <span class="ctx">(fühlen oder füllen?)</span>','füllen','Vor ll ist das ü kurz: <b>füllen</b>. Fühlen hat ein h und ist lang.'],
+ ['Man hört am Ende ein t: Nachts bellt der ___ von nebenan. <span class="ctx">(ein Tier)</span>','Hund','Mach es länger: die Hunde. Also schreibst du d: der <b>Hund</b>.'],
+ ['In meinem Regal stehen über hundert ___. <span class="ctx">(das Buch)</span>','Bücher','Aus u wird ü, und das ch klingt jetzt vorn wie in „ich“: <b>Bücher</b>.'],
+ ['Dieses Problem können wir heute nicht ___. <span class="ctx">(lesen oder lösen?)</span>','lösen','e mit runden Lippen: <b>lösen</b>. Ein Problem löst man, ein Buch liest man.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['‚Rad‘ und ‚Rat‘ klingen gleich.',true,'<b>Richtig.</b> Am Wortende ist auch das d hart. Erst in „Räder“ hörst du es weich.'],
+ ['Für ein ü macht man die Lippen breit wie beim Lachen.',false,'<b>Falsch.</b> Breit sind die Lippen beim i. Für das ü machst du sie <b>klein und rund</b>.'],
+ ['In ‚Köchin‘ klingt das ch wie in ‚Koch‘.',false,'<b>Falsch.</b> Nach o klingt es hinten, nach ö <b>vorn wie in „ich“</b>.'],
+ ['In ‚Ofen‘ ist das O lang, in ‚offen‘ ist es kurz.',true,'<b>Richtig.</b> Ein f: lang. Zwei f: kurz.']
+]);
+
+mc('partD',[
+ ['Luca sagt: „Ich muss vor der Sitzung noch zehn Seiten drücken.“ Was will er tun?',['zehn Seiten lesen','zehn Seiten schreiben','zehn Seiten ausdrucken'],2,'Er meint „drucken“ mit u: <b>zehn Seiten ausdrucken</b>. Beim u ist die Zunge weiter hinten als beim ü.'],
+ ['Er fragt: „Ist das Tier zum Balkon zu?“ Welcher Tipp hilft ihm?',['Mach die Lippen rund.','Sprich den Vokal kürzer.','Roll das r viel stärker.'],0,'Er meint „Tür“. Das ü ist ein i mit <b>runden Lippen</b>.']
+]);
+wr('partD',[
+ ['Er erzählt: „Ich habe gekocht, und jetzt ist meine ganze Kuchen schmutzig.“ Welches Wort meint er? Meine ganze ___.','Küche','Das ü ist kurz, und das ch klingt vorn wie in „ich“: die <b>Küche</b>. Der Kuchen hat ein langes u.']
 ]);
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Luca fragt: „Meine Nachbarin in Zürich sagt zwanzik, im Kurs lerne ich zwanzich. Was ist richtig?“',['nur „zwanzich“','beides','nur „zwanzik“'],1,'<b>Beides</b> ist gutes Deutsch. In der Schweiz und in Süddeutschland hört man oft ein k, weiter nördlich meistens „‑ich“.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+
+sprich('sprechen',{
+ auftrag:'<p>Der Hauswart geht nicht ans Telefon. Du sprichst ihm auf die Mailbox. Er hört dich nur einmal, also muss jedes Wort klar sein.</p><p>Sag: wer du bist und wo du wohnst, was mit der <b>Küchentür</b> los ist, wann du zu Hause bist (<b>fünf Uhr, zwölf Uhr</b>) und dass er <b>zurückrufen</b> soll.</p>',
+ zeit:45,
+ hilfe:['Guten Tag, hier ist … aus dem dritten Stock.','Unsere Küchentür … nicht mehr richtig.','Ich bin am … ab fünf Uhr zu Hause.','Könnten Sie mich bitte …?'],
+ muster:'Guten Tag Herr Brügger, hier ist Lea Köhler aus dem dritten Stock. Unsere Küchentür geht seit gestern nicht mehr richtig zu. Man muss sehr fest drücken, und nachts steht sie plötzlich wieder offen. Könnten Sie das bitte einmal prüfen? Heute bin ich ab fünf Uhr zu Hause, am Mittwoch schon ab zwölf. Rufen Sie mich doch kurz zurück. Vielen Dank und einen schönen Tag!',
+ achte:'Sind deine Lippen bei Küchentür, fünf, zwölf und zurück wirklich rund?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

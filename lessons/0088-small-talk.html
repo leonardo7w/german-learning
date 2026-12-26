@@ -46,7 +46,7 @@
       <div class="c2"><span class="pill">NEUER KONTAKT</span><p class="s">Kennen <mark>Sie</mark> hier viele Leute?</p><p class="en">Bei Fremden und bei neuen Kontakten im Beruf ist „Sie“ der sichere Start.</p></div>
       <div class="c1"><span class="pill">DAS DU ANBIETEN</span><p class="s">Wollen wir uns <mark>duzen</mark>? Ich bin Monika.</p><p class="en">Im Beruf bietet es an, wer höher steht oder älter ist. Du antwortest: „Gern! Ich bin …“</p></div>
     </div>
-    <div class="tip"><b>🇨🇭 In der Schweiz</b> heißt das auch „Duzis machen“. In vielen großen Firmen sagen intern alle „du“, von der Praktikantin bis zum Chef, zum Beispiel bei der
+    <div class="tip"><b>🇨🇭 In der Schweiz</b> heißt das auch „Duzis machen“. In vielen großen Firmen dürfen sich intern alle duzen, von der Praktikantin bis zum Chef, zum Beispiel bei der
       Post und bei den SBB. Hör also zuerst zu: <b>Sagt jemand „du“ zu dir, sag auch „du“.</b> Danach nur noch den Vornamen, ohne „Frau“ oder „Herr“.</div>
   </div>
 
@@ -135,7 +135,7 @@
   <div class="prac">
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
-    <a href="../games/training.html?t=smalltalk" class="los">🎯 Du oder Sie? →</a>
+    <a href="../games/training.html?t=smalltalk" class="los">🎯 Fang den Ball! →</a>
     <p class="auch">Passt auch: <a href="../games/redemittel.html">Redemittel fürs Büro</a></p>
   </div>
   <!-- /practice -->
@@ -167,47 +167,10 @@
 <script src="../assets/warmup.js?v=7"></script>
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
+<script src="../assets/gespraech.js?v=1"></script>
 <script>
 Aufwaermen('ausreisser','rueckwaerts');
 
-/* Gespräch mit Weichen: Du wählst deinen nächsten Satz, die andere Person reagiert darauf. Zählt nicht zu den Punkten. Braucht sprechen.js (🔊).
-     gespraech(id,{wer:['👩','Nuria'],los:'Gespräch beginnen',ohr:true,start:'a',teile:{
-       a:['*Regie* Satz der anderen Person',[['dein Satz',2,'Kommentar','b'],…]],   2 passt genau · 1 geht auch · 0 holpert · 'b' = nächster Teil
-       ende:['letzter Satz']}})                                                    ohr: der Text ist erst verdeckt, man hört nur (mit deutscher Stimme)
-   Dieser Block steht gleich in den Lektionen Erzählen, Small Talk, Telefonieren, Nachfragen und gehört später nach assets/. */
-function gespraech(id,o){
-  const box=$(id), el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; if(t==='button') e.type='button'; return e; };
-  if(!gespraech.css) document.head.append(gespraech.css=el('style','',`
-.gs{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
-.gs-z{display:flex;gap:8px;align-items:flex-start;max-width:96%} .gs-z>i{flex:none;font-style:normal;font-size:1.5rem;line-height:1.35}
-.gs-b{min-width:0;padding:7px 13px 10px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--soft,#f3f5fb)} .gs-b b{display:block;font-size:.82rem;color:var(--accent)} .gs-b span{display:block;margin-bottom:7px}
-.stumm .gs-b span{margin-bottom:0} .gs-zu span{filter:blur(6px);user-select:none} .gs-b button{margin-right:7px}
-.gs-auf{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;padding:5px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
-.gs-du{align-self:flex-end;max-width:90%;padding:8px 13px;border:1px solid var(--info-line,#cfe0ff);border-radius:14px 4px 14px 14px;background:var(--info,#eaf2ff);font-weight:600;scroll-margin-top:52px}
-.gs-k{align-self:flex-end;max-width:90%;margin:-3px 0 5px;font-size:.92rem;color:var(--good)} .gs-k1{color:var(--tip-ink,#7a5b00)} .gs-k0{color:var(--bad)}
-.gs-regie{margin:2px 0;color:var(--muted);font-style:italic} .gs-w p{margin:2px 0 0;font-size:.9rem;font-weight:700;color:var(--muted)} .gs-w button.opt{font-weight:600}
-.gs-los{align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);cursor:pointer}
-.gs-ende{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--good-bg);color:var(--good-ink,#155e34)}`));
-  box.classList.add('gs'); box.setAttribute('role','log'); let gut, alle;
-  const knopf=(text,k)=>{ const b=el('button','gs-los',text); b.onclick=()=>{ gut=alle=0; box.innerHTML=''; teil(k); }; box.append(b); };
-  function teil(k){
-    const [satz,wahl]=o.teile[k], [,regie,text]=satz.match(/^(?:\*(.+?)\*)?\s*([^]*)$/);
-    if(regie) box.append(el('p','gs-regie',regie));
-    if(text){
-      const zu=o.ohr&&kannSagen(), z=el('div','gs-z'), b=el('div','gs-b'+(zu?' gs-zu':''),'<b>'+o.wer[1]+'</b><span>'+text+'</span>'), v=el('button','','Hören'); v.dataset.sag=text; b.append(v);
-      if(zu){ const a=el('button','gs-auf','Text zeigen'); a.onclick=()=>{ b.classList.remove('gs-zu'); a.remove(); }; b.append(a); sag(text); }
-      z.append(el('i','emo',o.wer[0]),b); box.append(z);
-    }
-    if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
-    const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
-    wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
-      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
-        du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
-      w.append(b); });
-    box.append(w);
-  }
-  knopf(o.los,o.start||'a');
-}
 
 // Pingpong: Wo liegt der Ball? x, y = Ball, w = Weg des Balls
 const tisch=(x,y,w,was)=>'<svg class="tisch" viewBox="0 0 300 92" role="img" aria-label="'+was+'"><path d="M50 66H250M150 66V48M78 66V84M222 66V84" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/><path d="'+w+'" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="var(--c)"/><text x="26" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">du</text><text x="274" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">sie</text></svg>';
@@ -224,22 +187,22 @@ mc('partA',[
  ['Ein Kollege sagt: „Deine Demo gestern war richtig gut!“',['Ach was, die war doch viel zu lang und zu schnell.','Danke, das freut mich! War alles klar?','Ja, das weiß ich, vielen Dank.'],1,'<b>Dank</b> und eine <b>Frage zurück</b>. „Ach was“ macht dich klein, „das weiß ich“ klingt eingebildet.']
 ]);
 wr('partB',[
- ['„Haben Sie am Samstagabend schon etwas ___?“ <span class="ctx">(= einen Plan · ein Wort)</span>','vor','etwas <b>vor</b>haben = einen Plan haben. So fragst du, bevor du jemanden einlädst.'],
+ ['„Haben Sie am Samstagabend schon etwas ___?“ <span class="ctx">(= einen Plan haben · drei Buchstaben)</span>','vor','etwas <b>vor</b>haben = einen Plan haben. So fragst du, bevor du jemanden einlädst.'],
  ['„Hast du Lust, am Freitag mit uns essen ___?“ <span class="ctx">(gehen · zwei Wörter)</span>','zu gehen','Nach „Lust haben“ steht der Infinitiv mit „zu“: Lust, essen <b>zu gehen</b>.'],
- ['„Sehr gern! Soll ich etwas ___?“ <span class="ctx">(Du willst nicht mit leeren Händen kommen. · ein Verb)</span>','mitbringen|mitnehmen|beisteuern','Die Standardfrage nach einer Einladung: Soll ich etwas <b>mitbringen</b>?'],
+ ['„Sehr gern! Soll ich etwas ___?“ <span class="ctx">(Du willst nicht mit leeren Händen kommen. · beginnt mit „mit“)</span>','mitbringen|mitnehmen','Die Standardfrage nach einer Einladung: Soll ich etwas <b>mitbringen</b>?'],
  ['Eine ältere Nachbarin siezt dich seit einem Jahr. Heute sagt sie: „Wollen wir uns nicht ___? Ich bin die Ruth.“ <span class="ctx">(= du sagen · ein Verb)</span>','duzen','<b>duzen</b> = „du“ sagen, siezen = „Sie“ sagen. Als Ältere darf sie das Du anbieten.'],
  ['„Ich gratuliere dir ganz herzlich ___ neuen Wohnung!“ <span class="ctx">(die Wohnung · ein Wort)</span>','zur','gratulieren <b>zu</b> + Dativ: zu der neuen Wohnung → <b>zur</b>.']
 ]);
 gespraech('dialog',{wer:['👩‍🦱','Sandra Frei'],los:'🥂 Zum Apéro gehen',teile:{
  a:['*Nach einem Vortrag in Oerlikon gibt es einen Apéro. Du kennst niemanden. Neben dir steht eine Frau, auch allein.*',[
   ['Guten Abend! Sind Sie auch zum ersten Mal hier?',2,'Eine leichte Frage zur Situation. Darauf kann jede Person antworten.','b'],
-  ['Schönes Wetter heute, nicht?',1,'Das Wetter geht immer. Jetzt brauchst du bald eine zweite Idee.','a1'],
+  ['Schönes Wetter heute, oder?',1,'Das Wetter geht immer. Jetzt brauchst du bald eine zweite Idee.','a1'],
   ['Hoi, und wer bist du?',0,'Bei einer fremden Person kommt das „du“ hier sehr schnell.','a2']]],
  a1:['Ja, endlich mal kein Regen.',[
   ['Zum Glück! Sind Sie auch zum ersten Mal hier?',2,'Kurz zustimmen, dann eine neue Frage. Gut gespielt!','b'],
   ['Ja.',0,'Der Ball liegt am Boden. Frau Frei schaut in ihr Glas.','a3']]],
  a2:['Oh. Guten Abend, Frei ist mein Name. Und Sie sind …?',[
-  ['Entschuldigung! Ich heiße …, freut mich. Sind Sie auch zum ersten Mal hier?',2,'Name, ein freundliches Wort, eine Frage: Alles ist wieder gut. Sag deinen Namen laut.','b']]],
+  ['Entschuldigung! Mein Name ist …, freut mich. Sind Sie auch zum ersten Mal hier?',2,'Name, ein freundliches Wort, eine Frage: Alles ist wieder gut. Sag deinen Nachnamen laut.','b']]],
  a3:['*Zehn Sekunden sind eine lange Zeit.* Tja …',[
   ['Sagen Sie, sind Sie auch zum ersten Mal hier?',2,'„Sagen Sie, …“ ist ein guter Anfang nach einer Pause.','b']]],
  b:['Ja, und ehrlich gesagt kenne ich niemanden. Ich arbeite bei einer Versicherung. Und Sie?',[
@@ -247,21 +210,21 @@ gespraech('dialog',{wer:['👩‍🦱','Sandra Frei'],los:'🥂 Zum Apéro gehen
   ['Ich arbeite in der IT.',1,'Richtig, aber Frau Frei muss jetzt allein weiterspielen.','b1'],
   ['Versicherung? Die sind doch alle viel zu teuer!',0,'Kritik am Beruf ist kein leichtes Thema.','b2']]],
  b1:['Aha. Und gefällt Ihnen das?',[
-  ['Ja, sehr. Kein Tag ist wie der andere. Ist das bei Ihnen auch so?',2,'Jetzt mit Detail und Frage. Der Ball ist drüben.','c']]],
+  ['Ja, sehr. Kein Tag ist wie der andere. Und was machen Sie bei der Versicherung?',2,'Jetzt mit Detail und Frage. Der Ball ist drüben.','c']]],
  b2:['Na ja … Die Preise mache ich zum Glück nicht.',[
   ['Stimmt, das war nicht fair von mir. Was machen Sie dort genau?',2,'Kurz zugeben, dann eine echte Frage. Das rettet das Gespräch.','c']]],
- c:['Ich leite ein kleines Team. Wir können uns übrigens gern duzen. Ich bin Sandra.',[
+ c:['Ich leite ein kleines Team. Wir können uns übrigens gern duzen. Ich bin Sandra, Sandra Frei.',[
   ['Gern! Ich bin … Zum Wohl, Sandra!',2,'Annehmen, den eigenen Vornamen sagen, anstoßen. Sag deinen Namen laut.','d'],
-  ['Ja, das können wir machen.',1,'Das ist ein Ja. Aber Sandra weiß immer noch nicht, wie du heißt.','c1'],
+  ['Ja, das können wir machen.',1,'Das ist ein Ja. Aber Sandra wartet noch auf deinen Vornamen.','c1'],
   ['Vielen Dank, Frau Frei, das ist sehr nett von Ihnen.',0,'Sie bietet dir das Du an, und du sagst weiter „Sie“.','c2']]],
- c1:['Super. Und wie heißt du?',[['Entschuldige, ich bin … Zum Wohl!',2,'Jetzt kennt ihr euch.','d']]],
+ c1:['Super. Und dein Vorname?',[['Entschuldige, ich bin … Zum Wohl!',2,'Jetzt kennt ihr euch.','d']]],
  c2:['*Sie lacht.* Sandra reicht völlig!',[['Stimmt, Sandra! Und ich bin … Zum Wohl!',2,'Kein Problem. Das passiert allen einmal.','d']]],
  d:['*Am Donnerstagabend hast du Training.* Zum Wohl! Du, am Donnerstag gehe ich mit zwei Kolleginnen ins Kino. Hast du Lust mitzukommen?',[
   ['Das klingt gut, danke! Am Donnerstag habe ich leider Training. Klappt es ein andermal?',2,'Dank, Grund, Vorschlag: Sandra weiß, dass du Lust hast.','e'],
   ['Nein, am Donnerstag kann ich nicht.',1,'Das ist klar, aber es klingt nach „lieber nicht“.','d1'],
   ['Ja, vielleicht, mal schauen!',0,'Du weißt schon, dass du nicht kannst. Sandra wartet jetzt auf dich.','d2']]],
  d1:['Ach so. Schade.',[['Ich habe da immer Training. Aber ein andermal komme ich sehr gern mit!',2,'Jetzt sind der Grund und der Vorschlag da.','e']]],
- d2:['Schön, dann kaufe ich dir auch eine Karte!',[['Warte, da habe ich ja Training! Tut mir leid. Ein andermal sehr gern!',2,'Lieber gleich ehrlich als am Donnerstag um sieben.','e']]],
+ d2:['Schön! Soll ich dir auch gleich eine Karte kaufen?',[['Warte, da habe ich ja Training! Tut mir leid. Ein andermal sehr gern!',2,'Lieber gleich ehrlich als am Donnerstag um sieben.','e']]],
  e:['Kein Problem, wir gehen fast jeden Monat. So, jetzt muss ich auf den Zug.',[
   ['War schön, dich kennenzulernen. Komm gut nach Hause!',2,'Ein guter letzter Satz: So bleibt ihr in Erinnerung.','ende'],
   ['Tschüss.',1,'Das geht. Ein Satz mehr wäre herzlicher.','ende'],
@@ -276,7 +239,7 @@ rf('partC',[
 ]);
 mc('partD',[
  ['Luca klingelt: „Habt ihr Lust, am Samstag zu uns zum Znacht zu kommen? So um sieben?“ Ihr habt Zeit und Lust.',['Um sieben, verstanden. Bis dann.','Mal schauen, vielleicht klappt es.','Sehr gern! Sollen wir etwas mitbringen?'],2,'Freude zeigen, dann eine <b>Frage zurück</b>. „Mal schauen“ ist noch keine Zusage. Znacht 🇨🇭 = Abendessen.'],
- ['Samstag, 10 Uhr: Deine Tochter hat Fieber. Was schreibst du Luca?',['Wir kommen heute doch nicht. Bis bald einmal!','Mia hat leider Fieber. Dürfen wir euch nächste Woche einladen?','Heute ist es uns leider doch zu viel. Vielen Dank für dein Verständnis!'],1,'Ein <b>Grund</b> und ein <b>Vorschlag</b>. So merkt Luca, dass ihr wirklich gern gekommen wärt.'],
+ ['Samstag, 10 Uhr: Deine Tochter hat Fieber. Was schreibst du Luca?',['Wir kommen heute doch nicht. Bis bald einmal!','Mia hat Fieber, wir müssen leider absagen. Dürfen wir euch nächste Woche einladen?','Heute ist es uns leider doch zu viel. Vielen Dank für dein Verständnis!'],1,'Ein <b>Grund</b> und ein <b>Vorschlag</b>. So merkt Luca, dass ihr wirklich gern gekommen wärt.'],
  ['Luca antwortet: „Oje, gute Besserung an Mia!“ Und du?',['Danke, das richte ich ihr aus!','Danke, gleichfalls!','Danke, zum Wohl!'],0,'etwas <b>ausrichten</b> = es weitersagen. „Gleichfalls“ passt nicht, denn Luca ist ja gesund.']
 ]);
 wr('partD',[['Drei Tage später erfährst du: Luca hatte am Sonntag Geburtstag! Du schreibst: „Lieber Luca, alles Gute ___ zum Geburtstag!“ <span class="ctx">(= zu spät, aber herzlich · beginnt mit n)</span>','nachträglich','<b>Nachträglich</b> = danach. So gratulierst du auch noch eine Woche später.']]);
@@ -284,7 +247,7 @@ sprich('sprechen',{auftrag:'<p>Montagmorgen, du wartest auf deinen Kaffee. Eine 
  zeit:45,hilfe:['Ja, danke! Wir …','Und du, …?','Am Samstag wollen wir …','Hast du Lust, … zu …?','Komm doch mit!'],
  muster:'Ja, danke! Wir waren am Samstag auf dem Flohmarkt, und ich habe eine alte Lampe gefunden. Jetzt fehlt mir nur noch die richtige Glühbirne. Und du, hast du dich ein bisschen erholt? … Am nächsten Samstag wollen wir im Wald grillieren, wenn das Wetter hält. Hast du Lust mitzukommen? Du kannst gern deinen Bruder mitbringen.',
  achte:'Hast du beide Male eine Frage zurückgespielt?'});
-sprich('sprechen2',{auftrag:'<p>Davide aus dem Nachbarteam hat dir geschrieben: „Ich werde vierzig! Am Freitagabend gibt es bei mir einen Apéro. Kommst du?“ Du kannst am Freitag nicht. Schick ihm eine Sprachnachricht: <b>gratuliere, danke für die Einladung, sag mit einem Grund ab und mach einen Vorschlag.</b></p>',
+sprich('sprechen2',{auftrag:'<p>Davide aus dem Nachbarteam hat dir geschrieben: „Ich bin vierzig geworden! Am Freitagabend gibt es bei mir einen Apéro. Kommst du?“ Du kannst am Freitag nicht. Schick ihm eine Sprachnachricht: <b>gratuliere, danke für die Einladung, sag mit einem Grund ab und mach einen Vorschlag.</b></p>',
  zeit:40,hilfe:['Hallo Davide, herzlichen Glückwunsch …','Vielen Dank für …','Leider …, weil …','Wollen wir stattdessen …?'],
  muster:'Hallo Davide, zuerst einmal: Herzlichen Glückwunsch zum Vierzigsten! Und vielen Dank für die Einladung, das hat mich richtig gefreut. Leider kann ich am Freitag nicht, da kommt meine Schwester zu Besuch, und ich hole sie am Flughafen ab. Aber anstoßen möchte ich trotzdem mit dir! Hast du nächste Woche nach der Arbeit einmal Zeit? Dann lade ich dich ein. Und am Freitag wünsche ich euch einen schönen Abend. Bis bald!',
  achte:'Klingt deine Absage so, dass Davide dich wieder einladen möchte?'});

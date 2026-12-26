@@ -1,13 +1,13 @@
 /* Practice for „Ort, Platz, Stelle“. Exercise types and rules: see training.js. */
 TRAINING('verwechselt',{levels:[[
-  [1,'s','Welches Wort fehlt?',{'Ort':['Zeit und …','ein … in den Bergen','der … auf der Karte'],'Platz':['genug … im Koffer','ein … am Fenster'],'Stelle':['eine … bei der Bank','eine schwierige … im Text']},'Ort: Karte. Platz: Da passt jemand oder etwas hin. Stelle: genau hier, oder die Arbeit.'],
+  [1,'s','Welches Wort fehlt?',{'Ort':['Zeit und … der Sitzung','ein … mit 800 Einwohnern','in einem anderen … wohnen'],'Platz':['genug … im Koffer','ein … am Fenster'],'Stelle':['eine … bei der Bank','eine schwierige … im Text']},'Ort: Karte. Platz: Da passt jemand oder etwas hin. Stelle: genau hier, oder die Arbeit.'],
   [2,'p','Was bedeutet das Wort wirklich?',[['eventuell','vielleicht'],['also','deshalb'],['die Rente','Geld im Alter'],['der Chef','Er leitet das Team.'],['bekommen','Jemand gibt mir etwas.']],'Diese Wörter sehen aus wie englische, bedeuten aber etwas anderes.'],
   [3,'w','Im Theater ¦ Wir sitzen in der dritten Reihe und haben sehr gute ___.',['Plätze','Orte','Stellen'],'Hier sitzt man → Platz.'],
   [4,'w','Beim Arzt ¦ „Wo tut es weh?“ – „___, direkt unter dem Knie.“',['An dieser Stelle','An diesem Ort','An diesem Platz'],'Du zeigst mit dem Finger darauf → Stelle.'],
   [5,'w','Das Paket ist seit zwei Wochen unterwegs. Es klingelt. ¦ „___! Da ist es!“',['Endlich','Schließlich','Eventuell'],'Lange gewartet und froh → endlich.'],
   [6,'w','Welcher Satz passt auf ein Schild im Kino?',['Platz für 120 Personen','Platz für 120 Leute','Platz für 120 Mensch'],'Ein Schild mit einer Zahl → Personen. „Leute“ ist zu locker, und „Mensch“ hat hier keinen Plural.'],
   [7,'w','„Wir spenden jedes Jahr 200 Franken.“ Was heißt das?',['Wir geben das Geld für einen guten Zweck.','Wir geben das Geld für schöne Dinge aus.','Wir legen das Geld auf die Bank.'],'spenden = etwas geben und nichts dafür bekommen.'],
-  [8,'w','„Ich habe also keine Zeit.“ Was bedeutet „also“ hier?',['deshalb','auch','immer'],'also = deshalb. Das englische Wort heißt auf Deutsch „auch“.']
+  [8,'w','Um drei kommt der Elektriker. ¦ „Um drei habe ich also keine Zeit.“ Was bedeutet „also“ hier?',['deshalb','auch','immer'],'also = deshalb. Das englische Wort heißt auf Deutsch „auch“.']
 ],[
   [101,'l','Ort, Platz oder Stelle? ¦ Rück ein bisschen, dann habe ich auch noch ___ auf dem Sofa.','Platz','Freier Raum → Platz, hier ohne Artikel.'],
   [102,'l','Ort, Platz oder Stelle? (Plural) ¦ In der Zeitung stehen heute drei freie ___ für Elektriker.','Stellen','Arbeit mit Vertrag → die Stelle, die Stellen.'],

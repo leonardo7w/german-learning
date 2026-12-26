@@ -66,7 +66,11 @@ DECK({
       ['mutig','brave, courageous','Gegenteil: feige','Es war mutig, dem Chef zu widersprechen.'],
       ['verständnisvoll','understanding, sympathetic','','Mein Chef war sehr verständnisvoll, als mein Kind krank war.'],
       ['ernst','serious','etwas ernst nehmen','Wir müssen diese Warnung ernst nehmen.'],
-      ['gerührt','moved, touched','+ von (Dat)','Sie war von dem Geschenk so gerührt, dass sie weinte.']
+      ['gerührt','moved, touched','+ von (Dat)','Sie war von dem Geschenk so gerührt, dass sie weinte.'],
+      ['nachtragend','unforgiving, resentful','','Zum Glück ist mein Nachbar nicht nachtragend.'],
+      ['betroffen','affected; dismayed','+ von (Dat)','Unsere Daten sind von dem Ausfall nicht betroffen.'],
+      ['satt','full (after eating)','Gegenteil: hungrig','Danke, ich bin satt.'],
+      ['behilflich','helpful, of assistance','+ Dativ · jemandem bei etwas behilflich sein','Kann ich Ihnen beim Einsteigen behilflich sein?']
     ]),
     ...A('Arbeit & Leistung',[
       ['zuständig','responsible, in charge','+ für (Akk)','Wer ist für die Datenbank zuständig?'],
@@ -101,7 +105,16 @@ DECK({
       ['reibungslos','smooth, without a hitch','','Die Migration ist reibungslos verlaufen.'],
       ['einwandfrei','flawless, perfect','Gegenteil: mangelhaft','Das Gerät funktioniert wieder einwandfrei.'],
       ['bisherig','previous, existing (until now)','nur vor dem Nomen','Unser bisheriger Anbieter war zu teuer.'],
-      ['fachlich','technical, subject-related','','Fachlich ist sie sehr stark, aber sie erklärt zu schnell.']
+      ['fachlich','technical, subject-related','','Fachlich ist sie sehr stark, aber sie erklärt zu schnell.'],
+      ['sachlich','objective, factual','Gegenteil: emotional','Ein Protokoll bleibt sachlich.'],
+      ['verhindert','unable to attend','','Leider bin ich am Freitag verhindert.'],
+      ['berechtigt','entitled, authorised','+ zu (Dat)','Nur sie ist berechtigt, die Kasse zu öffnen.'],
+      ['verpflichtet','obliged','+ zu (Dat)','Du bist verpflichtet, Schäden zu melden.'],
+      ['gezwungen','forced, compelled','+ zu (Dat)','Wir waren gezwungen, das Fest abzusagen.'],
+      ['imstande','capable (of doing something)','nie vor dem Nomen','Nach der Operation war er nicht imstande, allein aufzustehen.'],
+      ['gestattet','permitted (formal)','Gegenteil: verboten, untersagt','Fotografieren ist hier nicht gestattet.'],
+      ['untersagt','prohibited (formal)','Gegenteil: erlaubt, gestattet','Es ist untersagt, hier zu parken.'],
+      ['zweiwöchig','two-week, lasting two weeks','zweiwöchentlich = alle zwei Wochen','Sie macht einen zweiwöchigen Kurs.']
     ]),
     ...A('Gesundheit & Umwelt',[
       ['ansteckend','contagious, infectious','','Bleib lieber zu Hause, du bist noch ansteckend.'],
@@ -110,7 +123,11 @@ DECK({
       ['empfindlich','sensitive, delicate','Gegenteil: unempfindlich · + gegen (Akk)','Ich bin sehr empfindlich gegen Lärm.'],
       ['schädlich','harmful','Gegenteil: unschädlich, harmlos','Zu viel Sonne ist schädlich für die Haut.'],
       ['umweltfreundlich','environmentally friendly','Gegenteil: umweltschädlich','Die Bahn ist umweltfreundlicher als das Flugzeug.'],
-      ['erneuerbar','renewable','','Sonne und Wind sind erneuerbare Energien.']
+      ['erneuerbar','renewable','','Sonne und Wind sind erneuerbare Energien.'],
+      ['stechend','sharp, stabbing (pain)','','Es ist ein stechender Schmerz, wie von Nadeln.'],
+      ['dumpf','dull (pain, sound)','','Seit gestern habe ich einen dumpfen Schmerz im Rücken.'],
+      ['nüchtern','with an empty stomach; sober','','Kommen Sie zur Blutabnahme bitte nüchtern.'],
+      ['ansprechbar','responsive, approachable','','Der Mann ist gestürzt, aber er ist ansprechbar.']
     ]),
     ...A('Technik & Software',[
       ['fehlerhaft','faulty, buggy','Gegenteil: fehlerfrei','Die Eingabe ist fehlerhaft.'],
@@ -165,7 +182,15 @@ DECK({
       ['winzig','tiny','Gegenteil: riesig','In der Altstadt haben wir in einem winzigen Zimmer gewohnt.'],
       ['öffentlich','public','Gegenteil: privat','Ich fahre mit den öffentlichen Verkehrsmitteln.'],
       ['gemütlich','cosy, comfortable','Gegenteil: ungemütlich','Hier ist es warm und gemütlich.'],
-      ['volljährig','of age, legally adult','Gegenteil: minderjährig','Mit 18 ist man volljährig.']
+      ['volljährig','of age, legally adult','Gegenteil: minderjährig','Mit 18 ist man volljährig.'],
+      ['steil','steep','Gegenteil: flach','Die Treppe ist meinem Vater zu steil.'],
+      ['schmal','narrow','Gegenteil: breit','In der Altstadt stehen viele schmale Häuser.'],
+      ['köstlich','delicious','','Der Kuchen ist köstlich!'],
+      ['leserlich','legible','Gegenteil: unleserlich','Schreib bitte leserlich!'],
+      ['abgelaufen','expired','','Der Joghurt ist seit zwei Wochen abgelaufen.'],
+      ['gesperrt','closed (road), blocked','','Wegen des Schnees ist die Straße gesperrt.'],
+      ['gegenstandslos','no longer applicable','in Briefen vom Amt','Haben Sie schon bezahlt, ist dieser Brief gegenstandslos.'],
+      ['krass','crazy, extreme (colloquial)','umgangssprachlich','80 Kilometer an einem Tag? Das ist krass!']
     ])
   ].map(it=>({...it,q:it.id}))
 });

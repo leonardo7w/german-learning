@@ -6,7 +6,7 @@ Read before writing a lesson or a cheat sheet, or moving one. A finished lesson 
 Increasing difficulty; prepositions before the verbs; all verb lessons in one row. The order is written in one place, `games/data/training/index.js`: one line per lesson
 with its part, name and practice topic. File number = position = label = number of the cheat sheet, and all of that is made by `node tools/kurs.js`:
 
-- **Move a lesson:** move its line, run the tool. It renames the files and corrects labels, links, neighbours, the hub and `404.html`.
+- **Move a lesson:** move its line, run the tool. It renames the files and corrects labels, practice names, links, neighbours, the hub and `404.html`.
 - **New lesson:** add a line with `f:'0000-<slug>'` (no digits in the slug), run the tool. It creates lesson, cheat sheet, practice pack and hub tile as skeletons full of `TODO`;
   `tools/test` finds every one that is left. Teaser and search words (`data-w`) are on the tile in `index.html`.
 - **Texts use the names of lessons, never the numbers** („das kennst du aus der Lektion „Bedingungen““), because numbers change. The id of a part in `index.js` stays the same for ever.
@@ -21,7 +21,8 @@ Präteritum.
   `assets/blatt.css`. A lesson has its own `<style>` only for what no other lesson needs. Something a second lesson could use goes into `assets/`. After changing a shared
   file raise its `?v=` in **all** pages (a test compares them), otherwise phones keep the old one.
 - **Produce language:** every new lesson ends with a speaking task, `sprich(…)` in `assets/sprechen.js`: a real situation, 30–60 seconds, a model answer the learner could really say.
-  Lessons about a kind of text also have `schreib(…)`, a longer text with points to check and a model. Neither is graded; the teacher sees the text and the learner's verdict.
+  Lessons about a conversation have `gespraech(…)` in `assets/gespraech.js`: the learner picks the next line, the other person reacts, weak lines get a second chance.
+  Lessons about a kind of text have `schreib(…)`, a longer text with points to check and a model. Neither is graded; the teacher sees the text and the learner's verdict.
 - **Options:** about equally long, the right one not always in the same place, and it must not stand out. In a question about spelling write the typed answer as `'=Montag'`: only exactly
   this spelling counts.
 - **Warm-up:** `<div id="aufwaermen"></div>`, `assets/warmup.js`, then `Aufwaermen('kette','fehler');`. Eight formats, a different pair than the neighbours

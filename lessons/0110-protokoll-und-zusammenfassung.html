@@ -27,7 +27,7 @@
   Auch wenn du einen Text zusammenfasst, wählst du aus.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> Nora, Jonas, Amira und Luca reden zehn Minuten über den Umzug. Danach machst du aus so einem Gespräch vier klare Zeilen und aus einem Zeitungstext drei Sätze. Etwa 25 Minuten.</p>
+    <p><b>Dein Ziel.</b> Nora, Jonas, Amira und Luca reden zehn Minuten über den Umzug. Nach dieser Lektion machst du aus so einem Gespräch vier klare Zeilen und aus einem Zeitungstext drei Sätze. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
@@ -78,8 +78,8 @@
       <tr class="c1"><td>Jemand sagt Ja.</td><td>Das Team <mark>stimmt</mark> dem Vorschlag <mark>zu</mark>. (+ Dativ)</td></tr>
       <tr class="c2"><td>Jemand sagt: „Ich mache das.“</td><td>Luca <mark>übernimmt</mark> das. · Nora <mark>klärt</mark>, ob …</td></tr>
     </table>
-    <div class="tip">Schreib im <b>Präsens</b>: Das Team beschließt, Nora klärt. In sehr formellen Protokollen steht nach „berichtet“ oft der Konjunktiv I: „Amira berichtet, die Kisten <b>seien</b> bestellt.“ Wie das geht, steht in „<a href="0055-indirekte-rede.html">Indirekte Rede</a>“.</div>
-    <div class="tip" style="margin-top:10px"><b>🇨🇭 Zwei Wörter für die Sitzung:</b> das <b>Traktandum</b> (Plural: die Traktanden) = ein Thema auf der Liste für die Sitzung. Die <b>Pendenz</b> = eine Aufgabe, die noch offen ist.</div>
+    <div class="tip">Schreib im <b>Präsens</b>: Das Team beschließt, Nora klärt. Gibst du wieder, was jemand gesagt hat, empfiehlt der Duden den Konjunktiv I: „Amira berichtet, die Kisten <b>seien</b> bestellt.“ Für ein kurzes Protokoll im Team genügt „…, <b>dass</b> die Kisten bestellt <b>sind</b>“. Mehr dazu steht in „<a href="0055-indirekte-rede.html">Indirekte Rede</a>“.</div>
+    <div class="tip" style="margin-top:10px"><b>🇨🇭 Zwei Wörter aus „<a href="0096-sitzung-leiten.html">Eine Sitzung leiten</a>“:</b> das <b>Traktandum</b> (Plural: die Traktanden) = ein Thema auf der Liste für die Sitzung. Die <b>Pendenz</b> = eine Aufgabe, die noch offen ist.</div>
   </div>
 
   <div class="card">
@@ -180,7 +180,7 @@ const RUNDE=[['Nora','Ende März müssen wir hier raus, die Heizung wird erneuer
 const runde=(an,zeilen)=>'<ul class="runde">'+RUNDE.map(([w,t],i)=>'<li'+(an.includes(i)?' class="an"':'')+'><b>'+w+':</b> '+t+'</li>').join('')+'</ul><div class="blatt">'+zeilen+'</div>';
 steps('trip','stage',[
  ['c4','Gespräch',runde([0,1,2,3,4,5,6,7,8,9,10],'<p>Elfmal hat jemand etwas gesagt. Was davon muss man in drei Wochen noch wissen?</p>')],
- ['c1','Beschluss',runde([0,4],'<p><b>Beschluss:</b> Das Team zieht am {Freitag, 19. März 2027,} in den dritten Stock um.</p><p>„Alle einverstanden?“ und „machen wir so“: Hier wird es verbindlich.</p>')],
+ ['c1','Beschluss',runde([0,4],'<p><b>Beschluss:</b> Das Team zieht am {Freitag, 19. März 2027,} in den dritten Stock um.</p><p>„Alle einverstanden?“ und „dann machen wir das so“: Hier wird es verbindlich.</p>')],
  ['c2','Aufgaben',runde([5,7],'<p><b>Aufgaben:</b><br>{Amira} bestellt die Umzugskisten, {bis 10. März}.<br>{Luca} informiert die IT, {am 8. März}.</p><p>Wer? Was? Bis wann? Aus „heute“ wird ein Datum.</p>')],
  ['c3','Offen',runde([8,9],'<p><b>Offen:</b> Gibt es im dritten Stock eine Küche? {Nora klärt das bis 15. März.}</p><p>Auch was noch niemand weiß, gehört ins Protokoll. Sonst vergisst man es.</p>')],
  ['c6','Weg damit',runde([1,2,3,6,10],'<p>Der Bildschirm, die Kaffeemaschine und der Weg zum Beschluss: Das war lustig oder nötig, aber {morgen braucht es niemand mehr}.</p><p>Oben im Protokoll steht nur noch, wann die Sitzung war und wer dabei war.</p>')]
@@ -197,7 +197,7 @@ mc('partA',[
 wr('partB',[
  ['„Das Team hat ___, am 19. März umzuziehen.“ <span class="ctx">(beschließen)</span>','beschlossen','beschließen – beschloss – hat <b>beschlossen</b>. Das Nomen dazu: der Beschluss.'],
  ['Jonas: „Wir könnten vorher den Keller aufräumen.“ → „Jonas schlägt vor, vorher den Keller ___.“ <span class="ctx">(ein Wort)</span>','aufzuräumen','vorschlagen, … <b>zu</b> + Infinitiv. Bei trennbaren Verben steht „zu“ in der Mitte.'],
- ['Die Sitzung ist am Montag, 8. März. Amira sagt: „Das mache ich morgen.“ → „Amira erledigt das am ___ März.“ <span class="ctx">(eine Zahl)</span>','9.|9|neunten','Aus „morgen“ wird ein <b>Datum</b>. Sonst versteht es später niemand mehr.'],
+ ['Die Sitzung ist am Montag, 8. März. Amira sagt: „Das mache ich morgen.“ → „Amira erledigt das am ___ März.“ <span class="ctx">(eine Zahl)</span>','9|neunten','Aus „morgen“ wird ein <b>Datum</b>. Sonst versteht es später niemand mehr.'],
  ['„Um die Kisten kümmert sich Amira.“ = „Für die Kisten ist Amira ___.“ <span class="ctx">(beginnt mit „zu…“)</span>','zuständig','<b>zuständig</b> sein für + Akkusativ = es ist deine Aufgabe.'],
  ['„Darüber reden wir nächstes Mal.“ → „Das Thema wird auf die nächste Sitzung ___.“ <span class="ctx">(verschieben)</span>','verschoben|vertagt','Passiv: wird + Partizip. Wer es verschiebt, ist nicht wichtig.']
 ]);
@@ -210,7 +210,7 @@ rf('partC',[
 ]);
 
 mc('partD',[
- ['Welcher erste Satz passt?',['An jedem ersten Samstag ist im Quartierzentrum von 10 bis 16 Uhr viel los.','Der Text berichtet über eine Werkstatt, in der Freiwillige kaputte Dinge reparieren.','Ich habe einen interessanten Text gelesen, er heißt „Reparieren statt wegwerfen“.'],1,'Der erste Satz sagt, <b>worum es geht</b>. Der erste Vorschlag ist fast abgeschrieben, der letzte verrät noch nichts über das Thema.']
+ ['Welcher erste Satz passt?',['An jedem ersten Samstag ist im Quartierzentrum von 10 bis 16 Uhr viel los.','Der Text berichtet über eine Werkstatt, in der Freiwillige kaputte Dinge reparieren.','Ich habe einen interessanten Text gelesen, er heißt „Reparieren statt wegwerfen“.'],1,'Der erste Satz sagt, <b>worum es geht</b>. Der erste Vorschlag ist fast abgeschrieben. Der letzte erzählt von dir, und „interessant“ ist deine Meinung.']
 ]);
 wr('partD',[
  ['So kannst du auch anfangen: „In dem Text ___ es um eine Werkstatt für kaputte Dinge.“ <span class="ctx">(ein Verb im Präsens)</span>','geht','<b>es geht um</b> + Akkusativ. Das Präsens bleibt, auch wenn der Text schon älter ist.']
@@ -227,8 +227,8 @@ sprich('sprechen',{auftrag:'<p>Samira war am Montag krank. Sie ruft dich an: „
  achte:'Weiß Samira nach deinem ersten Satz schon das Datum?'});
 schreib('schreiben',{auftrag:'<p>Teamsitzung am Dienstag, 6. April 2027. Du schreibst das Protokoll:</p><p><b>Elif:</b> Kurz zum Backup: Das vom Sonntag hat nicht funktioniert. Ich bin fast vom Stuhl gefallen!<br><b>Ben:</b> Die Festplatte ist voll. Da liegen noch Backups vom letzten Sommer.<br><b>Priya:</b> Dann löschen wir ab jetzt alles, was älter als 90 Tage ist. Einverstanden?<br><b>Elif, Ben:</b> Ja, gute Idee.<br><b>Ben:</b> Ich passe das Skript an, das ist bis Freitag fertig.<br><b>Elif:</b> Und warum haben wir keine Warnung bekommen?<br><b>Priya:</b> Gute Frage. Klärst du das bis nächsten Dienstag?<br><b>Elif:</b> Mache ich. Aber erst nach dem Kaffee.</p>',ziel:60,
  anfang:['Teamsitzung vom … Anwesend: …','Information: Das Backup …','Beschluss: …','Aufgaben: Ben … Elif …'],
- pruefe:['Oben stehen Datum und Namen.','Der Beschluss ist ein klarer Satz.','Jede Aufgabe hat einen Namen, eine Tätigkeit und ein Datum.','Stuhl und Kaffee kommen nicht vor.','Alles steht im Präsens oder im Perfekt, ohne Meinung.'],
- muster:'<p><b>Teamsitzung vom Dienstag, 6. April 2027</b><br>Anwesend: Priya, Ben, Elif</p><p><b>Information:</b> Das Backup vom Sonntag, 4. April, ist fehlgeschlagen, weil die Festplatte voll ist.</p><p><b>Beschluss:</b> Backups, die älter als 90 Tage sind, werden ab jetzt gelöscht.</p><p><b>Aufgaben:</b><br>Ben passt das Skript an, bis 9. April.<br>Elif klärt, warum es keine Warnung gab, bis 13. April.</p>'});
+ pruefe:['Oben stehen Datum und Namen.','Der Beschluss ist ein einziger Satz und sagt, was ab jetzt gilt.','Bei jeder Aufgabe stehen ein Name und ein Datum, zum Beispiel „9. April“ statt „Freitag“.','Stuhl und Kaffee kommen nicht vor.','Die Verben stehen im Präsens. Nur was vorher passiert ist, steht im Perfekt.'],
+ muster:'<p><b>Teamsitzung vom Dienstag, 6. April 2027</b><br>Anwesend: Priya, Ben, Elif</p><p><b>Information:</b> Das Backup vom Sonntag, 4. April, ist fehlgeschlagen, weil die Festplatte voll ist.</p><p><b>Beschluss:</b> Backups, die älter als 90 Tage sind, werden ab jetzt gelöscht.</p><p><b>Aufgaben:</b><br>Ben passt das Skript an, bis 9. April.<br>Elif klärt, warum keine Warnung gekommen ist, bis 13. April.</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

@@ -184,15 +184,15 @@ wr('partB',[
  ['Der Lauf findet zugunsten ___ Kinderspitals 🇨🇭 statt. <span class="ctx">(das)</span>','des','„Zugunsten“ braucht den Genitiv, das Kinderspital → <b>des</b> Kinderspitals.'],
  ['Entgegen ___ Rat hat er den alten Wagen gekauft. <span class="ctx">(mein)</span>','meinem','„Entgegen“ braucht den Dativ, der Rat → <b>meinem</b> Rat.'],
  ['Eigentlich mag ich keine Opern. Ich gehe nur ___ zuliebe mit. <span class="ctx">(du)</span>','dir','Vor „zuliebe“ steht die Person im Dativ → <b>dir</b> zuliebe.'],
- ['Bitte bezahlen Sie die Rechnung ___ zehn Tagen. <span class="ctx">(in höchstens; formelles Wort)</span>','binnen|innert|innerhalb','In höchstens zehn Tagen → <b>binnen</b> zehn Tagen, in der Schweiz auch „innert“.']
+ ['Bitte bezahlen Sie die Rechnung ___ zehn Tagen. <span class="ctx">(in höchstens; formelles Wort)</span>','binnen|innert|innerhalb|innerhalb von','In höchstens zehn Tagen → <b>binnen</b> zehn Tagen, in der Schweiz oft „innert“. „Innerhalb von“ geht auch.']
 ]);
 
 rf('partC',[
  ['Anlässlich dem Jubiläum bleibt das Büro heute zu.',false,'<b>Falsch.</b> „Anlässlich“ braucht den Genitiv → anlässlich <b>des Jubiläums</b>.'],
- ['Entgegen allen Erwartungen hat der alte Plan funktioniert.',true,'<b>Richtig.</b> „Entgegen“ mit Dativ: allen Erwartungen. Keiner hat daran geglaubt.'],
  ['Zuliebe meiner Mutter lerne ich wieder Klavier.',false,'<b>Falsch.</b> „Zuliebe“ steht hinter der Person → <b>Meiner Mutter zuliebe</b> lerne ich wieder Klavier.'],
- ['Der Preis gilt einschließlich aller Reparaturen.',true,'<b>Richtig.</b> „Einschließlich“ mit Genitiv: aller Reparaturen. Sie sind schon im Preis.'],
- ['Mangels des schlechten Wetters fällt das Picknick aus.',false,'<b>Falsch.</b> Das schlechte Wetter fehlt ja nicht, es ist der Grund → <b>Wegen</b> des schlechten Wetters.']
+ ['Entgegen allen Erwartungen hat der alte Plan funktioniert.',true,'<b>Richtig.</b> „Entgegen“ mit Dativ: allen Erwartungen. Im Plural liest du auch den Genitiv: entgegen aller Erwartungen.'],
+ ['Mangels des schlechten Wetters fällt das Picknick aus.',false,'<b>Falsch.</b> Das schlechte Wetter fehlt ja nicht, es ist der Grund → <b>Wegen</b> des schlechten Wetters.'],
+ ['Der Preis gilt einschließlich aller Reparaturen.',true,'<b>Richtig.</b> „Einschließlich“ mit Genitiv: aller Reparaturen. Sie sind schon im Preis.']
 ]);
 
 wr('partD',[['Auf der Einladung steht: „___ des zehnjährigen Bestehens feiert der Quartierverein ein Fest.“ <span class="ctx">(vom Nomen „der Anlass“)</span>','Anlässlich|Aus Anlass','Ein besonderes Ereignis → <b>Anlässlich</b> des zehnjährigen Bestehens. Einfach gesagt: Der Verein wird zehn Jahre alt.']]);
@@ -201,7 +201,7 @@ wr('partD',[['Emil versteht den Satz nicht. Du erklärst: „Das heißt einfach:
 mc('partD',[['Die Versicherung schreibt: „Wir übernehmen 480 Franken einschließlich Material.“ Emil fragt: „Bekommst du für das Material noch mehr?“',['Nein, es ist in den 480 Franken drin.','Ja, das Material kommt noch dazu.','Nein, das Material zahlen sie nicht.'],0,'„Einschließlich“ kommt von „einschließen“ → das Material ist <b>schon drin</b>.']]);
 mc('partD',[['Am Ende steht: „Antworten Sie bitte binnen 30 Tagen.“ Der Brief kam am 1. März. Bis wann kannst du antworten?',['nur genau am 31. März','spätestens am 31. März','frühestens am 31. März'],1,'„Binnen“ = in höchstens → <b>spätestens</b> am 31. März. Früher geht auch.']]);
 
-sprich('sprechen',{auftrag:'<p><b>Zehn Jahre Firma.</b> Im Garten feiert ihr das Jubiläum, und du begrüßt die Gäste. Sag, warum ihr feiert, für wen ihr heute Geld sammelt und wie das Wetter ist. Zwei formelle Wörter dürfen in die Rede, der Rest bleibt einfach.</p>',
+sprich('sprechen',{auftrag:'<p><b>Zehn Jahre Firma.</b> Im Garten feiert ihr das Jubiläum, und du begrüßt die Gäste. Sag, warum ihr feiert, für wen ihr heute Geld sammelt und wie das Wetter ist. Zwei oder drei formelle Wörter dürfen in die Rede, der Rest bleibt einfach.</p>',
  zeit:45,hilfe:['Schön, dass ihr alle da seid!','Anlässlich unseres …','Der Kuchen wird zugunsten … verkauft.','Entgegen der Wettervorhersage …','Euch zuliebe …'],
  muster:'Liebe Kolleginnen und Kollegen, schön, dass ihr alle da seid! Anlässlich unseres zehnten Geburtstags wollten wir einmal nicht im Sitzungszimmer sitzen, sondern draußen. Entgegen der Wettervorhersage regnet es nicht einmal. Drüben am Tisch gibt es Kuchen. Den verkaufen wir zugunsten des Tierheims, also nehmt ruhig zwei Stück! Danke an alle, die heute mitgeholfen haben. Mehr sage ich nicht: Euch zuliebe halte ich mich kurz. Prost!',
  achte:'Stand nach „anlässlich“ und „zugunsten“ der Genitiv, und war der Rest einfach und locker?'});

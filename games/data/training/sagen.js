@@ -2,14 +2,14 @@
 TRAINING('sagen',{levels:[[
   [1,'p','Wer sagt so etwas?',[['„Ja, leider, das war ich.“','einräumen'],['„Nein, das stimmt nicht!“','bestreiten'],['„Das ist besonders wichtig!“','betonen'],['„Ab Mai gibt es etwas Neues.“','ankündigen'],['„Ja, das ist richtig.“','bestätigen']],'Das Verb zeigt, wie jemand etwas gesagt hat.'],
   [2,'w','„Ich habe das Glas nicht kaputt gemacht!“, ruft Leo. ¦ Leo ___, dass er das Glas kaputt gemacht hat.',['bestreitet','bestätigt','betont'],'„Nein!“ → bestreiten. Das „nicht“ steckt schon im Verb.'],
-  [3,'w','„Ja, wir haben zu spät reagiert“, sagt der Direktor ungern. ¦ Der Direktor ___, dass die Bank zu spät reagiert hat.',['räumt ein','bestreitet','kündigt an'],'Etwas Unangenehmes zugeben → einräumen.'],
+  [3,'w','„Ja, wir haben zu spät reagiert“, sagt der Direktor der Bank ungern. ¦ Der Direktor ___, dass die Bank zu spät reagiert hat.',['räumt ein','bestreitet','kündigt an'],'Etwas Unangenehmes zugeben → einräumen.'],
   [4,'w','Ein Mann erzählt, er spreche elf Sprachen. Niemand hat ihn je eine Fremdsprache sprechen hören. ¦ Er ___, dass er elf Sprachen spricht.',['behauptet','räumt ein','kündigt an'],'Es gibt keinen Beweis → behaupten.'],
   [5,'w','„Im Herbst eröffnen wir ein zweites Café.“ ¦ Die Besitzerin ___ ein zweites Café an.',['kündigt','teilt','weist'],'Es kommt noch → ankündigen: Sie kündigt etwas an.'],
   [6,'w','Welcher Satz ist richtig?',['Wie der Verein mitteilte, fällt das Spiel aus.','Wie der Verein mitteilte, das Spiel fällt aus.','Wie der Verein mitteilte, dass das Spiel ausfällt.'],'„Wie der Verein mitteilte“ steht auf Platz 1, danach kommt sofort das Verb.'],
   [7,'s','Ja, nein oder neutral?',{'„Ja, das stimmt.“':['bestätigen','einräumen','zugeben'],'„Nein.“':['bestreiten','widersprechen'],'einfach eine Information':['mitteilen','informieren']},'„Einräumen“ und „zugeben“ heißen: Ja, aber es ist mir unangenehm.'],
   [8,'w','Du glaubst es, hast aber nicht nachgesehen. ¦ ___, ist der Eintritt für Kinder frei.',['Soweit ich weiß','Wie ich bestreite','Wie ich ankündige'],'Soweit ich weiß = ich glaube es, ohne Garantie.']
 ],[
-  [101,'l','hinweisen, Präteritum ¦ Der Schaffner wies ___ hin, dass der Zug in Bern geteilt wird.','darauf','hinweisen auf → vor „dass“: darauf.'],
+  [101,'l','hinweisen auf ¦ Der Zugbegleiter wies ___ hin, dass der Zug in Bern geteilt wird.','darauf','hinweisen auf → vor „dass“: darauf.'],
   [102,'l','bestreiten, Präteritum ¦ Der Fahrer ___, dass er bei Rot gefahren war.','bestritt','bestreiten, bestritt, hat bestritten.'],
   [103,'l','einräumen, Perfekt ¦ Die Firma hat ___, dass E-Mails verloren gegangen sind.','eingeräumt','Trennbar: räumt ein, hat eingeräumt.'],
   [104,'l','die Eltern ¦ Die Schule teilte ___ Eltern mit, dass die Turnhalle geschlossen bleibt.','den','WEM? → Dativ Plural: den Eltern.'],
@@ -25,5 +25,5 @@ TRAINING('sagen',{levels:[[
   [205,'l','Bericht über Nina ¦ Nina: „Nein, ich habe den Schlüssel nicht verloren!“ → Nina ___, dass sie den Schlüssel verloren hat. <small>(Präsens)</small>','bestreitet|leugnet|verneint','„Nein“ → bestreiten. Das „nicht“ fällt weg.'],
   [206,'w','„Wie bestätigt wurde, findet das Konzert statt.“ ¦ Was wusste man vorher?',['Man hatte schon davon gehört, war aber nicht sicher.','Niemand hatte vorher etwas von dem Konzert gehört.','Alle dachten, das Konzert sei schon vorbei.'],'Bestätigen kann man nur etwas, das schon jemand gesagt oder gefragt hat.'],
   [207,'b','Eine höfliche Erinnerung','Wir möchten / Sie / darauf / hinweisen, / dass / Ihr Ausweis / bald / abläuft.','hinweisen auf → darauf hinweisen, dass …'],
-  [208,'t','Eine Kollegin erzählt','Also, {soweit/wie/dass|soweit ich weiß = ich glaube es, ohne Garantie} ich weiß, bleibt die Kantine offen. {Wie/Dass/Soweit|Wie die Chefin sagte, + Verb: Hier ist die Chefin die Quelle.} die Chefin heute gesagt hat, wird sie nur kleiner. Sie hat {betont/bestritten/behauptet|Das ist ihr wichtig → betonen}, dass alle Köche bleiben, das war ihr sehr wichtig. Und sie hat {angekündigt/bestritten/eingeräumt|Es kommt noch → ankündigen}, dass es ab März mehr Gerichte ohne Fleisch gibt.']
+  [208,'t','Eine Kollegin erzählt','Also, {soweit/wie/dass|soweit ich weiß = ich glaube es, ohne Garantie} ich weiß, bleibt die Kantine offen. {Wie/Dass/Ob|Wie die Chefin sagte, + Verb: Hier ist die Chefin die Quelle.} die Chefin heute gesagt hat, wird nur der Raum kleiner. Sie hat {betont/bestritten/behauptet|Das ist ihr wichtig → betonen}, dass alle Köche bleiben, das war ihr sehr wichtig. Und sie hat {angekündigt/bestritten/eingeräumt|Es kommt noch → ankündigen}, dass es ab März mehr Gerichte ohne Fleisch gibt.']
 ]]});

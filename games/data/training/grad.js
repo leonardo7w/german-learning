@@ -12,7 +12,7 @@ TRAINING('grad',{levels:[[
   [101,'l','Das war ein ___ Tag. <small>(ziemlich anstrengend · der Tag · zwei Wörter)</small>','ziemlich anstrengender','Nur das Adjektiv bekommt die Endung: ein ziemlich anstrengender Tag.'],
   [102,'l','Wir haben eine ___ Lösung gefunden. <small>(äußerst einfach · die Lösung · zwei Wörter)</small>','äußerst einfache','„Äußerst“ bleibt starr: eine äußerst einfache Lösung.'],
   [103,'l','Seit dem Umzug sehe ich meine alten Nachbarn ___ noch. <small>(fast gar nicht · ein Wort)</small>','kaum','Fast gar nicht → kaum.'],
-  [104,'l','Morgen? Da habe ich ___ keine Zeit. <small>(null! · ein Wort)</small>','überhaupt|gar|absolut|wirklich','Das stärkste Nein vor „kein“: überhaupt keine oder gar keine Zeit.'],
+  [104,'l','Morgen? Da habe ich ___ keine Zeit. <small>(null! · ein Wort)</small>','überhaupt|gar|absolut|wirklich|echt','Das stärkste Nein vor „kein“: überhaupt keine oder gar keine Zeit.'],
   [105,'b','Beim Fest hat dich etwas überrascht.','Auf dem Fest / war / kaum / jemand / unter dreißig.','Kaum jemand = fast niemand.'],
   [106,'b','Du beschreibst deinen neuen Chef.','Er / ist / ein / ausgesprochen / ruhiger / Mensch.','Der Regler steht zwischen dem Artikel und dem Adjektiv.'],
   [107,'b','Jemand will heute noch einen Tisch für zwölf Personen.','Das / wird / heute Abend / leider / eher / schwierig.','Eher schwierig: ein freundliches Nein.',['Das / wird / leider / heute Abend / eher / schwierig.']],

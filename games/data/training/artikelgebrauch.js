@@ -10,12 +10,12 @@ TRAINING('artikelgebrauch',{levels:[[
   [8,'w','In unserem Hof steht ein Baum. ¦ ___ ist über hundert Jahre alt.',['Der Baum','Ein Baum','Baum'],'Beim zweiten Mal ist klar, welcher → der Baum.']
 ],[
   [101,'l','Im Herbst fliegen wir in ___ USA. <small>(Plural)</small>','die','Wohin? → Akkusativ, Plural: in die USA.'],
-  [102,'l','Ihre Mutter war ___ berühmte Sängerin. <small>(die Sängerin)</small>','eine','Beruf mit Adjektiv → mit Artikel: eine berühmte Sängerin.'],
+  [102,'l','Ihre Mutter war früher ___ berühmte Sängerin. <small>(die Sängerin)</small>','eine','Beruf mit Adjektiv → mit Artikel: eine berühmte Sängerin.'],
   [103,'b','Beruf und Ort. Der Ort kommt zuletzt.','Meine Nachbarin / arbeitet / seit Mai / als Lehrerin / in Winterthur.','Beruf nach „als“ und Städte stehen ohne Artikel.'],
   [104,'l','Im vollen Zug ¦ „Entschuldigung, ist hier noch ___ Platz frei?“ <small>(der Platz)</small>','ein','Irgendein Platz, egal welcher → ein.'],
   [105,'l','Vor der Tür lag ein Handschuh. ___ Handschuh gehörte einem Kind. <small>(der Handschuh)</small>','Der|Dieser','Beim zweiten Mal ist er bekannt → Der.'],
   [106,'f','Drei Fehler im Chat','Hallo Jonas, ich brauche kurz [die Hilfe>Hilfe>Hilfe allgemein → ohne Artikel]. Morgen kommen meine Eltern aus [Türkei>der Türkei>aus + Dativ, und die Türkei hat immer einen Artikel] zu Besuch, und ich habe nur ein Bett. Hast du vielleicht [Matratze>eine Matratze>Irgendeine, neu im Gespräch → eine] für mich? Ich hole sie heute Abend ab.'],
-  [107,'l','Meine Großeltern kommen ___. <small>(aus · Ungarn · zwei Wörter)</small>','aus Ungarn','Die meisten Länder stehen ohne Artikel.'],
+  [107,'l','Meine Großeltern kommen ___. <small>(aus · Ungarn)</small>','aus Ungarn','Die meisten Länder stehen ohne Artikel.'],
   [108,'w','Auf dem Markt ¦ „Ich nehme zwei Kilo ___, bitte.“',['Kartoffeln','die Kartoffeln','den Kartoffeln'],'Nach einer Menge steht kein Artikel.']
 ],[
   [201,'t','Ein neues Hobby','Letztes Jahr habe ich {einen Kurs/den Kurs/Kurs|Neu, die Leser wissen noch nicht, welcher} für Keramik gemacht. {Der Kurs/Ein Kurs/Kurs|Jetzt ist er bekannt} dauerte nur zwei Tage. Seitdem mache ich jeden Sonntag Tassen aus {Ton/dem Ton/einem Ton|Material → ohne Artikel}. Keine ist gerade. Meine Freunde sagen trotzdem, ich bin {eine echte Künstlerin/echte Künstlerin/die echte Künstlerin|Beruf mit Adjektiv → eine}.'],

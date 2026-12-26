@@ -33,7 +33,8 @@
   <!-- WISSEN -->
   <div class="card">
     <h2><span class="n">i</span>Die Idee: ein Nomen, drei Blicke</h2>
-    <p>Wähle oben ein Nomen und darunter ein Verb. Mit drei Nomen bekommst du neun Ausdrücke.</p>
+    <p>Bis jetzt war das Verb nur ein fester Rahmen. Manche Nomen haben aber mehrere Verben, und dann zählt das Verb. Wähle oben ein Nomen und
+      darunter ein Verb: Drei Nomen geben neun Ausdrücke.</p>
     <div class="trip" id="nomen" role="group" aria-label="Nomen wählen"></div>
     <div class="trip" id="blick" role="group" aria-label="Verb wählen"></div>
     <div class="stage" id="stage" aria-live="polite"></div>
@@ -48,7 +49,7 @@
       <div class="c2"><span class="pill">GERATEN</span><p class="s">Wir <mark>sind</mark> mit den Tests <mark>in Verzug geraten</mark>.</p><p class="en">Wir sind jetzt zu spät dran. Niemand wollte das.</p></div>
       <div class="c4"><span class="pill">NEHMEN</span><p class="s">Wir <mark>haben</mark> die Tests <mark>in Angriff genommen</mark>.</p><p class="en">Wir haben damit angefangen, und zwar mit Absicht.</p></div>
     </div>
-    <p class="en">„Geraten“ passt meistens zu Dingen, die niemand will: in Verzug, unter Druck, in Streit, in Vergessenheit geraten.</p>
+    <p class="en">„Geraten“ heißt: ohne Absicht in eine Lage kommen. Meistens ist sie unangenehm: in Verzug, unter Druck, in Streit, in Gefahr geraten.</p>
 
     <h3>2. Ja oder nein, ohne zu sagen, von wem</h3>
     <div class="duo">
@@ -152,7 +153,8 @@
     <a href="https://deutschegrammatik20.de/deutsche-grammatik-inhaltsverzeichnis-3/grammatikliste-pdf/liste-funktionsverbgefuge/">Deutsche Grammatik 2.0 — Liste mit Beispielen</a> ·
     Duden: <a href="https://www.duden.de/rechtschreibung/Kraft_Energie">Kraft</a>, <a href="https://www.duden.de/rechtschreibung/Gang_Bewegung">Gang</a>,
     <a href="https://www.duden.de/rechtschreibung/Verzug">Verzug</a>, <a href="https://www.duden.de/rechtschreibung/Bezug">Bezug</a>,
-    <a href="https://www.duden.de/rechtschreibung/Einsprache">Einsprache</a>.
+    <a href="https://www.duden.de/rechtschreibung/Einsprache">Einsprache</a> ·
+    <a href="https://www.dwds.de/wb/geraten">DWDS — geraten</a>.
     <br>Lektion 0050 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -177,7 +179,7 @@ const NOMEN=[
  ['Gang',['kommen','bringen','sein'],'in Gang',[
   ['Die Vorbereitungen {kommen} langsam {in Gang}.','Am Anfang passiert wenig, dann läuft es immer besser.'],
   ['Mira {bringt} die Vorbereitungen {in Gang}.','Ohne Mira würde noch nichts laufen.'],
-  ['Die Vorbereitungen {sind} schon {im Gang}.','Alle arbeiten daran. Achtung, hier sagt man meistens „<b>im</b> Gang“.']]]
+  ['Die Vorbereitungen {sind} schon {im Gang}.','Alle arbeiten daran. Achtung, hier steht oft „<b>im</b> Gang“. „In Gang sein“ ist auch richtig.']]]
 ];
 let n=0,v=0;
 const knoepfe=(id,liste,wahl)=>{ $(id).innerHTML=''; liste.forEach(([c,name],i)=>{ const b=document.createElement('button'); b.type='button'; b.className=c; b.textContent=name; b.setAttribute('aria-pressed','false'); b.onclick=()=>{ wahl(i); zeig(); }; $(id).append(b); }); };
@@ -197,7 +199,7 @@ mc('partA',[
 wr('partB',[
  ['Das neue Gesetz ___ am 1. März in Kraft. <span class="ctx">(Präsens)</span>','tritt','Ab dann gilt es → in Kraft <b>treten</b>: ich trete, es <b>tritt</b>.'],
  ['Wir wollen das Dach reparieren. Am Montag ___ wir die Arbeit in Angriff. <span class="ctx">(Präsens)</span>','nehmen','In Angriff <b>nehmen</b> = anfangen, und zwar mit einem Plan.'],
- ['Früher kannte jedes Kind dieses Lied. Heute ist es in Vergessenheit ___. <span class="ctx">(Perfekt)</span>','geraten|gekommen','Es passiert, niemand will es → <b>geraten</b>. Das Partizip sieht aus wie der Infinitiv, und das Perfekt steht mit „sein“.'],
+ ['Früher kannte jedes Kind dieses Lied. Heute ist es in Vergessenheit ___. <span class="ctx">(Perfekt)</span>','geraten|gekommen','Es passiert ohne Absicht → <b>geraten</b>. Das Partizip sieht aus wie der Infinitiv, und das Perfekt steht mit „sein“.'],
  ['Haben Sie Fragen? Dann ___ Sie sich bitte mit der Hausverwaltung in Verbindung. <span class="ctx">(Bitte)</span>','setzen','Sich in Verbindung <b>setzen</b> mit + Dativ = anrufen oder schreiben. So steht es in vielen Briefen.'],
  ['Die Stadt muss endlich Maßnahmen gegen den Lärm ___. <span class="ctx">(Infinitiv)</span>','ergreifen|treffen','Maßnahmen <b>ergreifen</b> = etwas gegen ein Problem tun. „Maßnahmen treffen“ ist auch richtig.']
 ]);
@@ -208,15 +210,15 @@ rf('partC',[
  ['Kurz vor der Abgabe stehen alle unter großem Druck.',true,'<b>Richtig.</b> Ein Zustand → unter Druck <b>stehen</b>. Das Adjektiv „groß“ darf hier dazwischen.']
 ]);
 mc('partD',[
- ['<span class="ctx">In der E-Mail steht:</span> „Für den Arbeitsplatz zu Hause können Sie einmal 300 Franken in Anspruch nehmen.“ <span class="ctx">Was heißt das für dich?</span>',['Du musst einmal 300 Franken bezahlen.','Du kannst einmal 300 Franken bekommen.','Du verdienst jeden Monat 300 Franken mehr.'],1,'<b>In Anspruch nehmen</b> = etwas nutzen, das man bekommen kann. Die Firma bietet dir das Geld an.'],
+ ['<span class="ctx">In der E-Mail steht:</span> „Für Ihren Arbeitsplatz zu Hause können Sie einen einmaligen Beitrag von 300 Franken in Anspruch nehmen.“ <span class="ctx">Was heißt das für dich?</span>',['Du musst einmal 300 Franken bezahlen.','Du kannst einmal 300 Franken bekommen.','Du verdienst jeden Monat 300 Franken mehr.'],1,'<b>In Anspruch nehmen</b> = etwas nutzen, das man bekommen kann. Die Firma bietet dir das Geld an.'],
  ['<span class="ctx">Weiter unten steht:</span> „Die Regel wurde in zwei Teams getestet und ___ dort breite Zustimmung.“',['fand','stellte','nahm'],0,'Die Leute waren dafür → Zustimmung <b>finden</b>. Mit der Regel passiert etwas, sie tut selbst nichts.'],
  ['<span class="ctx">Bruno möchte lieber drei Tage zu Hause arbeiten, nicht nur zwei. Er schreibt der Chefin:</span> „Darf ich das am Donnerstag zur Diskussion ___?“',['stehen','kommen','stellen'],2,'Bruno löst es aus, er schlägt das Thema vor → <b>stellen</b>. Danach steht es zur Diskussion.']
 ]);
-wr('partD',[['<span class="ctx">Die Chefin antwortet:</span> „Gern. Aber die Regel ist seit August in ___, und bis Dezember ändern wir nichts.“ <span class="ctx">(= Sie gilt schon.)</span>','Kraft','In <b>Kraft</b> sein = gelten. Auf „Treten“ und „Setzen“ folgt der Zustand mit „sein“.']]);
+wr('partD',[['<span class="ctx">Die Chefin antwortet:</span> „Gern. Aber die Regel ist seit August in ___, und bis Dezember ändern wir nichts.“ <span class="ctx">(= Sie gilt schon.)</span>','Kraft|Geltung','In <b>Kraft</b> sein = gelten. Auf „Treten“ und „Setzen“ folgt der Zustand mit „sein“.']]);
 sprich('sprechen',{auftrag:'<p>Montag, neun Uhr. Deine Abteilungsleiterin fragt: „Wie steht es um euer Projekt?“ Erzähl ihr kurz: Was ist schon im Gang? Womit seid ihr in Verzug, und warum? Mit wem hast du dich in Verbindung gesetzt?</p><p>Benutz mindestens drei feste Ausdrücke. Das Projekt kannst du erfinden.</p>',zeit:45,
  hilfe:['Die … ist schon im Gang.','Mit … sind wir leider etwas in Verzug geraten, weil …','Ich habe mich mit … in Verbindung gesetzt.','Wir stehen im Moment …','Eine Sache würde ich gern zur Diskussion stellen: …'],
  muster:'Also, die Umstellung ist im Gang, zwei Abteilungen arbeiten schon mit dem neuen System. Mit den Tests sind wir leider etwas in Verzug geraten, weil zwei Leute krank waren. Ich habe mich am Freitag mit dem Anbieter in Verbindung gesetzt, und ab Mittwoch hilft er uns. Im Moment stehen wir schon ein bisschen unter Druck, aber der Termin im Juni bleibt. Und eine Sache würde ich am Donnerstag gern zur Diskussion stellen: Brauchen wir den alten Server wirklich noch?',
- achte:'Kommt am Ende des Ausdrucks immer das ganze Verb, zum Beispiel „in Verbindung <b>gesetzt</b>“?'});
+ achte:'Hast du die richtigen Verben genommen: in Verzug <b>geraten</b>, sich in Verbindung <b>setzen</b>, unter Druck <b>stehen</b>?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

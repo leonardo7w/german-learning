@@ -75,7 +75,7 @@
       <input class="namen" id="name" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="z. B. Jäggi"></p>
     <p id="buch" aria-live="polite"></p>
     <p><button type="button" id="vor" data-sag="" hidden>Hören</button></p>
-    <p class="en">Dein Name bleibt nur in diesem Feld und wird nicht gespeichert. Andere Wörter sind auch erlaubt, zum Beispiel „M wie Mond“. In Deutschland hörst du auch
+    <p class="en">Dein Name bleibt nur in diesem Feld und wird nicht gespeichert. Die Orte Örlikon und Äsch schreibt man auf dem Ortsschild Oerlikon und Aesch. Andere Wörter sind auch erlaubt, zum Beispiel „M wie Mond“. In Deutschland hörst du auch
       Städte, zum Beispiel „E wie Essen“.</p>
     <table>
       <tr><th>Zeichen</th><th>So sagst du es</th></tr>
@@ -157,7 +157,7 @@
   <div class="prac">
     <b>Jetzt vertiefen</b>
     <p>Drei Stufen: erkennen, anwenden, Profi. Was du verfehlst, kommt später wieder.</p>
-    <a href="../games/training.html?t=telefon" class="los">🎯 Am Apparat! →</a>
+    <a href="../games/training.html?t=telefon" class="los">🎯 Ich verbinde Sie →</a>
     <p class="auch">Passt auch: <a href="../games/redemittel.html">Redemittel fürs Büro</a></p>
   </div>
   <!-- /practice -->
@@ -188,47 +188,10 @@
 <script src="../assets/warmup.js?v=7"></script>
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
+<script src="../assets/gespraech.js?v=1"></script>
 <script>
 Aufwaermen('bild','tempo');
 
-/* Gespräch mit Weichen: Du wählst deinen nächsten Satz, die andere Person reagiert darauf. Zählt nicht zu den Punkten. Braucht sprechen.js (🔊).
-     gespraech(id,{wer:['👩','Nuria'],los:'Gespräch beginnen',ohr:true,start:'a',teile:{
-       a:['*Regie* Satz der anderen Person',[['dein Satz',2,'Kommentar','b'],…]],   2 passt genau · 1 geht auch · 0 holpert · 'b' = nächster Teil
-       ende:['letzter Satz']}})                                                    ohr: der Text ist erst verdeckt, man hört nur (mit deutscher Stimme)
-   Dieser Block steht gleich in den Lektionen Erzählen, Small Talk, Telefonieren, Nachfragen und gehört später nach assets/. */
-function gespraech(id,o){
-  const box=$(id), el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; if(t==='button') e.type='button'; return e; };
-  if(!gespraech.css) document.head.append(gespraech.css=el('style','',`
-.gs{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
-.gs-z{display:flex;gap:8px;align-items:flex-start;max-width:96%} .gs-z>i{flex:none;font-style:normal;font-size:1.5rem;line-height:1.35}
-.gs-b{min-width:0;padding:7px 13px 10px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--soft,#f3f5fb)} .gs-b b{display:block;font-size:.82rem;color:var(--accent)} .gs-b span{display:block;margin-bottom:7px}
-.stumm .gs-b span{margin-bottom:0} .gs-zu span{filter:blur(6px);user-select:none} .gs-b button{margin-right:7px}
-.gs-auf{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;padding:5px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
-.gs-du{align-self:flex-end;max-width:90%;padding:8px 13px;border:1px solid var(--info-line,#cfe0ff);border-radius:14px 4px 14px 14px;background:var(--info,#eaf2ff);font-weight:600;scroll-margin-top:52px}
-.gs-k{align-self:flex-end;max-width:90%;margin:-3px 0 5px;font-size:.92rem;color:var(--good)} .gs-k1{color:var(--tip-ink,#7a5b00)} .gs-k0{color:var(--bad)}
-.gs-regie{margin:2px 0;color:var(--muted);font-style:italic} .gs-w p{margin:2px 0 0;font-size:.9rem;font-weight:700;color:var(--muted)} .gs-w button.opt{font-weight:600}
-.gs-los{align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);cursor:pointer}
-.gs-ende{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--good-bg);color:var(--good-ink,#155e34)}`));
-  box.classList.add('gs'); box.setAttribute('role','log'); let gut, alle;
-  const knopf=(text,k)=>{ const b=el('button','gs-los',text); b.onclick=()=>{ gut=alle=0; box.innerHTML=''; teil(k); }; box.append(b); };
-  function teil(k){
-    const [satz,wahl]=o.teile[k], [,regie,text]=satz.match(/^(?:\*(.+?)\*)?\s*([^]*)$/);
-    if(regie) box.append(el('p','gs-regie',regie));
-    if(text){
-      const zu=o.ohr&&kannSagen(), z=el('div','gs-z'), b=el('div','gs-b'+(zu?' gs-zu':''),'<b>'+o.wer[1]+'</b><span>'+text+'</span>'), v=el('button','','Hören'); v.dataset.sag=text; b.append(v);
-      if(zu){ const a=el('button','gs-auf','Text zeigen'); a.onclick=()=>{ b.classList.remove('gs-zu'); a.remove(); }; b.append(a); sag(text); }
-      z.append(el('i','emo',o.wer[0]),b); box.append(z);
-    }
-    if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
-    const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
-    wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
-      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
-        du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
-      w.append(b); });
-    box.append(w);
-  }
-  knopf(o.los,o.start||'a');
-}
 
 const anzeige=(t,was)=>'<div class="anruf"><span class="emo" aria-hidden="true">📱</span> '+was+' <b>'+t+'</b></div>';
 steps('trip','stage',[
@@ -245,8 +208,8 @@ $('tafel').innerHTML=Object.entries(ABC).map(([b,w])=>'<li><b>'+b+'</b> '+w+'</l
 function buchstabieren(){
  $('buch').textContent=[...$('name').value.trim().normalize('NFC')].map(z=>{
   if(ZEICHEN[z]) return ZEICHEN[z];
-  const g=z.toUpperCase(), ohne=g.normalize('NFD')[0];
-  return ABC[g]?g+' wie '+ABC[g]:ABC[ohne]?ohne+' wie '+ABC[ohne]+' mit Akzent':z;
+  const g=z.toUpperCase(), [ohne,zusatz]=g.normalize('NFD');
+  return ABC[g]?g+' wie '+ABC[g]:ABC[ohne]?ohne+' wie '+ABC[ohne]+(/[\u0300-\u0302]/.test(zusatz)?' mit Akzent':' mit Sonderzeichen'):z;
  }).join(', ');
  $('vor').hidden=!(($('vor').dataset.sag=$('buch').textContent));
 }
@@ -262,7 +225,7 @@ wr('partB',[
  ['„Guten Tag, Elif Kaya hier. Ich rufe ___ meiner Rechnung an.“ <span class="ctx">(der Grund · beginnt mit w)</span>','wegen','Ich rufe <b>wegen</b> … an = Es geht um …'],
  ['„Könnten Sie mich bitte mit der Buchhaltung ___?“ <span class="ctx">(= am Telefon weitergeben · ein Verb)</span>','verbinden','<b>verbinden mit</b> + Dativ: Könnten Sie mich mit der Buchhaltung <b>verbinden</b>?'],
  ['Niemand nimmt ab, dann kommt der Signalton. Zum Glück kannst du auf der Combox eine Nachricht ___. <span class="ctx">(= dalassen · beginnt mit h)</span>','hinterlassen','eine Nachricht <b>hinterlassen</b>. Combox 🇨🇭 = das Gerät oder der Dienst, der Anrufe aufnimmt, wenn du nicht da bist.'],
- ['„Ich bin bis fünf Uhr erreichbar. Könnten Sie mich bitte ___?“ <span class="ctx">(= selbst noch einmal anrufen · beginnt mit z)</span>','zurückrufen','<b>zurückrufen</b>, ein Wort im Infinitiv. Aber: Ich <b>rufe</b> Sie <b>zurück</b>.'],
+ ['„Ich bin bis fünf Uhr erreichbar. Könnten Sie mich bitte ___?“ <span class="ctx">(= dich später selbst anrufen · beginnt mit z)</span>','zurückrufen','<b>zurückrufen</b>, ein Wort im Infinitiv. Aber: Ich <b>rufe</b> Sie <b>zurück</b>.'],
  ['„Moment, ich schaue schnell im Kalender nach. ___ Sie bitte dran!“ <span class="ctx">(= nicht auflegen · bleiben)</span>','Bleiben','<b>dranbleiben</b> = am Telefon warten. Im Imperativ mit „Sie“: <b>Bleiben</b> Sie dran!']
 ]);
 const meldung=['Die Heizung ist seit gestern kalt. Könnte er mich bitte heute noch zurückrufen?',2,'Problem und Bitte in zwei Sätzen. Das passt auf einen Notizzettel.','d'];
@@ -279,10 +242,10 @@ gespraech('dialog',{wer:['👩‍💼','Frau Berisha'],los:'📞 Anrufen',ohr:tr
   ['Ach so. Dann auf Wiederhören.',0,'Und deine Heizung bleibt kalt. Lass eine Nachricht da!','b2']]],
  b1:['So gegen vier, aber versprechen kann ich es nicht.',[['Könnten Sie ihm dann bitte etwas ausrichten?',2,'Gut, so musst du nicht bis vier warten.','c']]],
  b2:['Moment, soll ich ihm vielleicht etwas ausrichten?',[['Ja, gern! Das wäre sehr nett.',2,'Zum Glück hat sie gefragt.','c']]],
- c:['Natürlich. Was soll ich ihm sagen?',[meldung,
+ c:['Kein Problem. Was soll ich ihm sagen?',[meldung,
   ['Er soll mich zurückrufen.',1,'„Er soll“ klingt streng, und der Grund fehlt.','c1'],
   ['Also, gestern war mir schon ein bisschen kalt, und zuerst habe ich gedacht, es liegt am Fenster …',0,'Frau Berisha schreibt mit. Am Telefon kommt das Wichtigste zuerst.','c1']]],
- c1:['Moment, ich notiere. Was genau darf ich aufschreiben?',[meldung]],
+ c1:['Moment, ich notiere. Was genau soll ich aufschreiben?',[meldung]],
  d:['Das richte ich ihm aus. Wie war noch einmal Ihr Name?',[
   ['Ich buchstabiere: …',2,'Buchstabiere jetzt laut deinen Nachnamen, mit „… wie …“.','e'],
   ['Der ist ganz einfach. Man schreibt ihn, wie man ihn spricht.',1,'Für dich ist er einfach. Am Telefon hört man die Buchstaben schlecht.','d1'],
@@ -319,7 +282,7 @@ mc('partD',[
 wr('partD',[['Du rufst Frau Zehnder an, aber es meldet sich eine Pizzeria. „Oh, Entschuldigung, da habe ich mich ___!“ <span class="ctx">(= die falsche Nummer gewählt · beginnt mit v)</span>','verwählt','sich <b>verwählen</b> → ich habe mich <b>verwählt</b>. Die andere Person kann auch sagen: „Sie sind falsch verbunden.“']]);
 sprich('sprechen',{auftrag:'<p>Herr Steiner hat nicht zurückgerufen, und jetzt meldet sich nur seine Combox. Sprich ihm eine Nachricht auf: <b>Wer bist du? Was ist das Problem, und seit wann? Was soll er tun? Wann und wo erreicht er dich?</b></p><p>Sprich ruhig, ohne neu anzufangen. Nach dem Signalton geht das auch nicht. <span class="emo">📼</span> Piep!</p>',
  zeit:40,hilfe:['Guten Tag, Herr Steiner, hier ist …','Ich rufe wegen … an.','Könnten Sie mich bitte …?','Ich bin bis … unter der Nummer … erreichbar.','Vielen Dank, auf Wiederhören.'],
- muster:'Guten Tag, Herr Steiner, hier ist Elif Kaya aus der Rosenstraße. Ich rufe noch einmal wegen meiner Heizung an. Sie ist seit zwei Tagen kalt, und in der Wohnung sind es nur noch sechzehn Grad. Könnten Sie mich bitte heute noch zurückrufen? Ich bin bis achtzehn Uhr auf dem Handy erreichbar. Am Ende kommt acht, sechs. Falls Sie mich nicht erreichen, sprechen Sie mir bitte auf die Combox. Vielen Dank und auf Wiederhören.',
+ muster:'Guten Tag, Herr Steiner, hier ist Elif Kaya aus der Rosenstraße. Ich rufe noch einmal wegen meiner Heizung an. Sie ist seit zwei Tagen kalt, und in der Wohnung sind es nur noch sechzehn Grad. Könnten Sie mich bitte heute noch zurückrufen? Ich bin bis achtzehn Uhr auf dem Handy erreichbar. Frau Berisha hat meine Nummer notiert, am Ende acht, sechs. Falls ich nicht abnehme, sprechen Sie mir bitte auf die Combox. Vielen Dank und auf Wiederhören.',
  achte:'Kann Herr Steiner dich zurückrufen, ohne die Nachricht zweimal zu hören?'});
 sprich('sprechen2',{auftrag:'<p>Du rufst zum ersten Mal in einer Praxis an und möchtest einen Termin abmachen. Sprich deine Sätze zu diesen Fragen:</p><ol><li>„Praxis am See, guten Tag.“</li><li>„Wie schreibt man Ihren Namen?“</li><li>„Geht es am Montag um halb acht?“ (Da kannst du nicht.)</li><li>„Dann am Mittwoch um Viertel nach fünf?“</li></ol>',
  zeit:60,hilfe:['Guten Tag, hier ist … Ich hätte gern einen Termin …','Ich buchstabiere: … wie …','Da kann ich leider nicht. Haben Sie auch …?','Ich fasse zusammen: …'],

@@ -37,7 +37,9 @@ const VERB={
   ob:'Ich weiß nicht, ob|das Café|heute offen|=ist|.',
   und:'Ich schreibe den Code, und|mein Kollege|=testet|ihn|.',
   oder:'Wir beeilen uns jetzt, oder|wir|=verpassen|den Zug|.',
-  'außerdem':'Das Tool ist langsam, außerdem|=ist|es|zu teuer|.'
+  'außerdem':'Das Tool ist langsam, außerdem|=ist|es|zu teuer|.',
+  zudem:'Die Wohnung ist hell, zudem|=ist|sie|günstig|.',
+  'währenddessen':'Ich bestelle schon mal, währenddessen|=suchst|du|uns einen Tisch|.'
 };
 DECK({
   id:'konnektoren', kind:'konn', tag:'Sätze verbinden',
@@ -49,7 +51,7 @@ DECK({
   footer:'<nav class="gamenav"><a href="index.html">← Alle Spiele</a>'+
     '<a href="../index.html">⌂ Hub</a><a href="redemittel.html">Redemittel →</a></nav>'+
     '<footer>Zur <a href="../lessons/0028-weil-dass-ob.html">Lektion „weil, dass, ob“</a>, <a href="../lessons/0029-zeitsaetze.html">Lektion „als, wenn, bevor“</a>, <a href="../lessons/0030-deshalb-und-trotzdem.html">Lektion „deshalb &amp; trotzdem“</a>, '+
-      '<a href="../lessons/0058-indem-sodass-damit.html">Lektion „indem, sodass, damit“</a>, <a href="../lessons/0059-zweiteilige-konnektoren.html">Lektion „zwar … aber“</a>, <a href="../lessons/0079-formelle-konnektoren.html">Lektion „Formelle Konnektoren“</a>. Regeln zum Nachlesen: '+
+      '<a href="../lessons/0058-indem-sodass-damit.html">Lektion „indem, sodass, damit“</a>, <a href="../lessons/0059-zweiteilige-konnektoren.html">Lektion „zwar … aber“</a>, <a href="../lessons/0062-es-sei-denn-vorausgesetzt.html">Lektion „es sei denn“</a>, <a href="../lessons/0063-zudem-stattdessen-wobei.html">Lektion „zudem, stattdessen, wobei“</a>, <a href="../lessons/0079-formelle-konnektoren.html">Lektion „Formelle Konnektoren“</a>. Regeln zum Nachlesen: '+
     '<a href="https://deutsch.lingolia.com/en/grammar">Lingolia — Grammatik</a>.</footer>',
   items:[
     ...C('Grund & Folge',[
@@ -71,7 +73,8 @@ DECK({
       ['allerdings','adv','however, though','Die Idee ist gut, ___ fehlt uns die Zeit.',['aber','obwohl','denn']],
       ['jedoch','adv','however','Wir haben viel geschafft, ___ bleiben einige Punkte offen.',['aber','obwohl','weil']],
       ['dagegen','adv','by contrast, on the other hand','Er arbeitet gern im Büro, ich ___ lieber zu Hause.',['sondern','obwohl','denn'],undefined,'steht oft direkt nach dem Subjekt'],
-      ['stattdessen','adv','instead','Er kam nicht zur Sitzung, ___ schickte er eine E-Mail.',['sondern','anstatt','weil']]
+      ['stattdessen','adv','instead','Er kam nicht zur Sitzung, ___ schickte er eine E-Mail.',['sondern','anstatt','weil']],
+      ['wobei','sub','although, but then','Das Hotel war gut, ___ das Frühstück teuer war.',['trotzdem','allerdings','jedoch'],undefined,'Nebensatz → Verb ans Ende · schränkt ein, was man gerade gesagt hat']
     ]),
     ...C('Zeit',[
       ['wenn','sub','when, whenever, if','___ du Zeit hast, können wir kurz telefonieren.',['Als','Ob','Dann'],'Wenn'],
@@ -84,7 +87,8 @@ DECK({
       ['sobald','sub','as soon as','Ich melde mich, ___ ich mehr weiß.',['dann','denn','sofort']],
       ['solange','sub','as long as','___ die Tests rot sind, gehen wir nicht live.',['Dann','Inzwischen','Denn'],'Solange'],
       ['danach','adv','afterwards','Zuerst testen wir, ___ gehen wir live.',['nachdem','bevor','denn']],
-      ['inzwischen','adv','in the meantime','Hol du schon mal Kaffee, ___ starte ich den Rechner.',['während','bis','weil']]
+      ['inzwischen','adv','in the meantime','Hol du schon mal Kaffee, ___ starte ich den Rechner.',['während','bis','weil']],
+      ['währenddessen','adv','meanwhile','Ich bestelle schon mal. ___ suchst du uns einen Tisch.',['Während','Bevor','Sobald'],'Währenddessen']
     ]),
     ...C('Ziel, Bedingung & Art',[
       ['damit','sub','so that (purpose)','Ich schreibe es auf, ___ ich es nicht vergesse.',['denn','deshalb','dann']],
@@ -94,7 +98,12 @@ DECK({
       ['falls','sub','in case, if','___ etwas unklar ist, melden Sie sich bitte.',['Ob','Dann','Sonst'],'Falls'],
       ['sonst','adv','otherwise','Wir müssen los, ___ verpassen wir den Zug.',['weil','wenn','damit']],
       ['indem','sub','by (doing)','Man lernt eine Sprache, ___ man sie täglich spricht.',['dadurch','denn','deshalb']],
-      ['soweit','sub','as far as','___ ich weiß, ist das Ticket schon erledigt.',['Denn','Dann','Trotzdem'],'Soweit']
+      ['soweit','sub','as far as','___ ich weiß, ist das Ticket schon erledigt.',['Denn','Dann','Trotzdem'],'Soweit'],
+      ['es sei denn','null','unless','Ich komme um sechs, ___, der Zug fällt aus.',['falls','sonst','damit'],undefined,'danach Hauptsatz (… der Zug fällt aus) oder „dass“ (… dass der Zug ausfällt)'],
+      ['vorausgesetzt','null','provided (that)','Wir sind am Freitag fertig, ___, alle helfen mit.',['sonst','trotzdem','obwohl'],undefined,'danach Hauptsatz oder „dass“'],
+      ['selbst wenn','sub','even if','___ es regnet, gehen wir los.',['Trotzdem','Dennoch','Es sei denn'],'Selbst wenn'],
+      ['je nachdem','sub','depending on','Ich koche für vier oder für sechs, ___, wer noch kommt.',['deshalb','sonst','trotzdem'],undefined,'danach ein Fragewort oder „ob“, Verb ans Ende'],
+      ['insofern','adv','in that respect','Niemand wurde verletzt. ___ hatten wir Glück.',['Weil','Obwohl','Sodass'],'Insofern']
     ]),
     ...C('Inhalt & Ergänzung',[
       ['dass','sub','that','Ich glaube, ___ wir mehr Zeit brauchen.',['ob','denn','deshalb']],
@@ -102,7 +111,11 @@ DECK({
       ['und','null','and','Ich schreibe den Code ___ mein Kollege testet ihn.',['weil','damit','trotzdem']],
       ['oder','null','or','Rufst du mich an, ___ soll ich dir schreiben?',['weil','sondern','dass']],
       ['außerdem','adv','besides, in addition','Das Tool ist langsam, ___ ist es zu teuer.',['weil','dass','sondern']],
-      ['übrigens','adv','by the way','___ kommt morgen ein neuer Kollege.',['Weil','Dass','Obwohl'],'Übrigens']
+      ['übrigens','adv','by the way','___ kommt morgen ein neuer Kollege.',['Weil','Dass','Obwohl'],'Übrigens'],
+      ['zudem','adv','moreover, in addition','Die Wohnung ist hell. ___ ist sie günstig.',['Sondern','Obwohl','Weil'],'Zudem'],
+      ['darüber hinaus','adv','furthermore, on top of that','Sie bekommen den ersten Monat gratis. ___ schenken wir Ihnen eine Tasche.',['Sondern','Obwohl','Weil'],'Darüber hinaus'],
+      ['beziehungsweise','null','respectively; or rather','Die zwei Kinder sind acht ___ elf Jahre alt.',['sondern','denn','aber'],undefined,'kurz: bzw.'],
+      ['geschweige denn','null','let alone','Ich habe keine Zeit zum Essen, ___ zum Kochen.',['obwohl','weil','damit'],undefined,'nur nach einer Verneinung']
     ]),
     ...C('Zweiteilige Konnektoren',[
       ['entweder … oder','duo','either … or','Entweder nehmen wir den Zug, ___ wir fahren mit dem Auto.',['noch','sondern','als auch'],'oder'],

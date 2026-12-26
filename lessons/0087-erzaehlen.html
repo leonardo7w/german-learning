@@ -49,21 +49,21 @@
 
     <h3>1. Das Bild steht, die Schritte laufen</h3>
     <div class="duo">
-      <div class="c1"><span class="pill">BILD</span><p class="s">Es <mark>war</mark> spät, und ich <mark>wollte</mark> nur nach Hause.</p><p class="en">So war die Lage: war, hatte, wollte, konnte. Das Präteritum also, auch beim Sprechen.</p></div>
-      <div class="c2"><span class="pill">SCHRITTE</span><p class="s">Ich <mark>bin eingestiegen</mark> und <mark>habe</mark> mich <mark>hingesetzt</mark>.</p><p class="en">Das ist passiert, eins nach dem anderen: Perfekt.</p></div>
+      <div class="c1"><span class="pill">BILD</span><p class="s">Es <mark>war</mark> spät, und ich <mark>wollte</mark> nur nach Hause.</p><p class="en">So war die Lage. Die Wörter war, hatte, wollte, konnte stehen auch beim Sprechen meistens im Präteritum.</p></div>
+      <div class="c2"><span class="pill">SCHRITTE</span><p class="s">Ich <mark>bin eingestiegen</mark> und <mark>habe</mark> mich <mark>hingesetzt</mark>.</p><p class="en">Das ist passiert, eins nach dem anderen. Beim Sprechen steht dafür das Perfekt.</p></div>
     </div>
-    <p class="en">Die Formen kennst du aus der Lektion <a href="0033-perfekt-praeteritum.html">Perfekt &amp; Präteritum</a>.</p>
+    <p class="en">In der Schweiz hörst du auch für die Lage oft das Perfekt: „Es ist spät gewesen.“ Das ist nicht falsch. Die Formen kennst du aus der Lektion <a href="0033-perfekt-praeteritum.html">Perfekt &amp; Präteritum</a>.</p>
 
     <h3>2. Bericht oder Kino?</h3>
     <div class="duo">
       <div class="c2"><span class="pill">BERICHT</span><p class="s">Dann <mark>ist</mark> ein Hund <mark>eingestiegen</mark>.</p><p class="en">Richtig, aber ganz ruhig.</p></div>
       <div class="c6"><span class="pill">KINO</span><p class="s">Und auf einmal <mark>steigt</mark> da ein Hund <mark>ein</mark>. Ganz allein!</p><p class="en">Präsens, obwohl es vorbei ist. Jetzt sehen alle den Hund vor sich.</p></div>
     </div>
-    <p class="en">Das Präsens ist für den spannendsten Moment da. Vorher muss klar sein, dass du von früher erzählst.</p>
+    <p class="en">Heb dir das Präsens für den spannendsten Moment auf. Vorher muss klar sein, dass du von früher erzählst.</p>
 
     <h3>3. endlich oder schließlich?</h3>
     <div class="duo">
-      <div class="c3"><span class="pill">ENDLICH</span><p class="s">Nach einer Stunde kam <mark>endlich</mark> der Bus.</p><p class="en">Ich habe lange gewartet. Man hört, wie froh ich bin.</p></div>
+      <div class="c3"><span class="pill">ENDLICH</span><p class="s">Nach einer Stunde ist <mark>endlich</mark> der Bus gekommen.</p><p class="en">Ich habe lange gewartet. Man hört, wie froh ich bin.</p></div>
       <div class="c5"><span class="pill">SCHLIESSLICH</span><p class="s">Ich war im Bad, im Flur und <mark>schließlich</mark> im Keller.</p><p class="en">Der letzte von mehreren Schritten, ohne dieses Gefühl.</p></div>
     </div>
     <p class="en">Manchmal gehen beide. Dann entscheidet das Gefühl.</p>
@@ -87,7 +87,7 @@
       <tr class="c5"><td><mark>Schluss</mark></td><td>Zum Glück … · Leider … · Am Ende …</td></tr>
       <tr class="c4"><td><mark>zurück zur Geschichte</mark></td><td>Wo war ich? Ach ja: Jedenfalls …</td></tr>
     </table>
-    <div class="tip"><b>Danach kommt sofort das Verb:</b> „Plötzlich <b>geht</b> das Licht aus.“ „Zum Glück <b>hatte</b> der Nachbar Kerzen.“</div>
+    <div class="tip"><b>Steht so ein Wort am Anfang, kommt sofort das Verb:</b> „Plötzlich <b>geht</b> das Licht aus.“ „Zum Glück <b>hatte</b> der Nachbar Kerzen.“</div>
     <div class="tip" style="margin-top:10px"><b>Wer zuhört, erzählt mit.</b> „Echt?“ „Oh nein!“ „Und dann?“ „Und wie ging es aus?“ So kleine Sätze sagen: Erzähl weiter!
       Mehr davon in <a href="0071-gefuehle-und-reaktionen.html">Gefühle &amp; Reaktionen</a>.</div>
   </div>
@@ -179,47 +179,10 @@
 <script src="../assets/warmup.js?v=7"></script>
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
+<script src="../assets/gespraech.js?v=1"></script>
 <script>
 Aufwaermen('fehler','kiste');
 
-/* Gespräch mit Weichen: Du wählst deinen nächsten Satz, die andere Person reagiert darauf. Zählt nicht zu den Punkten. Braucht sprechen.js (🔊).
-     gespraech(id,{wer:['👩','Nuria'],los:'Gespräch beginnen',ohr:true,start:'a',teile:{
-       a:['*Regie* Satz der anderen Person',[['dein Satz',2,'Kommentar','b'],…]],   2 passt genau · 1 geht auch · 0 holpert · 'b' = nächster Teil
-       ende:['letzter Satz']}})                                                    ohr: der Text ist erst verdeckt, man hört nur (mit deutscher Stimme)
-   Dieser Block steht gleich in den Lektionen Erzählen, Small Talk, Telefonieren, Nachfragen und gehört später nach assets/. */
-function gespraech(id,o){
-  const box=$(id), el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; if(t==='button') e.type='button'; return e; };
-  if(!gespraech.css) document.head.append(gespraech.css=el('style','',`
-.gs{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
-.gs-z{display:flex;gap:8px;align-items:flex-start;max-width:96%} .gs-z>i{flex:none;font-style:normal;font-size:1.5rem;line-height:1.35}
-.gs-b{min-width:0;padding:7px 13px 10px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--soft,#f3f5fb)} .gs-b b{display:block;font-size:.82rem;color:var(--accent)} .gs-b span{display:block;margin-bottom:7px}
-.stumm .gs-b span{margin-bottom:0} .gs-zu span{filter:blur(6px);user-select:none} .gs-b button{margin-right:7px}
-.gs-auf{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;padding:5px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
-.gs-du{align-self:flex-end;max-width:90%;padding:8px 13px;border:1px solid var(--info-line,#cfe0ff);border-radius:14px 4px 14px 14px;background:var(--info,#eaf2ff);font-weight:600;scroll-margin-top:52px}
-.gs-k{align-self:flex-end;max-width:90%;margin:-3px 0 5px;font-size:.92rem;color:var(--good)} .gs-k1{color:var(--tip-ink,#7a5b00)} .gs-k0{color:var(--bad)}
-.gs-regie{margin:2px 0;color:var(--muted);font-style:italic} .gs-w p{margin:2px 0 0;font-size:.9rem;font-weight:700;color:var(--muted)} .gs-w button.opt{font-weight:600}
-.gs-los{align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);cursor:pointer}
-.gs-ende{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--good-bg);color:var(--good-ink,#155e34)}`));
-  box.classList.add('gs'); box.setAttribute('role','log'); let gut, alle;
-  const knopf=(text,k)=>{ const b=el('button','gs-los',text); b.onclick=()=>{ gut=alle=0; box.innerHTML=''; teil(k); }; box.append(b); };
-  function teil(k){
-    const [satz,wahl]=o.teile[k], [,regie,text]=satz.match(/^(?:\*(.+?)\*)?\s*([^]*)$/);
-    if(regie) box.append(el('p','gs-regie',regie));
-    if(text){
-      const zu=o.ohr&&kannSagen(), z=el('div','gs-z'), b=el('div','gs-b'+(zu?' gs-zu':''),'<b>'+o.wer[1]+'</b><span>'+text+'</span>'), v=el('button','','Hören'); v.dataset.sag=text; b.append(v);
-      if(zu){ const a=el('button','gs-auf','Text zeigen'); a.onclick=()=>{ b.classList.remove('gs-zu'); a.remove(); }; b.append(a); sag(text); }
-      z.append(el('i','emo',o.wer[0]),b); box.append(z);
-    }
-    if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
-    const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
-    wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
-      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
-        du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
-      w.append(b); });
-    box.append(w);
-  }
-  knopf(o.los,o.start||'a');
-}
 
 // Die Spannungskurve: ein Punkt je Szene
 const kurve=(x,y)=>'<svg class="kurve" viewBox="0 0 300 78" role="img" aria-label="Spannungskurve: Sie steigt langsam, springt beim Knall nach oben und fällt am Schluss."><path d="M8 64H66C104 63 126 54 148 44L176 14C200 16 226 48 292 56" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="var(--c)"/></svg>';
@@ -254,15 +217,15 @@ gespraech('dialog',{wer:['🧔','Reto'],los:'☕ Kaffeepause beginnen',teile:{
  a2:['Moment, welche Tür? Und was macht dein Chef da? Erzähl mal von vorn!',[vorn]],
  b:['Oh! Was denn?',[vorn,
   ['Also, ich bin um acht aufgestanden, dann habe ich geduscht, dann Kaffee gemacht, dann Zeitung gelesen …',0,'Zu viele Schritte, die niemand braucht. Reto wartet.','b1'],
-  ['Also, ich begab mich am Samstagmorgen mit dem Abfall in das Treppenhaus.',1,'Richtiges Deutsch, aber es klingt wie im Roman. Beim Kaffee sagt man: Ich bin ins Treppenhaus gegangen.','c']]],
+  ['Also, ich begab mich am Samstagmorgen im Pyjama in das Treppenhaus.',1,'Richtiges Deutsch, aber es klingt wie im Roman. Beim Kaffee sagt man: Ich bin ins Treppenhaus gegangen.','c']]],
  b1:['*Reto schaut in seine leere Tasse.* Mhm. Und was ist jetzt passiert?',[vorn]],
  c:['Oje. Und dann?',[
-  ['Ich drehe mich um, und auf einmal fällt oben die Tür zu!',2,'Präsens und „auf einmal“: Reto hört die Tür.','d'],
+  ['Ich bin kaum im Treppenhaus, und auf einmal fällt hinter mir die Tür zu!',2,'Präsens und „auf einmal“: Reto hört die Tür.','d'],
   ['Dann ist leider meine Wohnungstür zugefallen.',1,'Stimmt alles. Mit „auf einmal“ und Präsens wird Kino daraus.','d'],
-  ['Am Ende hatte die Nachbarin zum Glück einen Schlüssel.',0,'Das Ende kommt zu früh. Reto weiß noch gar nichts von der Tür.','c1']]],
- c1:['Einen Schlüssel? Wofür denn?',[
+  ['Am Ende ist zum Glück alles gut gegangen.',0,'Das Ende kommt zu früh. Reto weiß noch gar nichts von der Tür.','c1']]],
+ c1:['Schön, aber was denn eigentlich?',[
   ['Na ja, vorher ist mir die Wohnungstür zugefallen. Und ich stehe da, im Pyjama!',2,'Gut gerettet: Mit „vorher“ gehst du einen Schritt zurück.','d']]],
- d:['Nein! Und der Schlüssel?',[
+ d:['Nein! Und dein Schlüssel?',[
   ['Der lag natürlich drinnen. Und ausgerechnet da kommt mein Chef die Treppe hoch. Der wohnt im dritten Stock!',2,'„Ausgerechnet“ und noch einmal Präsens: Die Spannung steigt.','e'],
   ['Der lag drinnen. Und mein Handy auch.',1,'Gut, die Lage wird schlimmer. Deinen Chef hast du aber vergessen!','e'],
   ['Das weiß ich nicht mehr.',0,'Damit ist die Luft raus. Erzähl nur, was du noch weißt.','d1']]],

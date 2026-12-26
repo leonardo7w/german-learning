@@ -26,8 +26,8 @@
   Sie kann <span class="de">mit einem Satz antworten</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> Die Hausverwaltung schickt einen Techniker, aber genau dann sitzt du in einem Workshop. Danach schreibst du so eine Mail in fünf Minuten:
-    anfragen, verschieben, erinnern. Solche Nachrichten kommen auch in B2-Prüfungen vor. Etwa 25 Minuten.</p>
+    <p><b>Dein Ziel.</b> Die Hausverwaltung schickt einen Techniker, aber genau dann sitzt du in einem Workshop. Nach dieser Lektion schreibst du so eine Mail in fünf Minuten:
+    anfragen, verschieben, erinnern. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
@@ -57,8 +57,8 @@
 
     <h3>3. Der Termin</h3>
     <div class="duo">
-      <div class="c4"><span class="pill">NUR ABGESAGT</span><p class="s">Am Dienstag kann ich leider nicht.</p><p class="en">Und jetzt? Die Praxis muss den nächsten Schritt machen.</p></div>
-      <div class="c2"><span class="pill">MIT VORSCHLAG</span><p class="s">Am Dienstag kann ich leider nicht. <mark>Ginge es auch</mark> am Mittwoch oder Donnerstag?</p><p class="en">Zwei Vorschläge, und die Praxis muss nur noch wählen.</p></div>
+      <div class="c4"><span class="pill">NUR ABGESAGT</span><p class="s">Am Dienstag kann ich leider nicht.</p><p class="en">Und jetzt? Die andere Person muss den nächsten Schritt machen.</p></div>
+      <div class="c2"><span class="pill">MIT VORSCHLAG</span><p class="s">Am Dienstag kann ich leider nicht. <mark>Ginge es auch</mark> am Mittwoch oder Donnerstag?</p><p class="en">Zwei Vorschläge, und die andere Person muss nur noch wählen.</p></div>
     </div>
 
     <h3>4. Die Erinnerung</h3>
@@ -81,7 +81,7 @@
     <div class="tip"><b>Die Frage steckt in einer Frage.</b> Dann geht das Verb ans Ende: „Wann <b>ist</b> die Besichtigung?“ → „Könnten Sie mir sagen, wann die Besichtigung <b>ist</b>?“
       Das kennst du aus „<a href="0028-weil-dass-ob.html">weil, dass, ob</a>“.</div>
     <div class="tip" style="margin-top:10px"><b>🇨🇭 Alle Mails hier gehen an Leute in der Schweiz.</b> Nach „Guten Tag Frau Keller“ steht meistens kein Komma, und du schreibst groß weiter. Diese Anrede passt fast immer. „Sehr geehrte Frau Keller“ ist noch formeller.
-      Am Schluss steht „Freundliche Grüße“, in der Schweiz mit ss: Grüsse. Danach kommt nie ein Komma, anders als im Englischen. Mehr zum Ton steht in „<a href="0085-locker-oder-formell.html">Locker oder formell?</a>“.</div>
+      Am Schluss steht „Freundliche Grüße“, in der Schweiz mit ss: Grüsse. Danach kommt kein Komma, anders als im Englischen. Mehr zum Ton steht in „<a href="0085-locker-oder-formell.html">Locker oder formell?</a>“.</div>
   </div>
 
   <div class="card">
@@ -169,7 +169,7 @@ Aufwaermen('ausreisser','tempo');
 const mail=(betreff,text,antwort,tipp)=>'<div class="mail"><p class="kopf">Betreff: '+betreff+'</p>'+text+'</div><p class="antw"><small>Die Antwort</small>'+antwort+'</p><p>'+tipp+'</p>';
 steps('trip','stage',[
  ['c1','anfragen',mail('Abendkurs B2 ab August: noch Plätze frei?','Guten Tag<br>Ich interessiere mich für Ihren Abendkurs B2. {Hat der Kurs am Dienstag noch einen freien Platz?}<br>Vielen Dank für Ihre Auskunft.<br>Freundliche Grüße<br>Ben Lang','„Ja, zwei Plätze sind noch frei.“','Eine genaue Frage. Kennst du keinen Namen, genügt „Guten Tag“.')],
- ['c2','verschieben',mail('Termin vom 4. Mai verschieben, Ben Lang','Guten Tag Frau Seiler<br>Leider kann ich am Dienstag, 4. Mai, um 8.30 Uhr nicht zu Ihnen kommen. {Ginge es auch am Mittwoch oder Donnerstag, jeweils vor 10 Uhr?}<br>Entschuldigen Sie bitte die Umstände.<br>Freundliche Grüße<br>Ben Lang','„Mittwoch, 5. Mai, um 8.30 Uhr ist frei.“','Welcher Termin, was geht nicht, was ginge? Den Grund musst du nicht nennen.')],
+ ['c2','verschieben',mail('Termin vom 11. Mai verschieben, Ben Lang','Guten Tag Frau Seiler<br>Leider kann ich am Dienstag, 11. Mai, um 8.30 Uhr nicht zu Ihnen kommen. {Ginge es auch am Mittwoch oder Donnerstag, jeweils vor 10 Uhr?}<br>Entschuldigen Sie bitte die Umstände.<br>Freundliche Grüße<br>Ben Lang','„Mittwoch, 12. Mai, um 8.30 Uhr ist frei.“','Welcher Termin, was geht nicht, was ginge? Den Grund musst du nicht nennen.')],
  ['c3','erinnern',mail('Kellerschlüssel: meine Mail vom 3. Mai','Guten Tag Herr Frei<br>Ich komme auf meine Mail vom 3. Mai zurück. Darin habe ich Sie um einen zweiten Kellerschlüssel gebeten. {Könnten Sie mir bis Freitag sagen, wann ich ihn abholen kann?}<br>Vielen Dank für Ihre Hilfe.<br>Freundliche Grüße<br>Ben Lang','„Entschuldigung! Der Schlüssel liegt ab morgen für Sie bereit.“','Sag noch einmal kurz, worum es geht. So muss niemand die alte Mail suchen.')]
 ]);
 
@@ -182,7 +182,7 @@ mc('partA',[
 
 wr('partB',[
  ['„Darf ich Sie ___ unser Gespräch vom Montag erinnern?“ <span class="ctx">(ein Wort)</span>','an','jemanden erinnern <b>an</b> + Akkusativ.'],
- ['„Könnten wir das Gespräch ___ nächste Woche verschieben?“ <span class="ctx">(ein Wort)</span>','auf','etwas verschieben <b>auf</b> + Akkusativ: auf Donnerstag, auf nächste Woche, auf den 6. Mai.'],
+ ['„Könnten wir das Gespräch ___ nächste Woche verschieben?“ <span class="ctx">(ein Wort)</span>','auf','etwas verschieben <b>auf</b> + Akkusativ: auf Donnerstag, auf nächste Woche, auf den 13. Mai.'],
  ['„Wann findet der Kurs statt?“ → „Könnten Sie mir bitte sagen, wann der Kurs ___?“ <span class="ctx">(ein Wort)</span>','stattfindet','Die Frage steckt jetzt in einer anderen Frage. Das Verb steht am Ende und ist wieder ein Wort: <b>stattfindet</b>.'],
  ['„Ich wäre Ihnen dankbar, ___ Sie mir bis Freitag antworten könnten.“ <span class="ctx">(ein Wort)</span>','wenn|falls','Eine feste, sehr höfliche Bitte: Ich wäre Ihnen dankbar, <b>wenn</b> Sie … könnten.'],
  ['„Leider kann ich den Termin am Montag nicht ___.“ <span class="ctx">(= ich kann nicht kommen · beginnt mit „wahr…“)</span>','wahrnehmen','einen Termin <b>wahrnehmen</b> = zu einem Termin kommen. Nur in formellen Mails, im Gespräch sagst du: Ich kann nicht kommen.']
@@ -211,14 +211,14 @@ mc('partD',[
  ['Wie hörst du auf, damit bald jemand kommt?',['Ich hoffe sehr, dass so etwas bei Ihnen nicht noch einmal vorkommt.','Könnten Sie mir bitte bis Dienstag einen neuen Termin nennen?','Bitte melden Sie sich bei Gelegenheit einmal wieder bei mir.'],1,'Eine Bitte mit <b>Datum</b>. „Bei Gelegenheit“ kann auch in drei Wochen sein.']
 ]);
 
-sprich('sprechen',{auftrag:'<p>Du willst sicher sein und rufst Frau Keller auch noch an. Sie geht nicht ans Telefon, aber es piept: Du sprichst auf die Combox (🇨🇭 = der Anrufbeantworter).</p><p><b>Sag, wer du bist, welcher Termin nicht geht und wann es besser passt.</b> Am Ende bittest du um einen Rückruf.</p>',zeit:40,
+sprich('sprechen',{auftrag:'<p>Du willst sicher sein und rufst Frau Keller auch noch an. Sie geht nicht ans Telefon, aber es piept: Du sprichst auf die Combox (🇨🇭 = die Mailbox).</p><p><b>Sag, wer du bist, welcher Termin nicht geht und wann es besser passt.</b> Am Ende bittest du um einen Rückruf.</p>',zeit:40,
  hilfe:['Guten Tag Frau Keller, hier ist …','Es geht um den Termin am …','Leider kann ich da nicht, weil …','Ginge es auch am … oder am …?','Rufen Sie mich doch bitte kurz zurück.'],
  muster:'Guten Tag Frau Keller, hier ist Ben Lang aus der Birkenstraße zwölf. Es geht um den Techniker für meinen Backofen, der am Mittwoch, dem zehnten März, kommen soll. Leider bin ich da den ganzen Tag in einem Workshop. Ginge es auch am Donnerstag oder am Freitag, am liebsten am Nachmittag? Rufen Sie mich doch bitte kurz zurück. Vielen Dank und auf Wiederhören!',
- achte:'Weiß Frau Keller nach dem ersten Satz schon, wer du bist und worum es geht?'});
-schreib('schreiben',{auftrag:'<p>Am Dienstag, 4. Mai, um 18 Uhr hast du bei einer Sprachschule einen Einstufungstest. An diesem Abend musst du aber arbeiten. <b>Schreib an Frau Baumann von der Schule:</b></p><ul><li>Verschieb den Test und schlag zwei andere Tage vor.</li><li>Frag, wie lange der Test dauert.</li><li>Frag, ob du etwas mitbringen musst.</li></ul>',ziel:80,
+ achte:'Weiß Frau Keller nach zwei Sätzen, wer du bist und worum es geht?'});
+schreib('schreiben',{auftrag:'<p>Am Dienstag, 11. Mai, um 18 Uhr hast du bei einer Sprachschule einen Einstufungstest. An diesem Abend musst du aber arbeiten. <b>Schreib an Frau Baumann von der Schule:</b></p><ul><li>Verschieb den Test und schlag zwei andere Tage vor.</li><li>Frag, wie lange der Test dauert.</li><li>Frag, ob du etwas mitbringen musst.</li></ul>',ziel:80,
  anfang:['Leider kann ich den Termin am … nicht wahrnehmen, weil …','Könnten wir den Test auf … verschieben?','Könnten Sie mir auch sagen, wie lange …?','Entschuldigen Sie bitte die Umstände.'],
- pruefe:['Der Betreff nennt die Sache und das Datum.','Frau Baumann kann auf jede Frage mit einem Satz antworten.','Es gibt zwei Vorschläge für einen neuen Termin.','Nach „ob“ und „wie lange“ steht das Verb am Ende.','„Sie“, „Ihnen“ und „Ihr“ sind groß. Nach dem Gruß steht kein Komma.'],
- muster:'<p><b>Betreff: Einstufungstest vom 4. Mai verschieben, Ben Lang</b></p><p>Guten Tag Frau Baumann</p><p>Leider kann ich den Einstufungstest am Dienstag, 4. Mai, um 18 Uhr nicht wahrnehmen, weil ich an diesem Abend arbeiten muss. Könnten wir ihn auf Mittwoch oder Donnerstag verschieben? Mir würde es an beiden Tagen ab 17 Uhr passen.</p><p>Könnten Sie mir auch sagen, wie lange der Test dauert und ob ich etwas mitbringen muss?</p><p>Entschuldigen Sie bitte die Umstände, und vielen Dank für Ihre Hilfe.</p><p>Freundliche Grüße<br>Ben Lang</p>'});
+ pruefe:['Der Betreff nennt die Sache und das Datum.','Frau Baumann kann auf jede Frage mit einem Satz antworten.','Es gibt zwei Vorschläge für einen neuen Termin.','Nach „weil“, „ob“ und „wie lange“ steht das Verb am Ende.','„Sie“, „Ihnen“ und „Ihr“ sind groß. Nach dem Gruß steht kein Komma.'],
+ muster:'<p><b>Betreff: Einstufungstest vom 11. Mai verschieben, Ben Lang</b></p><p>Guten Tag Frau Baumann</p><p>Leider kann ich den Einstufungstest am Dienstag, 11. Mai, um 18 Uhr nicht wahrnehmen, weil ich an diesem Abend arbeiten muss. Könnten wir ihn auf Mittwoch oder Donnerstag verschieben? Mir würde es an beiden Tagen ab 17 Uhr passen.</p><p>Könnten Sie mir auch sagen, wie lange der Test dauert und ob ich etwas mitbringen muss?</p><p>Entschuldigen Sie bitte die Umstände, und vielen Dank für Ihre Hilfe.</p><p>Freundliche Grüße<br>Ben Lang</p>'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

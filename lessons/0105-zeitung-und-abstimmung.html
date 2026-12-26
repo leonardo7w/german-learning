@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 105 — Zeitung & Abstimmung</title>
+<title>Lektion 105 — Zeitung &amp; Abstimmung: Wer sagt das?</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.blatt{border:1px solid var(--line);border-radius:4px;background:var(--field,#fff);padding:14px 16px;margin:12px 0;line-height:1.6}
+.blatt p{margin:.6em 0} .blatt .rubrik{font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:0}
+.blatt .titel{font-size:1.15rem;font-weight:800;line-height:1.3} #zahlwort p{margin:.5em 0} #zahlwort{min-height:9.5em}
+.blatt h4{margin:.9em 0 .2em;font-size:1rem}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +21,94 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 105 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 105 · Lesen im Alltag</div>
+  <h1>Wer sagt das eigentlich?</h1>
+  <p class="lead">„3100 Gäste kamen“ und „Nur 3100 Gäste kamen“: dieselbe Zahl, aber der zweite Satz will schon etwas von dir. Heute achtest du beim Lesen auf solche <span class="de">kleinen Wörter</span>.</p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du trennst in einem Zeitungstext, was man prüfen kann, was jemand behauptet und was die Autorin selbst findet.
+    Und wenn im Haus alle über eine Abstimmung reden, verstehst du, worum es geht und was Ja und Nein bedeuten. Etwa 25 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: eine Zahl, sechs Sätze</h2>
+    <p>Die Badi 🇨🇭 (= das Freibad) von Musterwil war einen Winter lang zur Probe geöffnet. Die Zahl der Gäste ist immer gleich. Tippe und schau, was das kleine Wort daraus macht.</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort wählen"></div>
+    <div class="stage" id="zahlwort" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px">Frag bei jedem Satz: <b>Wer sagt das?</b><br>Man kann es prüfen → <b>Fakt</b><br>Eine andere Person sagt es → <b>Aussage</b><br>Die Autorin findet es → <b>Meinung</b></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Vier Paare, die man leicht verwechselt</h2>
+
+    <h3>1. Nachricht oder Kommentar?</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">NACHRICHT</span><p class="s">Musterwil <mark>stimmt</mark> am 8. März <mark>ab</mark>.</p><p class="en">Wer, was, wann, wo. Der Autor sagt nicht, wie er es findet.</p></div>
+      <div class="c4"><span class="pill">KOMMENTAR</span><p class="s"><mark>Endlich</mark> darf Musterwil abstimmen!</p><p class="en">Die Autorin sagt ihre Meinung, und das ist erlaubt. Oft steht „Kommentar“ oder „Meinung“ darüber.</p></div>
+    </div>
+
+    <h3>2. „sagt“ oder „behauptet“?</h3>
+    <div class="duo">
+      <div class="c2"><span class="pill">NEUTRAL</span><p class="s">Das Komitee <mark>sagt</mark>, das Geld fehle dann anderswo.</p><p class="en">Auch neutral: erklärt, meint, laut dem Komitee.</p></div>
+      <div class="c6"><span class="pill">MIT ZWEIFEL</span><p class="s">Das Komitee <mark>behauptet</mark>, das Geld fehle dann anderswo.</p><p class="en">Hier steht zwischen den Zeilen: Bewiesen ist das nicht. Genauso klingt „angeblich“.</p></div>
+    </div>
+
+    <h3>3. Ein Plan oder ein Gerücht?</h3>
+    <div class="duo">
+      <div class="c5"><span class="pill">PLAN</span><p class="s">Die Badi <mark>soll</mark> drei Winter <mark>offen bleiben</mark>.</p><p class="en">Jemand möchte das so. Es ist noch nicht passiert.</p></div>
+      <div class="c3"><span class="pill">GERÜCHT</span><p class="s">Das Wasser <mark>soll</mark> kalt <mark>gewesen sein</mark>.</p><p class="en">Man erzählt es, die Zeitung war aber nicht dabei. Mehr dazu in <a href="0057-vermutungen.html">Vermutungen</a>.</p></div>
+    </div>
+
+    <h3>4. Initiative oder Referendum? 🇨🇭</h3>
+    <div class="duo">
+      <div class="c1"><span class="pill">INITIATIVE</span><p class="s">Wir möchten <mark>etwas ändern</mark>.</p><p class="en">Bürgerinnen und Bürger schlagen selbst etwas vor. Für die ganze Schweiz braucht es 100 000 Unterschriften in 18 Monaten.</p></div>
+      <div class="c6"><span class="pill">REFERENDUM</span><p class="s">Wir sind <mark>gegen</mark> diesen Entscheid.</p><p class="en">Das Parlament hat etwas beschlossen, und das Volk soll das letzte Wort haben. Für die ganze Schweiz braucht es 50 000 Unterschriften in 100 Tagen.</p></div>
+    </div>
+    <p class="en">Beides gibt es auch in Kantonen und Gemeinden, dort gelten eigene Zahlen.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Wörter rund um die Abstimmung</h2>
+    <table>
+      <tr><th>Wort</th><th>Bedeutung</th></tr>
+      <tr class="c2"><td><mark>die Vorlage</mark></td><td>das, worüber man abstimmt</td></tr>
+      <tr class="c2"><td><mark>der Kredit</mark></td><td>hier: Geld, das die Gemeinde für etwas ausgeben darf</td></tr>
+      <tr class="c1"><td><mark>annehmen</mark></td><td>Ja sagen: Die Mehrheit nimmt die Vorlage an.</td></tr>
+      <tr class="c6"><td><mark>ablehnen</mark></td><td>Nein sagen: Die Mehrheit lehnt sie ab.</td></tr>
+      <tr class="c5"><td><mark>das Komitee</mark></td><td>eine Gruppe, die für oder gegen etwas kämpft</td></tr>
+      <tr class="c3"><td><mark>das Referendum ergreifen</mark></td><td>Unterschriften sammeln, damit über einen Entscheid abgestimmt wird</td></tr>
+    </table>
+    <div class="tip"><b>Vorsicht, Falle.</b> Wer das Referendum ergreift, will meistens ein <b>Nein</b>. Abgestimmt wird nämlich über den Entscheid des Parlaments, nicht über den Wunsch des Komitees.</div>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Fakt, Aussage oder Meinung?</h2>
+    <p>Vier Sätze über einen Nachtbus. Wer steht hinter dem Satz?</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Die Nachricht</h2>
+    <p>Lies den Text und such dann die Antworten. Alle Texte hier sind erfunden, auch Musterwil.</p>
+    <div class="blatt" id="nachricht"></div>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Der Kommentar</h2>
+    <p>Dasselbe Thema, dieselbe Zeitung, eine andere Seite. Achte darauf, was der Autor von dir möchte. Ein Kommentar darf einseitig sein, die Gegenseite kommt in der Übung zu dieser Lektion zu Wort.</p>
+    <div class="blatt" id="kommentar"></div>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Die Abstimmung</h2>
+    <p>Dieser Text liegt im Kuvert der Gemeinde. Beide Seiten kommen zu Wort.</p>
+    <div class="blatt" id="erklaerung"></div>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +120,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Schreib mir eine kurze Nachricht und einen Kommentar zum selben erfundenen Thema. Ich markiere die Meinungswörter.“</li>
+      <li>„Nimm einen neutralen Satz und mach ihn mit einem einzigen Wort parteiisch. Ich finde das Wort.“</li>
+      <li>„Ich erkläre dir eine Abstimmung, und du sagst mir, ob man meine Meinung merkt.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +139,22 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0106-formelle-mails.html">Formelle Mails →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0105-zeitung-und-abstimmung-cheatsheet.html">Spickzettel: Zeitung &amp; Abstimmung</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0105-zeitung-und-abstimmung-cheatsheet.html">Spickzettel: Zeitung &amp; Abstimmung</a> ·
+    <a href="0103-texte-lesen.html">Lange Texte lesen</a> ·
+    <a href="0055-indirekte-rede.html">Indirekte Rede</a> ·
+    <a href="0111-stellungnahme-schreiben.html">Stellung nehmen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://www.ch.ch/de/abstimmungen-und-wahlen/referendum/">ch.ch — Das Referendum, einfach erklärt</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://www.duden.de/rechtschreibung/Kommentar">Duden — Kommentar</a> ·
+    <a href="https://www.duden.de/rechtschreibung/behaupten">Duden — behaupten</a> ·
+    <a href="https://www.duden.de/rechtschreibung/angeblich">Duden — angeblich</a> ·
+    <a href="https://www.duden.de/rechtschreibung/laut_zufolge_bezueglich">Duden — laut</a> ·
+    <a href="https://learngerman.dw.com/de/in-der-zeitung-steht/l-38511153">Deutsche Welle — In der Zeitung steht</a> ·
+    <a href="https://www.ch.ch/de/abstimmungen-und-wahlen/initiativen/was-ist-eine-eidgenossische-volksinitiative/">ch.ch — Volksinitiative</a> ·
+    <a href="https://www.ch.ch/de/abstimmungen-und-wahlen/referendum/">ch.ch — Referendum</a> ·
+    <a href="https://www.ch.ch/de/abstimmungen-und-wahlen/abstimmungen/abstimmungsunterlagen/">ch.ch — Abstimmungsunterlagen</a>.
     <br>Lektion 0105 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -92,21 +163,67 @@
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
+// Eine Zahl, sechs Sätze: Wer steht dahinter?
+const satz=(s,wer,was)=>'<p style="font-size:1.12rem"><b>'+s+'</b></p><p><b>Wer sagt das?</b> '+wer+'</p><p class="en">'+was+'</p>';
+steps('trip','zahlwort',[
+ ['c1','ohne Wort',satz('Im Probewinter {kamen} 3100 Gäste.','Die Zeitung, und du kannst es prüfen.','Eine Zahl, kein Urteil. Das ist ein Fakt, wenn die Zahl stimmt.')],
+ ['c2','laut',satz('{Laut} der Gemeinde kamen 3100 Gäste.','Die Gemeinde.','„Laut“ nennt die Quelle, meistens mit Dativ.')],
+ ['c2','seien',satz('Es {seien} 3100 Gäste gekommen, sagt die Gemeinde.','Die Gemeinde.','Mit dem Konjunktiv I gibt die Zeitung nur weiter, was jemand sagt.')],
+ ['c6','angeblich',satz('{Angeblich} kamen 3100 Gäste.','Irgendjemand, und die Autorin glaubt es nicht ganz.','Dieses Wort zeigt Zweifel. Frag dich: Wird ein Grund genannt?')],
+ ['c4','nur',satz('Es kamen {nur} 3100 Gäste.','Die Autorin, denn das Wort „nur“ ist ihr Urteil.','Gemeint ist: Das ist wenig. Genauso funktioniert „lediglich“.')],
+ ['c4','sogar',satz('Es kamen {sogar} 3100 Gäste.','Die Autorin, denn „sogar“ ist ihr Urteil.','Gemeint ist: Das ist mehr als erwartet.')]
+]);
+
+$('nachricht').innerHTML='<p class="rubrik">Region</p><p class="titel">Musterwil stimmt über die Winterbadi ab</p>'+
+ '<p>Am 8. März entscheidet Musterwil über einen Kredit von 240 000 Franken. Mit dem Geld soll die Badi drei Winter lang geöffnet bleiben. Das Gemeindeparlament hat dem Kredit im September mit 24 zu 13 Stimmen zugestimmt.</p>'+
+ '<p>Dagegen hat ein Komitee das Referendum ergriffen. Es sammelte 620 gültige Unterschriften. Das Komitee sagt, das Geld fehle dann bei den Spielplätzen.</p>'+
+ '<p>Im Probewinter zählte die Badi 3100 Gäste. Laut der Gemeindepräsidentin sind das „mehr, als wir erwartet haben“.</p>';
+$('kommentar').innerHTML='<p class="rubrik">Kommentar</p><p class="titel">Ein warmer Ort für kalte Tage</p>'+
+ '<p>Endlich hat Musterwil auch im Januar einen Ort, an dem sich alle treffen: Junge, Alte, Familien. 3100 Gäste in einem einzigen Probewinter, das ist ein toller Anfang.</p>'+
+ '<p>Natürlich sind 240 000 Franken viel Geld. Aber wer nur auf den Preis schaut, vergisst, was so ein Treffpunkt wert ist.</p>'+
+ '<p>Das Komitee behauptet, das Geld fehle dann bei den Spielplätzen. Zahlen dazu nennt es leider keine. Ein Ja am 8. März wäre ein mutiger Schritt.</p>';
+$('erklaerung').innerHTML='<p class="rubrik">Gemeinde Musterwil · Abstimmung vom 8. März</p>'+
+ '<p class="titel">Wollen Sie den Kredit von 240 000 Franken für die Winteröffnung der Badi annehmen?</p>'+
+ '<h4>Worum geht es?</h4><p>Das Gemeindeparlament hat den Kredit beschlossen. Weil dagegen das Referendum ergriffen wurde, entscheiden jetzt die Stimmberechtigten. Ohne den Kredit bleibt die Badi im Winter geschlossen.</p>'+
+ '<h4>Argumente dafür</h4><p>Das Gemeindeparlament findet, die Nachfrage sei gut. Auch Schulen und Vereine könnten im Winter trainieren.</p>'+
+ '<h4>Argumente dagegen</h4><p>Das Komitee findet den Kredit zu hoch. Das Heizen brauche viel Energie, und von den Spielplätzen hätten mehr Familien etwas.</p>';
+
 Aufwaermen('kette','rueckwaerts');
 
+const WER=['ein Fakt, den man prüfen kann','die Aussage einer anderen Person','die Meinung der Autorin'];
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['„Seit Montag fährt der Bus 12 auch nach Mitternacht.“',WER,0,'Du kannst auf den Fahrplan schauen. Kein Wort im Satz sagt, ob das gut oder schlecht ist.'],
+ ['„Endlich denkt jemand an die Leute, die spät arbeiten!“',WER,2,'<b>Endlich</b> und das Ausrufezeichen: Hier freut sich die Autorin selbst.'],
+ ['„Der Nachtbus sei viel zu laut, sagt ein Anwohner.“',WER,1,'Der Anwohner sagt es, die Zeitung gibt es nur weiter. Das zeigt auch der Konjunktiv <b>sei</b>.'],
+ ['„Lediglich sieben Personen sind gestern eingestiegen.“ <span class="ctx">Was kommt durch „lediglich“ dazu?</span>',WER,2,'Die Zahl sieben kann man prüfen. <b>Lediglich</b> heißt „nur“ und sagt: Das sind zu wenige. Dieses Urteil kommt von der Autorin.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Worüber stimmt Musterwil ab? Über einen ___ von 240 000 Franken.','Kredit','Der Kredit ist hier Geld, das die Gemeinde <b>ausgeben darf</b>. Niemand leiht sich etwas bei der Bank.'],
+ ['Wer hat schon im September Ja gesagt? Das ___.','Gemeindeparlament|Parlament','24 zu 13 Stimmen: Das <b>Gemeindeparlament</b> hat zugestimmt. Deshalb konnte das Komitee überhaupt ein Referendum ergreifen.'],
+ ['„Mehr, als wir erwartet haben“: Ein kleines Wort zeigt, dass das nicht die Zeitung sagt, sondern die Gemeindepräsidentin. Es heißt ___.','laut','<b>Laut</b> + Person: So nennt die Zeitung ihre Quelle.'],
+ ['Das Komitee sagt, das Geld ___ dann bei den Spielplätzen. <span class="ctx">(fehlen · wie im Text)</span>','fehle','<b>fehle</b> ist Konjunktiv I: Die Zeitung gibt das Argument weiter, ohne selbst Ja oder Nein zu sagen.']
 ]);
-rf('partC',[
- ['TODO',true,'TODO']
+
+mc('partC',[
+ ['Was möchte der Autor dieses Textes?',['Er will nur über den Probewinter informieren.','Er wünscht sich ein Ja zum Kredit.','Er hätte das Geld lieber für die Spielplätze.'],1,'Der letzte Satz sagt es offen: Ein Ja wäre <b>ein mutiger Schritt</b>. Auch „endlich“ und „toller Anfang“ zeigen es.'],
+ ['Welcher Teil aus dem Kommentar ist ein Fakt?',['3100 Gäste in einem Probewinter','ein toller Anfang','ein mutiger Schritt'],0,'Die <b>Zahl</b> steht auch in der Nachricht, und man kann sie prüfen. „Toll“ und „mutig“ sind Urteile.'],
+ ['„Natürlich sind 240 000 Franken viel Geld. Aber …“ Was macht der Autor hier?',['Er ändert mitten im Text seine Meinung.','Er rechnet vor, dass die Badi zu teuer ist.','Er gibt der Gegenseite kurz recht und widerspricht dann.'],2,'Das ist ein beliebter Trick in Kommentaren: zuerst <b>natürlich</b>, dann <b>aber</b>. Das wichtige Argument kommt nach „aber“.'],
+ ['In der Nachricht steht „sagt“, im Kommentar „behauptet“. Was ändert sich?',['Der Autor zeigt, dass er dem Komitee nicht recht glaubt.','Der Autor zeigt, dass das Komitee Beweise hat.','Es ändert sich nichts, die Wörter bedeuten dasselbe.'],0,'<b>Behaupten</b> = etwas als sicher sagen, was nicht bewiesen ist. Mit diesem Verb steht schon ein Zweifel im Satz.']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Du möchtest auch im Winter in der Badi schwimmen. Was stimmst du?',['Nein','Ja'],1,'Die Frage lautet: Wollen Sie den Kredit <b>annehmen</b>? Mit <b>Ja</b> gibt es das Geld, und die Badi bleibt offen.'],
+ ['Deine Nachbarin hat das Referendum unterschrieben, weil sie den Kredit zu hoch findet. Was stimmt sie wahrscheinlich?',['Ja, denn sie hat ja unterschrieben.','Nein, denn sie will den Kredit nicht.','Gar nichts, ihre Unterschrift zählt schon.'],1,'Die Unterschrift bedeutete nur: Ich möchte, dass wir abstimmen. Abgestimmt wird über den <b>Kredit</b>, und den will sie nicht.'],
+ ['Die Mehrheit sagt Nein. Was passiert laut dem Text?',['Die Badi bleibt im Winter geschlossen.','Das Parlament stimmt noch einmal ab.','Das Geld geht an die Spielplätze.'],0,'„<b>Ohne den Kredit</b> bleibt die Badi im Winter geschlossen.“ Dass das Geld dann zu den Spielplätzen geht, steht nirgends.'],
+ ['Welcher Satz erklärt die Abstimmung neutral?',['Es geht darum, ob Musterwil 240 000 Franken fürs Baden verschwendet.','Es geht darum, ob Musterwil endlich etwas für die Familien tut.','Es geht darum, ob Musterwil die Winteröffnung der Badi bezahlt.'],2,'<b>Verschwendet</b> ist ein Urteil dagegen, <b>endlich etwas tut</b> ein Urteil dafür. „Bezahlt“ passt für beide Seiten.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[['Am Sonntagabend steht in der Zeitung: „58 Prozent stimmten mit Nein. Musterwil lehnt den Kredit ___.“','ab','<b>ablehnen</b> ist trennbar: Musterwil lehnt den Kredit ab. Das Gegenteil: Musterwil nimmt ihn an.']]);
+
+sprich('sprechen',{auftrag:'<p>In der Kaffeepause fragt eine Kollegin: „Worum geht es eigentlich bei dieser Badi?“ Sie hat nichts dazu gelesen.</p><p><b>Erklär ihr die Abstimmung in einer Minute: worum es geht, ein Argument dafür, ein Argument dagegen, was Ja und Nein bedeuten.</b> Deine eigene Meinung verrätst du nicht.</p>',zeit:60,
+ hilfe:['Es geht darum, ob …','Die einen sagen, …','Die anderen finden, …','Wenn du Ja stimmst, …','Bei einem Nein …'],
+ muster:'Also, es geht darum, ob die Badi auch im Winter offen bleibt, erst mal für drei Winter. Das kostet 240 000 Franken. Das Parlament war dafür, aber ein Komitee hat Unterschriften gesammelt, und deshalb stimmen jetzt alle ab. Die einen sagen, im Probewinter seien viele Leute gekommen und auch die Schulen könnten dann trainieren. Die anderen finden das zu teuer, vor allem wegen der Energie. Wenn du Ja stimmst, gibt es das Geld. Bei einem Nein ist im Winter zu.',
+ achte:'Könnte deine Kollegin erraten, was du stimmen würdest? Wenn nicht, war es neutral.'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

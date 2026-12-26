@@ -1,8 +1,8 @@
 /* Practice for „Gefühle & Reaktionen“. Exercise types and rules: see training.js. */
 TRAINING('gefuehl',{levels:[[
-  [1,'p','Wie fühlst du dich?',[['Das Resultat vom Arzt ist gut.','erleichtert'],['Das Konzert ist abgesagt.','enttäuscht'],['Dein Sohn hat ein Lied für dich geschrieben.','gerührt'],['Nebenan wird seit drei Stunden gebohrt.','genervt'],['Dein Kollege hat sechs Wochen Ferien.','neidisch']],'„Genervt“ passt nur ins lockere Gespräch.'],
-  [2,'s','Welcher Anfang passt?',{'Ich bin …':['traurig','gerührt','enttäuscht'],'Ich habe …':['Heimweh','Angst','Mitleid mit ihr'],'Es ist mir …':['peinlich','egal']},'Adjektiv: Ich bin. Nomen: Ich habe. „Peinlich“ und „egal“ brauchen den Dativ.'],
-  [3,'w','Eine Kollegin sagt: „Mein Kind hat heute zum ersten Mal allein Velo gefahren!“ Was passt?',['Wie schön, das freut mich!','Oje, das tut mir leid!','Wie schade für dich!'],'Eine gute Nachricht → Freude zeigen. Velo ist das Schweizer Wort für Fahrrad.'],
+  [1,'p','Wie fühlst du dich?',[['Die Untersuchung hat nichts Schlimmes gezeigt.','erleichtert'],['Auf deine Bewerbung kam eine Absage.','enttäuscht'],['Dein Sohn hat ein Lied für dich geschrieben.','gerührt'],['Nebenan wird seit drei Stunden gebohrt.','genervt'],['Dein Kollege hat sechs Wochen Ferien.','neidisch']],'„Genervt“ passt nur ins lockere Gespräch.'],
+  [2,'s','Du sprichst über dein Gefühl. Welcher Anfang passt?',{'Ich bin …':['traurig','gerührt','enttäuscht'],'Ich habe …':['Heimweh','Angst','Mitleid mit ihr'],'Es ist mir …':['peinlich','egal']},'Adjektiv: Ich bin. Nomen: Ich habe. „Peinlich“ und „egal“ brauchen den Dativ.'],
+  [3,'w','Eine Kollegin sagt: „Mein Kind ist heute zum ersten Mal allein Velo gefahren!“ Was passt?',['Wie schön, das freut mich!','Oje, das tut mir leid!','Wie schade für dich!'],'Eine gute Nachricht → Freude zeigen. Velo ist das Schweizer Wort für Fahrrad.'],
   [4,'w','Der Drucker streikt schon wieder. ¦ Das ___ mich!',['nervt','freut','rührt'],'nerven = ärgern, aber nur im lockeren Gespräch.'],
   [5,'w','Wann sagst du „Mein aufrichtiges Beileid“?',['Jemand hat einen Menschen verloren.','Jemand hat seinen Schlüssel verloren.','Jemand hat ein Spiel verloren.'],'Beileid sagt man nur, wenn jemand gestorben ist.'],
   [6,'w','„Oma war ganz gerührt.“ Was heißt das?',['Etwas Liebes ist ihr ans Herz gegangen.','Etwas Lautes hat sie sehr geärgert.','Etwas Schweres hat sie müde gemacht.'],'gerührt: Etwas Schönes bewegt dich, vielleicht mit Tränen in den Augen.'],
@@ -12,7 +12,7 @@ TRAINING('gefuehl',{levels:[[
   [101,'l','ich ¦ Deine Karte aus Lissabon hat ___ sehr gefreut!','mich','Das freut mich → Akkusativ.'],
   [102,'l','wir ¦ Es tut ___ leid, dass euer Hund krank ist.','uns','Es tut uns leid → Dativ.'],
   [103,'l','Das Verb fehlt ¦ Gratuliere zum Baby! Ich ___ mich so für euch!','freue','Ich freue mich für euch.'],
-  [104,'l','Das Verb fehlt ¦ Am Anfang ___ ich in Zürich oft Heimweh, aber heute nicht mehr. <small>(Präteritum)</small>','hatte','Heimweh ist ein Nomen → Ich habe oder hatte Heimweh.'],
+  [104,'l','Das Verb fehlt ¦ Am Anfang ___ ich in Zürich oft Heimweh, aber heute nicht mehr. <small>(Präteritum)</small>','hatte|bekam','Heimweh ist ein Nomen → Ich habe oder hatte Heimweh.'],
   [105,'l','du ¦ Ist es ___ unangenehm, wenn ich das Fenster öffne?','dir','Es ist dir unangenehm → Dativ.'],
   [106,'b','Deine Freunde haben ein Haus gefunden.','Das / freut / mich / wirklich / für euch!','Das freut + Akkusativ: mich.',['Das / freut / mich / für euch / wirklich!']],
   [107,'b','Dein Bruder hatte einen kleinen Unfall mit dem Velo.','Ich / bin / erleichtert, / dass / dir / nichts / passiert ist.','Die Sorge ist weg → Ich bin erleichtert, dass …'],

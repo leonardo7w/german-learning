@@ -69,7 +69,8 @@ DECK({
       ['nachmieter','der Nachmieter','next tenant','','Ich suche einen Nachmieter für meine Wohnung.'],
       ['wohnungsabgabe','die Wohnungsabgabe','handover of the flat (when moving out)','D: die Wohnungsübergabe','Vor der Wohnungsabgabe muss man putzen.'],
       ['duvet','das Duvet','duvet','D: die Bettdecke','Im Winter brauche ich ein warmes Duvet.'],
-      ['quartier','das Quartier','neighbourhood, district','D: das Stadtviertel, das Viertel','In unserem Quartier gibt es zwei Bäckereien.']
+      ['quartier','das Quartier','neighbourhood, district','D: das Stadtviertel, das Viertel','In unserem Quartier gibt es zwei Bäckereien.'],
+      ['referenzzinssatz','der Referenzzinssatz','reference interest rate (for rents)','sinkt er, darf man eine tiefere Miete verlangen','Der Referenzzinssatz ist gesunken.']
     ]),
     ...S('Behörden',[
       ['gemeinde','die Gemeinde','municipality','','Melden Sie sich bei Ihrer Gemeinde an.'],
@@ -86,7 +87,9 @@ DECK({
       ['zivilstand','der Zivilstand','marital status','D: der Familienstand','Unter „Zivilstand“ schreibt man zum Beispiel „ledig“.'],
       ['einsprache','die Einsprache','objection, appeal','D: der Einspruch','Gegen die Busse kann man Einsprache erheben.'],
       ['identitaetskarte','die Identitätskarte','ID card','D: der Personalausweis · kurz: die ID','Für Reisen in Europa reicht die Identitätskarte.'],
-      ['primarschule','die Primarschule','primary school','D: die Grundschule','Unsere Tochter geht in die Primarschule.']
+      ['primarschule','die Primarschule','primary school','D: die Grundschule','Unsere Tochter geht in die Primarschule.'],
+      ['beilage','die Beilage','enclosure (in a letter)','D: die Anlage · in D ist die Beilage meist etwas zum Essen','Beilage: Kopie des Vertrags'],
+      ['a-post','die A-Post','priority mail','ist am nächsten Werktag da · B-Post ist langsamer','Schick den Brief per A-Post, dann ist er morgen da.']
     ]),
     ...S('Geld & Versicherung',[
       ['krankenkasse','die Krankenkasse','health insurer','','Welche Krankenkasse hast du?'],
@@ -122,7 +125,9 @@ DECK({
       ['pressieren','pressieren','to be urgent','D: eilig sein, eilen','Es pressiert nicht, morgen reicht auch.'],
       ['bis-anhin','bis anhin','so far, until now','D: bisher','Bis anhin hat das gut funktioniert.'],
       ['vorgaengig','vorgängig','beforehand, in advance','D: vorher, im Voraus','Bitte melden Sie sich vorgängig an.'],
-      ['detailhandel','der Detailhandel','retail trade','D: der Einzelhandel','Sie macht eine Lehre im Detailhandel.']
+      ['detailhandel','der Detailhandel','retail trade','D: der Einzelhandel','Sie macht eine Lehre im Detailhandel.'],
+      ['varia','die Varia','any other business','D: Verschiedenes · nur Plural','Das besprechen wir unter Varia.'],
+      ['combox','die Combox','voicemail','D: die Mailbox','Sprechen Sie mir bitte auf die Combox.']
     ]),
     ...S('Menschen & Alltag',[
       ['gruezi','Grüezi','hello (formal)','D: Guten Tag','Grüezi, was darf es sein?'],
@@ -131,7 +136,10 @@ DECK({
       ['goetti','der Götti','godfather','D: der Pate','Mein Bruder ist der Götti unserer Tochter.'],
       ['gotte','die Gotte','godmother','D: die Patin','Die Gotte schenkt dem Kind ein Velo.'],
       ['natel','das Natel','mobile phone (dated)','heute meist: das Handy','Meine Nachbarin sagt immer noch „Natel“.'],
-      ['es-hat','es hat','there is, there are','D: es gibt','Hat es noch freie Plätze?']
+      ['es-hat','es hat','there is, there are','D: es gibt','Hat es noch freie Plätze?'],
+      ['lehrperson','die Lehrperson','teacher (gender-neutral)','D: die Lehrkraft','Unsere neue Lehrperson heisst Marco Steiner.'],
+      ['duzis','Duzis machen','to start using “du”','D: jemandem das Du anbieten','Wollen wir Duzis machen? Ich bin Monika.'],
+      ['erst-noch','erst noch','on top of that, to boot','D: noch dazu, obendrein','Der Kaffee ist gut und erst noch gratis.']
     ])
   ]
 });

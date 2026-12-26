@@ -24,6 +24,6 @@ TRAINING('arzt',{levels:[[
   [204,'w','🇨🇭 „Ich schreibe Sie bis und mit Donnerstag krank.“ ¦ Wann bist du wieder bei der Arbeit, wenn es dir gut geht?',['am Freitag','am Donnerstag','am Mittwoch'],'„Bis und mit Donnerstag“ heißt: Der Donnerstag gehört noch dazu. In Deutschland sagt man „bis einschließlich Donnerstag“.'],
   [205,'l','Nach dem Volleyball ¦ Ich bin mit dem Fuß ___, und jetzt ist er dick. <small>(umknicken)</small>','umgeknickt','umknicken ist trennbar: ist um-ge-knickt.'],
   [206,'l','Die Ärztin möchte etwas wissen. ¦ Sie fragt, ob ___ immer noch schwindlig ist. <small>(ich)</small>','mir','Mir ist schwindlig → … ob mir schwindlig ist.'],
-  [207,'b','Der Arm macht Probleme. Beginne mit dem Nebensatz.','Seit ich / gestürzt bin, / kann / ich / den Arm / nicht mehr / heben.','Nach dem Nebensatz steht das Verb zuerst: … gestürzt bin, kann ich …'],
+  [207,'b','Der Arm macht Probleme. Beginne mit dem Nebensatz.','Seit ich / gestürzt bin, / kann / ich / den Arm nicht mehr / heben.','Nach dem Nebensatz steht das Verb zuerst: … gestürzt bin, kann ich …'],
   [208,'f','Drei Angaben sind zu ungenau','Guten Tag. Mir tut [irgendetwas>die linke Schulter>Sag zuerst, wo es wehtut.] weh. Angefangen hat es [irgendwann>vor zwei Wochen>Sag, wann es angefangen hat.] beim Schwimmen. Der Schmerz ist [komisch>stechend, etwa sechs von zehn>Sag, wie er sich anfühlt und wie stark er ist.], vor allem wenn ich den Arm hebe.']
 ]]});

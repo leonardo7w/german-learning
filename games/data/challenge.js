@@ -199,7 +199,64 @@ DG.challenge={
       verschreiben empfehlen raten
       sich-verletzen schaden wehtun fallen
       wahrnehmen beachten beobachten entdecken feststellen
-      sicherstellen bestätigen gewährleisten`),
+      sicherstellen bestätigen gewährleisten
+      ankündigen mitteilen sagen sagen2 erwähnen versprechen vorhersagen melden2 veröffentlichen ansprechen hinweisen
+      einräumen zugeben zustimmen bestätigen behaupten
+      bestreiten ablehnen widersprechen bezweifeln zweifeln sich-streiten
+      anregen vorschlagen empfehlen fördern begeistern auffordern
+      nachhaken nachfragen fragen zurückrufen sich-melden
+      missverstehen sich-irren
+      zusagen zustimmen versprechen bestätigen erhalten
+      diktieren sagen sagen2 sprechen
+      kapieren verstehen nachvollziehen lernen
+      leichtfallen gelingen
+      guttun helfen nützen gefallen genießen
+      gönnen erlauben schenken wünschen
+      entgegenkommen helfen sich-einigen zustimmen begegnen
+      wechseln ändern umtauschen austauschen ersetzen umsteigen umstellen sich-verändern
+      vertauschen verlieren umtauschen austauschen ersetzen wechseln
+      sich-aussperren schließen abschließen sperren
+      liegen-lassen vergessen verlieren verlassen lassen vermissen
+      stehen-bleiben warten aufhalten abstellen
+      übrig-bleiben fehlen bleiben
+      schiefgehen scheitern fehlschlagen abstürzen
+      losgehen beginnen gehen verreisen abfahren verlassen
+      weitermachen nachholen verlängern
+      scheinen auftauchen erscheinen
+      anbraten kochen backen
+      aufheben festhalten sparen speichern sichern absagen2 nehmen löschen streichen
+      sich-gedulden warten zögern
+      abfahren gehen fahren reisen verlassen verreisen
+      vorbeikommen besuchen kommen mitkommen auftauchen
+      eintreffen ankommen2 kommen erreichen auftauchen
+      untergehen sinken fallen verschwinden verlieren
+      umknicken sich-verletzen fallen
+      beunruhigen befürchten sich-aufregen
+      reizen begeistern sich-aergern gefallen
+      sich-verteidigen sich-streiten widersprechen
+      sich-versöhnen verzeihen sich-entschuldigen sich-einigen sich-beruhigen
+      pflegen betreuen helfen behandeln erziehen
+      erhöhen steigern steigen zunehmen vergrößern verbessern erweitern
+      steigern vergrößern zunehmen steigen verbessern erweitern
+      verringern senken sinken abnehmen einschränken schrumpfen sparen
+      vergrößern erweitern zunehmen aufbauen entwickeln
+      sich-verdoppeln steigen zunehmen vergrößern steigern erhöhen
+      sich-halbieren sinken abnehmen schrumpfen senken verringern
+      vertagen verschieben2 absagen2 sich-verzögern unterbrechen nachholen
+      vorverlegen verschieben2 vertagen beschleunigen
+      vorliegen bestehen
+      befördern übertragen unterstützen verschicken bringen
+      verwerfen ablehnen wegwerfen löschen entfernen entsorgen aufgeben streichen
+      einholen anfordern beantragen erhalten bekommen nachholen fragen erreichen
+      umstellen ändern aktualisieren anpassen ersetzen
+      umbenennen ändern anpassen
+      fehlschlagen scheitern abstürzen ausfallen
+      erscheinen auftauchen auftreten entstehen veröffentlichen
+      verknüpfen anschließen hinzufügen
+      zustellen verschicken zusenden abgeben bringen
+      sich-ausweisen sich-vorstellen sich-anmelden
+      auslaufen ablaufen fehlen kündigen
+      bedürfen voraussetzen brauchen verlangen fordern`),
     adjektive:lists(`
       zuverlässig seriös ehrlich sorgfältig
       konsequent streng gründlich einheitlich
@@ -266,7 +323,25 @@ DG.challenge={
       gerecht vernünftig ehrlich
       riesig erheblich
       winzig gering
-      gemütlich sympathisch`),
+      gemütlich sympathisch
+      behilflich hilfsbereit verfügbar
+      betroffen enttäuscht irritiert abhängig
+      sachlich ehrlich vernünftig aktuell konsequent
+      verhindert ausgelastet
+      berechtigt zuständig geeignet gültig
+      verpflichtet gezwungen zuständig verbindlich erforderlich notwendig gesetzlich
+      imstande selbstständig geeignet verfügbar leistungsfähig
+      gestattet gesetzlich gültig verfügbar öffentlich
+      gesperrt überfordert ausgelastet
+      ansprechbar erreichbar verfügbar aufgeschlossen
+      stechend schmerzhaft dumpf
+      köstlich hervorragend beeindruckend
+      abgelaufen veraltet gegenstandslos
+      gegenstandslos überflüssig vergeblich veraltet
+      krass beeindruckend merkwürdig genial erheblich
+      schmal winzig gering
+      nachtragend neidisch misstrauisch eifersüchtig hartnäckig
+      satt zufrieden`),
     schweiz:lists(`
       aufenthaltsbewilligung niederlassungsbewilligung
       krankenkasse grundversicherung
@@ -281,7 +356,10 @@ DG.challenge={
       quartier liegenschaft
       pendenz traktandum traktandenliste
       absenz ferien unterbruch
-      detailhandel aktion`)
+      detailhandel aktion
+      a-post poestler
+      varia traktandum traktandenliste pendenz
+      referenzzinssatz mietzins`)
   },
 
   // English loan-word trap named in the card, but too close to a real meaning to call it wrong.

@@ -1,7 +1,7 @@
 /* Practice for „kennen oder wissen?“. Exercise types and rules: see training.js. */
 TRAINING('wortwahl',{levels:[[
   [1,'p','Was passt zusammen?',[['viel Geld für Kleider','ausgeben'],['den Abend mit Freunden','verbringen'],['in Olten','umsteigen'],['das Thema','wechseln'],['den Schirm im Bus','liegen lassen']],'Lern das Verb immer mit seinem Partner.'],
-  [2,'s','„Ich …“ Welches Verb passt?',{'kenne':['deine Nachbarin','das Café am Bahnhof','diesen Film schon'],'weiß':['…, wann die Sitzung beginnt','…, dass sie Ferien hat','es leider nicht'],'kann':['gut Französisch','Klavier spielen']},'Person, Ort, Ding → kennen. „Es“ oder ein ganzer Satz → wissen. Gelernt → können.'],
+  [2,'s','„Ich …“ Welches Verb passt?',{'kenne':['deine Nachbarin','das Café am Bahnhof','diesen Film schon'],'weiß':['…, wann die Sitzung beginnt','…, dass sie Ferien hat','viel über alte Züge'],'kann':['gut Französisch','Klavier spielen']},'Person, Ort, Ding → kennen. „Viel“ oder ein ganzer Satz → wissen. Gelernt → können.'],
   [3,'w','Im Treppenhaus steht ein fremder Mann. ¦ ___ du den Mann da unten?',['Kennst','Weißt','Kannst'],'Eine Person → kennen.'],
   [4,'w','Es ist dunkel im Keller. ¦ ___ du, warum das Licht nicht geht?',['Weißt','Kennst','Kannst'],'Nach dem Komma kommt ein Satz mit „warum“ → wissen.'],
   [5,'w','Sie ist Köchin und will Lehrerin werden. ¦ Sie möchte den Beruf ___.',['wechseln','umsteigen','verbringen'],'Der alte Beruf geht, ein neuer kommt → wechseln.'],
@@ -13,7 +13,7 @@ TRAINING('wortwahl',{levels:[[
   [102,'l','<i lang="en">know</i> ¦ Ich ___ die neuen Nachbarn noch nicht. Sie sind erst gestern eingezogen.','kenne','Personen → kennen.'],
   [103,'l','<i lang="en">change</i> (Partizip II) ¦ Wir haben den Plan noch einmal ___: Er hat jetzt fünf Punkte statt vier.','geändert|abgeändert|verändert','Es ist noch derselbe Plan, aber anders → ändern.'],
   [104,'l','<i lang="en">spend</i> ¦ Im Sommer ___ wir jedes Jahr eine Woche bei meinen Eltern.','verbringen|verbrachten','Eine Woche ist Zeit → verbringen.'],
-  [105,'l','<i lang="en">leave</i> (zwei Teile) ¦ Beeil dich, der Bus ___ in zwei Minuten ___!',['fährt','ab'],'Ohne Ort → abfahren, und das Verb ist trennbar: Er fährt ab.'],
+  [105,'l','<i lang="en">leave</i> (zwei Teile) ¦ Beeil dich, der Bus ___ in zwei Minuten ___!',['fährt','ab|los'],'Ohne Ort → abfahren, und das Verb ist trennbar: Er fährt ab. „Er fährt los“ geht auch.'],
   [106,'b','Du findest das Restaurant nicht mehr.','Weißt / du / noch, / wo / das Restaurant / ist?','Ein ganzer Satz mit „wo“ → wissen, und das Verb steht am Ende.'],
   [107,'b','Alle reden über Politik, und du hast genug.','Können / wir / bitte / das Thema / wechseln?','Ein neues Thema statt des alten → wechseln.',['Können / wir / das Thema / bitte / wechseln?']],
   [108,'f','Zwei falsche Verben in einer Nachricht','Hallo Nora, ich [weiß>kenne>ein Ort → kennen] das Restaurant am See leider nicht. Schickst du mir die Adresse? Mein Zug [verlässt um sechs>fährt um sechs ab>„verlassen“ braucht einen Ort]. Ich bin also gegen halb sieben da.']

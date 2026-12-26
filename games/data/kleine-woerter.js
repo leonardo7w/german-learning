@@ -11,7 +11,7 @@ const START=/(^|[.!?:]“? |„)___/;   // the gap opens a sentence
 const tipp=w=>w.split(' ').map(x=>x[0]+'…').join(' ')+' ('+w.length+' Zeichen)';
 // English for the wrong words that have no card here: shown after a wrong choice.
 const FREMD={'plötzlich':'suddenly','überall':'everywhere','niemals':'never',leider:'unfortunately',genau:'exactly','über':'more than, over',vorwärts:'forwards',nachts:'at night',
-  geradeaus:'straight ahead','jeden Tag':'every day','zum ersten Mal':'for the first time','ein einziges Mal':'just once','zweimal am Tag':'twice a day',
+  geradeaus:'straight ahead','jeden Tag':'every day',schon:'already','noch nie':'never before',zweieinhalb:'two and a half',dreieinhalb:'three and a half',doppelt:'double, twice','zum ersten Mal':'for the first time','ein einziges Mal':'just once','zweimal am Tag':'twice a day',
   'zweimal pro Woche':'twice a week','alle zwei Monate':'every two months','für immer':'forever','übermorgen':'the day after tomorrow',nacheinander:'one after the other','ein bisschen':'a little',
   'überhaupt':'at all',bestens:'very well',sogar:'even',hervorragend:'excellent','mündlich':'orally',schriftlich:'in writing',schlagartig:'all of a sudden',
   'öffentlich':'in public',laut:'loudly',allein:'alone','zu dritt':'as a group of three',zweimal:'twice',genauso:'just the same',miteinander:'with each other',ruhig:'feel free to; quietly','regelmäßig':'regularly','auf jeden Fall':'definitely'};
@@ -52,7 +52,14 @@ const items=[
     ['über Nacht','overnight','tagsüber | demnächst | künftig',['Der Akku lädt am besten ___, während du schläfst.','Es hat ___ geschneit: Als ich aufwachte, war alles weiß.']],
     ['stundenlang','for hours','beinahe | plötzlich | demnächst',['Wir haben ___ gewartet, von neun bis um eins.','Am Samstag bin ich ___ gewandert. Jetzt tun mir die Füße weh.'],'genauso: tagelang, wochenlang, jahrelang'],
     ['heutzutage','nowadays','damals | neulich | vorhin',['Früher schrieb man Briefe, ___ schickt man eine Nachricht.','___ hat fast jeder ein Smartphone.']],
-    ['jederzeit','at any time','niemals | neulich | kaum',['Wenn du Fragen hast, kannst du mich ___ anrufen, auch am Abend.','Die Tür ist immer offen, Sie können ___ hereinkommen.']]
+    ['jederzeit','at any time','niemals | neulich | kaum',['Wenn du Fragen hast, kannst du mich ___ anrufen, auch am Abend.','Die Tür ist immer offen, Sie können ___ hereinkommen.']],
+    ['erst','not until, only (later than expected)','schon | bereits | höchstens',['Der Laden macht ___ um zehn auf. Jetzt ist es neun, wir müssen warten.','Früher geht es leider nicht: Ich habe ___ am Freitag Zeit.'],'später als erwartet'],
+    ['bereits','already','erst | demnächst | nie wieder',['Die Rechnung ist ___ bezahlt, Sie müssen nichts mehr überweisen.','Das Konzert ist ___ ausverkauft, es gibt keine Karten mehr.'],'formeller als „schon“'],
+    ['immer noch','still','noch nie | neulich | vorhin',['Es ist elf Uhr, und er schläft ___!','Ich habe vor zwei Wochen geschrieben und warte ___ auf eine Antwort.']],
+    ['irgendwann','at some point','neulich | vorhin | damals',['Ich will ___ einmal nach Japan, aber ich weiß noch nicht, wann.','Nichts hält ewig: ___ geht jede Maschine kaputt.']],
+    ['auf einmal','all of a sudden','allmählich | künftig | demnächst',['Alles war ruhig, und ___ ging das Licht aus.','Es knallte, und ___ war alles dunkel.']],
+    ['kurz darauf','shortly afterwards','vorhin | demnächst | künftig',['Um acht gingen die Gäste, ___ rief schon der Nachbar an.','Ich drückte auf „Senden“. ___ kam die Antwort.']],
+    ['ursprünglich','originally','künftig | demnächst | hoffentlich',['___ war das Haus eine Fabrik, heute sind dort Wohnungen.','Das Treffen war ___ für Montag geplant, aber dann haben wir es verschoben.']]
   ]),
   ...W('Wie oft?',[
     ['ab und zu','now and then','nie wieder | ständig | rund um die Uhr',['Ich koche fast immer selbst, nur ___ hole ich eine Pizza.','Wir sehen uns nicht oft, aber ___ trinken wir einen Kaffee zusammen.']],
@@ -86,7 +93,10 @@ const items=[
     ['insgesamt','altogether, in total','jeweils | beinahe | möglichst',['Miete 2000, Nebenkosten 200: Das macht ___ 2200 Franken.','Am Montag kamen dreißig, am Dienstag vierzig Leute, ___ also siebzig.']],
     ['bei Weitem','by far','kaum | beinahe | mindestens',['Zürich ist ___ die größte Stadt der Schweiz, Genf hat nicht einmal halb so viele Einwohner.','Wir sind ___ nicht fertig, es fehlt noch mehr als die Hälfte.'],'bei Weitem nicht = noch lange nicht'],
     ['nicht einmal','not even','ziemlich | besonders | ständig',['Er ist einfach gegangen und hat ___ Tschüs gesagt.','Ich kenne ihn gar nicht, ich weiß ___ seinen Namen.']],
-    ['erst recht','all the more, even more so','beinahe | kaum | höchstens',['Wenn du mir das verbietest, mache ich es ___! Ich bin kein Kind.','Schon für die Schweizer ist dieses Formular schwer, und für Ausländer ___.']]
+    ['erst recht','all the more, even more so','beinahe | kaum | höchstens',['Wenn du mir das verbietest, mache ich es ___! Ich bin kein Kind.','Schon für die Schweizer ist dieses Formular schwer, und für Ausländer ___.']],
+    ['nur noch','only … left','bereits | noch nie | überhaupt nicht',['Beeil dich, es gibt ___ zwei Karten!','Gleich geschafft: Von zwanzig Kilometern sind es ___ zwei.']],
+    ['anderthalb','one and a half','zweieinhalb | dreieinhalb | doppelt',['Der Film dauert ___ Stunden, genau neunzig Minuten.','Er war achtzehn Monate in Japan, also ___ Jahre.'],'= eineinhalb'],
+    ['eher','rather (more this than that)','kaum | überhaupt nicht | höchstens',['Das Zimmer ist nicht groß, ___ klein.','Ich bin ___ ein Morgenmensch: Um sechs bin ich schon wach.']]
   ]),
   ...W('Wie sicher? Was denkst du?',[
     ['vermutlich','presumably, probably','absichtlich | selbstverständlich | glücklicherweise',['Ich weiß es nicht genau, aber er steht ___ im Stau.','Sicher bin ich nicht, aber ___ liegt es am Netzwerk.']],
@@ -108,7 +118,11 @@ const items=[
     ['allerdings','indeed, you bet (as an answer)','überhaupt nicht | höchstens | hoffentlich',['„War die Prüfung schwer?“ – „___! Nach drei Stunden war ich fix und fertig.“','„Das ist aber eine steile Treppe.“ – „___! Ich muss erst mal Luft holen.“'],'Im Satz heißt es meistens „aber“: Es ist schön, allerdings teuer.'],
     ['sozusagen','so to speak','kaum | neulich | versehentlich',['Sie hilft bei jedem Problem. Sie ist ___ die gute Fee unseres Teams.','Mein Velo ist ___ mein zweites Zuhause: Ich sitze jeden Tag zwei Stunden darauf.']],
     ['gegebenenfalls','if necessary, if applicable','versehentlich | auf keinen Fall | neulich',['Bringen Sie alle Zeugnisse mit und ___ eine Übersetzung, falls sie nicht auf Deutsch sind.','Wir prüfen den Fall und melden uns ___ noch einmal, wenn etwas fehlt.'],'formell · in Briefen kurz: ggf.'],
-    ['ehrlich gesagt','to be honest','hoffentlich | umsonst | angeblich',['___ schmeckt mir die Suppe nicht. Aber sag es nicht dem Koch!','„Wie fandest du meinen Vortrag?“ – „___ war er ein bisschen lang.“']]
+    ['ehrlich gesagt','to be honest','hoffentlich | umsonst | angeblich',['___ schmeckt mir die Suppe nicht. Aber sag es nicht dem Koch!','„Wie fandest du meinen Vortrag?“ – „___ war er ein bisschen lang.“']],
+    ['scheinbar','seemingly (but not really)','tatsächlich | hoffentlich | mindestens',['Das Problem war nur ___ gelöst: Am nächsten Tag war der Fehler wieder da.','Er hört ___ zu, aber in Wirklichkeit denkt er ans Wochenende.'],'es stimmt nicht · anscheinend = es sieht so aus, und ich glaube es'],
+    ['ausgerechnet','of all things, of all times','kaum | neulich | höchstens',['___ heute ist der Herd kaputt, heute kommen doch zwölf Gäste!','Ich habe drei Regenschirme, und ___ heute habe ich keinen dabei.']],
+    ['dummerweise','stupidly, unfortunately','glücklicherweise | hoffentlich | freundlicherweise',['Ich stehe vor der Tür, aber ___ liegt der Schlüssel im Büro.','Ich wollte zahlen, hatte aber ___ kein Geld dabei.']],
+    ['freundlicherweise','kindly','dummerweise | versehentlich | leider',['Sie hat ___ auf mich gewartet, obwohl sie es eilig hatte.','Mein Nachbar hat mir ___ sein Werkzeug geliehen.']]
   ]),
   ...W('Wie? Auf welche Art?',[
     ['zufällig','by chance','absichtlich | regelmäßig | stundenlang',['Wir hatten nichts abgemacht. Wir haben uns ganz ___ im Zug getroffen.','Ich habe den Fehler nicht gesucht, ich habe ihn ___ gefunden.']],
@@ -137,7 +151,8 @@ const items=[
     ['auswärts','out (not at home)','rückwärts | nirgends | geradeaus',['Am Mittag essen wir meistens ___, denn im Büro gibt es keine Küche.','Heute kocht niemand: Wir essen ___ und probieren das neue Restaurant aus.']],
     ['nebenan','next door','unterwegs | überall | auswärts',['Frau Meier wohnt gleich ___, ich höre sie durch die Wand.','Dieses Zimmer ist besetzt, aber das Zimmer ___ ist frei.']],
     ['mitten','right in the middle','kaum | ziemlich | überall',['Der Alarm ging ___ in der Nacht los, um drei Uhr.','Das Auto blieb ___ auf der Kreuzung stehen, und niemand kam mehr durch.'],'mitten in / auf / durch …'],
-    ['rückwärts','backwards','vorwärts | auswendig | nirgends',['Er ist ___ aus der Garage gefahren und hat den Mann hinter dem Auto nicht gesehen.','Zähl mal ___: zehn, neun, acht …']]
+    ['rückwärts','backwards','vorwärts | auswendig | nirgends',['Er ist ___ aus der Garage gefahren und hat den Mann hinter dem Auto nicht gesehen.','Zähl mal ___: zehn, neun, acht …']],
+    ['nebeneinander','next to each other','nacheinander | durcheinander | auswendig',['Im Kino gab es nur noch einzelne Plätze, wir konnten leider nicht ___ sitzen.','Die zwei Häuser stehen direkt ___, nur ein Weg liegt dazwischen.']]
   ])
 ];
 

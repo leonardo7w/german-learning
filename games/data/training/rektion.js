@@ -10,15 +10,15 @@ TRAINING('rektion',{levels:[[
   [8,'w','Beim Abstimmen: 12 Ja, 3 Nein, 2 Personen enthalten sich der Stimme. ¦ Was haben die zwei gesagt?',['weder Ja noch Nein','zuerst Ja, dann Nein','am Ende doch Nein'],'sich der Stimme enthalten = nicht mitentscheiden.']
 ],[
   [101,'l','ihr ¦ Danke, dass ihr gewartet habt! Wir sind ___ sehr dankbar.','euch','WEM? → Dativ von „ihr“: euch.'],
-  [102,'l','der Hund ¦ Sein neuer Hund ist ___ alten Hund sehr ähnlich.','dem','WEM ist er ähnlich? → Dativ: dem alten Hund.'],
+  [102,'l','der alte Hund ¦ Sein neuer Hund ist ___ alten Hund sehr ähnlich.','dem|seinem','WEM ist er ähnlich? → Dativ: dem alten Hund.'],
   [103,'l','ich ¦ Ich bin ___ nicht mehr sicher, wo ich das Velo abgestellt habe.','mir','sich sicher sein: ich bin mir sicher.'],
   [104,'l','die Gäste ¦ Ruhe ist unseren ___ besonders wichtig.','Gästen','Dativ Plural mit -n: unseren Gästen.'],
-  [105,'l','der Fehler ¦ Der Arzt war sich ___ Fehlers bewusst.','des|seines|eines','WESSEN? → Genitiv: des Fehlers.'],
+  [105,'l','der Fehler ¦ Der Arzt war sich ___ Fehlers bewusst.','des|seines|eines|dieses|keines','WESSEN? → Genitiv: des Fehlers.'],
   [106,'b','Im Laden','Darf / ich / Ihnen / bei der Auswahl / behilflich / sein?','behilflich sein: Die Person steht im Dativ, „sein“ am Ende.'],
   [107,'b','Du hast es nicht gewusst.','Mir / war / nicht bewusst, / dass / du / heute / Geburtstag / hast.','Etwas ist mir bewusst = ich weiß es.'],
   [108,'f','Drei Fehler','Unser Nachbar hört abends laut Musik. Das ist [ihn nicht peinlich>ihm nicht peinlich>WEM? → Dativ: ihm.]. Gestern habe ich geklingelt. Er sagte: „Ich war [mich nicht bewusst>mir nicht bewusst>Ich bin mir bewusst: Dativ.], dass man das hört.“ Jetzt trägt er Kopfhörer, und ich bin [dankbar ihm>ihm dankbar>Die Person steht vor dem Adjektiv.].']
 ],[
-  [201,'t','Eine Dankeskarte','Liebe Frau Keller, wir sind {Ihnen/Sie/Ihrer|WEM? → Dativ von „Sie“} für die Pflege unserer Mutter sehr dankbar. Sie war {ihr/sie/ihrer|WEM war sie wichtig? → unserer Mutter: ihr} immer wichtig, denn Sie hatten Zeit zum Zuhören. Uns war {klar/sicher/dankbar|Etwas ist mir klar = ich weiß es.}, dass Ihr Tag oft lang war. Falls wir {Ihnen/Sie/Ihres|WEM? → Dativ} einmal behilflich sein können, rufen Sie uns bitte an.'],
+  [201,'t','Eine Dankeskarte','Liebe Frau Keller, wir sind {Ihnen/Sie/Ihrer|WEM? → Dativ von „Sie“} für die Pflege unserer Mutter sehr dankbar. Sie waren {ihr/sie/ihrer|WEM waren Sie wichtig? → unserer Mutter: ihr} immer wichtig, denn Sie hatten Zeit zum Zuhören. Uns war {klar/sicher/dankbar|Etwas ist mir klar = ich weiß es.}, dass Ihr Tag oft lang war. Falls wir {Ihnen/Sie/Ihres|WEM? → Dativ} einmal behilflich sein können, rufen Sie uns bitte an.'],
   [202,'l','Sag es formell. ¦ Wir kennen die Verantwortung. → Wir sind uns ___ Verantwortung bewusst.','der|unserer|dieser','WESSEN? → Genitiv, feminin: der Verantwortung.'],
   [203,'w','„Das bedarf keiner Erklärung.“ ¦ Was heißt das?',['Alle verstehen es sofort.','Niemand kann es erklären.','Man darf es nicht erklären.'],'Es braucht keine Erklärung, denn es ist schon klar.'],
   [204,'w','Eine Nachricht im Radio ¦ „Hunderte Menschen gedachten gestern der Opfer des Unglücks.“ Was haben sie getan?',['Sie haben an die Toten erinnert.','Sie haben nach den Verletzten gesucht.','Sie haben Geld für die Familien gesammelt.'],'gedenken, gedachte + Genitiv = an Tote denken und sie ehren.'],

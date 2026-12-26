@@ -10,7 +10,8 @@
 <style>
 .vertrag{background:var(--soft,#fafbff); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; line-height:2.1;}
 .vertrag p{margin:0 0 8px;} .vertrag p:last-child{margin:0;}
-.vertrag button{font:inherit; font-weight:700; line-height:1.5; color:var(--c); background:none; border:0; border-bottom:3px solid var(--c); border-radius:6px 6px 0 0; margin:0; padding:3px 3px; cursor:pointer;}
+.vertrag button{font:inherit; font-weight:700; line-height:1.5; color:var(--c); background:none; border:0; border-bottom:3px solid var(--c); border-radius:6px 6px 0 0; margin:0; padding:3px 1px; cursor:pointer; position:relative;}
+.vertrag button::after{content:""; position:absolute; inset:-8px -4px;}
 #klar{min-height:126px;}
 .vertrag button[aria-pressed=true]{background:var(--c); color:var(--on,#fff);}
 </style>
@@ -69,7 +70,7 @@
       <div class="c5"><span class="pill">NICHT VERPFLICHTET</span><p class="s">Sie <mark>sind nicht verpflichtet</mark>, zu antworten.</p><p class="en">Sie müssen nicht. Aber Sie dürfen, wenn Sie wollen.</p></div>
       <div class="c6"><span class="pill">NICHT BERECHTIGT</span><p class="s">Sie <mark>sind nicht berechtigt</mark>, hier zu parken.</p><p class="en">Sie dürfen nicht. Genauso stark: „Es ist <b>untersagt</b>, hier zu parken.“</p></div>
     </div>
-    <p class="en">„Berechtigt“ und „verpflichtet“ ist immer <b>jemand</b>. „Gestattet“, „untersagt“ und „erforderlich“ ist immer <b>etwas</b>: Rauchen ist untersagt. Es ist
+    <p class="en">Berechtigt oder verpflichtet, etwas zu tun, ist <b>jemand</b>. „Gestattet“, „untersagt“ und „erforderlich“ ist <b>etwas</b>: Rauchen ist untersagt. Es ist
       untersagt, hier zu rauchen.</p>
   </div>
 
@@ -101,7 +102,7 @@
 
   <div class="card">
     <h2><span class="n">B</span>Sag es formell</h2>
-    <p>Zuerst kommt der einfache Satz. Ergänze die Lücke im zweiten. Statt ü kannst du auch ue tippen.</p>
+    <p>Zuerst kommt der einfache Satz. Ergänze die Lücke im zweiten.</p>
     <div id="partB"></div>
   </div>
 

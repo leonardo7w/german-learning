@@ -10,7 +10,7 @@ TRAINING('gender-sprache',{levels:[[
   [8,'w','Jemand liest „Kolleg:innen“ laut vor. Wie klingt das oft?',['mit einer winzigen Pause vor „innen“','mit dem Wort „Doppelpunkt“ in der Mitte','mit einer langen Pause nach „innen“'],'Die kleine Pause ersetzt das Zeichen.']
 ],[
   [101,'l','Mitarbeitend- ¦ Einige ___ arbeiten am Freitag zu Hause.','Mitarbeitende','Nach „einige“ → -e.'],
-  [102,'l','Studierend- ¦ Der Eintritt ist gratis für alle ___.','Studierenden','Nach „alle“ → -en.'],
+  [102,'l','Studierend- ¦ Morgen kommt eine Gruppe mit zwanzig ___ aus Basel.','Studierenden','„mit“ → Dativ, und im Dativ Plural steht immer -en.'],
   [103,'l','beide nennen ¦ Wir suchen eine Gärtnerin oder einen ___.','Gärtner','Beide nennen: eine Gärtnerin oder einen Gärtner.'],
   [104,'l','„Jeder, der zuletzt geht, macht das Licht aus.“ ¦ ___ zuletzt geht, macht das Licht aus.','Wer','Mit „wer“ brauchst du kein Wort für die Person.'],
   [105,'l','beide nennen ¦ Jede und ___ darf eine Frage stellen.','jeder','Das Paar heißt: jede und jeder.'],

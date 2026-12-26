@@ -39,6 +39,7 @@
     <div class="trip" id="wort" role="group" aria-label="Nomen wählen"></div>
     <div class="stage" id="stage" aria-live="polite"></div>
     <div class="big-rule" style="margin-top:14px">Schau zuerst auf das <b>Ende</b>, dann auf den <b>Artikel</b>:<br>Vokal oder englisch → <b>‑s</b>, die → <b>‑(e)n</b>,<br>‑er, ‑en, ‑el → <b>nichts</b>, sonst → <b>‑e</b>.</div>
+    <p class="en"><b>Zur ersten Frage:</b> Englische Wörter auf ‑er gehen wie „Zimmer“: die Computer, die Server. Und bei ‑au und ‑ei am Ende kommt kein ‑s: die Frau, die Frau<b>en</b>; die Bäckerei, die Bäckerei<b>en</b>.</p>
     <p class="en">Der Weg passt bei den meisten Nomen, nicht bei allen. „Haus“ und „Hand“ oben sind zwei von den kurzen Wörtern, die man lernen muss.</p>
   </div>
 
@@ -62,7 +63,8 @@
       <div class="c2"><span class="pill">DINGE</span><p class="s">Im Schrank stehen drei <mark>Gläser</mark>.</p><p class="en">Ich kann sie in die Hand nehmen und zählen.</p></div>
       <div class="c6"><span class="pill">MENGE</span><p class="s">Ich habe drei <mark>Glas</mark> Wasser getrunken.</p><p class="en">Wie viel Wasser? Auch: 48 Franken, 20 Prozent, 5 Grad, 300 Gramm, zwei Stück Kuchen.</p></div>
     </div>
-    <p class="en">Das gilt nur für Maße mit „der“ und „das“. Maße mit „die“ stehen im Plural: zwei <b>Tassen</b> Kaffee, drei <b>Flaschen</b> Saft, zehn <b>Minuten</b>.
+    <p class="en">Das gilt nur für Maße mit „der“ und „das“. Maße mit „die“ stehen im Plural: zwei <b>Tassen</b> Kaffee, drei <b>Flaschen</b> Saft.
+      Auch die Zeit steht im Plural: zwei <b>Tage</b>, drei <b>Monate</b>, zehn <b>Minuten</b>.
       „Drei Gläser Wasser“ ist auch richtig.</p>
   </div>
 
@@ -78,7 +80,7 @@
     </table>
     <div class="tip"><b>Nur Plural:</b> die Leute, die Ferien, die Kosten. Das Verb steht dann auch im Plural: Die Kosten <b>sind</b> hoch.</div>
     <div class="tip" style="margin-top:10px"><b>In der Schweiz</b> 🇨🇭 liest du oft <b>Pärke</b> statt Parks und manchmal <b>Konti</b> statt Konten. Beides ist hier richtig.</div>
-    <p class="en">Und nach mit, in, bei, von? Im Dativ kommt noch ein ‑n dazu: mit den Kinder<b>n</b>, in den Häuser<b>n</b>. Nach ‑s nicht: mit den Autos.
+    <p class="en">Und nach mit, in, bei, von? Im Dativ kommt noch ein ‑n dazu: mit den Kinder<b>n</b>, in den Häuser<b>n</b>. Nach ‑n und ‑s nicht: mit den Kollegen, mit den Autos.
       Das kennst du aus der Lektion <a href="0001-the-four-cases.html">Die vier Fälle</a>.</p>
   </div>
 
@@ -158,7 +160,7 @@
 <script src="../assets/sprechen.js?v=1"></script>
 <script>
 // Der Weg: [Frage, Endung, Farbe]; Wörter: [Singular, Plural, Frage, die stimmt, Satz, 1 = Ausnahme]
-const WEG=[['Vokal am Ende (a, i, o, u, y) oder englisches Wort?','‑s','c5'],['die-Wort oder Endung ‑e?','‑n / ‑en','c6'],['Endung ‑er, ‑en, ‑el, ‑chen?','nichts','c2'],['Alles andere','‑e','c1']];
+const WEG=[['Am Ende a, i, o, u, y oder englisches Wort (nicht auf ‑er)?','‑s','c5'],['die-Wort oder Endung ‑e?','‑n / ‑en','c6'],['Endung ‑er, ‑en, ‑el, ‑chen?','nichts','c2'],['Alles andere','‑e','c1']];
 const WORT=[
  ['das Velo','die Velos',0,'Das Wort endet auf o. Fertig!'],
  ['das Team','die Teams',0,'Team kommt aus dem Englischen. So auch: Meetings, Tickets, Clubs.'],
@@ -186,7 +188,7 @@ Aufwaermen('bild','tempo');
 mc('partA',[
  ['Wie viele ___ hat eure neue Wohnung?',['Zimmers','Zimmern','Zimmer'],2,'das Zimmer endet auf ‑er → keine Endung: die <b>Zimmer</b>.'],
  ['Welches Wort bekommt im Plural ein ‑s?',['das Hobby','die Lampe','der Tisch'],0,'„Hobby“ endet auf y und kommt aus dem Englischen → die <b>Hobbys</b>. Die anderen: Lampen, Tische.'],
- ['Du sitzt zu dritt im Café. „Drei ___ Wasser, bitte!“',['Glase','Glas','Glasen'],1,'Hier geht es um die Menge → drei <b>Glas</b> Wasser. „Drei Gläser Wasser“ ist auch richtig.'],
+ ['Ihr sitzt zu dritt im Café, und du bestellst: „Drei ___ Wasser, bitte!“',['Glase','Glas','Glasen'],1,'Hier geht es um die Menge → drei <b>Glas</b> Wasser. „Drei Gläser Wasser“ ist auch richtig.'],
  ['„Die Lösungen der Teams waren überraschend gut.“ Wie viele Teams gab es?',['mehrere','nur eins','Das sagt der Satz nicht.'],0,'Bei einem Team steht „des Teams“. „<b>Der</b> Teams“ ist Genitiv Plural.'],
  ['Heute sprechen wir über drei ___.',['Themas','Theme','Themen'],2,'„Thema“ gehört zu den Fremdwörtern, bei denen das Ende getauscht wird: ‑a weg, ‑en dazu → <b>Themen</b>.']
 ]);
@@ -209,7 +211,7 @@ mc('partD',[['Nick ruft: „Und zwanzig ___! Aber die kleinen, vom Bäcker an de
 wr('partD',[['Am Samstagabend ist der Hof voll. In den Bäumen hängen hundert bunte ___. <span class="ctx">(das Licht)</span>','Lichter','Kurzes das-Wort → ‑er: <b>Lichter</b>. Das i kann keinen Umlaut haben.']]);
 mc('partD',[['Um elf schaut Ines unter den Tisch: „Leute, hier sitzen zwei ___. Wem gehören die?“',['Huhne','Hühne','Hühner'],2,'das Huhn → ‑er mit Umlaut: zwei <b>Hühner</b>. Wem sie gehören, weiß bis heute niemand.']]);
 sprich('sprechen',{auftrag:'<p>Du ziehst um und rufst eine Umzugsfirma an. Beschreib die Wohnung und sag, <b>was alles mitkommt</b>: mindestens <b>sechs verschiedene Dinge mit einer Zahl</b>.</p>',zeit:45,
- hilfe:['Es ist eine Wohnung mit … Zimmern.','Mit kommen zwei …, vier … und …','Dazu etwa dreißig Kisten.','Außerdem habe ich noch …','Können Sie mir eine Offerte schicken? 🇨🇭'],
+ hilfe:['Es ist eine Wohnung mit … Zimmern.','Ich habe zwei …, vier … und …','Dazu etwa dreißig Kisten.','Außerdem habe ich noch …','Können Sie mir eine Offerte schicken? 🇨🇭'],
  muster:'Guten Tag, ich ziehe Ende März um und brauche eine Offerte. Es ist eine Wohnung mit drei Zimmern im zweiten Stock, leider ohne Lift. Also, was kommt alles mit? Ein Sofa, zwei Tische, sechs Stühle, zwei Betten und zwei große Schränke. Dazu etwa dreißig Kisten, die meisten mit Büchern, die sind ziemlich schwer. Ach ja, und fünf Pflanzen, drei Velos und zwei alte Lampen von meiner Großmutter. Mit den Lampen müssen Sie bitte vorsichtig sein.',
  achte:'Stimmt nach jeder Zahl die Endung? Zwei Tisch<b>e</b>, zwei Bett<b>en</b>, zwei Schränk<b>e</b>, zwei Sofa<b>s</b>.'});
 tally();

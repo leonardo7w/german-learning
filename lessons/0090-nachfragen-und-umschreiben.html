@@ -170,53 +170,16 @@
 <script src="../assets/warmup.js?v=7"></script>
 <script src="../assets/lektion.js?v=1"></script>
 <script src="../assets/sprechen.js?v=1"></script>
+<script src="../assets/gespraech.js?v=1"></script>
 <script>
 Aufwaermen('detektiv','kette');
 
-/* Gespräch mit Weichen: Du wählst deinen nächsten Satz, die andere Person reagiert darauf. Zählt nicht zu den Punkten. Braucht sprechen.js (🔊).
-     gespraech(id,{wer:['👩','Nuria'],los:'Gespräch beginnen',ohr:true,start:'a',teile:{
-       a:['*Regie* Satz der anderen Person',[['dein Satz',2,'Kommentar','b'],…]],   2 passt genau · 1 geht auch · 0 holpert · 'b' = nächster Teil
-       ende:['letzter Satz']}})                                                    ohr: der Text ist erst verdeckt, man hört nur (mit deutscher Stimme)
-   Dieser Block steht gleich in den Lektionen Erzählen, Small Talk, Telefonieren, Nachfragen und gehört später nach assets/. */
-function gespraech(id,o){
-  const box=$(id), el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; if(t==='button') e.type='button'; return e; };
-  if(!gespraech.css) document.head.append(gespraech.css=el('style','',`
-.gs{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
-.gs-z{display:flex;gap:8px;align-items:flex-start;max-width:96%} .gs-z>i{flex:none;font-style:normal;font-size:1.5rem;line-height:1.35}
-.gs-b{min-width:0;padding:7px 13px 10px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--soft,#f3f5fb)} .gs-b b{display:block;font-size:.82rem;color:var(--accent)} .gs-b span{display:block;margin-bottom:7px}
-.stumm .gs-b span{margin-bottom:0} .gs-zu span{filter:blur(6px);user-select:none} .gs-b button{margin-right:7px}
-.gs-auf{font:inherit;font-size:.92rem;font-weight:700;min-height:40px;padding:5px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--field,#fff);color:inherit;cursor:pointer}
-.gs-du{align-self:flex-end;max-width:90%;padding:8px 13px;border:1px solid var(--info-line,#cfe0ff);border-radius:14px 4px 14px 14px;background:var(--info,#eaf2ff);font-weight:600;scroll-margin-top:52px}
-.gs-k{align-self:flex-end;max-width:90%;margin:-3px 0 5px;font-size:.92rem;color:var(--good)} .gs-k1{color:var(--tip-ink,#7a5b00)} .gs-k0{color:var(--bad)}
-.gs-regie{margin:2px 0;color:var(--muted);font-style:italic} .gs-w p{margin:2px 0 0;font-size:.9rem;font-weight:700;color:var(--muted)} .gs-w button.opt{font-weight:600}
-.gs-los{align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on,#fff);cursor:pointer}
-.gs-ende{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--good-bg);color:var(--good-ink,#155e34)}`));
-  box.classList.add('gs'); box.setAttribute('role','log'); let gut, alle;
-  const knopf=(text,k)=>{ const b=el('button','gs-los',text); b.onclick=()=>{ gut=alle=0; box.innerHTML=''; teil(k); }; box.append(b); };
-  function teil(k){
-    const [satz,wahl]=o.teile[k], [,regie,text]=satz.match(/^(?:\*(.+?)\*)?\s*([^]*)$/);
-    if(regie) box.append(el('p','gs-regie',regie));
-    if(text){
-      const zu=o.ohr&&kannSagen(), z=el('div','gs-z'), b=el('div','gs-b'+(zu?' gs-zu':''),'<b>'+o.wer[1]+'</b><span>'+text+'</span>'), v=el('button','','Hören'); v.dataset.sag=text; b.append(v);
-      if(zu){ const a=el('button','gs-auf','Text zeigen'); a.onclick=()=>{ b.classList.remove('gs-zu'); a.remove(); }; b.append(a); sag(text); }
-      z.append(el('i','emo',o.wer[0]),b); box.append(z);
-    }
-    if(!wahl){ box.append(el('p','gs-ende','Geschafft! An '+gut+' von '+alle+' Stellen hast du sofort den Satz gewählt, der am besten passt. Lies deine Sätze jetzt noch einmal laut.')); return knopf('Noch einmal, mit anderen Sätzen',o.start||'a'); }
-    const w=el('div','opts long gs-w'); w.append(el('p','','Was sagst du?'));
-    wahl.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([,[s,wie,warum,weiter]])=>{ const b=el('button','opt',s);
-      b.onclick=()=>{ alle++; if(wie===2) gut++; w.remove(); const du=el('div','gs-du',s); box.append(du,el('p','gs-k gs-k'+wie,['✗ ','○ ','✓ '][wie]+warum)); teil(weiter);
-        du.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
-      w.append(b); });
-    box.append(w);
-  }
-  knopf(o.los,o.start||'a');
-}
 
 // Zehn Dinge: n = wie viele noch möglich sind
 const DINGE=[['🪛',3],['🧹',0],['🔨',1],['☂️',0],['🔧',2],['🪣',0],['🧯',0],['🪚',1],['🔦',0],['🕯️',0]],
  dinge=(n,was)=>'<div class="dinge" role="img" aria-label="'+was+'">'+DINGE.map(([d,s])=>'<i class="emo '+(s>=n?'da':'weg')+'">'+d+'</i>').join('')+'</div>';
 steps('trip','stage',[
- ['c1','Was ist es?',dinge(1,'Vier von zehn Dingen bleiben übrig: Schraubenzieher, Hammer, Schraubenschlüssel, Säge.')+'<p class="s">„Ich suche so {ein Werkzeug} …“</p><p class="job">Sechs Dinge sind weg. Kennst du das Oberwort nicht? Dann sag „so ein Ding“.</p>'],
+ ['c1','Was ist es?',dinge(1,'Vier von zehn Dingen bleiben übrig: Schraubenzieher, Hammer, Schraubenschlüssel, Säge.')+'<p class="s">„Ich suche so {ein Werkzeug} …“</p><p class="job">Sechs Dinge sind weg. Kennst du den Oberbegriff (hier: Werkzeug) nicht? Dann sag „so ein Ding“.</p>'],
  ['c2','Wozu?',dinge(2,'Zwei Dinge bleiben übrig: Schraubenzieher und Schraubenschlüssel.')+'<p class="s">„…, {mit dem man} Schrauben festmacht.“</p><p class="job">Das ist meistens das wichtigste Stück. Jetzt sind es nur noch zwei.</p>'],
  ['c5','Wie oder wo?',dinge(3,'Ein Ding bleibt übrig: der Schraubenzieher.')+'<p class="s">„{Es ist lang und dünn} und hat einen Griff.“</p><p class="job">„Ach, einen Schraubenzieher!“ – „Genau, einen Schraubenzieher!“</p>']
 ]);
@@ -230,7 +193,7 @@ mc('partA',[
 wr('partB',[
  ['„Wie heißt das Ding, mit ___ man Flaschen aufmacht?“ <span class="ctx">(das Ding · ein Wort)</span>','dem','mit + Dativ, das Ding → mit <b>dem</b>. Gesucht ist der Flaschenöffner.'],
  ['„Ich suche eine Maschine, mit ___ man Löcher in die Wand macht.“ <span class="ctx">(die Maschine · ein Wort)</span>','der','mit + Dativ, die Maschine → mit <b>der</b>. Gesucht ist die Bohrmaschine.'],
- ['Dein Stift ist leer. „Hast du mal etwas zum ___?“ <span class="ctx">(Das willst du tun. · Achte auf den ersten Buchstaben.)</span>','=Schreiben','etwas <b>zum</b> + Verb als Nomen, also groß: etwas zum <b>Schreiben</b>.'],
+ ['Dein Stift ist leer. „Hast du mal etwas zum ___?“ <span class="ctx">(schreiben · Achte auf den ersten Buchstaben.)</span>','=Schreiben','etwas <b>zum</b> + Verb als Nomen, also groß: etwas zum <b>Schreiben</b>.'],
  ['„Das ist eine ___ Rucksack, aber für kleine Kinder. Man trägt sie darin auf dem Rücken.“ <span class="ctx">(= so ähnlich wie · beginnt mit A)</span>','Art','<b>eine Art</b> Rucksack: „eine“ gehört zu „Art“, nicht zum Rucksack. Gesucht ist die Kindertrage.'],
  ['„Warte, mir ___ das Wort gerade nicht ein.“ <span class="ctx">(einfallen)</span>','fällt','Das Wort <b>fällt</b> mir nicht <b>ein</b> = Ich kenne es, aber ich finde es gerade nicht.']
 ]);
@@ -263,7 +226,7 @@ gespraech('dialog',{wer:['👨‍🦳','Herr Meili'],los:'🔌 Zum Empfang gehen
   ['Meinen Sie einen Adapter? Ja, gern!',2,'Mit „Meinen Sie …?“ hilfst du ihm. So machen das alle.','ende'],
   ['Was für ein Ding?',1,'Die Frage ist erlaubt. Freundlicher ist ein Vorschlag: „Meinen Sie …?“','e1'],
   ['Nein, danke, ich habe es eilig.',0,'Du weißt noch gar nicht, was er meint. Vielleicht brauchst du es!','e1']]],
- e1:['Na, dieses kleine Teil. Das steckt man zwischen das Kabel und den Bildschirm.',[['Ach, einen Adapter! Ja, den brauche ich auch.',2,'Er hat umschrieben, du hast geraten. Teamarbeit!','ende']]],
+ e1:['Warten Sie, ich meine dieses kleine Teil. Das steckt man zwischen das Kabel und den Bildschirm.',[['Ach, einen Adapter! Ja, den brauche ich auch.',2,'Er hat umschrieben, du hast geraten. Teamarbeit!','ende']]],
  ende:['Genau, einen Adapter! Sehen Sie, das passiert mir auch jeden Tag. Viel Erfolg im Meeting!']
 }});
 rf('partC',[
@@ -284,7 +247,7 @@ mc('partD',[
 ]);
 sprich('sprechen',{auftrag:'<div class="raten"><span class="emo" role="img" aria-label="Leiter">🪜</span><span class="emo" role="img" aria-label="Regenschirm">☂️</span><span class="emo" role="img" aria-label="Koffer">🧳</span></div><p>Beschreib alle drei Dinge, aber <b>sag das Wort nicht</b>. Sag bei jedem: Was ist es, was macht man damit, wo oder wann braucht man es?</p>',
  zeit:60,hilfe:['Das ist so ein Ding, mit dem man …','Das ist eine Art …','Man braucht es, wenn …','Es ist aus …','Meistens steht es …'],
- muster:'Das Erste ist so ein Ding aus Holz oder Metall, auf das man hinaufsteigt. Man braucht es, wenn man eine Lampe wechseln will und zu klein ist. Meistens steht es im Keller. Das Zweite ist eine Art Dach zum Mitnehmen. Man macht es auf, wenn es regnet, und vergisst es dann im Tram. Das Dritte ist so etwas wie eine sehr große, harte Tasche mit Rollen. Da legt man seine Kleider hinein, wenn man in die Ferien fährt.',
+ muster:'Das Erste ist so ein Ding aus Holz oder Metall, auf das man steigt. Man braucht es, wenn man eine Lampe wechseln will und zu klein ist. Meistens steht es im Keller. Das Zweite ist eine Art Dach zum Mitnehmen. Man macht es auf, wenn es regnet, und vergisst es dann im Tram. Das Dritte ist so etwas wie eine sehr große, harte Tasche mit Rollen. Da legt man seine Kleider hinein, wenn man in die Ferien fährt.',
  achte:'Könnte jemand deine drei Dinge erraten, ohne die Bilder zu sehen?'});
 sprich('sprechen2',{auftrag:'<p>Drei Leute sagen etwas zu dir, aber ein Stück fehlt. Sag jedes Mal zuerst, <b>was du verstanden hast</b>, und frag dann <b>genau nach dem Rest</b>.</p><ol><li>„Bitte schick den Bericht bis Freitag an … <i>(ein Telefon klingelt)</i>.“</li><li>„Wir sehen uns um … <i>(eine Tür knallt)</i> vor dem Haupteingang.“</li><li>„Für den neuen Mitarbeiter brauchen wir ein Onboarding light.“</li></ol>',
  zeit:45,hilfe:['Bis Freitag, gut. Und …?','Vor dem Haupteingang, ja. Aber …?','Was meinst du genau mit …?','Heißt das, dass …?'],

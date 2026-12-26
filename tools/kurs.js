@@ -151,7 +151,7 @@ stops.forEach(s=>{ if(s.alt) return; text.set('lessons/0000-'+s.slug+'.html',les
 // ---- labels and neighbours ----
 const ende=(s,i)=>stops[i+1]&&stops[i+1].z===s.z?'':'    <p class="auch">🏁 Teil '+(teile.findIndex(t=>t[0]===s.z)+1)+' ist geschafft: <a href="../games/training.html?z='+s.z+'">Zwischenstopp mit zwölf gemischten Aufgaben</a></p>\n';
 const move=[]; stops.forEach((s,i)=>{ const old='lessons/'+(s.alt||'0000')+'-'+s.slug+'.html', to='lessons/'+p4(s.neu)+'-'+s.slug+'.html', oldB='reference/'+(s.alt||'0000')+'-'+s.blatt+'.html', toB='reference/'+p4(s.neu)+'-'+s.blatt+'.html';
-  text.set(old,text.get(old).replace(/(<title>Lektion )\d+/,(m,a)=>a+s.neu).replace(/(class="eyebrow">\s*Lektion )\d+/,(m,a)=>a+p2(s.neu)).replace(/(Lektion )\d{4}( ·)/,(m,a,b)=>a+p4(s.neu)+b).replace(/<nav class="lessonnav"[^>]*>[\s\S]*?<\/nav>/,()=>nav(s,i)).replace(/ *<p class="auch">🏁 Teil [^\n]*\n/,'').replace(/(  <\/div>\n  <!-- \/practice -->)/,(m,a)=>ende(s,i)+a));
+  text.set(old,text.get(old).replace(/(<title>Lektion )\d+/,(m,a)=>a+s.neu).replace(/(class="eyebrow">\s*Lektion )\d+/,(m,a)=>a+p2(s.neu)).replace(/(Lektion )\d{4}( ·)/,(m,a,b)=>a+p4(s.neu)+b).replace(/(training\.html\?t=[\w-]+" class="los">🎯 )[^<]*( →<)/,(m,a,b)=>a+s.name+b).replace(/<nav class="lessonnav"[^>]*>[\s\S]*?<\/nav>/,()=>nav(s,i)).replace(/ *<p class="auch">🏁 Teil [^\n]*\n/,'').replace(/(  <\/div>\n  <!-- \/practice -->)/,(m,a)=>ende(s,i)+a));
   text.set(oldB,text.get(oldB).replace(/Referenz \d{4} \(zu Lektion \d+\)/,'Referenz '+p4(s.neu)+' (zu Lektion '+p2(s.neu)+')')); move.push([old,to],[oldB,toB]); });
 
 // ---- index.js: numbers, file names, counts of exercises ----

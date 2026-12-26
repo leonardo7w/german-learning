@@ -23,7 +23,7 @@ TRAINING('lassen',{levels:[[
   [203,'w','„Er hat mich mitten im Gespräch einfach stehen lassen.“ ¦ Was ist passiert?',['Er ist weggegangen.','Er hat mir zugehört.','Er hat keinen Stuhl geholt.'],'jemanden stehen lassen = weggehen und ihn allein lassen.'],
   [204,'w','Wo steht „habe“? ¦ Ich bin so spät, weil ich noch das Auto ___.',['habe waschen lassen','waschen habe gelassen','habe gewaschen lassen'],'Im Nebensatz steht „habe“ vor den zwei Infinitiven.'],
   [205,'w','Wer war selbst dabei?',['Ich habe sie laut lachen hören.','Ich habe gehört, dass sie gern lacht.','Ich habe schon viel von ihr gehört.'],'hören + Infinitiv = mit eigenen Ohren.'],
-  [206,'l','Sag es mit „lassen“: ¦ Ich durfte früher nie allein reisen. → Meine Eltern haben mich nie allein ___ ___.',['reisen','lassen'],'erlauben = lassen, im Perfekt mit zwei Infinitiven.'],
+  [206,'l','Sag es mit „lassen“: ¦ Ich durfte als Kind abends nie fernsehen. → Meine Eltern haben mich abends nie ___ ___.',['fernsehen','lassen'],'erlauben = lassen, im Perfekt mit zwei Infinitiven.'],
   [207,'l','lassen, Präteritum ¦ Gestern ___ uns der Chef schon um vier nach Hause gehen.','ließ','lassen, ließ, gelassen.'],
-  [208,'b','Mit Modalverb','Vor dem Winter / müssen / wir / die Heizung / noch einmal / prüfen / lassen.','Modalverb auf Position 2, „prüfen lassen“ am Ende.']
+  [208,'b','Mit Modalverb','Vor dem Winter / müssen / wir / die Heizung / noch einmal / prüfen / lassen.','Modalverb auf Position 2, „prüfen lassen“ am Ende.',['Vor dem Winter / müssen / wir / noch einmal / die Heizung / prüfen / lassen.']]
 ]]});

@@ -1,6 +1,6 @@
 /* Practice for „Groß oder klein“. Exercise types and rules: see training.js. */
 TRAINING('gross',{levels:[[
-  [1,'s','Groß oder klein? Es geht um das Wort in GROSSBUCHSTABEN.',{'groß':['am DIENSTAG','gestern ABEND','beim LESEN','nichts NEUES'],'klein':['immer DIENSTAGS','ABENDS um acht','ein BISSCHEN Salz','am SCHNELLSTEN']},'Mit -s am Ende (dienstags, abends), nach „ein“ (bisschen) und bei „am schnellsten“ bleibt es klein.'],
+  [1,'s','Groß oder klein? Es geht um das Wort in GROSSBUCHSTABEN.',{'groß':['am DIENSTAG','gestern ABEND','beim LESEN','nichts NEUES'],'klein':['immer DIENSTAGS','erst ABENDS','ein BISSCHEN Salz','am SCHNELLSTEN']},'Mit -s am Ende (dienstags, abends), nach „ein“ (bisschen) und bei „am schnellsten“ bleibt es klein.'],
   [2,'w','Das passiert jede Woche: ¦ Das Altpapier wird ___ abgeholt.',['donnerstags','am donnerstag','jeden donnerstag'],'Jede Woche, mit -s → klein: donnerstags. Mit „am“ oder „jeden“ ist es ein Nomen: am Donnerstag, jeden Donnerstag.'],
   [3,'w','Nur eine Zeit ist richtig geschrieben. ¦ Also dann, bis ___!',['morgen Abend','heute abend','nächsten montag'],'Die Tageszeit nach „morgen“ und „heute“ ist ein Nomen → groß: morgen Abend, heute Abend. Auch der Tag ist ein Nomen: nächsten Montag.'],
   [4,'w','Welcher Satz ist richtig geschrieben?',['Zum Lesen brauche ich eine Brille.','Beim kochen höre ich Radio.','Das lange warten macht mich müde.'],'Nach „zum“, „beim“ und „das“ arbeitet das Verb als Nomen → groß: beim Kochen, das lange Warten.'],

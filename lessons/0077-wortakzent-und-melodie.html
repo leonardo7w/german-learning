@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lektion 77 — Betonung & Melodie</title>
+<title>Lektion 77 — Wortakzent und Melodie: ANrufen, verSTEhen, ProJEKT</title>
 <link rel="stylesheet" href="../assets/schrift.css">
 <link rel="stylesheet" href="../assets/farben.css">
 <link rel="stylesheet" href="../assets/lektion.css?v=1">
+<style>
+.sil{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:2px 0 10px; font-weight:600;}
+.sil span{padding:4px 8px; border:2px solid var(--line); border-radius:9px; background:var(--field,#fff);}
+.sil .laut{border-color:var(--c); background:var(--c); color:var(--on,#fff); font-size:1.4rem; font-weight:800; padding:5px 11px;}
+.mel{display:block; width:100%; max-width:230px; height:auto; margin:6px 0 0;} .mel path{fill:none; stroke:var(--c); stroke-width:5; stroke-linecap:round; stroke-linejoin:round;}
+.nach{list-style:none; margin:10px 0 0; padding:0;} .nach li{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:9px 0; border-top:1px solid var(--line);}
+.nach .sil{margin:0;} .nach p{margin:0; font-weight:600;} .ohne{display:none;} .stumm .ohne{display:block;} .stumm .mit{display:none;}
+</style>
 <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141922" media="(prefers-color-scheme:dark)">
 </head>
@@ -14,43 +22,90 @@
 <div class="score" id="scorebar">Punkte: <b id="sc">0</b> / <span id="tot">0</span> &nbsp;·&nbsp; <span id="rank">—</span></div>
 <div class="wrap">
   <a class="home" href="../index.html">← Hub</a>
-  <div class="eyebrow">Lektion 77 · TODO Bereich</div>
-  <h1>TODO Titel</h1>
-  <p class="lead">TODO Worum es geht, in zwei Sätzen.</p>
+  <div class="eyebrow">Lektion 77 · Aussprache</div>
+  <h1>Wo ist das Wort laut?</h1>
+  <p class="lead">AN-rufen, ver-STE-hen, pro-JEKT: In jedem Wort ist eine Silbe lauter als die anderen. Stimmt sie nicht, muss dein Gegenüber kurz überlegen, auch wenn deine Grammatik perfekt ist. <span class="de">Zum Glück gibt es Muster.</span></p>
 
   <div class="card">
-    <p><b>Dein Ziel.</b> TODO Wozu brauchst du das in Zürich? Danach kannst du … Etwa 20 Minuten.</p>
+    <p><b>Dein Ziel.</b> Du siehst einem neuen Wort meistens an, wo es laut ist. Und du zeigst mit der Stimme, was im Satz wichtig ist und ob du fragst. Lies alles laut mit. Etwa 20 Minuten.</p>
   </div>
 
   <div id="aufwaermen"></div>
 
   <!-- WISSEN -->
   <div class="card">
-    <h2><span class="n">i</span>TODO Die Idee</h2>
+    <h2><span class="n">i</span>Die Idee: Eine Silbe ist laut</h2>
+    <p>Das Wort „Arbeit“ hat zwei Silben, und eine davon sprichst du lauter und länger. Sechs Wörter, sechs Muster: Tippe sie an und sprich mit.</p>
+    <div class="trip" id="trip" role="group" aria-label="Wort wählen"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="big-rule" style="margin-top:14px"><b>Jedes Wort hat eine laute Silbe:</b><br>deutsche Wörter meistens vorn, fremde Wörter oft hinten.<br><b>Jeder Satz hat ein lautes Wort:</b> das wichtigste.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">ii</span>Fremde Wörter: Schau auf das Ende</h2>
+    <p>Viele Wörter aus dem Büro kommen aus dem Lateinischen oder Französischen. Ihre Endung zieht die Stimme nach hinten.</p>
+    <table>
+      <tr><th>Endung</th><th>Beispiele</th></tr>
+      <tr class="c3"><td><mark>‑ion</mark></td><td>Informa<b>TION</b>, Diskus<b>SION</b></td></tr>
+      <tr class="c3"><td><mark>‑tät</mark></td><td>Quali<b>TÄT</b>, Universi<b>TÄT</b></td></tr>
+      <tr class="c3"><td><mark>‑ieren</mark></td><td>telefo<b>NIE</b>ren, repa<b>RIE</b>ren</td></tr>
+      <tr class="c3"><td><mark>‑ent, ‑ist, ‑ekt</mark></td><td>Stu<b>DENT</b>, Spezia<b>LIST</b>, Archi<b>TEKT</b></td></tr>
+      <tr class="c3"><td><mark>‑ur</mark></td><td>Architek<b>TUR</b>, Na<b>TUR</b></td></tr>
+    </table>
+    <div class="tip"><b>Vorsicht bei ‑ik:</b> Mu<b>SIK</b> und Poli<b>TIK</b> sind hinten laut, aber <b>TECH</b>nik und Infor<b>MA</b>tik nicht. Diese Wörter lernst du am besten gleich mit der Melodie.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iii</span>Der ganze Satz: Das wichtigste Wort ist laut</h2>
+    <p>Der Satz bleibt gleich. Nur die Frage davor ist anders, und darum ist ein anderes Wort laut.</p>
+    <div class="duo">
+      <div class="c2"><span class="pill">WER HAT ZEIT?</span><p class="s"><mark>NORA</mark> hat am Dienstag Zeit.</p></div>
+      <div class="c4"><span class="pill">WANN HAT NORA ZEIT?</span><p class="s">Nora hat am <mark>DIENSTAG</mark> Zeit.</p></div>
+    </div>
+    <p class="en">So korrigierst du auch höflich: Nein, nicht am Montag, am <b>DIENSTAG</b>. In einer E-Mail hört man dich nicht, dort hilft die Wortstellung: <a href="0084-betonung-und-wortstellung.html">„Betonung“</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">iv</span>Die Melodie am Ende</h2>
+    <div class="duo">
+      <div class="c5"><span class="pill">AUSSAGE</span><p class="s">Du kommst mit.</p>
+        <svg class="mel" viewBox="0 0 200 60" role="img" aria-label="Die Stimme fällt am Ende"><path d="M8 28 C50 26 90 12 120 14 S160 44 186 48"/><path d="M174 38 L187 49 L171 53"/></svg>
+        <p class="en">Die Stimme fällt am Ende. Alle wissen: Du bist fertig.</p></div>
+      <div class="c6"><span class="pill">FRAGE: JA ODER NEIN?</span><p class="s">Kommst du mit?</p>
+        <svg class="mel" viewBox="0 0 200 60" role="img" aria-label="Die Stimme steigt am Ende"><path d="M8 34 C50 36 80 48 115 46 S160 22 186 12"/><path d="M171 8 L187 12 L176 25"/></svg>
+        <p class="en">Die Stimme steigt am Ende. Du wartest auf eine Antwort.</p></div>
+    </div>
+    <div class="tip"><b>Nur mit der Stimme:</b> „Du kommst mit?“ hat die Wörter einer Aussage. Geht die Stimme nach oben, wird es trotzdem eine Frage. Fragen mit <b>wer, wann, wo</b> enden meistens unten. Mit der Stimme nach oben klingen sie freundlicher.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">v</span>Klatschen und nachsprechen</h2>
+    <p class="mit">Hör zu, dann sprich nach. Klatsche bei der lauten Silbe einmal in die Hände oder klopfe auf den Tisch.</p>
+    <p class="ohne">Dein Gerät hat keine deutsche Stimme. Das macht nichts: Lies die Wörter laut und klatsche bei der lauten Silbe. Im <a href="https://www.duden.de/rechtschreibung/Architekt">Duden</a> kannst du viele Wörter auch anhören.</p>
+    <ul class="nach c2" id="nach"></ul>
   </div>
 
   <!-- ÜBEN -->
   <div class="card">
-    <h2><span class="n">A</span>TODO Was passt?</h2>
-    <p>TODO</p>
+    <h2><span class="n">A</span>Welche Silbe ist laut?</h2>
+    <p>Sprich das Wort zuerst laut, dann tippe.</p>
     <div id="partA"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">B</span>TODO Schreib …</h2>
-    <p>TODO</p>
+    <h2><span class="n">B</span>Schreib die laute Silbe</h2>
+    <p>Nur die eine Silbe, zum Beispiel „ar“ bei Ar-beit.</p>
     <div id="partB"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">C</span>TODO Finde den Fehler</h2>
-    <p>Richtig oder falsch?</p>
+    <h2><span class="n">C</span>Stimmt das?</h2>
     <div id="partC"></div>
   </div>
 
   <div class="card">
-    <h2><span class="n">D</span>TODO Szene</h2>
-    <p>TODO</p>
+    <h2><span class="n">D</span>Szene: Am Telefon, schlechte Verbindung</h2>
+    <p>Du sitzt im Zug und telefonierst mit einer Kollegin. Sie versteht nur die lauten Wörter.</p>
     <div id="partD"></div>
   </div>
 
@@ -62,7 +117,9 @@
   <div class="ask">
     <h3>Ich bin dein Lehrer — frag einfach</h3>
     <ul>
-      <li>„TODO“</li>
+      <li>„Gib mir zwanzig Wörter aus meinem Beruf, und ich markiere die laute Silbe.“</li>
+      <li>„Welche Wörter spreche ich oft falsch aus, weil sie im Englischen anders klingen?“</li>
+      <li>„Schreib mir einen kurzen Dialog und markiere in jedem Satz das lauteste Wort.“</li>
       <li>„Hier ist mein Lernstand. Was soll ich üben?“ Die Datei dafür speicherst du <a href="../index.html#stand">auf der Startseite</a>.</li>
     </ul>
   </div>
@@ -79,11 +136,18 @@
     <a class="hub" href="../index.html">⌂ Alle Lektionen</a>
     <a href="0078-laute-und-endungen.html">Laute: ü, ö, ch, r →</a>
   </nav>
-  <p class="related">📎 <a href="../reference/0077-wortakzent-und-melodie-cheatsheet.html">Spickzettel: Betonung &amp; Melodie</a></p>
-  <p class="related">📖 Zum Weiterlesen: <a href="TODO">TODO</a></p>
+  <p class="related">📎 <a href="../reference/0077-wortakzent-und-melodie-cheatsheet.html">Spickzettel: Betonung &amp; Melodie</a> ·
+    <a href="0034-trennbare-verben.html">Trennbare Verben</a> · <a href="0078-laute-und-endungen.html">Laute und Endungen</a></p>
+  <p class="related">📖 Zum Weiterlesen: <a href="https://grammis.ids-mannheim.de/systematische-grammatik/2347">grammis: Der Wortakzent</a></p>
 
   <footer>
-    Quellen: TODO
+    Quellen:
+    <a href="https://grammis.ids-mannheim.de/progr@mm/6922">grammis — Trennbare und untrennbare Verben</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/2348">grammis — Wortakzent in Komposita</a> ·
+    <a href="https://grammis.ids-mannheim.de/systematische-grammatik/2347">grammis — Wortakzent und Endungen</a> ·
+    <a href="https://grammis.ids-mannheim.de/progr@mm/4817">grammis — Satzakzent</a> ·
+    <a href="https://grammis.ids-mannheim.de/progr@mm/4557">grammis — Melodie</a> ·
+    <a href="https://www.duden.de/rechtschreibung/Architekt">Duden — Architekt (Betonung)</a>.
     <br>Lektion 0077 · Deutsch für Leben &amp; Arbeit in Zürich.
   </footer>
 </div>
@@ -94,19 +158,59 @@
 <script>
 Aufwaermen('detektiv','fehler');
 
+// Silben: 'te|le|fo|NIE|ren' — die laute Silbe steht in Großbuchstaben
+const sil=w=>'<div class="sil">'+w.split('|').map(x=>'<span'+(x===x.toUpperCase()?' class="laut"':'')+'>'+x+'</span>').join('')+'</div>';
+const hoer=(w,t)=>'<button type="button" data-sag="'+w+'" data-tempo="'+(t||.75)+'">Anhören</button>';
+steps('trip','stage',[
+ ['c2','Arbeit',sil('AR|beit')+'<p class="job">deutsches Wort: vorn</p><p>Genauso: <b>WOH</b>nung, <b>NACH</b>bar, <b>UR</b>laub, <b>ANT</b>wort.</p>'+hoer('Arbeit')],
+ ['c4','anrufen',sil('AN|ru|fen')+'<p class="job">trennbares Verb: vorn</p><p>Die trennbare Vorsilbe ist immer laut: <b>AB</b>holen, <b>MIT</b>nehmen, zu<b>RÜCK</b>kommen.</p>'+hoer('anrufen')],
+ ['c5','verstehen',sil('ver|STE|hen')+'<p class="job">untrennbares Verb: nicht vorn</p><p>be‑, ent‑, er‑, ver‑ und zer‑ sind nie laut: be<b>ZAH</b>len, er<b>KLÄ</b>ren, ent<b>SCHEI</b>den.</p>'+hoer('verstehen')],
+ ['c2','Hausschlüssel',sil('HAUS|schlüs|sel')+'<p class="job">zwei Nomen in einem Wort: der erste Teil</p><p>Genauso: <b>BAHN</b>hof, <b>KRAN</b>kenkasse, <b>AR</b>beitsvertrag.</p>'+hoer('Hausschlüssel')],
+ ['c3','Projekt',sil('pro|JEKT')+'<p class="job">fremdes Wort: oft hinten</p><p>Genauso: Ter<b>MIN</b>, Bü<b>RO</b>, Doku<b>MENT</b>. In der Mitte: Kol<b>LE</b>ge, A<b>DRES</b>se.</p>'+hoer('Projekt')],
+ ['c3','telefonieren',sil('te|le|fo|NIE|ren')+'<p class="job">Verb auf ‑ieren: immer das „ie“</p><p>Genauso: stu<b>DIE</b>ren, organi<b>SIE</b>ren, disku<b>TIE</b>ren.</p>'+hoer('telefonieren')]
+]);
+$('nach').innerHTML=[['VOR|stel|len','vorstellen'],['be|SU|chen','besuchen'],['Post|leit|zahl','Postleitzahl',1],['Ter|MIN','Termin'],['In|for|ma|TION','Information'],['di|REK|tor','Direktor']]
+  .map(([s,w,v])=>'<li>'+sil(v?s.replace('Post','POST'):s)+hoer(w)+'</li>').join('')
+  +['Nora hat am Dienstag Zeit.','Hast du am Dienstag Zeit?'].map(x=>'<li><p>'+x+'</p>'+hoer(x,.85)+'</li>').join('');
+
 mc('partA',[
- ['TODO',['richtig','falsch'],0,'TODO']
+ ['an-ru-fen',['die erste: an','die zweite: ru','die dritte: fen'],0,'Die trennbare Vorsilbe ist laut: <b>AN</b>-ru-fen.'],
+ ['be-zah-len',['die erste: be','die zweite: zah','die dritte: len'],1,'„Be-“ ist nie laut: be-<b>ZAH</b>-len.'],
+ ['Kran-ken-kas-se',['die dritte: kas','die zweite: ken','die erste: Kran'],2,'Zwei Nomen in einem Wort: Der erste Teil ist laut. <b>KRAN</b>-ken-kas-se.'],
+ ['Ar-chi-tekt',['die dritte: tekt','die erste: Ar','die zweite: chi'],0,'Fremdes Wort mit ‑ekt: hinten laut. Ar-chi-<b>TEKT</b>.'],
+ ['or-ga-ni-sie-ren',['die erste: or','die vierte: sie','die dritte: ni'],1,'Bei Verben auf ‑ieren ist immer das „ie“ laut: or-ga-ni-<b>SIE</b>-ren.']
 ]);
+
 wr('partB',[
- ['TODO ___','Antwort','TODO']
+ ['Qua-li-tät → ___','tät','Die Endung ‑tät ist immer laut: Quali<b>TÄT</b>.'],
+ ['ver-ste-hen → ___','ste','„Ver-“ ist nie laut: ver<b>STE</b>hen.'],
+ ['Bahn-hof → ___','bahn','Zwei Nomen, der erste Teil ist laut: <b>BAHN</b>hof.'],
+ ['Kol-le-ge → ___','le','Ein fremdes Wort, die Mitte ist laut: Kol<b>LE</b>ge.'],
+ ['zu-rück-kom-men → ___','rück|zurück','Die Vorsilbe „zurück“ ist laut, und darin die zweite Silbe: zu<b>RÜCK</b>kommen.']
 ]);
+
 rf('partC',[
- ['TODO',true,'TODO']
+ ['In ‚besuchen‘ ist die erste Silbe laut.',false,'<b>Falsch.</b> „Be-“ ist nie laut: be<b>SU</b>chen.'],
+ ['‚Aufstehen‘ und ‚verstehen‘ sind an verschiedenen Stellen laut.',true,'<b>Richtig.</b> <b>AUF</b>stehen ist trennbar und vorn laut, ver<b>STE</b>hen ist untrennbar und in der Mitte laut.'],
+ ['Bei der Frage ‚Hast du kurz Zeit?‘ steigt die Stimme am Ende.',true,'<b>Richtig.</b> Man kann nur mit Ja oder Nein antworten, also geht die Stimme meistens nach oben.'],
+ ['‚Technik‘ und ‚Musik‘ sind beide hinten laut.',false,'<b>Falsch.</b> Nur Mu<b>SIK</b> ist hinten laut. Bei <b>TECH</b>nik ist es die erste Silbe.']
 ]);
+
 mc('partD',[
- ['TODO Szene',['richtig','falsch'],0,'TODO']
+ ['Sie fragt: „Kommt Jan am Mittwoch?“ Du antwortest: „Nein, er kommt am Donnerstag.“ Welches Wort ist am lautesten?',['kommt','Donnerstag','er'],1,'Neu ist nur der Tag, also ist <b>Donnerstag</b> laut. Den Rest weiß sie schon.'],
+ ['Du hörst sie sagen: „PAUL hat angerufen, nicht Jan.“ Was hast du vorher wahrscheinlich gefragt?',['Hat Jan angerufen?','Wann hat Paul angerufen?','Hat Paul geschrieben?'],0,'Laut ist die Person. Also war die Person in deiner Frage falsch: <b>Hat Jan angerufen?</b>'],
+ ['Sie sagt: „Du bist schon in Bern.“ Du weißt nicht, ob das eine Frage ist. Woran hörst du es?',['an der Stellung vom Verb','an einem lauten „du“','an der Stimme am Satzende'],2,'Die Wörter sind gleich. Nur <b>die Stimme am Satzende</b> zeigt es: nach oben = Frage, nach unten = Aussage.']
 ]);
-sprich('sprechen',{auftrag:'<p>TODO</p>',zeit:45,hilfe:['TODO'],muster:'TODO',achte:'TODO'});
+wr('partD',[
+ ['Zum Schluss sollst du dein Ge-burts-da-tum wiederholen. Welche Silbe muss sie gut hören? → ___','burts','Zwei Nomen, der erste Teil ist laut. Dieser Teil ist „Geburt“, und da ist die zweite Silbe laut: Ge<b>BURTS</b>datum.']
+]);
+
+sprich('sprechen',{
+ auftrag:'<p>Du bist neu in einer Telefonkonferenz und stellst dich kurz vor. Die Verbindung ist schlecht, darum müssen die lauten Silben sitzen.</p><p>Benutze mindestens fünf von diesen Wörtern:<br><b>Kollege, Projekt, Information, Termin, Büro, organisieren, verstehen, anrufen, Donnerstag</b></p>',
+ zeit:45,
+ hilfe:['Guten Morgen zusammen, ich bin …','Ich arbeite an … / Ich organisiere …','Am besten erreicht ihr mich …','Wenn ihr etwas nicht versteht, …'],
+ muster:'Guten Morgen zusammen, mein Name ist Samira Weber. Ich bin seit Montag hier und arbeite am neuen Projekt mit, zusammen mit meinem Kollegen Urs. Ich organisiere die Termine und sammle alle Informationen für euch. Im Büro bin ich von Dienstag bis Donnerstag. Ruft mich einfach an, wenn ihr etwas nicht versteht. Und wer von euch kommt heute aus Basel?',
+ achte:'Sagst du pro-JEKT, Ter-MIN, Bü-RO und or-ga-ni-SIE-ren?'});
 tally();
 </script>
 <script src="../assets/fortschritt.js?v=6"></script>

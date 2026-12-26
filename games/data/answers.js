@@ -20,20 +20,21 @@ DG.answers={
 
   // Typing: other spellings and forms that are simply right.
   same:{
-    gender:words({Wort:'Worte',Thema:'Themata',Konto:'Kontos|Konti',Risiko:'Risikos',Stau:'Staue',Zins:'Zinse',Balkon:'Balkons',Lift:'Lifts',Referendum:'Referenda',Hochwasser:'Hochwässer'}),
+    gender:words({Wort:'Worte',Thema:'Themata',Konto:'Kontos|Konti',Risiko:'Risikos',Stau:'Staue',Zins:'Zinse',Balkon:'Balkons',Lift:'Lifts',Referendum:'Referenda',Hochwasser:'Hochwässer',Visum:'Visen',Komma:'Kommata'}),
     perfekt:words({liegen:'ist gelegen',sitzen:'ist gesessen',stehen:'ist gestanden'}),
     verbs:words({benutzen:'benützen','nützen':'nutzen'}),
     adjektive:words({'selbstständig':'selbständig',aufwendig:'aufwändig',schwindlig:'schwindelig'}),
     schweiz:words({perron:'das Perron',apero:'Apero|der Apero',cheminee:'Cheminee|das Cheminee',dreizehnter:'dreizehnter Monatslohn|der dreizehnte Monatslohn|13 Monatslohn',znueni:'der Znüni',zvieri:'der Zvieri',identitaetskarte:'die ID'}),
     konnektoren:words({sodass:'so dass','einerseits … andererseits':'anderseits|andrerseits'}),
     kleinewoerter:words({'alle zwei Wochen':'alle 2 Wochen|alle vierzehn Tage|alle 14 Tage|jede zweite Woche','jeden zweiten Tag':'jeden 2. Tag|alle zwei Tage|alle 2 Tage',
-      nirgends:'nirgendwo',woanders:'anderswo','überhaupt nicht':'gar nicht','fürs Erste':'für das Erste',soeben:'gerade eben'})
+      nirgends:'nirgendwo',woanders:'anderswo','überhaupt nicht':'gar nicht','fürs Erste':'für das Erste',soeben:'gerade eben',anderthalb:'eineinhalb','immer noch':'noch immer'})
   },
   // Other opposites of an adjective, like alt: never offered as a wrong answer, and a free second try when typing.
   opp:{
-    adjektive:words({brav:'unartig|ungezogen|böse|wild|ungehorsam',selbstbewusst:'schüchtern|ängstlich|scheu|feige|pessimistisch',fleißig:'träge|bequem',zurückhaltend:'überheblich|offen|direkt|offensiv|extrovertiert|zudringlich',
+    adjektive:words({brav:'unartig|ungezogen|böse|wild|ungehorsam',sachlich:'unsachlich|subjektiv|persönlich|gefühlvoll',gestattet:'nicht erlaubt',untersagt:'zulässig|nicht verboten',steil:'eben|sanft',schmal:'weit|dick',satt:'durstig',
+      selbstbewusst:'schüchtern|ängstlich|scheu|feige|pessimistisch',fleißig:'träge|bequem',zurückhaltend:'emotional|überheblich|offen|direkt|offensiv|extrovertiert|zudringlich',
       aufgeschlossen:'engstirnig|reserviert|zurückhaltend|zugeknöpft',großzügig:'kleinlich|sparsam|knauserig|egoistisch',streng:'locker|mild|milde|tolerant|großzügig|lasch|nachgiebig',
-      gelassen:'aufgeregt|angespannt|unruhig|hektisch|gestresst|ungeduldig',erschöpft:'fit|frisch|erholt|wach|munter|ausgeschlafen',notwendig:'überflüssig|entbehrlich|unwichtig|optional',
+      gelassen:'emotional|aufgeregt|angespannt|unruhig|hektisch|gestresst|ungeduldig',erschöpft:'fit|frisch|erholt|wach|munter|ausgeschlafen',notwendig:'überflüssig|entbehrlich|unwichtig|optional',
       gründlich:'flüchtig|nachlässig|ungenau|schlampig|mangelhaft',sorgfältig:'mangelhaft|schlampig|oberflächlich|ungenau|flüchtig|unordentlich|unsorgfältig',erfolgreich:'vergeblich|gescheitert|mangelhaft',
       anspruchsvoll:'mühelos|einfach|leicht|simpel|bescheiden',vielseitig:'eintönig|monoton',vorläufig:'langfristig|definitiv|final|dauerhaft|permanent',endgültig:'kurzfristig|provisorisch|vorübergehend|temporär',
       gemeinsam:'allein|alleine|getrennt|individuell|separat',überfordert:'entspannt|gelassen',fehlerhaft:'korrekt|richtig|fehlerlos|einwandfrei',veraltet:'modern|neu|zeitgemäß',
@@ -56,7 +57,9 @@ DG.answers={
       wenn:'falls|sofern|sobald','während':'solange',bevor:'ehe',seitdem:'seit',sobald:'wenn',solange:'wenn',danach:'dann|anschließend',
       inzwischen:'währenddessen|unterdessen|solange|dann',damit:'sodass|so dass','statt … zu':'anstatt',falls:'wenn|sofern',
       sonst:'andernfalls|ansonsten',indem:'wenn',soweit:'soviel','außerdem':'zudem|ferner|überdies|darüber hinaus',
-      'sowohl … als auch':'wie auch','zwar … aber':'doch','je … desto':'umso'}),
+      'sowohl … als auch':'wie auch','es sei denn':'außer','vorausgesetzt':'sofern','selbst wenn':'auch wenn|obwohl|wenn|falls',insofern:'also|da|so',wobei:'obwohl|nur dass',
+      'währenddessen':'inzwischen|unterdessen|solange|dann|dabei',zudem:'außerdem|ferner|überdies|darüber hinaus','darüber hinaus':'außerdem|zudem|ferner|zusätzlich',beziehungsweise:'und|oder|bzw',
+      'geschweige denn':'und schon gar nicht|oder','zwar … aber':'doch','je … desto':'umso'}),
     redemittel:words({entscheidung:'fällen',antrag:'einreichen',massnahmen:'einleiten|treffen|umsetzen',stellung:'beziehen',
       kompromiss:'geschlossen|erzielt|erreicht',termin:'verabredet|ausgemacht|abgemacht|gemacht|bekommen',zurueckstellen:'verschieben|vertagen',
       ansprechen:'aufgreifen|erwähnen|anfügen|hinzufügen|ergänzen|anbringen',unterbrechen:'stören',protokoll:'das Protokoll',
@@ -69,7 +72,12 @@ DG.answers={
       begruessen:'heiße',ausreden:'aussprechen|ausreden lassen',anknuepfen:'anschließen','zeit-davon':'weg','damit-leben':'arbeiten|umgehen','im-rahmen':'Bereich',spesen:'Reisekosten|Geschäftskosten',
       besetzt:'belegt',verwaehlt:'geirrt|vertan|vertippt',durchstellen:'weiterleiten|verbinden|weiterverbinden',leitung:'Warteschleife',feierabend:'Abend|Heimweg',
       gleichfalls:'ebenfalls|dir auch|Ihnen auch|ebenso',ewig:'lange|schon ewig|schon lange|Jahre|jahrelang',verabredet:'verplant|weg|beschäftigt|eingeladen','noch-frei':'verfügbar|unbesetzt',
-      'auf-den-weg':'Heimweg|Nachhauseweg',getrennt:'einzeln|separat|jeder für sich','stimmt-so':'passt|ist gut',besserung:'Genesung|Erholung',beileid:'Mitgefühl'}),
+      'auf-den-weg':'Heimweg|Nachhauseweg',getrennt:'einzeln|separat|jeder für sich','stimmt-so':'passt|ist gut',besserung:'Genesung|Erholung',beileid:'Mitgefühl','in-verzug':'Rückstand|Verspätung','in-verbindung':'Kontakt',ablehnung:'Widerstand|Kritik','zur-diskussion':'Debatte|Abstimmung','frist-verlaengern':'verschieben|ausdehnen',
+      schlange:'an','in-der-lage':'Position',dran:'an der Reihe',stumm:'auf stumm|stummgeschaltet|leise','an-deiner-stelle':'Lage|Situation',bewusst:'bekannt|klar','grob-geschaetzt':'gerechnet|gesagt|gerundet',
+      'genau-genommen':'gesagt|betrachtet','verglichen-mit':'Im Vergleich','abgesehen-von':'Außer',hiermit:'Somit|Hierdurch',eingang:'Erhalt|Empfang',umstaende:'Absage|Unannehmlichkeiten|Umtriebe|Störung',
+      zuzueglich:'plus|und|ohne|exklusive|mit',zugunsten:'für','anlaesslich':'Wegen|Aufgrund','was-fehlt':'ist','mir-ist-schlecht':'übel|schwindlig','beides-recht':'egal|gleich','sonst-noch-etwas':'mehr',
+      wiederhoeren:'Wiedersehen',nachtraeglich:'noch|verspätet|zum Geburtstag','zum-wohl':'Wohlsein','das-du':'vorgeschlagen','nicht-gemeint':'gedacht|gewollt',abgemacht:'Einverstanden|Okay|Gut|Deal|Ausgemacht',
+      'stell-dir-vor':'Stelle','passt-schon':'Geht|Ist','so-ein-mist':'Pech|Ärger','bock-auf':'Lust'}),
     verbs:words({abgeben:'einreichen',mitteilen:'informieren|bekanntgeben|melden|berichten',verschicken:'versenden|schicken|abschicken',abschalten:'ausschalten|herunterfahren',
       austauschen:'ersetzen|auswechseln|umtauschen',senken:'reduzieren|verringern',erstatten:'zurückzahlen|zurückerstatten|rückerstatten',bitten:'fragen',
       stattfinden:'erfolgen',besichtigen:'ansehen|anschauen|besuchen',sperren:'absperren|blockieren','anschließen':'verbinden|einstecken',umtauschen:'tauschen|austauschen',
@@ -94,8 +102,16 @@ DG.answers={
       'sich-weigern':'verweigern|weigern|ablehnen',aufgeben:'aufhören','wählen':'auswählen|aussuchen|abstimmen',verschwenden:'vergeuden','zurückgeben':'zurückbringen|wiedergeben',reklamieren:'sich beschweren|beanstanden',
       entsorgen:'wegwerfen|beseitigen',trennen:'teilen|aufteilen|spalten','sich-melden':'melden|kontaktieren',hinterlassen:'lassen',auflegen:'aufhängen|einhängen','lügen':'anlügen','sich-auswirken':'auswirken|wirken',
       'sich-schämen':'schämen','sich-langweilen':'langweilen','sich-beruhigen':'beruhigen|sich abregen','sich-aufregen':'aufregen|sich ärgern',betreuen:'begleiten|sich kümmern um|pflegen',erziehen:'aufziehen|großziehen',
-      verschreiben:'verordnen','sich-erkälten':'erkälten','sich-verletzen':'verletzen','sich-abmelden':'abmelden'}),
-    schweiz:words({natel:'das Handy|Handy|Mobiltelefon',reservation:'die Reservierung|Reservierung',quartier:'das Viertel|der Kreis','bis-anhin':'bisher|bis jetzt',vorgaengig:'vorher|im Voraus',pressieren:'eilen',einsprache:'der Einspruch|der Rekurs'}),
+      verschreiben:'verordnen','sich-erkälten':'erkälten','sich-verletzen':'verletzen','sich-abmelden':'abmelden','ankündigen':'mitteilen|bekanntgeben','einräumen':'zugeben|eingestehen',bestreiten:'abstreiten|leugnen',anregen:'vorschlagen',nachhaken:'nachfragen',
+      missverstehen:'falsch verstehen',zusagen:'annehmen',kapieren:'verstehen|begreifen|checken',entgegenkommen:'entgegen kommen',wechseln:'tauschen|ändern|umsteigen',vertauschen:'verwechseln|tauschen','sich-aussperren':'aussperren',
+      'liegen-lassen':'vergessen|zurücklassen','stehen-bleiben':'anhalten|stoppen|stehenbleiben|halten',schiefgehen:'misslingen',losgehen:'anfangen|beginnen|starten',weitermachen:'fortfahren|fortsetzen','gießen':'wässern|schütten|einschenken',
+      anbraten:'braten',aufheben:'aufbewahren|behalten|aufnehmen','sich-gedulden':'gedulden|warten',abfahren:'losfahren|wegfahren',vorbeikommen:'vorbeischauen',eintreffen:'ankommen',untergehen:'sinken|versinken',
+      beunruhigen:'besorgen',reizen:'ansprechen|verlocken','sich-verteidigen':'verteidigen|sich wehren','sich-versöhnen':'versöhnen|sich vertragen',pflegen:'betreuen',erhöhen:'steigern|anheben|heben',
+      steigern:'erhöhen|verbessern|vergrößern',verringern:'reduzieren|senken|vermindern|verkleinern','vergrößern':'erweitern|ausbauen','sich-verdoppeln':'verdoppeln','sich-halbieren':'halbieren',
+      vertagen:'verschieben|aufschieben',vorverlegen:'vorziehen',vorliegen:'verfügbar sein|bereitliegen','befördern':'transportieren',verwerfen:'ablehnen|wegwerfen',einholen:'beschaffen|besorgen|aufholen','sich-enthalten':'enthalten',
+      umstellen:'umsteigen|migrieren',reproduzieren:'nachstellen',fehlschlagen:'scheitern|misslingen',erscheinen:'auftauchen',verknüpfen:'verbinden|verlinken',zustellen:'liefern|ausliefern',
+      'sich-ausweisen':'ausweisen',auslaufen:'ablaufen|enden','bedürfen':'erfordern|benötigen|brauchen',leichtfallen:'leicht fallen',guttun:'gut tun','übrig-bleiben':'übrigbleiben|bleiben'}),
+    schweiz:words({natel:'das Handy|Handy|Mobiltelefon',reservation:'die Reservierung|Reservierung',quartier:'das Viertel|der Kreis','bis-anhin':'bisher|bis jetzt',vorgaengig:'vorher|im Voraus',pressieren:'eilen',einsprache:'der Einspruch|der Rekurs',beilage:'die Anlage|der Anhang|der Zusatz',combox:'die Mailbox',varia:'Verschiedenes','erst-noch':'noch dazu|obendrein|dazu',lehrperson:'die Lehrkraft|der Lehrer|die Lehrerin',duzis:'das Du anbieten|duzen'}),
     kleinewoerter:words({neulich:'kürzlich|vor Kurzem|letztens','demnächst':'bald|in Kürze',mittlerweile:'inzwischen|heute|jetzt','fürs Erste':'vorläufig|erst einmal|vorerst|zunächst|so lange',
       vorhin:'vorher|eben|gerade|soeben',soeben:'gerade|eben|vorhin',damals:'früher|da','künftig':'in Zukunft|zukünftig|von jetzt an|ab jetzt|dann',bisher:'bis jetzt|bislang',
       seither:'seitdem|seit damals',zuletzt:'das letzte Mal|zum letzten Mal',vorher:'davor|zuvor',hinterher:'danach|nachher|im Nachhinein',endlich:'schließlich|na endlich','schließlich':'doch|ja|immerhin',
@@ -119,7 +135,9 @@ DG.answers={
       unbedingt:'auf jeden Fall|wirklich|absolut',nebenbei:'nebenher|daneben|zusätzlich','allmählich':'langsam|nach und nach|schrittweise|Schritt für Schritt|immer',heimlich:'insgeheim|im Geheimen',
       'persönlich':'selbst|direkt','vor allem':'besonders|insbesondere|hauptsächlich|in erster Linie|zuallererst|meistens','möglichst':'sehr|recht|so|besonders','zu zweit':'zusammen|gemeinsam|zwei',
       schrittweise:'allmählich|Schritt für Schritt|nach und nach|langsam|stufenweise',umgekehrt:'andersherum|anders|andersrum|anders herum',woanders:'irgendwo anders|draußen|nebenan',
-      unterwegs:'auf dem Weg','auswärts':'im Restaurant|draußen|im Café',nebenan:'daneben|nebendran',mitten:'direkt|genau',irgendwo:'hier'}),
+      unterwegs:'auf dem Weg','auswärts':'im Restaurant|draußen|im Café',nebenan:'daneben|nebendran',mitten:'direkt|genau',irgendwo:'hier',erst:'nur',bereits:'schon','immer noch':'noch|weiterhin',irgendwann:'eines Tages|einmal|später',
+      'auf einmal':'plötzlich','kurz darauf':'danach|dann|kurz danach|bald darauf|gleich danach','ursprünglich':'früher|eigentlich|einst|zuerst','nur noch':'noch|bloß noch|gerade noch',eher:'sondern|ziemlich|wohl|recht',
+      scheinbar:'angeblich|anscheinend',ausgerechnet:'gerade|genau',dummerweise:'leider|blöderweise|unglücklicherweise',freundlicherweise:'netterweise|zum Glück|glücklicherweise',nebeneinander:'zusammen|beieinander'}),
     adjektive:words({eventuell:'vielleicht|möglicherweise|womöglich','zuverlässig':'verlässlich',selbstbewusst:'selbstsicher','schüchtern':'scheu',
       'zurückhaltend':'reserviert',aufgeschlossen:'offen',gelassen:'ruhig','zuständig':'verantwortlich','verfügbar':'erhältlich',geeignet:'passend',
       erforderlich:'nötig|benötigt',notwendig:'nötig',dringend:'eilig','sorgfältig':'gewissenhaft',anspruchsvoll:'herausfordernd','vorläufig':'provisorisch',
@@ -134,7 +152,9 @@ DG.answers={
       befristet:'temporär|zeitlich begrenzt',kurzfristig:'spontan',freiwillig:'ehrenamtlich',kostenlos:'gratis|umsonst|kostenfrei|frei',reibungslos:'problemlos|glatt',
       einwandfrei:'fehlerfrei|fehlerlos|tadellos|makellos|perfekt',bisherig:'vorherig|früher|vorig',ansteckend:'infektiös','schwindlig':'benommen',empfindlich:'sensibel',
       'schädlich':'ungesund|schlecht',umweltfreundlich:'ökologisch',hervorragend:'ausgezeichnet|exzellent|toll|großartig',angemessen:'passend|geeignet',
-      'mühsam':'mühselig|anstrengend',gerecht:'fair','riesig':'enorm|gewaltig|gigantisch','gemütlich':'bequem|behaglich','volljährig':'erwachsen|mündig'})
+      'mühsam':'mühselig|anstrengend',gerecht:'fair','riesig':'enorm|gewaltig|gigantisch','gemütlich':'bequem|behaglich','volljährig':'erwachsen|mündig',
+      satt:'voll',behilflich:'hilfreich|hilfsbereit',sachlich:'objektiv|neutral',berechtigt:'befugt|autorisiert',verpflichtet:'gezwungen',imstande:'fähig|in der Lage',gestattet:'erlaubt|zulässig',untersagt:'verboten',
+      schmal:'eng','köstlich':'lecker',leserlich:'lesbar',abgelaufen:'ungültig',gesperrt:'geschlossen|zu|blockiert',gegenstandslos:'hinfällig',krass:'verrückt|extrem|heftig',steil:'schräg',betroffen:'bestürzt'})
   }
 };
 })();

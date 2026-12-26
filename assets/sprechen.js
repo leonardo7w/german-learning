@@ -39,7 +39,7 @@ function sprich(wo,o){
   const box=typeof wo==='string'?document.getElementById(wo):wo; box.classList.add('sp'); const zeit=o.zeit||45, dauer=s=>s<60?s+' Sekunden':s%60?Math.floor(s/60)+' Min. '+s%60+' Sek.':s/60+(s===60?' Minute':' Minuten');
   const kann=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); let versuche=0, weg=false;
   box.append(el('div','sp-auf',o.auftrag));
-  if(o.hilfe&&o.hilfe.length) box.append(el('details','','<summary>Hilfe: Satzanfänge und Wörter</summary><ul><li>'+o.hilfe.join('</li><li>')+'</li></ul>'));
+  if(o.hilfe&&o.hilfe.length) box.append(el('details','','<summary>Hilfe: So kannst du anfangen</summary><ul><li>'+o.hilfe.join('</li><li>')+'</li></ul>'));
   const feld=el('div'); feld.setAttribute('aria-live','polite'); box.append(feld);
   const knopf=(t,fn,c)=>{ const b=el('button','sp-knopf'+(c?' '+c:''),t); b.onclick=fn; return b; }, reihe=(...k)=>{ const r=el('div','sp-reihe'); r.append(...k); return r; };
   const leeren=()=>{ const f=feld.contains(document.activeElement); feld.textContent=''; return f?b=>b.focus({preventScroll:true}):()=>{}; };   // the button that was pressed goes: hand the focus to its successor
@@ -58,9 +58,9 @@ function sprich(wo,o){
   function fertig(url,mit,sek){ const fokus=leeren(), nochmal=fn=>()=>{ if(url) URL.revokeObjectURL(url); fn(); };
     if(url){ const a=el('audio'); a.controls=true; a.src=url; feld.append(el('p','sp-klein','Deine Aufnahme:'+(o.achte?' Hör dir zu und achte auf eines: '+o.achte:'')),a); } else if(o.achte) feld.append(el('p','sp-klein','Denk kurz zurück: '+o.achte));
     const m=el('div','sp-muster'); m.hidden=true; m.tabIndex=-1; m.append(el('p','','<b>So könnte es klingen:</b>'),el('p','',o.muster)); const s=el('button','','Vorlesen'); s.type='button'; s.dataset.sag=o.muster.replace(/<[^>]+>/g,''); m.append(s);
-    const zeigen=knopf('Musterantwort zeigen',()=>{ const f=document.activeElement===zeigen; m.hidden=false; zeigen.remove(); if(f) m.focus({preventScroll:true}); }), urteil=reihe();
+    const zeigen=knopf('Musterantwort zeigen',()=>{ const f=document.activeElement===zeigen; m.hidden=false; zeigen.remove(); if(f) m.focus({preventScroll:true}); },'los'), urteil=reihe();
     [['gut','👍 Ging gut'],['nochmal','🔁 Nochmal üben']].forEach(([k,n])=>{ const b=knopf(n,()=>{ urteil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(o.nach) o.nach(k); else document.dispatchEvent(new CustomEvent('gesprochen',{detail:k})); }); urteil.append(b); });
-    feld.append(reihe(zeigen,knopf('Noch ein Versuch',nochmal(start)),...(o.kurz&&sek===zeit?[knopf('⏩ Dasselbe in '+dauer(o.kurz),nochmal(()=>los(mit,o.kurz)))]:[])),m,...(o.urteil===false?[]:[urteil])); fokus(zeigen); }
+    feld.append(reihe(zeigen,knopf('Gleich noch einmal',nochmal(start)),...(o.kurz&&sek===zeit?[knopf('⏩ Dasselbe in '+dauer(o.kurz),nochmal(()=>los(mit,o.kurz)))]:[])),m,...(o.urteil===false?[]:[urteil])); fokus(zeigen); }
   start();
   return ()=>{ weg=true; if(laeuft) laeuft(); stumm(); };
 }

@@ -25,5 +25,5 @@ TRAINING('bedingung-zwei',{levels:[[
   [205,'w','Zwei Kollegen streiten, wer den Fehler gemacht hat. Die Chefin sagt: „Wie auch immer, wir brauchen eine Lösung.“ ¦ Was meint sie?',['Wer es war, ist jetzt nicht wichtig.','Sie will wissen, wie es passiert ist.','Die beiden sollen zuerst weiterreden.'],'Mit „Wie auch immer“ beendest du eine Diskussion und gehst zum nächsten Punkt.'],
   [206,'l','Du willst heute mit niemandem reden. ¦ ___ auch immer anruft, ich bin nicht da! <small>(ein Fragewort)</small>','Wer','Eine Person → wer auch immer = egal, wer anruft.'],
   [207,'l','Wir nehmen die Wohnung, ___, dass Sie den Balkon noch reparieren. <small>(eure Bedingung · ein Wort)</small>','vorausgesetzt','Nur unter dieser Bedingung → vorausgesetzt, dass …'],
-  [208,'b','Der Maler fragt, ob er morgen kommen kann. Meistens geht das.','Sie / können / morgen / anfangen, / es sei denn, / die Farbe / ist / noch nicht / da.','Nach „es sei denn“ folgt ein Hauptsatz mit dem Verb auf Position 2.']
+  [208,'b','Der Maler fragt, ob er morgen anfangen kann. Nur ohne Farbe geht das nicht.','Sie / können / morgen / anfangen, / es sei denn, / die Farbe / ist / noch nicht / da.','Nach „es sei denn“ folgt ein Hauptsatz mit dem Verb auf Position 2.']
 ]]});
